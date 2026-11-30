@@ -1779,3 +1779,10 @@ body.reader-mode{background:var(--c-bg);}
 /* 1. Magnetic hover */
 .magnetic{transition:transform var(--dur-fast) var(--ease);will-change:transform;}
 @media (prefers-reduced-motion:reduce){.magnetic{transition:none;}}
+
+/* ----- Rev 20: hub chuyên mục phân cấp (all-categories.html) ----- */
+.series-cell--cat p{margin-top:0;}
+.series-cell--cat .series-cell__link:hover h3{color:var(--c-red);}
+.cat-subs{display:flex;flex-wrap:wrap;gap:6px;margin-top:var(--s-2);}
+.cat-subs a{font-family:var(--f-mono);font-size:11px;padding:3px 9px;border:1px solid rgba(255,255,255,0.22);border-radius:var(--r-pill);color:rgba(255,255,255,0.78);transition:border-color var(--dur) var(--ease),color var(--dur) var(--ease);}
+.cat-subs a:hover{border-color:var(--c-red);color:var(--c-red);}
