@@ -147,26 +147,40 @@ SERIES_BY_SLUG = {s["slug"]: s for s in SERIES}
 
 # ---------------------------------------------------------------
 # DANH MỤC (Category) — đọc từ bảng public.categories trên Supabase.
-# Phase 2A: bảng này đã tồn tại từ đầu (schema + Dashboard CRUD) nhưng
-# CHƯA từng có trang công khai trên website — đây là lần đầu category thật
-# sự hiển thị. Không phân cấp cha/con ở bản build này (categories.parent_id
-# có trong schema nhưng chưa dùng ở tầng hiển thị) — chỉ danh sách phẳng,
-# đúng phạm vi yêu cầu "category listing".
+# Rev 20: hỗ trợ phân cấp 2 tầng qua parent_id — chuyên mục gốc (giữ nguyên
+# slug/URL cũ category-<slug>.html) và tiểu mục (cũng category-<slug>.html,
+# breadcrumb trỏ về chuyên mục cha). Trang chuyên mục cha gộp luôn bài của
+# các tiểu mục. Tiểu mục có cha đã bị xoá mềm được coi như chuyên mục gốc.
 # ---------------------------------------------------------------
 def load_categories():
     rows = _supabase_get(
         "categories",
-        "select=slug,name,description,sort_order"
+        "select=id,parent_id,slug,name,description,sort_order"
         "&deleted_at=is.null&order=sort_order.asc"
     )
-    return [{
+    slug_by_id = {row["id"]: row["slug"] for row in rows if row.get("id")}
+    cats = [{
         "slug": row["slug"],
         "name": row["name"],
         "desc": (row.get("description") or "").strip(),
+        "parent": slug_by_id.get(row.get("parent_id")) or "",
     } for row in rows]
+    # Chỉ hỗ trợ 2 tầng: cháu (cha cũng có cha) được gắn thẳng vào gốc.
+    by_slug = {c["slug"]: c for c in cats}
+    for c in cats:
+        seen = {c["slug"]}
+        while c["parent"] and by_slug.get(c["parent"], {}).get("parent") and c["parent"] not in seen:
+            seen.add(c["parent"])
+            c["parent"] = by_slug[c["parent"]]["parent"]
+        if c["parent"] == c["slug"]:
+            c["parent"] = ""
+    for c in cats:
+        c["children"] = [k["slug"] for k in cats if k["parent"] == c["slug"]]
+    return cats
 
 CATEGORIES = load_categories()
 CATEGORIES_BY_SLUG = {c["slug"]: c for c in CATEGORIES}
+TOP_CATEGORIES = [c for c in CATEGORIES if not c["parent"]]
 
 # Sinh mã lưu trữ + accent màu cho mỗi series
 def _series_code(name):
@@ -1435,6 +1449,14 @@ ARTICLES_BY_CATEGORY = {}
 for a in ARTICLES:
     if a.get("category"):
         ARTICLES_BY_CATEGORY.setdefault(a["category"], []).append(a)
+
+# Rev 20: chuyên mục cha gộp bài của các tiểu mục (giữ thứ tự của ARTICLES).
+for _c in CATEGORIES:
+    if _c["children"]:
+        _fam = {_c["slug"], *_c["children"]}
+        _merged = [a for a in ARTICLES if a.get("category") in _fam]
+        if _merged:
+            ARTICLES_BY_CATEGORY[_c["slug"]] = _merged
 
 # Chỉ mục Tag: gom bài viết theo slug của từ khóa (không phân biệt hoa/thường,
 # có dấu/không dấu), giữ lại cách viết gốc xuất hiện đầu tiên để hiển thị.
@@ -3381,7 +3403,8 @@ def _render_block_latest_articles(block, ctx):
     elif data_source == "by_category":
         category_slug = cfg.get("category_slug") or ""
         picked = sorted(
-            (a for a in pool if a["category"] == category_slug),
+            (a for a in pool if a["category"] == category_slug
+             or CATEGORIES_BY_SLUG.get(a["category"], {}).get("parent") == category_slug),
             key=lambda a: _parse_vn_date(a["date"]), reverse=True,
         )[:limit]
     elif data_source == "by_tag":
@@ -5122,17 +5145,33 @@ def render_category_page(c):
         <p style="font-family:var(--f-mono);font-size:var(--t-sm);color:var(--c-ink-3);text-transform:uppercase;letter-spacing:0.06em;">Chưa có bài viết nào</p>
         <p style="color:var(--c-ink-3);margin-top:var(--s-2);font-size:var(--t-sm);">Chuyên mục này đang chờ nội dung đầu tiên.</p>
       </div>"""
-    desc_html = f'<p style="font-size:var(--t-md);color:var(--c-ink-2);">{c["desc"]}</p>' if c["desc"] else ""
+    desc_html = f'<p style="font-size:var(--t-md);color:var(--c-ink-2);">{_esc(c["desc"])}</p>' if c["desc"] else ""
+    parent = CATEGORIES_BY_SLUG.get(c.get("parent") or "")
+    crumb_parent = f' / <a href="{category_url(parent["slug"])}">{_esc(parent["name"])}</a>' if parent else ""
+    eyebrow = f"Tiểu mục · {_esc(parent['name'])}" if parent else "Chuyên mục"
+    # Thanh tiểu mục: ở trang cha liệt kê các con; ở trang con liệt kê các
+    # "anh em" (cùng cha), mục hiện tại được tô đậm.
+    fam_root = parent or c
+    subs = [CATEGORIES_BY_SLUG[k] for k in fam_root.get("children", []) if k in CATEGORIES_BY_SLUG]
+    subs_html = ""
+    if subs:
+        _all_cur = ' style="background:var(--c-ink);color:var(--c-bg);" aria-current="page"' if not parent else ""
+        pills = f'<a class="tag" href="{category_url(fam_root["slug"])}"{_all_cur}>Tất cả</a>'
+        for k in subs:
+            cur = ' style="background:var(--c-ink);color:var(--c-bg);" aria-current="page"' if k["slug"] == c["slug"] else ""
+            n = len(ARTICLES_BY_CATEGORY.get(k["slug"], []))
+            pills += f'<a class="tag" href="{category_url(k["slug"])}"{cur}>{_esc(k["name"])}{f" · {n}" if n else ""}</a>'
+        subs_html = f'<div style="display:flex;flex-wrap:wrap;gap:var(--s-2);margin-top:var(--s-5);" aria-label="Tiểu mục">{pills}</div>'
     inner = f"""
   <section class="container" style="padding-top:var(--s-6);">
     <nav class="byline" style="margin-bottom:var(--s-6);" aria-label="breadcrumb">
-      <a href="index.html">Trang chủ</a> / <a href="all-categories.html">Chuyên mục</a>
+      <a href="index.html">Trang chủ</a> / <a href="all-categories.html">Chuyên mục</a>{crumb_parent}
     </nav>
     <div style="border-bottom:2px solid var(--c-line-strong);padding-bottom:var(--s-6);margin-bottom:var(--s-7);">
-      <span class="eyebrow" style="font-size:var(--t-sm);">Chuyên mục</span>
-      <h1 style="font-size:var(--t-3xl);margin:var(--s-3) 0;">{c['name']}</h1>
+      <span class="eyebrow" style="font-size:var(--t-sm);">{eyebrow}</span>
+      <h1 style="font-size:var(--t-3xl);margin:var(--s-3) 0;">{_esc(c['name'])}</h1>
       {desc_html}
-      <p style="font-size:var(--t-md);color:var(--c-ink-2);margin-top:var(--s-2);">{len(arts)} bài viết trong chuyên mục này.</p>
+      <p style="font-size:var(--t-md);color:var(--c-ink-2);margin-top:var(--s-2);">{len(arts)} bài viết trong {"tiểu mục" if parent else "chuyên mục"} này.</p>{subs_html}
     </div>
     <div class="grid js-reveal" style="grid-template-columns:1fr;gap:var(--s-6);">{rows}
     </div>
@@ -5145,13 +5184,20 @@ def render_all_categories():
     .page-hero/.series-band/.series-cell của render_all_series()/
     render_all_tags(), không tạo component mới."""
     cells = ""
-    for c in CATEGORIES:
+    for c in TOP_CATEGORIES:
         arts = ARTICLES_BY_CATEGORY.get(c["slug"], [])
+        subs = "".join(
+            f'<a href="{category_url(k)}">{_esc(CATEGORIES_BY_SLUG[k]["name"])}</a>'
+            for k in c["children"] if k in CATEGORIES_BY_SLUG
+        )
+        subs_html = f'<div class="cat-subs">{subs}</div>' if subs else ""
+        desc_html = f"<p>{_esc(c['desc'])}</p>" if c["desc"] else ""
         cells += f"""
-      <a class="series-cell" href="{category_url(c['slug'])}">
-        <h3>{c['name']}</h3>
-        <span class="series-cell__code" style="margin-top:var(--s-3);color:var(--c-red);">{len(arts)} bài viết →</span>
-      </a>"""
+      <div class="series-cell series-cell--cat">
+        <a class="series-cell__link" href="{category_url(c['slug'])}"><h3>{_esc(c['name'])}</h3></a>
+        {desc_html}{subs_html}
+        <a class="series-cell__code" href="{category_url(c['slug'])}" style="margin-top:var(--s-3);color:var(--c-red);">{len(arts)} bài viết →</a>
+      </div>"""
     inner = f"""
   <section class="container">
     <div class="page-hero">
