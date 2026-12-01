@@ -1,10 +1,19 @@
 # Dữ liệu BXH TNC Selects
 
 `spotify_track_totals/<YYYY-MM-DD>.json` — tổng lượt nghe Spotify từng bài (nguồn: kworb artist `_songs`), do routine bảng tuần lấy bằng `scripts/chart/kworb_spotify_totals.py`.
+Mỗi bài: `track_id -> [title, total_streams, daily_streams, featured]`. `featured = 1` nghĩa là nghệ sĩ của trang chỉ là khách mời (dấu `*` trên kworb), nên **không** dùng trang đó để xác định nghệ sĩ chính. File cũ (1/12/2026) chưa có cột này.
 
 Lượt nghe Spotify trong tuần của một bài (S):
-1. Nếu nghệ sĩ có trang kworb cập nhật ở cả hai lần lấy: S = (tổng mới − tổng cũ) × 7 / số ngày giữa hai ngày cập nhật.
-2. Nếu bài mới xuất hiện hoặc chưa có lần lấy trước: S = lượt nghe ngày gần nhất × 7.
-3. Nếu trang kworb không cập nhật trong 7 ngày, nghệ sĩ đã rời mọi bảng Spotify: S = 0 (dưới ngưỡng thống kê công khai).
+1. Nếu bài nằm trong top 200 [Spotify Việt Nam tuần](https://kworb.net/spotify/country/vn_weekly.html): S = lượt nghe tuần tại Việt Nam. Đây là số chính xác của đúng tuần, tính người nghe Việt Nam, và không thiên vị nghệ sĩ có nhiều người nghe ở nước ngoài.
+2. Nếu bài ngoài top 200 và trang kworb của nghệ sĩ được cập nhật ở cả hai lần lấy: S = (tổng mới − tổng cũ) × 7 / số ngày giữa hai ngày cập nhật.
+3. Nếu chưa có mốc trước: S = lượt nghe ngày gần nhất × 7.
+4. Nếu trang kworb không cập nhật trong 7 ngày, nghệ sĩ đã rời mọi bảng Spotify: S = 0.
 
 Lượt xem YouTube dùng YouTube Data API và được lưu ở Supabase (`chart_snapshots`, source `youtube_views`).
+Bài và video được ghép trong `chart_track_videos` (spotify_track_id, published_at).
+Điểm mỗi tuần lưu ở `tnc_scores_weekly_<viet|underground|indie>`.
+
+Spotify Web API (app ở chế độ development):
+- `tracks?ids=` / `artists?ids=` trả **403**. Chỉ gọi được từng mục một.
+- Gọi dồn vài trăm lần sẽ bị **khoá khoảng 22 giờ** (429, Retry-After ~78.000 giây).
+- Chỉ dùng để tra vài ID nghệ sĩ mỗi lần chạy, tối đa 20 lượt.
