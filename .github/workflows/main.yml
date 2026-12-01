@@ -94,5 +94,17 @@ jobs:
             # paths-ignore ở trigger push phía trên, đã thay thế vai trò
             # chặn vòng lặp của tag này cho GitHub Actions).
             git commit -m "Auto build: cap nhat public/ tu Supabase"
-            git push
+            # Nhiều lần build có thể chạy sát nhau (mỗi bài đăng mới + mỗi
+            # lần đổi Hero đều kích hoạt build) — một run bị huỷ giữa chừng
+            # vẫn có thể đã kịp push, làm run kế tiếp bị "rejected (fetch
+            # first)". Thử lại tối đa 3 lần: rebase lên main mới nhất, khi
+            # xung đột trong public/ thì giữ bản của run này (-X theirs: phía
+            # commit đang được replay, tức output vừa build từ dữ liệu mới).
+            for attempt in 1 2 3; do
+              if git push; then exit 0; fi
+              echo "Push bi tu choi (lan $attempt), rebase len origin/main roi thu lai..."
+              git fetch origin main
+              git rebase -X theirs origin/main || { git rebase --abort; exit 1; }
+            done
+            exit 1
           fi
