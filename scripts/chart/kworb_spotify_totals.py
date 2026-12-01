@@ -6,7 +6,8 @@ quy về 7 ngày. Spotify Web API chính thức KHÔNG trả lượt nghe, nên 
 
 Vào:  file văn bản, mỗi dòng "<spotify_artist_id>|<tên>"
 Ra:   JSON {"fetched": "YYYY-MM-DD", "artists": {id: {"name", "updated",
-       "tracks": {track_id: [title, total, daily]}}}}
+       "tracks": {track_id: [title, total, daily, featured]}}}}
+      featured = 1 nếu nghệ sĩ chỉ là khách mời (dấu * trên kworb), 0 nếu là nghệ sĩ chính
 Dùng: python3 kworb_spotify_totals.py artists.txt out.json
 """
 import html, json, re, sys, time, datetime, urllib.request
@@ -45,9 +46,9 @@ def main(src, dst):
             continue
         m = UPD.search(page)
         tracks = {}
-        for _, tid, title, total, daily in ROW.findall(page):
+        for star, tid, title, total, daily in ROW.findall(page):
             tracks[tid] = [html.unescape(title), int(total.replace(",", "")),
-                           int(daily.replace(",", "") or 0)]
+                           int(daily.replace(",", "") or 0), 1 if star else 0]
         out["artists"][aid.strip()] = {"name": name,
                                        "updated": "-".join(m.groups()) if m else None,
                                        "tracks": tracks}
