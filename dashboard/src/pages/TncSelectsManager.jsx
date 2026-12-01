@@ -15,7 +15,64 @@ import ImageUploader from "../components/ImageUploader";
 // Trang này thay thế đúng ô JSON thô đó bằng UI có cấu trúc thật + kéo-thả
 // đổi thứ hạng, khớp đúng shape build.py đang đọc: {rank, song, artist,
 // cover, youtube, note} — không thêm field, không đổi field.
-const EMPTY_ITEM = { song: "", artist: "", cover: "", youtube: "", note: "" };
+const EMPTY_ITEM = {
+  song: "",
+  artist: "",
+  cover: "",
+  youtube: "",
+  note: "",
+  // Rev 21–22 (khóa TÙY CHỌN, build.py tự bỏ qua nếu trống):
+  spotify: "", // lượt nghe Spotify trong kỳ
+  youtube_views: "", // lượt xem YouTube trong kỳ
+  points: "", // điểm tổng hợp 0–100
+  last_week: "", // hạng kỳ trước
+  peak: "", // hạng cao nhất
+  weeks: "", // số tuần trên bảng
+  status: "", // "" | "new" | "re"
+};
+
+// Các khóa số tùy chọn — lưu là number hoặc bỏ hẳn khỏi JSON khi để trống,
+// để bảng cũ/bảng nhập tay không bị gắn số 0 giả.
+const NUMERIC_KEYS = ["spotify", "youtube_views", "points", "last_week", "peak", "weeks"];
+
+// Số nguyên (lượt nghe/xem, hạng): chấp nhận "979.769" hoặc "979,769".
+// Số thập phân (điểm): chấp nhận "18,4" hoặc "18.4".
+function toNumberOrNull(v, decimal = false) {
+  if (v === "" || v === null || v === undefined) return null;
+  if (typeof v === "number") return Number.isFinite(v) ? v : null;
+  const raw = String(v).trim();
+  const n = decimal ? Number(raw.replace(/\s/g, "").replace(",", ".")) : Number(raw.replace(/[.,\s]/g, ""));
+  return Number.isFinite(n) ? n : null;
+}
+
+// Giống build.py select latest_ranking_article(): bảng TUẦN (slug
+// tnc-selects-tuan-YYYY-MM-DD) đăng trong 14 ngày gần nhất được ưu tiên trên
+// trang chủ; nếu không có thì lấy bài có ranking mới nhất theo ngày đăng.
+const WEEKLY_SLUG = /^tnc-selects-tuan-\d{4}-\d{2}-\d{2}$/;
+function pickHomepageRanking(list) {
+  const withRanking = list.filter((a) => a.status === "published" && Array.isArray(a.ranking) && a.ranking.length > 0);
+  const byDate = (a, b) => new Date(b.published_at || 0) - new Date(a.published_at || 0);
+  const weekly = withRanking.filter((a) => WEEKLY_SLUG.test(a.slug)).sort(byDate);
+  if (weekly[0] && Date.now() - new Date(weekly[0].published_at).getTime() <= 14 * 86400000) return weekly[0];
+  return withRanking.sort(byDate)[0] || null;
+}
+
+// Huy hiệu lên/xuống hạng — cùng quy tắc với build.py _rank_movement().
+function moveBadge(item, rank) {
+  if (item.status === "new") return { text: "MỚI", cls: "new" };
+  if (item.status === "re") return { text: "TRỞ LẠI", cls: "re" };
+  const last = toNumberOrNull(item.last_week);
+  if (last === null) return null;
+  const d = last - rank;
+  if (d > 0) return { text: `▲${d}`, cls: "up" };
+  if (d < 0) return { text: `▼${-d}`, cls: "down" };
+  return { text: "–", cls: "same" };
+}
+
+function fmt(n) {
+  const v = toNumberOrNull(n);
+  return v === null ? "" : Math.round(v).toLocaleString("vi-VN");
+}
 
 // Chấp nhận dán nguyên link YouTube hoặc chỉ ID — build.py/render_ranking()
 // chỉ cần đúng phần ID (dùng để nhúng iframe/thumbnail), giữ đúng hành vi
@@ -45,7 +102,7 @@ export default function TncSelectsManager() {
     async function load() {
       const { data, error: err } = await supabase
         .from("articles")
-        .select("id, slug, title, status, ranking")
+        .select("id, slug, title, status, ranking, published_at")
         .is("deleted_at", null)
         .order("sort_order")
         .order("slug");
@@ -56,11 +113,8 @@ export default function TncSelectsManager() {
         return;
       }
       setArticles(data || []);
-      // Mặc định chọn đúng bài mà build.py sẽ hiển thị trên trang chủ —
-      // latest_ranking_article(): bài published, ranking không rỗng, đầu
-      // tiên theo thứ tự sort_order/slug (đã ORDER BY sẵn ở query trên).
-      const withRanking = (data || []).filter((a) => Array.isArray(a.ranking) && a.ranking.length > 0);
-      const current = withRanking.find((a) => a.status === "published") || withRanking[0];
+      // Mặc định chọn đúng bài mà build.py sẽ hiển thị trên trang chủ.
+      const current = pickHomepageRanking(data || []);
       if (current) setSelectedId(current.id);
       setLoading(false);
     }
@@ -97,7 +151,13 @@ export default function TncSelectsManager() {
   }
   function startEditItem(idx) {
     setEditingIndex(idx);
-    setItemForm({ ...items[idx] });
+    const it = items[idx];
+    setItemForm({
+      ...EMPTY_ITEM,
+      ...it,
+      ...Object.fromEntries(NUMERIC_KEYS.map((k) => [k, it[k] ?? ""])),
+      status: it.status || "",
+    });
   }
   function cancelItemEdit() {
     setEditingIndex(null);
@@ -106,13 +166,24 @@ export default function TncSelectsManager() {
   function submitItemForm(e) {
     e.preventDefault();
     if (!itemForm.song.trim()) return;
+    // Giữ nguyên mọi khóa khác của mục (vd "key" do routine tự động ghi) —
+    // trước đây form chỉ giữ 5 khóa nên Lưu ở Dashboard làm MẤT dữ liệu
+    // lên/xuống hạng.
+    const base = editingIndex === "new" ? {} : items[editingIndex];
     const clean = {
+      ...base,
       song: itemForm.song.trim(),
       artist: itemForm.artist.trim(),
       cover: itemForm.cover || "",
       youtube: extractYoutubeId(itemForm.youtube),
       note: itemForm.note.trim(),
+      status: itemForm.status || "",
     };
+    for (const k of NUMERIC_KEYS) {
+      const v = toNumberOrNull(itemForm[k], k === "points");
+      if (v === null) delete clean[k];
+      else clean[k] = v;
+    }
     if (editingIndex === "new") {
       setItems((prev) => [...prev, clean]);
     } else {
@@ -148,7 +219,10 @@ export default function TncSelectsManager() {
     setError("");
     // rank luôn tính lại theo đúng vị trí sau kéo-thả — khớp cách
     // render_ranking_spotlight()/render_ranking() dùng it['rank'] trực tiếp.
+    // Giữ MỌI khóa của từng mục (last_week/peak/weeks/status, spotify/
+    // youtube_views/points, key...) — chỉ chuẩn hoá 6 khóa gốc + rank.
     const payload = items.map((it, i) => ({
+      ...it,
       rank: i + 1,
       song: it.song,
       artist: it.artist || "",
@@ -162,6 +236,29 @@ export default function TncSelectsManager() {
     setItems(payload);
     setArticles((prev) => prev.map((a) => (a.id === selectedId ? { ...a, ranking: payload } : a)));
     setSaved(true);
+  }
+
+  // Công thức điểm TNC Selects (giống routine tự động): mỗi nền tảng chiếm
+  // 50% — điểm = 50 × (lượt nghe Spotify của bài / tổng lượt nghe Spotify
+  // của nhóm) + 50 × (lượt xem YouTube của bài / tổng lượt xem YouTube của
+  // nhóm). Ở Dashboard, "nhóm" là chính các mục đang có trong danh sách.
+  function recomputePoints() {
+    const S = items.reduce((a, it) => a + (toNumberOrNull(it.spotify) || 0), 0);
+    const Y = items.reduce((a, it) => a + (toNumberOrNull(it.youtube_views) || 0), 0);
+    if (S === 0 && Y === 0) {
+      setError("Cần nhập lượt nghe Spotify và/hoặc lượt xem YouTube cho các mục trước khi tính điểm.");
+      return;
+    }
+    setError("");
+    const scored = items.map((it) => {
+      const s = toNumberOrNull(it.spotify) || 0;
+      const y = toNumberOrNull(it.youtube_views) || 0;
+      const pts = (S ? (50 * s) / S : 0) + (Y ? (50 * y) / Y : 0);
+      return { ...it, points: Math.round(pts * 10) / 10 };
+    });
+    scored.sort((a, b) => b.points - a.points);
+    setItems(scored);
+    setSaved(false);
   }
 
   async function toggleStatus() {
@@ -181,8 +278,10 @@ export default function TncSelectsManager() {
         <h1>TNC Selects</h1>
       </div>
       <p className="muted small">
-        Quản lý bảng xếp hạng (Ranking) của bài viết — thay cho ô "Ranking (JSON)" cũ trong Articles. Trang chủ luôn hiện
-        đúng bài <strong>đã đăng</strong>, có ranking, theo đúng thứ tự sắp xếp bài viết hiện có (không đổi logic).
+        Quản lý bảng xếp hạng (Ranking) của bài viết. Trang chủ ưu tiên <strong>bảng TUẦN</strong> mới nhất
+        (slug <code>tnc-selects-tuan-YYYY-MM-DD</code>, đăng trong 14 ngày); nếu không có thì hiện bài có ranking mới nhất
+        theo ngày đăng. Bảng tuần (thứ Sáu) và bảng tháng (ngày 1) được tạo tự động; điểm = 50% thị phần lượt nghe Spotify
+        + 50% thị phần lượt xem YouTube trong nhóm ứng viên.
       </p>
 
       <div className="form-grid">
@@ -221,6 +320,16 @@ export default function TncSelectsManager() {
             {editingIndex === null && (
               <button type="button" className="btn btn--solid btn--sm" onClick={startAddItem}>
                 + Mục mới
+              </button>
+            )}
+            {editingIndex === null && items.length > 0 && (
+              <button
+                type="button"
+                className="btn btn--ghost btn--sm"
+                onClick={recomputePoints}
+                title="Điểm = 50% thị phần Spotify + 50% thị phần YouTube trong danh sách này, rồi xếp lại thứ hạng"
+              >
+                Tính điểm & xếp hạng
               </button>
             )}
           </div>
@@ -263,6 +372,43 @@ export default function TncSelectsManager() {
                   onChange={(e) => setItemForm((f) => ({ ...f, note: e.target.value }))}
                 />
               </label>
+              <fieldset className="tnc-selects__stats">
+                <legend>Số liệu & lên/xuống hạng (tuỳ chọn — để trống nếu không dùng)</legend>
+                <div className="form-grid">
+                  <label>
+                    Lượt nghe Spotify (kỳ)
+                    <input inputMode="numeric" value={itemForm.spotify} onChange={(e) => setItemForm((f) => ({ ...f, spotify: e.target.value }))} />
+                  </label>
+                  <label>
+                    Lượt xem YouTube (kỳ)
+                    <input inputMode="numeric" value={itemForm.youtube_views} onChange={(e) => setItemForm((f) => ({ ...f, youtube_views: e.target.value }))} />
+                  </label>
+                  <label>
+                    Điểm (0–100)
+                    <input inputMode="decimal" value={itemForm.points} onChange={(e) => setItemForm((f) => ({ ...f, points: e.target.value }))} />
+                  </label>
+                  <label>
+                    Hạng kỳ trước
+                    <input inputMode="numeric" value={itemForm.last_week} onChange={(e) => setItemForm((f) => ({ ...f, last_week: e.target.value }))} />
+                  </label>
+                  <label>
+                    Hạng cao nhất
+                    <input inputMode="numeric" value={itemForm.peak} onChange={(e) => setItemForm((f) => ({ ...f, peak: e.target.value }))} />
+                  </label>
+                  <label>
+                    Số tuần trên bảng
+                    <input inputMode="numeric" value={itemForm.weeks} onChange={(e) => setItemForm((f) => ({ ...f, weeks: e.target.value }))} />
+                  </label>
+                  <label>
+                    Nhãn
+                    <select value={itemForm.status} onChange={(e) => setItemForm((f) => ({ ...f, status: e.target.value }))}>
+                      <option value="">— (tự tính ▲▼ theo hạng kỳ trước)</option>
+                      <option value="new">MỚI</option>
+                      <option value="re">TRỞ LẠI</option>
+                    </select>
+                  </label>
+                </div>
+              </fieldset>
               <div className="form-actions">
                 <button type="button" className="btn btn--ghost" onClick={cancelItemEdit}>
                   Huỷ
@@ -288,7 +434,13 @@ export default function TncSelectsManager() {
                 onDrop={() => handleDrop(index)}
               >
                 <span className="tnc-selects__handle" title="Kéo để đổi thứ hạng">⠿</span>
-                <span className="tnc-selects__rank">{String(index + 1).padStart(2, "0")}</span>
+                <span className="tnc-selects__rank">
+                  {String(index + 1).padStart(2, "0")}
+                  {(() => {
+                    const b = moveBadge(item, index + 1);
+                    return b ? <span className={`tnc-move tnc-move--${b.cls}`}>{b.text}</span> : null;
+                  })()}
+                </span>
                 <span className="tnc-selects__thumb">
                   {item.cover ? (
                     <img src={item.cover} alt="" />
@@ -299,6 +451,13 @@ export default function TncSelectsManager() {
                 <span className="tnc-selects__body">
                   <strong>{item.song}</strong>
                   {item.artist && <span className="muted small"> — {item.artist}</span>}
+                  {(item.spotify != null || item.youtube_views != null || item.points != null) && (
+                    <span className="tnc-selects__stats-line muted small">
+                      {item.spotify != null && `Spotify ${fmt(item.spotify)}`}
+                      {item.youtube_views != null && ` · YouTube ${fmt(item.youtube_views)}`}
+                      {item.points != null && ` · ${Number(item.points).toFixed(1).replace(".", ",")} điểm`}
+                    </span>
+                  )}
                 </span>
                 <span className="tnc-selects__actions">
                   <button type="button" className="btn btn--ghost btn--sm" onClick={() => startEditItem(index)}>
@@ -325,7 +484,13 @@ export default function TncSelectsManager() {
           <div className="tnc-selects__preview">
             {items.slice(0, 5).map((item, i) => (
               <div key={i} className="tnc-selects__preview-row">
-                <span className="tnc-selects__preview-num">{String(i + 1).padStart(2, "0")}</span>
+                <span className="tnc-selects__preview-num">
+                  {String(i + 1).padStart(2, "0")}
+                  {(() => {
+                    const b = moveBadge(item, i + 1);
+                    return b ? <span className={`tnc-move tnc-move--${b.cls}`}>{b.text}</span> : null;
+                  })()}
+                </span>
                 <span className="tnc-selects__thumb">
                   {item.cover ? (
                     <img src={item.cover} alt="" />
