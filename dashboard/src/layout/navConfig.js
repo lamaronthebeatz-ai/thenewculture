@@ -17,6 +17,7 @@ export const NAV_GROUPS = [
       { to: "/series", label: "Series", icon: "▥" },
       { to: "/tags", label: "Tags", icon: "◆" },
       { to: "/tnc-selects", label: "TNC Selects", icon: "★" },
+      { to: "/chart-artists", label: "Nghệ sĩ BXH", icon: "♫" },
       { to: "/magazine", label: "TNC Magazine", icon: "▦" },
     ],
   },

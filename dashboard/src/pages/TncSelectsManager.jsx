@@ -48,10 +48,15 @@ function toNumberOrNull(v, decimal = false) {
 // Giống build.py select latest_ranking_article(): bảng TUẦN (slug
 // tnc-selects-tuan-YYYY-MM-DD) đăng trong 14 ngày gần nhất được ưu tiên trên
 // trang chủ; nếu không có thì lấy bài có ranking mới nhất theo ngày đăng.
-const WEEKLY_SLUG = /^tnc-selects-tuan-\d{4}-\d{2}-\d{2}$/;
+// Rev 23: 3 bảng tuần (Nhạc Việt / Hip-hop Underground / Indie) cùng hiện
+// trên trang chủ dạng tab — mặc định mở bảng Nhạc Việt mới nhất.
+const WEEKLY_SLUG = /^tnc-selects-(viet-|underground-|indie-)?tuan-\d{4}-\d{2}-\d{2}$/;
+const VIET_WEEKLY_SLUG = /^tnc-selects-viet-tuan-\d{4}-\d{2}-\d{2}$/;
 function pickHomepageRanking(list) {
   const withRanking = list.filter((a) => a.status === "published" && Array.isArray(a.ranking) && a.ranking.length > 0);
   const byDate = (a, b) => new Date(b.published_at || 0) - new Date(a.published_at || 0);
+  const viet = withRanking.filter((a) => VIET_WEEKLY_SLUG.test(a.slug)).sort(byDate);
+  if (viet[0] && Date.now() - new Date(viet[0].published_at).getTime() <= 14 * 86400000) return viet[0];
   const weekly = withRanking.filter((a) => WEEKLY_SLUG.test(a.slug)).sort(byDate);
   if (weekly[0] && Date.now() - new Date(weekly[0].published_at).getTime() <= 14 * 86400000) return weekly[0];
   return withRanking.sort(byDate)[0] || null;
@@ -278,9 +283,10 @@ export default function TncSelectsManager() {
         <h1>TNC Selects</h1>
       </div>
       <p className="muted small">
-        Quản lý bảng xếp hạng (Ranking) của bài viết. Trang chủ ưu tiên <strong>bảng TUẦN</strong> mới nhất
-        (slug <code>tnc-selects-tuan-YYYY-MM-DD</code>, đăng trong 14 ngày); nếu không có thì hiện bài có ranking mới nhất
-        theo ngày đăng. Bảng tuần (thứ Sáu) và bảng tháng (ngày 1) được tạo tự động; điểm = 50% thị phần lượt nghe Spotify
+        Quản lý bảng xếp hạng (Ranking) của bài viết. Trang chủ hiện <strong>3 bảng TUẦN</strong> dạng tab — Nhạc Việt
+        (<code>tnc-selects-viet-tuan-…</code>), Hip-hop Underground (<code>tnc-selects-underground-tuan-…</code>), Indie
+        (<code>tnc-selects-indie-tuan-…</code>) — bảng nào đăng trong 14 ngày gần nhất; nếu chưa đủ thì hiện bài có ranking
+        mới nhất. Danh sách nghệ sĩ từng bảng: mục <a href="/chart-artists">Nghệ sĩ BXH</a>. Bảng tuần (thứ Sáu) và bảng tháng (ngày 1) được tạo tự động; điểm = 50% thị phần lượt nghe Spotify
         + 50% thị phần lượt xem YouTube trong nhóm ứng viên.
       </p>
 
