@@ -1787,6 +1787,15 @@ body.reader-mode{background:var(--c-bg);}
 .cat-subs a{font-family:var(--f-mono);font-size:11px;padding:3px 9px;border:1px solid rgba(255,255,255,0.22);border-radius:var(--r-pill);color:rgba(255,255,255,0.78);transition:border-color var(--dur) var(--ease),color var(--dur) var(--ease);}
 .cat-subs a:hover{border-color:var(--c-red);color:var(--c-red);}
 
+/* ----- Rev 21: huy hiệu lên/xuống hạng (bảng TNC Selects tuần) ----- */
+.spot-row__num{display:flex;flex-direction:column;align-items:flex-start;gap:4px;}
+.move{font-family:var(--f-mono);font-weight:700;font-size:10px;letter-spacing:0.04em;line-height:1;white-space:nowrap;}
+.move--up{color:#1f9d55;}
+.move--down{color:var(--c-red);}
+.move--same{color:var(--c-ink-3);}
+.move--new,.move--re{background:var(--c-ink);color:var(--c-bg);padding:2px 4px;border-radius:2px;font-size:9px;}
+.move--re{background:var(--c-ink-3);}
+
 /* ----- ARTICLE BODY ----- */
 .article-body p{margin-bottom:1.4em;}
 .article-body h2{font-size:var(--t-lg);margin:1.6em 0 0.6em;}
@@ -1829,6 +1838,9 @@ img.media__zoom{position:absolute;inset:0;z-index:1;}
 .rank-item__ph{position:absolute;inset:0;background:linear-gradient(135deg,#232323,#0e0e0e);}
 .rank-item__song{font-family:var(--f-display);font-weight:800;font-size:var(--t-lg);line-height:1.15;margin:0 0 var(--s-1);}
 .rank-item__artist{display:block;font-family:var(--f-mono);font-size:var(--t-sm);color:var(--c-ink-3);margin-bottom:var(--s-3);letter-spacing:0.02em;}
+.rank-item__num{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s-2);}
+.rank-item__num .move{font-size:12px;}
+.rank-item__meta{display:block;font-family:var(--f-mono);font-size:11px;color:var(--c-ink-3);margin:calc(-1 * var(--s-2)) 0 var(--s-3);letter-spacing:0.04em;text-transform:uppercase;}
 .rank-item__note{font-size:var(--t-base);line-height:1.65;color:var(--c-ink-2);margin-bottom:var(--s-4);}
 .rank-item__video{position:relative;width:100%;aspect-ratio:16/9;background:#000;}
 .rank-item__video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
