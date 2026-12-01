@@ -2340,6 +2340,22 @@ def footer():
   },true);
 })();
 
+// Rev 23 — Tab bảng xếp hạng TNC Selects (Nhạc Việt / Underground / Indie)
+(function(){
+  document.querySelectorAll('[data-spot-tabs]').forEach(function(sec){
+    var tabs=sec.querySelectorAll('.spot-tab'), more=sec.querySelector('[data-spot-more]');
+    tabs.forEach(function(t){
+      t.addEventListener('click',function(){
+        tabs.forEach(function(o){
+          var on=(o===t); o.setAttribute('aria-selected',on?'true':'false');
+          var p=document.getElementById(o.getAttribute('aria-controls')); if(p){p.hidden=!on;}
+        });
+        if(more){more.href=t.getAttribute('data-href');}
+      });
+    });
+  });
+})();
+
 // 1. Scroll-reveal cho .js-reveal
 (function(){
   var els=document.querySelectorAll('.js-reveal');
@@ -3100,14 +3116,33 @@ def _rank_score_line(it):
         parts.append(f"{it['points']:.1f} điểm".replace(".", ","))
     return " · ".join(parts)
 
-def render_ranking_spotlight():
-    """Khối BXH TNC Selects cố định trên trang chủ — luôn hiện bài ranking mới nhất.
-    Bố cục hàng ngang: số hạng lớn + ảnh thumbnail tĩnh + tên bài/nghệ sĩ.
-    Chỉ hiện thumbnail — không nhúng trình phát YouTube (giữ trang chủ nhẹ)."""
-    a = latest_ranking_article()
-    if not a:
-        return ""
-    s = SERIES_BY_SLUG[a["series"]]
+# Rev 23 — 3 bảng TNC Selects tuần: Nhạc Việt · Hip-hop Underground · Indie.
+# Bảng hip-hop cũ (slug tnc-selects-tuan-YYYY-MM-DD) nay mang tên Hip-hop
+# Underground — vẫn được nhận diện để không mất kỳ đầu tiên.
+CHART_TYPES = [
+    ("viet", "Nhạc Việt", r"^tnc-selects-viet-tuan-\d{4}-\d{2}-\d{2}$"),
+    ("underground", "Hip-hop Underground", r"^tnc-selects-(underground-)?tuan-\d{4}-\d{2}-\d{2}$"),
+    ("indie", "Indie", r"^tnc-selects-indie-tuan-\d{4}-\d{2}-\d{2}$"),
+]
+
+def latest_weekly_charts(max_age_days=14):
+    """Bài bảng tuần mới nhất (≤ max_age_days) của từng loại, theo thứ tự
+    CHART_TYPES. Loại nào chưa có bảng hoặc bảng quá cũ thì bỏ qua."""
+    import datetime
+    out = []
+    for key, label, pattern in CHART_TYPES:
+        cands = [a for a in ARTICLES if a.get("ranking") and re.match(pattern, a["slug"])]
+        if not cands:
+            continue
+        newest = max(cands, key=lambda a: _parse_vn_date(a["date"]))
+        if (datetime.date.today() - _parse_vn_date(newest["date"])).days <= max_age_days:
+            out.append((key, label, newest))
+    return out
+
+def _spot_panel_inner(a):
+    """Phần ruột khối BXH trang chủ cho 1 bài ranking: link tiêu đề + top 5
+    + ghi chú số mục còn lại. Bố cục hàng ngang: số hạng lớn + ảnh thumbnail
+    tĩnh + tên bài/nghệ sĩ. Chỉ thumbnail, không nhúng YouTube (trang chủ nhẹ)."""
     top_items = a["ranking"][:5]
     rows = ""
     for it in top_items:
@@ -3132,16 +3167,51 @@ def render_ranking_spotlight():
     more_count = len(a["ranking"]) - len(top_items)
     more_note = f'<span class="spot-more-note">+{more_count} mục khác trong bài</span>' if more_count > 0 else ""
     return f"""
+      <a class="ranking-spotlight__title-link" href="{article_url(a['slug'])}">{_esc(a['title'])}</a>
+      <div class="spot-rows">{rows}
+      </div>
+      {more_note}"""
+
+def render_ranking_spotlight():
+    """Khối BXH TNC Selects trên trang chủ. Có từ 2 bảng tuần còn mới trở lên
+    (Rev 23) → 1 khối DUY NHẤT với các tab Nhạc Việt / Hip-hop Underground /
+    Indie (giữ nguyên vị trí và khung của khối, chỉ thêm hàng tab). Ít hơn
+    → hành vi cũ: 1 bảng, bài ranking mới nhất (latest_ranking_article)."""
+    charts = latest_weekly_charts()
+    if len(charts) < 2:
+        a = latest_ranking_article()
+        if not a:
+            return ""
+        s = SERIES_BY_SLUG[a["series"]]
+        return f"""
   <section class="ranking-spotlight js-reveal">
     <div class="container">
       <div class="section-head">
         <h2>Bảng Xếp Hạng — {s['name']}</h2>
         <a class="more" href="{article_url(a['slug'])}">Xem toàn bộ →</a>
+      </div>{_spot_panel_inner(a)}
+    </div>
+  </section>
+"""
+    s = SERIES_BY_SLUG[charts[0][2]["series"]]
+    tabs, panels = "", ""
+    for i, (key, label, a) in enumerate(charts):
+        sel = "true" if i == 0 else "false"
+        tabs += (f'<button type="button" class="spot-tab" role="tab" id="spot-tab-{key}" '
+                 f'aria-controls="spot-panel-{key}" aria-selected="{sel}" '
+                 f'data-href="{article_url(a["slug"])}">{label}</button>')
+        hidden = "" if i == 0 else " hidden"
+        panels += (f'\n    <div class="spot-panel" role="tabpanel" id="spot-panel-{key}" '
+                   f'aria-labelledby="spot-tab-{key}"{hidden}>{_spot_panel_inner(a)}\n    </div>')
+    first = charts[0][2]
+    return f"""
+  <section class="ranking-spotlight js-reveal" data-spot-tabs>
+    <div class="container">
+      <div class="section-head">
+        <h2>Bảng Xếp Hạng — {s['name']}</h2>
+        <a class="more" data-spot-more href="{article_url(first['slug'])}">Xem toàn bộ →</a>
       </div>
-      <a class="ranking-spotlight__title-link" href="{article_url(a['slug'])}">{_esc(a['title'])}</a>
-      <div class="spot-rows">{rows}
-      </div>
-      {more_note}
+      <div class="spot-tabs" role="tablist" aria-label="Chọn bảng xếp hạng">{tabs}</div>{panels}
     </div>
   </section>
 """
