@@ -3084,6 +3084,22 @@ def _rank_movement(it):
         meta.append(f"{it['weeks']} tuần")
     return badge, " · ".join(meta)
 
+def _rank_score_line(it):
+    """Rev 22 — dòng số liệu điểm của bảng TNC Selects (Spotify + YouTube).
+    Khóa tùy chọn: spotify (lượt nghe kỳ), youtube (lượt xem kỳ), points
+    (điểm tổng hợp 0–100). Thiếu cả 3 thì trả "" (bảng cũ hiển thị y như
+    trước)."""
+    def num(n):
+        return f"{int(n):,}".replace(",", ".")
+    parts = []
+    if isinstance(it.get("spotify"), (int, float)):
+        parts.append(f"Spotify {num(it['spotify'])}")
+    if isinstance(it.get("youtube_views"), (int, float)):
+        parts.append(f"YouTube {num(it['youtube_views'])}")
+    if isinstance(it.get("points"), (int, float)):
+        parts.append(f"{it['points']:.1f} điểm".replace(".", ","))
+    return " · ".join(parts)
+
 def render_ranking_spotlight():
     """Khối BXH TNC Selects cố định trên trang chủ — luôn hiện bài ranking mới nhất.
     Bố cục hàng ngang: số hạng lớn + ảnh thumbnail tĩnh + tên bài/nghệ sĩ.
@@ -4359,6 +4375,9 @@ def render_ranking(items):
         move_badge, move_meta = _rank_movement(it)
         if move_meta:
             artist_html += f'<span class="rank-item__meta">{_html.escape(move_meta)}</span>'
+        score_line = _rank_score_line(it)
+        if score_line:
+            artist_html += f'<span class="rank-item__meta rank-item__score">{_html.escape(score_line)}</span>'
         rows.append(f"""
       <li class="rank-item">
         <div class="rank-item__num">{it['rank']:02d}{move_badge}</div>
@@ -4609,6 +4628,8 @@ img.media__zoom{position:absolute;inset:0;z-index:1;}
 .rank-item__num{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s-2);}
 .rank-item__num .move{font-size:12px;}
 .rank-item__meta{display:block;font-family:var(--f-mono);font-size:11px;color:var(--c-ink-3);margin:calc(-1 * var(--s-2)) 0 var(--s-3);letter-spacing:0.04em;text-transform:uppercase;}
+.rank-item__meta + .rank-item__meta{margin-top:calc(-1 * var(--s-2));}
+.rank-item__score{color:var(--c-ink-2);}
 .rank-item__note{font-size:var(--t-base);line-height:1.65;color:var(--c-ink-2);margin-bottom:var(--s-4);}
 .rank-item__video{position:relative;width:100%;aspect-ratio:16/9;background:#000;}
 .rank-item__video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
