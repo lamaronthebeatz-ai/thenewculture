@@ -3029,9 +3029,16 @@ def render_spotify_block():
 """
 
 def latest_ranking_article():
-    """Tìm bài có bảng xếp hạng (ranking không rỗng), ưu tiên bài mới nhất theo order."""
+    """Tìm bài có bảng xếp hạng (ranking không rỗng) MỚI NHẤT theo ngày đăng.
+    Trước đây lấy phần tử đầu theo sort_order, nên bảng TNC Selects tháng mới
+    (sort_order mặc định 999) không bao giờ thay được bảng cũ có sort_order
+    nhỏ — khối BXH trang chủ đứng yên ở "Tháng 7". Sắp theo published_at
+    (qua _parse_vn_date, cùng cách "mới nhất trước" của select_hero_articles);
+    cùng ngày thì giữ thứ tự ARTICLES (sorted ổn định)."""
     candidates = [a for a in ARTICLES if a.get("ranking")]
-    return candidates[0] if candidates else None
+    if not candidates:
+        return None
+    return max(candidates, key=lambda a: _parse_vn_date(a["date"]))
 
 def render_ranking_spotlight():
     """Khối BXH TNC Selects cố định trên trang chủ — luôn hiện bài ranking mới nhất.
