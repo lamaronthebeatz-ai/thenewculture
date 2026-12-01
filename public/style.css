@@ -1841,6 +1841,8 @@ img.media__zoom{position:absolute;inset:0;z-index:1;}
 .rank-item__num{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s-2);}
 .rank-item__num .move{font-size:12px;}
 .rank-item__meta{display:block;font-family:var(--f-mono);font-size:11px;color:var(--c-ink-3);margin:calc(-1 * var(--s-2)) 0 var(--s-3);letter-spacing:0.04em;text-transform:uppercase;}
+.rank-item__meta + .rank-item__meta{margin-top:calc(-1 * var(--s-2));}
+.rank-item__score{color:var(--c-ink-2);}
 .rank-item__note{font-size:var(--t-base);line-height:1.65;color:var(--c-ink-2);margin-bottom:var(--s-4);}
 .rank-item__video{position:relative;width:100%;aspect-ratio:16/9;background:#000;}
 .rank-item__video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
