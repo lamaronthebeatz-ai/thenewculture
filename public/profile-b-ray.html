@@ -408,6 +408,22 @@
   },true);
 })();
 
+// Rev 23 — Tab bảng xếp hạng TNC Selects (Nhạc Việt / Underground / Indie)
+(function(){
+  document.querySelectorAll('[data-spot-tabs]').forEach(function(sec){
+    var tabs=sec.querySelectorAll('.spot-tab'), more=sec.querySelector('[data-spot-more]');
+    tabs.forEach(function(t){
+      t.addEventListener('click',function(){
+        tabs.forEach(function(o){
+          var on=(o===t); o.setAttribute('aria-selected',on?'true':'false');
+          var p=document.getElementById(o.getAttribute('aria-controls')); if(p){p.hidden=!on;}
+        });
+        if(more){more.href=t.getAttribute('data-href');}
+      });
+    });
+  });
+})();
+
 // 1. Scroll-reveal cho .js-reveal
 (function(){
   var els=document.querySelectorAll('.js-reveal');

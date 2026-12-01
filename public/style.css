@@ -1796,6 +1796,14 @@ body.reader-mode{background:var(--c-bg);}
 .move--new,.move--re{background:var(--c-ink);color:var(--c-bg);padding:2px 4px;border-radius:2px;font-size:9px;}
 .move--re{background:var(--c-ink-3);}
 
+/* ----- Rev 23: tab 3 bảng TNC Selects trong khối BXH trang chủ ----- */
+.spot-tabs{display:flex;gap:var(--s-2);flex-wrap:wrap;margin-top:var(--s-4);}
+.spot-tab{font-family:var(--f-mono);font-size:var(--t-xs);text-transform:uppercase;letter-spacing:0.06em;padding:6px 12px;border:var(--bw-hairline) solid var(--c-line-strong);border-radius:var(--r-pill);background:transparent;color:var(--c-ink);cursor:pointer;transition:background var(--dur) var(--ease),color var(--dur) var(--ease);}
+@media (hover:hover){.spot-tab:not([aria-selected="true"]):hover{background:var(--c-bg);}}
+.spot-tab[aria-selected="true"]{background:var(--c-ink);color:var(--c-bg);border-color:var(--c-ink);}
+.spot-panel[hidden]{display:none;}
+.spot-panel .ranking-spotlight__title-link{margin-top:var(--s-4);}
+
 /* ----- ARTICLE BODY ----- */
 .article-body p{margin-bottom:1.4em;}
 .article-body h2{font-size:var(--t-lg);margin:1.6em 0 0.6em;}
