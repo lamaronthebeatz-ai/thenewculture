@@ -3038,7 +3038,51 @@ def latest_ranking_article():
     candidates = [a for a in ARTICLES if a.get("ranking")]
     if not candidates:
         return None
+    # Rev 21: ưu tiên bảng TUẦN (slug tnc-selects-tuan-YYYY-MM-DD) còn
+    # "tươi" (≤ 14 ngày) — trang chủ là bảng xếp hạng chạy theo tuần; bảng
+    # THÁNG (tnc-selects-thang-…) là bài tổng kết, không chiếm khối này khi
+    # đã có bảng tuần. Bảng tuần quá cũ (lịch tự động dừng) thì quay lại
+    # quy tắc chung: bài ranking mới nhất.
+    import datetime
+    weekly = [a for a in candidates if re.match(r"^tnc-selects-tuan-\d{4}-\d{2}-\d{2}$", a["slug"])]
+    if weekly:
+        newest_weekly = max(weekly, key=lambda a: _parse_vn_date(a["date"]))
+        if (datetime.date.today() - _parse_vn_date(newest_weekly["date"])).days <= 14:
+            return newest_weekly
     return max(candidates, key=lambda a: _parse_vn_date(a["date"]))
+
+def _rank_movement(it):
+    """Rev 21 — huy hiệu lên/xuống hạng cho 1 mục ranking. Các trường mới
+    đều TÙY CHỌN (bảng cũ không có vẫn hiển thị y như trước):
+      status: "new" | "re" | ""      (MỚI / TRỞ LẠI)
+      last_week: int | None          (hạng tuần/kỳ trước)
+      peak: int | None, weeks: int | None
+    Trả về (badge_html, meta_text)."""
+    status = (it.get("status") or "").lower()
+    last = it.get("last_week")
+    rank = it.get("rank")
+    if status == "new":
+        badge = '<span class="move move--new">MỚI</span>'
+    elif status == "re":
+        badge = '<span class="move move--re">TRỞ LẠI</span>'
+    elif isinstance(last, int) and isinstance(rank, int):
+        d = last - rank
+        if d > 0:
+            badge = f'<span class="move move--up" title="Tăng {d} bậc">▲{d}</span>'
+        elif d < 0:
+            badge = f'<span class="move move--down" title="Giảm {-d} bậc">▼{-d}</span>'
+        else:
+            badge = '<span class="move move--same" title="Giữ hạng">–</span>'
+    else:
+        badge = ""
+    meta = []
+    if isinstance(last, int):
+        meta.append(f"Tuần trước #{last}")
+    if isinstance(it.get("peak"), int):
+        meta.append(f"Đỉnh #{it['peak']}")
+    if isinstance(it.get("weeks"), int) and it["weeks"] > 0:
+        meta.append(f"{it['weeks']} tuần")
+    return badge, " · ".join(meta)
 
 def render_ranking_spotlight():
     """Khối BXH TNC Selects cố định trên trang chủ — luôn hiện bài ranking mới nhất.
@@ -3059,9 +3103,10 @@ def render_ranking_spotlight():
             img = '<div class="spot-row__ph"></div>'
         play_badge = '<span class="spot-row__play">▶</span>' if it["youtube"] else ""
         artist = f'<span class="spot-row__artist">{it["artist"]}</span>' if it["artist"] else ""
+        move_badge, _ = _rank_movement(it)
         rows += f"""
       <a class="spot-row" href="{article_url(a['slug'])}">
-        <span class="spot-row__num">{it['rank']:02d}</span>
+        <span class="spot-row__num">{it['rank']:02d}{move_badge}</span>
         <span class="spot-row__media">{img}{play_badge}</span>
         <span class="spot-row__body">
           <span class="spot-row__song">{it['song']}</span>
@@ -4311,9 +4356,12 @@ def render_ranking(items):
                      f'allowfullscreen></iframe></div>')
         note_html = f'<p class="rank-item__note">{note}</p>' if note else ""
         artist_html = f'<span class="rank-item__artist">{artist}</span>' if artist else ""
+        move_badge, move_meta = _rank_movement(it)
+        if move_meta:
+            artist_html += f'<span class="rank-item__meta">{_html.escape(move_meta)}</span>'
         rows.append(f"""
       <li class="rank-item">
-        <div class="rank-item__num">{it['rank']:02d}</div>
+        <div class="rank-item__num">{it['rank']:02d}{move_badge}</div>
         <div class="rank-item__media">{media}</div>
         <div class="rank-item__body">
           <h3 class="rank-item__song">{song}</h3>
@@ -4558,6 +4606,9 @@ img.media__zoom{position:absolute;inset:0;z-index:1;}
 .rank-item__ph{position:absolute;inset:0;background:linear-gradient(135deg,#232323,#0e0e0e);}
 .rank-item__song{font-family:var(--f-display);font-weight:800;font-size:var(--t-lg);line-height:1.15;margin:0 0 var(--s-1);}
 .rank-item__artist{display:block;font-family:var(--f-mono);font-size:var(--t-sm);color:var(--c-ink-3);margin-bottom:var(--s-3);letter-spacing:0.02em;}
+.rank-item__num{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s-2);}
+.rank-item__num .move{font-size:12px;}
+.rank-item__meta{display:block;font-family:var(--f-mono);font-size:11px;color:var(--c-ink-3);margin:calc(-1 * var(--s-2)) 0 var(--s-3);letter-spacing:0.04em;text-transform:uppercase;}
 .rank-item__note{font-size:var(--t-base);line-height:1.65;color:var(--c-ink-2);margin-bottom:var(--s-4);}
 .rank-item__video{position:relative;width:100%;aspect-ratio:16/9;background:#000;}
 .rank-item__video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
