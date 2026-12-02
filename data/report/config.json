@@ -1,0 +1,7 @@
+{
+  "note": "Cấu hình báo cáo hằng ngày. ID không phải bí mật; token nằm trong Network secrets.",
+  "facebook_page_id": "1069205212951720",
+  "cloudflare_account_id": null,
+  "cloudflare_site_tag": null,
+  "cloudflare_beacon_token": "6b80305f19b5403ea2a03d427a03dcb7"
+}
