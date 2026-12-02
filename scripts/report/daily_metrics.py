@@ -49,9 +49,7 @@ def facebook(days):
             [{"date": v.get("end_time", "")[:10], "value": v.get("value")} for d in r.get("data", []) for v in d.get("values", [])]
     out["page_insights"] = ins
     posts = fb(f"{PAGE_ID}/posts", limit=25, since=since - 6 * 86400,
-               fields="id,created_time,message,permalink_url,shares,"
-                      "reactions.summary(true).limit(0),comments.summary(true).limit(0),"
-                      "attachments{url,title}")
+               fields="id,created_time,message,permalink_url,shares,attachments{url,title}")
     if "error" in posts:
         out["posts_error"] = posts["error"].get("message")
         return out
@@ -60,9 +58,14 @@ def facebook(days):
         row = {"id": p["id"], "created": p.get("created_time"), "permalink": p.get("permalink_url"),
                "text": (p.get("message") or "")[:90],
                "link": ((p.get("attachments") or {}).get("data") or [{}])[0].get("url"),
-               "reactions": p.get("reactions", {}).get("summary", {}).get("total_count"),
-               "comments": p.get("comments", {}).get("summary", {}).get("total_count"),
                "shares": (p.get("shares") or {}).get("count", 0)}
+        # Like/bình luận cần pages_read_user_content — gọi riêng để thiếu quyền không làm hỏng cả danh sách
+        rc = fb(p["id"], fields="reactions.summary(true).limit(0),comments.summary(true).limit(0)")
+        if "error" in rc:
+            out["reactions_error"] = rc["error"].get("message")
+        else:
+            row["reactions"] = rc.get("reactions", {}).get("summary", {}).get("total_count")
+            row["comments"] = rc.get("comments", {}).get("summary", {}).get("total_count")
         r = fb(f"{p['id']}/insights", metric=",".join(POST_METRICS))
         if "error" in r:
             row["insights_error"] = r["error"].get("message")
