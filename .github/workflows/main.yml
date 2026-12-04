@@ -100,8 +100,28 @@ jobs:
             # first)". Thử lại tối đa 3 lần: rebase lên main mới nhất, khi
             # xung đột trong public/ thì giữ bản của run này (-X theirs: phía
             # commit đang được replay, tức output vừa build từ dữ liệu mới).
+            # IndexNow: báo cho Bing/Yandex/Seznam/Naver các URL bài mới (48 giờ)
+            # mỗi khi build có nội dung mới. Lỗi mạng không làm hỏng build.
+            indexnow() {
+              # Chỉ gửi khi danh sách bài mới thay đổi (có bài mới đăng), tránh gửi lặp.
+              git diff --quiet HEAD~1 HEAD -- public/indexnow-urls.txt && return 0
+              python3 - <<'PY' || true
+          import json, urllib.request
+          urls = [u for u in open("public/indexnow-urls.txt").read().split() if u][:100]
+          key = [f for f in __import__("os").listdir("public") if len(f) == 36 and f.endswith(".txt")][0][:-4]
+          if urls:
+              body = json.dumps({"host": "thenewculture.pages.dev", "key": key,
+                                 "keyLocation": f"https://thenewculture.pages.dev/{key}.txt", "urlList": urls}).encode()
+              req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body,
+                                           headers={"Content-Type": "application/json; charset=utf-8"})
+              try:
+                  print("IndexNow:", urllib.request.urlopen(req, timeout=20).status, len(urls), "URL")
+              except Exception as e:
+                  print("IndexNow loi:", e)
+          PY
+            }
             for attempt in 1 2 3; do
-              if git push; then exit 0; fi
+              if git push; then indexnow; exit 0; fi
               echo "Push bi tu choi (lan $attempt), rebase len origin/main roi thu lai..."
               git fetch origin main
               git rebase -X theirs origin/main || { git rebase --abort; exit 1; }
