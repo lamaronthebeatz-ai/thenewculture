@@ -7,7 +7,8 @@ Lượt nghe Spotify trong tuần của một bài (S):
 1. Nếu bài nằm trong top 200 [Spotify Việt Nam tuần](https://kworb.net/spotify/country/vn_weekly.html): S = lượt nghe tuần tại Việt Nam. Đây là số chính xác của đúng tuần, tính người nghe Việt Nam, và không thiên vị nghệ sĩ có nhiều người nghe ở nước ngoài.
 2. Nếu bài ngoài top 200 và trang kworb của nghệ sĩ được cập nhật ở cả hai lần lấy: S = (tổng mới − tổng cũ) × 7 / số ngày giữa hai ngày cập nhật.
 3. Nếu chưa có mốc trước: S = lượt nghe ngày gần nhất × 7.
-4. Nếu trang kworb không cập nhật trong 7 ngày, nghệ sĩ đã rời mọi bảng Spotify: S = 0.
+4. Nếu trang kworb không cập nhật trong 14 ngày, nghệ sĩ đã rời mọi bảng Spotify: S = 0. (Trang nghệ sĩ kworb cập nhật thất thường, nhiều nghệ sĩ còn trên bảng nhưng trang trễ 8–12 ngày, nên ngưỡng nới từ 7 lên 14 ngày từ kỳ 4/12/2026.)
+5. Nếu bảng tuần Việt Nam chưa cập nhật lúc chốt số liệu (thứ Sáu tối giờ VN thường chưa có), dùng cột 7Day của https://kworb.net/spotify/country/vn_daily.html (lượt nghe 7 ngày tại Việt Nam đến ngày gần nhất).
 
 Lượt xem YouTube dùng YouTube Data API và được lưu ở Supabase (`chart_snapshots`, source `youtube_views`).
 Bài và video được ghép trong `chart_track_videos` (spotify_track_id, published_at).
