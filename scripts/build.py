@@ -449,6 +449,7 @@ def load_articles():
             "dek": dek_val,
             "author": row["authors"]["name"] if row.get("authors") else "TNC Editorial",
             "date": _format_vn_date(row["published_at"]),
+            "published_iso": row.get("published_at") or "",
             "read_time": read_time,
             "cover": row.get("cover_image_url") or "",
             "cover_credit": (row.get("cover_credit") or "").strip(),
@@ -467,6 +468,59 @@ def load_articles():
     return articles
 
 ARTICLES = load_articles()
+
+# -----------------------------------------------------------------
+# LƯU ẢNH BÌA WIKIMEDIA VỀ SITE (img/covers/)
+# upload.wikimedia.org trả 429 cho request tự động (kể cả bot xem trước link
+# của Facebook), nên ảnh xem trước khi chia sẻ link có thể bị mất. Tải 1 lần
+# về public/img/covers/<hash>.<ext> (commit cùng public/, lần build sau thấy
+# file có sẵn thì bỏ qua), rồi dùng đường dẫn nội bộ. Ảnh CC/PD cho phép lưu
+# lại; dòng credit giữ nguyên. Tải lỗi -> giữ URL gốc, không làm hỏng build.
+# -----------------------------------------------------------------
+def _mirror_covers(articles, limit=40):
+    import hashlib, time, urllib.request, urllib.parse
+    folder = os.path.join(OUT, "img", "covers")
+    os.makedirs(folder, exist_ok=True)
+    ua = "TNCBuildBot/1.0 (https://thenewculture.pages.dev; cover image cache) python-urllib"
+    fetched = 0
+    def _get(url):
+        req = urllib.request.Request(url, headers={"User-Agent": ua})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            if r.status != 200 or not (r.headers.get("Content-Type") or "").startswith("image/"):
+                raise ValueError("not image")
+            return r.read()
+    for a in articles:
+        url = a.get("cover") or ""
+        if not url.startswith("https://upload.wikimedia.org/"):
+            continue
+        ext = os.path.splitext(urllib.parse.urlparse(url).path)[1].lower()
+        if ext not in (".jpg", ".jpeg", ".png", ".webp", ".gif"):
+            ext = ".jpg"
+        name = hashlib.sha1(url.encode()).hexdigest()[:16] + ext
+        dest = os.path.join(folder, name)
+        if not os.path.exists(dest):
+            if fetched >= limit:
+                continue
+            candidates = [url]
+            m = re.match(r"https://upload\.wikimedia\.org/wikipedia/commons/([0-9a-f])/([0-9a-f]{2})/(.+)$", url)
+            if m:  # ảnh gốc: ưu tiên bản thumb 1280px cho nhẹ (ảnh gốc nhỏ hơn thì thumb lỗi -> dùng gốc)
+                candidates.insert(0, f"https://upload.wikimedia.org/wikipedia/commons/thumb/{m.group(1)}/{m.group(2)}/{m.group(3)}/1280px-{m.group(3)}")
+            data = None
+            for c in candidates:
+                try:
+                    data = _get(c); break
+                except Exception:
+                    time.sleep(1)
+            fetched += 1
+            time.sleep(1)
+            if not data:
+                print(f"  (Không tải được ảnh bìa {a['slug']} — giữ URL gốc)")
+                continue
+            with open(dest, "wb") as f:
+                f.write(data)
+        a["cover"] = f"img/covers/{name}"
+
+_mirror_covers(ARTICLES)
 ARTICLES_BY_SLUG = {a["slug"]: a for a in ARTICLES}
 
 # -----------------------------------------------------------------
@@ -1610,6 +1664,7 @@ def head(title, desc=None, path="", image="", og_type="website", append_site_nam
 <meta name="twitter:image" content="{og_image}">
 {FONTS}
 <link rel="stylesheet" href="style.css">
+<link rel="alternate" type="application/rss+xml" title="The New Culture" href="rss.xml">
 {schema_json}
 </head>
 <body>
@@ -4783,8 +4838,11 @@ def build_sitemap():
         urls.append(f"{SITE_URL}/{series_url(s['slug'])}")
     for c in CATEGORIES:
         urls.append(f"{SITE_URL}/{category_url(c['slug'])}")
+    art_lastmod = {}
     for a in ARTICLES:
         urls.append(f"{SITE_URL}/{article_url(a['slug'])}")
+        if a.get("published_iso"):
+            art_lastmod[f"{SITE_URL}/{article_url(a['slug'])}"] = a["published_iso"][:10]
     for tslug in TAGS_BY_SLUG:
         urls.append(f"{SITE_URL}/{tag_url(tslug)}")
     for issue in MAGAZINE_ISSUES:
@@ -4792,8 +4850,61 @@ def build_sitemap():
     for extra in ["all-series.html","all-categories.html","all-tags.html","archive.html","magazine-archive.html","video.html","search.html","su-kien.html",
                   "ve-tnc.html","lien-he.html","hop-tac.html","tuyen-dung.html","tnc-sessions.html"]:
         urls.append(f"{SITE_URL}/{extra}")
-    items = "\n".join(f"  <url><loc>{u}</loc></url>" for u in urls)
+    items = "\n".join(
+        f"  <url><loc>{u}</loc><lastmod>{art_lastmod[u]}</lastmod></url>" if u in art_lastmod else f"  <url><loc>{u}</loc></url>"
+        for u in urls)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{items}\n</urlset>'
+
+def _recent_articles(hours=None, limit=None):
+    import datetime as _dt
+    arts = [a for a in ARTICLES if a.get("published_iso")]
+    arts.sort(key=lambda a: a["published_iso"], reverse=True)
+    if hours is not None:
+        cutoff = _dt.datetime.now(_dt.timezone.utc) - _dt.timedelta(hours=hours)
+        def _ts(a):
+            try:
+                return _dt.datetime.fromisoformat(a["published_iso"].replace("Z", "+00:00"))
+            except Exception:
+                return None
+        arts = [a for a in arts if _ts(a) and _ts(a) >= cutoff]
+    return arts[:limit] if limit else arts
+
+def build_news_sitemap():
+    """Google News sitemap: chỉ bài đăng trong 48 giờ (quy định của Google News)."""
+    from xml.sax.saxutils import escape as _x
+    items = []
+    for a in _recent_articles(hours=48, limit=1000):
+        items.append(
+            f"  <url><loc>{SITE_URL}/{article_url(a['slug'])}</loc><news:news>"
+            f"<news:publication><news:name>{_x(SITE_NAME)}</news:name><news:language>vi</news:language></news:publication>"
+            f"<news:publication_date>{a['published_iso']}</news:publication_date>"
+            f"<news:title>{_x(a['title'])}</news:title></news:news></url>")
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+            'xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n' + "\n".join(items) + "\n</urlset>")
+
+def build_rss():
+    """RSS 2.0 cho 30 bài mới nhất."""
+    import datetime as _dt
+    from email.utils import format_datetime
+    from xml.sax.saxutils import escape as _x
+    items = []
+    for a in _recent_articles(limit=30):
+        try:
+            pub = format_datetime(_dt.datetime.fromisoformat(a["published_iso"].replace("Z", "+00:00")))
+        except Exception:
+            pub = ""
+        link = f"{SITE_URL}/{article_url(a['slug'])}"
+        enc = ""
+        if a.get("cover"):
+            img = a["cover"] if a["cover"].startswith("http") else f"{SITE_URL}/{a['cover']}"
+            enc = f'<enclosure url="{_x(img)}" type="image/jpeg" length="0"/>'
+        items.append(f"<item><title>{_x(a['title'])}</title><link>{link}</link><guid isPermaLink=\"true\">{link}</guid>"
+                     f"<pubDate>{pub}</pubDate><description>{_x(a.get('dek') or '')}</description>{enc}</item>")
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>'
+            f"<title>{_x(SITE_NAME)}</title><link>{SITE_URL}/</link><description>{_x(SITE_DESC)}</description>"
+            "<language>vi</language>" + "".join(items) + "</channel></rss>")
+
+INDEXNOW_KEY = "7d4c1f9a2b8e4e3f9a6c5d2e1b0f8a37"
 
 def _slim_article(a):
     """Bản rút gọn của 1 article, đủ dùng để tham chiếu trong Editorial
@@ -6154,6 +6265,16 @@ self.addEventListener('fetch',e=>{
         f.write(build_search_index())
     with open(os.path.join(OUT,"sitemap.xml"),"w",encoding="utf-8") as f:
         f.write(build_sitemap())
+    with open(os.path.join(OUT,"news-sitemap.xml"),"w",encoding="utf-8") as f:
+        f.write(build_news_sitemap())
+    with open(os.path.join(OUT,"rss.xml"),"w",encoding="utf-8") as f:
+        f.write(build_rss())
+    # IndexNow (Bing, Yandex, Seznam, Naver...): file khoá + danh sách URL mới
+    # trong 48 giờ để bước cuối của workflow gửi đi sau mỗi lần build có thay đổi.
+    with open(os.path.join(OUT, f"{INDEXNOW_KEY}.txt"),"w",encoding="utf-8") as f:
+        f.write(INDEXNOW_KEY)
+    with open(os.path.join(OUT,"indexnow-urls.txt"),"w",encoding="utf-8") as f:
+        f.write("\n".join(f"{SITE_URL}/{article_url(a['slug'])}" for a in _recent_articles(hours=48)) + "\n")
     # Rev 12: Site Settings đã có field "Robots directives" từ Rev 7 nhưng
     # build.py chưa từng đọc — robots.txt luôn hardcode "Allow: /". Nối thêm
     # dòng tuỳ chỉnh nếu editor đã điền; để trống thì robots.txt y hệt hiện tại.
@@ -6162,6 +6283,7 @@ self.addEventListener('fetch',e=>{
     if robots_extra:
         robots_txt += f"{robots_extra}\n"
     robots_txt += f"Sitemap: {SITE_URL}/sitemap.xml\n"
+    robots_txt += f"Sitemap: {SITE_URL}/news-sitemap.xml\n"
     with open(os.path.join(OUT,"robots.txt"),"w",encoding="utf-8") as f:
         f.write(robots_txt)
 

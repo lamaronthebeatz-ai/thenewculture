@@ -9,6 +9,9 @@ không in token ra).
 
 Dùng:
   python3 scripts/social/fb_post.py --slug <article-slug> --message-file msg.txt
+  python3 scripts/social/fb_post.py --slug <slug> --message-file msg.txt --at 19:30
+        # hẹn giờ đăng (giờ Việt Nam, HH:MM hôm nay; nếu giờ đã qua hoặc còn < 15 phút
+        # thì dời sang ngày mai). Facebook yêu cầu giờ hẹn cách hiện tại 10 phút – 30 ngày.
   python3 scripts/social/fb_post.py --check      # chỉ kiểm tra token/quyền/hạn dùng
 """
 import argparse, json, sys, time, urllib.error, urllib.parse, urllib.request
@@ -65,14 +68,34 @@ def check():
           "| quyền:", ",".join(d.get("scopes", [])))
 
 
-def post(slug, message):
+def vn_time_to_unix(hhmm):
+    """'19:30' giờ Việt Nam (UTC+7) -> unix time gần nhất trong tương lai (>= 15 phút nữa)."""
+    import datetime as dt
+    h, m = map(int, hhmm.split(":"))
+    vn = dt.timezone(dt.timedelta(hours=7))
+    now = dt.datetime.now(vn)
+    target = now.replace(hour=h, minute=m, second=0, microsecond=0)
+    if target < now + dt.timedelta(minutes=15):
+        target += dt.timedelta(days=1)
+    return int(target.timestamp()), target.strftime("%d/%m %H:%M")
+
+
+def post(slug, message, at=None):
     tok = page_token()
     link = f"{SITE}/article-{slug}.html"
-    r = call(f"{PAGE_ID}/feed", data=with_tok({"message": message, "link": link}, tok))
+    data = {"message": message, "link": link}
+    when = None
+    if at:
+        ts, when = vn_time_to_unix(at)
+        data.update(published="false", scheduled_publish_time=str(ts))
+    r = call(f"{PAGE_ID}/feed", data=with_tok(data, tok))
     if "id" not in r:
         sys.exit(f"LỖI đăng bài: {r}")
     info = call(r["id"], with_tok({"fields": "permalink_url"}, tok))
-    print(json.dumps({"post_id": r["id"], "permalink": info.get("permalink_url"), "link": link}, ensure_ascii=False))
+    out = {"post_id": r["id"], "permalink": info.get("permalink_url"), "link": link}
+    if when:
+        out["scheduled_vn"] = when
+    print(json.dumps(out, ensure_ascii=False))
 
 
 if __name__ == "__main__":
@@ -80,8 +103,9 @@ if __name__ == "__main__":
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--slug")
     ap.add_argument("--message-file")
+    ap.add_argument("--at", help="hẹn giờ đăng, giờ Việt Nam HH:MM")
     a = ap.parse_args()
     if a.check:
         check()
     else:
-        post(a.slug, open(a.message_file, encoding="utf-8").read().strip())
+        post(a.slug, open(a.message_file, encoding="utf-8").read().strip(), a.at)
