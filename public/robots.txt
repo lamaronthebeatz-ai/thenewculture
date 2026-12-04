@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://thenewculture.pages.dev/sitemap.xml
+Sitemap: https://thenewculture.pages.dev/news-sitemap.xml
