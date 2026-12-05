@@ -13,6 +13,9 @@ Dùng:
         # hẹn giờ đăng (giờ Việt Nam, HH:MM hôm nay; nếu giờ đã qua hoặc còn < 15 phút
         # thì dời sang ngày mai). Facebook yêu cầu giờ hẹn cách hiện tại 10 phút – 30 ngày.
   python3 scripts/social/fb_post.py --check      # chỉ kiểm tra token/quyền/hạn dùng
+  python3 scripts/social/fb_post.py --stats [--days 7]
+        # số liệu cho báo cáo: follower, lượt xem/tương tác Page theo ngày,
+        # từng bài đã đăng (lượt xem, reaction, bình luận, share) và bài đang hẹn giờ
 """
 import argparse, json, sys, time, urllib.error, urllib.parse, urllib.request
 
@@ -98,14 +101,51 @@ def post(slug, message, at=None):
     print(json.dumps(out, ensure_ascii=False))
 
 
+def _vn(ts):
+    return time.strftime("%d/%m %H:%M", time.gmtime(ts + 7 * 3600))
+
+
+def stats(days=7):
+    tok = page_token()
+    pg = call(PAGE_ID, with_tok({"fields": "fan_count,followers_count"}, tok))
+    out = {"followers": pg.get("followers_count"), "fans": pg.get("fan_count"), "page_daily": {}, "posts": [], "scheduled": []}
+    for m in ("page_media_view", "page_total_media_view_unique", "page_post_engagements", "page_daily_follows_unique"):
+        r = call(f"{PAGE_ID}/insights", with_tok({"metric": m, "period": "day", "date_preset": f"last_{days}d"}, tok))
+        vals = (r.get("data") or [{}])[0].get("values", [])
+        out["page_daily"][m] = {v["end_time"][:10]: v["value"] for v in vals}
+    since = int(time.time()) - days * 86400
+    r = call(f"{PAGE_ID}/published_posts", with_tok({"fields": "id,created_time,message,permalink_url,shares,reactions.summary(total_count),comments.summary(total_count),attachments{url}", "since": str(since), "limit": "50"}, tok))
+    for p in r.get("data", []):
+        ins = {}
+        for m in ("post_media_view", "post_total_media_view_unique", "post_clicks"):
+            x = call(f"{p['id']}/insights", with_tok({"metric": m}, tok))
+            ins[m] = ((x.get("data") or [{}])[0].get("values") or [{}])[0].get("value")
+        out["posts"].append({
+            "id": p["id"], "created": p["created_time"], "text": (p.get("message") or "")[:80].replace("\n", " "),
+            "permalink": p.get("permalink_url"),
+            "reactions": p.get("reactions", {}).get("summary", {}).get("total_count", 0),
+            "comments": p.get("comments", {}).get("summary", {}).get("total_count", 0),
+            "shares": p.get("shares", {}).get("count", 0),
+            "views": ins["post_media_view"], "reach": ins["post_total_media_view_unique"], "clicks": ins["post_clicks"],
+        })
+    s = call(f"{PAGE_ID}/scheduled_posts", with_tok({"fields": "id,scheduled_publish_time,message", "limit": "25"}, tok))
+    for p in s.get("data", []):
+        out["scheduled"].append({"id": p["id"], "at_vn": _vn(int(p["scheduled_publish_time"])), "text": (p.get("message") or "")[:80].replace("\n", " ")})
+    print(json.dumps(out, ensure_ascii=False, indent=1))
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--slug")
     ap.add_argument("--message-file")
     ap.add_argument("--at", help="hẹn giờ đăng, giờ Việt Nam HH:MM")
+    ap.add_argument("--stats", action="store_true")
+    ap.add_argument("--days", type=int, default=7)
     a = ap.parse_args()
     if a.check:
         check()
+    elif a.stats:
+        stats(a.days)
     else:
         post(a.slug, open(a.message_file, encoding="utf-8").read().strip(), a.at)
