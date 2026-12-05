@@ -6108,8 +6108,15 @@ CHART_PAGES = [
     ("viet", "Nhạc Việt", "bxh-nhac-viet.html", r"^tnc-selects-viet-tuan-\d{4}-\d{2}-\d{2}$"),
     ("underground", "Hip-hop Underground", "bxh-underground.html", r"^tnc-selects-(underground-)?tuan-\d{4}-\d{2}-\d{2}$"),
     ("indie", "Indie", "bxh-indie.html", r"^tnc-selects-indie-tuan-\d{4}-\d{2}-\d{2}$"),
-    ("thang", "Tháng", "bxh-thang.html", r"^tnc-selects-thang-\d{1,2}-\d{4}$"),
+    # bảng THÁNG (key bắt đầu bằng "thang-"); bài tháng 11/2026 cũ của bảng
+    # hip-hop mang slug tnc-selects-thang-11-2026 → thuộc Underground
+    ("thang-viet", "Nhạc Việt", "bxh-thang-nhac-viet.html", r"^tnc-selects-viet-thang-\d{1,2}-\d{4}$"),
+    ("thang-underground", "Hip-hop Underground", "bxh-thang-underground.html", r"^tnc-selects-(underground-)?thang-\d{1,2}-\d{4}$"),
+    ("thang-indie", "Indie", "bxh-thang-indie.html", r"^tnc-selects-indie-thang-\d{1,2}-\d{4}$"),
 ]
+
+def _chart_label(key, label):
+    return f"{label} · tháng" if key.startswith("thang") else label
 CHART_HUB = "bxh.html"
 ARTIST_INDEX = "nghe-si.html"
 
@@ -6134,7 +6141,7 @@ def _breadcrumb_ld(items):
 def _chart_kind(slug):
     for key, label, fname, pat in CHART_PAGES:
         if re.match(pat, slug):
-            return key, label
+            return key, _chart_label(key, label)
     return "khac", "TNC Selects"
 
 def _chart_articles(kind=None):
@@ -6231,7 +6238,7 @@ def _chart_nav_html(active=None):
         if not _chart_articles(key):
             continue
         cls = "tag tag--active" if key == active else "tag"
-        links.append(f'<a class="{cls}" href="{fname}">{label}</a>')
+        links.append(f'<a class="{cls}" href="{fname}">{_chart_label(key, label)}</a>')
     links.append(f'<a class="tag" href="{ARTIST_INDEX}">Nghệ sĩ</a>')
     return '<nav class="chart-nav" aria-label="Các bảng xếp hạng">' + "".join(links) + "</nav>"
 
@@ -6257,7 +6264,7 @@ def render_chart_page(key, label, fname):
         return None
     latest = arts[0]
     when = _short_date(latest.get("published_iso", ""))
-    period = "tháng" if key == "thang" else "tuần"
+    period = "tháng" if key.startswith("thang") else "tuần"
     title = f"Bảng xếp hạng {label} {period} này — TNC Selects"
     desc = (f"Bảng xếp hạng {label} TNC Selects mới nhất (cập nhật {when}): xếp hạng theo lượt nghe Spotify "
             f"và lượt xem YouTube tại Việt Nam, kèm video và lịch sử các kỳ.")
@@ -6272,14 +6279,14 @@ def render_chart_page(key, label, fname):
     archive_html = (f'<section class="container chart-archive"><h2>Các kỳ trước</h2><ul>{archive}</ul></section>'
                     if archive else "")
     schema = _ld(_itemlist_ld(latest, fname, f"Bảng xếp hạng {label} — TNC Selects ({when})"))
-    schema += _ld(_breadcrumb_ld([("Trang chủ", ""), ("Bảng xếp hạng", CHART_HUB), (label, None)]))
+    schema += _ld(_breadcrumb_ld([("Trang chủ", ""), ("Bảng xếp hạng", CHART_HUB), (_chart_label(key, label), None)]))
     inner = f"""
   <section class="container" style="max-width:820px;padding-top:var(--s-6);">
     <nav class="byline" style="margin-bottom:var(--s-5);" aria-label="breadcrumb">
-      <a href="index.html">Trang chủ</a> / <a href="{CHART_HUB}">Bảng xếp hạng</a> / {label}
+      <a href="index.html">Trang chủ</a> / <a href="{CHART_HUB}">Bảng xếp hạng</a> / {_chart_label(key, label)}
     </nav>
     <span class="eyebrow">TNC Selects · cập nhật {when}</span>
-    <h1 style="font-size:var(--t-3xl);margin:var(--s-4) 0;">Bảng xếp hạng {label}</h1>
+    <h1 style="font-size:var(--t-3xl);margin:var(--s-4) 0;">Bảng xếp hạng {label}{" tháng" if key.startswith("thang") else ""}</h1>
     <p style="font-size:var(--t-lg);color:var(--c-ink-2);line-height:1.45;">{_esc(latest['dek'])}</p>
     <p class="chart-top">{top_line}</p>
     {_chart_nav_html(key)}
@@ -6306,7 +6313,7 @@ def render_chart_hub():
             for it in a["ranking"][:5])
         blocks += f"""
       <div class="chart-hub__card">
-        <h2><a href="{fname}">{label}</a></h2>
+        <h2><a href="{fname}">{_chart_label(key, label)}</a></h2>
         <span class="byline">Cập nhật {_short_date(a.get('published_iso',''))}</span>
         <ol>{rows}</ol>
         <a class="more" href="{fname}">Xem đủ bảng →</a>
