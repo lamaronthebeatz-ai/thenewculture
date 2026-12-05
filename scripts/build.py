@@ -504,7 +504,9 @@ def _mirror_covers(articles, limit=40):
             return r.read()
     for a in articles:
         url = a.get("cover") or ""
-        if not url.startswith("https://upload.wikimedia.org/"):
+        # Rev 26: lưu về site MỌI ảnh bìa ngoài (Wikimedia, khung hình MV YouTube chính thức,
+        # ảnh truyền thông chính chủ…) — trừ ảnh ban biên tập đã tải lên Supabase Storage.
+        if not url.startswith("https://") or "/storage/v1/object/" in url:
             continue
         ext = os.path.splitext(urllib.parse.urlparse(url).path)[1].lower()
         if ext not in (".jpg", ".jpeg", ".png", ".webp", ".gif"):

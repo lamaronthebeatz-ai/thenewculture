@@ -19,7 +19,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common  # noqa: E402
 from lint_article import lint  # noqa: E402
 
-TARGETS = {"lint_error_articles": 0, "banned_phrase_hits": 0, "cover_ok_pct": 95, "length_ok_pct": 90,
+TARGETS = {"lint_error_articles": 0, "banned_phrase_hits": 0, "cover_ok_pct": 90, "length_ok_pct": 90,
            "avg_external_links": 4, "internal_link_pct": 80, "live_errors": 0, "days_without_vn": 0}
 
 
@@ -88,7 +88,8 @@ def main():
         cover = r.get("cover_image_url") or ""
         credit = r.get("cover_credit") or ""
         editor_upload = "/storage/v1/object/" in cover  # ảnh ban biên tập tự tải lên Dashboard
-        cover_ok = bool(cover) and (editor_upload or bool(re.match(r"^Ảnh( minh họa)?: .+, .+, .+\(https?://", credit)))
+        cover_ok = bool(cover) and (editor_upload or bool(re.match(r"^Ảnh( minh họa)?: .+\(https?://", credit)))
+        generic_cover = credit.startswith("Ảnh minh họa")
         internal = len(re.findall(r"\]\((article-|nghe-si-|bxh)", body))
         day = (dt.datetime.fromisoformat(r["published_at"].replace("Z", "+00:00")) + dt.timedelta(hours=7)).date()
         all_days.add(day)
@@ -96,7 +97,7 @@ def main():
             vn_days.add(day)
         item = {"slug": r["slug"], "type": kind, "words": words, "length_ok": lo <= words <= hi * 1.1,
                 "external_links": res["info"]["external_links"], "internal_links": internal, "cover_ok": cover_ok,
-                "errors": res["errors"], "warnings": len(res["warnings"]), "vn": is_vn(r), "date": str(day)}
+                "generic_cover": generic_cover, "errors": res["errors"], "warnings": len(res["warnings"]), "vn": is_vn(r), "date": str(day)}
         if not a.no_live:
             item["http"], item["raw_markdown"] = live(r["slug"])
         per.append(item)
@@ -114,7 +115,8 @@ def main():
         "articles": len(per),
         "lint_error_articles": sum(1 for p in per if p["errors"]),
         "banned_phrase_hits": banned_hits,
-        "cover_ok_pct": round(100 * sum(p["cover_ok"] for p in per) / n),
+        "cover_ok_pct": round(100 * sum(p["cover_ok"] and not p["generic_cover"] for p in per) / n),
+        "generic_cover_articles": [p["slug"] for p in per if p["generic_cover"]],
         "length_ok_pct": round(100 * sum(p["length_ok"] for p in per) / n),
         "avg_external_links": round(sum(p["external_links"] for p in non_chart) / len(non_chart), 1),
         "internal_link_pct": round(100 * sum(1 for p in per if p["internal_links"]) / n),
