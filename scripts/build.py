@@ -6695,7 +6695,16 @@ self.addEventListener('fetch',e=>{
     with open(os.path.join(OUT, f"{INDEXNOW_KEY}.txt"),"w",encoding="utf-8") as f:
         f.write(INDEXNOW_KEY)
     with open(os.path.join(OUT,"indexnow-urls.txt"),"w",encoding="utf-8") as f:
-        f.write("\n".join(f"{SITE_URL}/{article_url(a['slug'])}" for a in _recent_articles(hours=48)) + "\n")
+        _recent = _recent_articles(hours=48)
+        _idx_urls = [f"{SITE_URL}/{article_url(a['slug'])}" for a in _recent]
+        # Rev 24: bảng mới trong 48h → báo luôn trang BXH cố định + trang nghệ sĩ có trong bảng đó
+        _new_charts = [a for a in _recent if a.get("ranking") and a["slug"].startswith("tnc-selects")]
+        if _new_charts:
+            _idx_urls += [f"{SITE_URL}/{f}" for k, l, f, _p in CHART_PAGES if _chart_articles(k)] + [f"{SITE_URL}/{CHART_HUB}"]
+            _slugs = {c["slug"] for c in _new_charts}
+            _idx_urls += [f"{SITE_URL}/{artist_page_url(i['slug'])}" for i in ARTIST_INDEX_DATA.values()
+                          if any(e["article"]["slug"] in _slugs for e in i["entries"])]
+        f.write("\n".join(_idx_urls) + "\n")
     # Rev 12: Site Settings đã có field "Robots directives" từ Rev 7 nhưng
     # build.py chưa từng đọc — robots.txt luôn hardcode "Allow: /". Nối thêm
     # dòng tuỳ chỉnh nếu editor đã điền; để trống thì robots.txt y hệt hiện tại.
