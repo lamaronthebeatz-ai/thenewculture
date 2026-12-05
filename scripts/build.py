@@ -1657,6 +1657,7 @@ def head(title, desc=None, path="", image="", og_type="website", append_site_nam
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google-site-verification" content="MC-pkTsxgpvC5Uz5LGgoggLJjdRjQyKxaqk-kOnouyQ">
 <title>{t}</title>
 <meta name="description" content="{d}">
 <link rel="canonical" href="{canonical}">
