@@ -12,6 +12,10 @@ Dùng:
   python3 scripts/social/fb_post.py --slug <slug> --message-file msg.txt --at 19:30
         # hẹn giờ đăng (giờ Việt Nam, HH:MM hôm nay; nếu giờ đã qua hoặc còn < 15 phút
         # thì dời sang ngày mai). Facebook yêu cầu giờ hẹn cách hiện tại 10 phút – 30 ngày.
+  python3 scripts/social/fb_post.py --slug <slug> --message-file msg.txt --at 19:30 \
+        --images a.png b.png c.png
+        # post nhiều ảnh (album, tối đa 10) thay cho post link: Facebook ưu tiên
+        # hiển thị ảnh hơn link. Link bài KHÔNG tự thêm — đặt link trong message.
   python3 scripts/social/fb_post.py --check      # chỉ kiểm tra token/quyền/hạn dùng
   python3 scripts/social/fb_post.py --stats [--days 7]
         # số liệu cho báo cáo: follower, lượt xem/tương tác Page theo ngày,
@@ -101,6 +105,57 @@ def post(slug, message, at=None):
     print(json.dumps(out, ensure_ascii=False))
 
 
+def _upload_photo(path, tok, temporary):
+    """Tải 1 ảnh lên Page ở trạng thái chưa đăng; trả về media id."""
+    import mimetypes, uuid
+    fields = {"published": "false"}
+    if temporary:
+        fields["temporary"] = "true"  # bắt buộc với post hẹn giờ
+    if tok:
+        fields["access_token"] = tok
+    boundary = uuid.uuid4().hex
+    body = b""
+    for k, v in fields.items():
+        body += f"--{boundary}\r\nContent-Disposition: form-data; name=\"{k}\"\r\n\r\n{v}\r\n".encode()
+    ctype = mimetypes.guess_type(path)[0] or "image/png"
+    with open(path, "rb") as f:
+        data = f.read()
+    body += (f"--{boundary}\r\nContent-Disposition: form-data; name=\"source\"; filename=\"{path.split('/')[-1]}\"\r\n"
+             f"Content-Type: {ctype}\r\n\r\n").encode() + data + f"\r\n--{boundary}--\r\n".encode()
+    req = urllib.request.Request(f"{GRAPH}/{PAGE_ID}/photos", data=body,
+                                 headers={"Content-Type": f"multipart/form-data; boundary={boundary}"})
+    try:
+        r = json.load(urllib.request.urlopen(req, timeout=120))
+    except urllib.error.HTTPError as e:
+        r = json.load(e)
+    if "id" not in r:
+        sys.exit(f"LỖI tải ảnh {path}: {r}")
+    return r["id"]
+
+
+def post_photos(slug, message, images, at=None):
+    tok = page_token()
+    if not 1 <= len(images) <= 10:
+        sys.exit("LỖI: --images cần 1–10 ảnh")
+    ids = [_upload_photo(p, tok, temporary=bool(at)) for p in images]
+    data = {"message": message}
+    for i, mid in enumerate(ids):
+        data[f"attached_media[{i}]"] = json.dumps({"media_fbid": mid})
+    when = None
+    if at:
+        ts, when = vn_time_to_unix(at)
+        data.update(published="false", scheduled_publish_time=str(ts))
+    r = call(f"{PAGE_ID}/feed", data=with_tok(data, tok))
+    if "id" not in r:
+        sys.exit(f"LỖI đăng bài: {r}")
+    info = call(r["id"], with_tok({"fields": "permalink_url"}, tok))
+    out = {"post_id": r["id"], "permalink": info.get("permalink_url"), "images": len(ids),
+           "link": f"{SITE}/article-{slug}.html" if slug else None}
+    if when:
+        out["scheduled_vn"] = when
+    print(json.dumps(out, ensure_ascii=False))
+
+
 def _vn(ts):
     return time.strftime("%d/%m %H:%M", time.gmtime(ts + 7 * 3600))
 
@@ -141,11 +196,14 @@ if __name__ == "__main__":
     ap.add_argument("--message-file")
     ap.add_argument("--at", help="hẹn giờ đăng, giờ Việt Nam HH:MM")
     ap.add_argument("--stats", action="store_true")
+    ap.add_argument("--images", nargs="+", help="đăng dạng album ảnh (1–10 file)")
     ap.add_argument("--days", type=int, default=7)
     a = ap.parse_args()
     if a.check:
         check()
     elif a.stats:
         stats(a.days)
+    elif a.images:
+        post_photos(a.slug, open(a.message_file, encoding="utf-8").read().strip(), a.images, a.at)
     else:
         post(a.slug, open(a.message_file, encoding="utf-8").read().strip(), a.at)
