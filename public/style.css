@@ -1837,6 +1837,11 @@ body{font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased;}
 .article-body .body-list{margin:0 0 1.4em 1.2em;padding:0;}
 .article-body .body-list li{margin-bottom:0.5em;padding-left:0.3em;list-style:disc;}
 .article-body .body-list--ordered li{list-style:decimal;}
+/* Bảng trong bài (markdown | a | b |) */
+.article-body .body-table-wrap{margin:1.6em 0;}
+.article-body .body-table{width:100%;border-collapse:collapse;font-size:var(--t-sm);line-height:1.5;}
+.article-body .body-table th,.article-body .body-table td{text-align:left;vertical-align:top;padding:var(--s-2) var(--s-3);border-top:1px solid var(--c-line);}
+.article-body .body-table thead th{font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:0.04em;color:var(--c-ink-3);border-top:2px solid var(--c-ink);}
 /* Ảnh trong bài */
 .article-body .body-figure{margin:2em 0;}
 .article-body .body-figure img{width:100%;height:auto;display:block;border:1px solid var(--c-line);}
