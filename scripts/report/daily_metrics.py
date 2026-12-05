@@ -12,7 +12,9 @@ Phần nào thiếu quyền thì ghi lỗi vào JSON, không dừng.
 
 Dùng: python3 scripts/report/daily_metrics.py [--days 1] [--cf-account ID --cf-site TAG]
 """
-import argparse, datetime as dt, json, subprocess, urllib.error, urllib.parse, urllib.request
+import argparse, datetime as dt, json, os, subprocess, sys, urllib.error, urllib.parse, urllib.request
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "social"))
 
 GRAPH = "https://graph.facebook.com/v21.0"
 PAGE_ID = "1069205212951720"
@@ -35,16 +37,29 @@ def http_json(url, data=None, headers=None):
         return {"error": {"message": str(e)}}
 
 
+PAGE_TOKEN = None  # Page token đổi từ User token của proxy (không in ra)
+
+
 def fb(path, **params):
+    if PAGE_TOKEN:
+        params["access_token"] = PAGE_TOKEN
     return http_json(f"{GRAPH}/{path}?" + urllib.parse.urlencode(params))
 
 
 def facebook(days):
+    global PAGE_TOKEN
+    try:
+        import fb_post
+        PAGE_TOKEN = fb_post.page_token()
+    except BaseException as e:  # page_token() có thể sys.exit khi token lỗi
+        PAGE_TOKEN = None
+        print(f"page token: {type(e).__name__}", file=sys.stderr)
     out = {"page": fb(PAGE_ID, fields="fan_count,followers_count")}
     since = int((dt.datetime.utcnow() - dt.timedelta(days=days + 1)).timestamp())
     ins = {}
     for m in PAGE_METRICS:
-        r = fb(f"{PAGE_ID}/insights", metric=m, period="day", since=since)
+        r = fb(f"{PAGE_ID}/insights", metric=m, period="day", since=since,
+               until=int(dt.datetime.utcnow().timestamp()))
         ins[m] = r.get("error", {}).get("message") if "error" in r else \
             [{"date": v.get("end_time", "")[:10], "value": v.get("value")} for d in r.get("data", []) for v in d.get("values", [])]
     out["page_insights"] = ins
