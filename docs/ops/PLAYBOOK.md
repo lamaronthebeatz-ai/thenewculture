@@ -70,12 +70,33 @@ Kỹ thuật: WebFetch bị chặn → dùng nhiều truy vấn WebSearch song s
 - **BXH**: trường `artist` dạng "Nghệ sĩ ft. Khách" / nhiều người cách dấu phẩy / phần trong ngoặc bị bỏ qua — build tách tên để sinh trang nghệ sĩ.
 - Mỗi ngày ≥ 1 bài Việt Nam. Không bịa trích dẫn/phỏng vấn. Không review khi chưa đủ thông tin về tác phẩm.
 
-## 6. Chuẩn ảnh
+## 6. Chuẩn ảnh — LIÊN QUAN TRỰC TIẾP tới bài (quyết định của người dùng, 05/12/2026)
 
-- Chỉ Wikimedia Commons (PD/CC0/CC BY/CC BY-SA) hoặc press kit ghi rõ cho báo chí. Cấm Google Images, mạng xã hội, ảnh báo khác, bìa album/poster.
-- Ảnh bìa **ngang, rộng ≥ 960px**, không trùng 15 bài gần nhất (`commons_image.py` kiểm cả 3). Ảnh minh họa ghi "Ảnh minh họa: …" và không gây hiểu nhầm là ảnh của chính sự kiện; ảnh nghệ sĩ cũ ghi năm/bối cảnh.
-- Không dùng UA giả trình duyệt với Wikimedia; `upload.wikimedia.org` trả 429 cho bot → build CI tự mirror ảnh về `img/covers/`.
-- Soát nội dung ảnh: biểu tượng chính trị/quốc gia nổi bật, logo thương hiệu khác, người không liên quan làm chủ thể → chọn ảnh khác.
+**Căn cứ**: điểm đ khoản 1 Điều 25 Luật SHTT (sửa đổi 2022) — trích dẫn hợp lý tác phẩm, không làm sai ý tác giả, để bình luận, giới thiệu, minh họa, **viết báo, dùng trong ấn phẩm định kỳ**; không phải xin phép, không trả tiền nhưng **phải ghi tên tác giả và nguồn gốc, xuất xứ**; + Điều 28 Nghị định 17/2023/NĐ-CP (điều kiện trích dẫn hợp lý). TNC là tạp chí nhỏ, mới → làm đúng các điều kiện dưới đây cho mọi ảnh.
+
+**Điều kiện bắt buộc với mọi ảnh trích dẫn**
+1. Ảnh minh họa/giới thiệu **đúng chủ thể của bài** (nghệ sĩ, bài hát, album, sự kiện được viết đến) — không dùng cho bài không liên quan, không dùng để quảng cáo/bán hàng.
+2. Ảnh chỉ để minh họa — nội dung chính là bài viết của TNC.
+3. **Ghi tên tác giả/chủ sở hữu + nguồn** trong `cover_credit` (công cụ tự sinh).
+4. Không cắt ghép, chỉnh sửa làm sai lệch, không thêm chữ/logo đè lên ảnh, không ghép mặt, không dùng ảnh AI giả nghệ sĩ.
+5. Chủ sở hữu yêu cầu gỡ → gỡ/thay ngay, ghi vào runlog.
+
+**Thứ tự ưu tiên nguồn ảnh**
+1. **Khung hình MV/video chính thức** trên kênh YouTube chính thức của nghệ sĩ/hãng/chương trình (ảnh maxres 1280×720): `python3 scripts/newsdesk/official_image.py --youtube <id> --expect-channel "<tên kênh>"`. Tin về bài hát/MV → dùng đúng MV đó; tin về nghệ sĩ → MV mới nhất/nổi bật nhất của họ; BXH → MV bài số 1.
+2. **Ảnh truyền thông do chính chủ công bố** (trang/fanpage chính thức của nghệ sĩ, hãng đĩa, ban tổ chức; newsroom Spotify/YouTube/…; press kit; poster/ảnh bìa album/single chính thức dùng khi viết về đúng tác phẩm đó): `official_image.py --url <ảnh> --source-page <trang đăng> --owner "<chủ thể>"`.
+3. **Wikimedia Commons ảnh đúng chủ thể** (nghệ sĩ, địa điểm, sự kiện): `commons_image.py`.
+4. Ảnh minh họa chung (sân khấu, đám đông…) — **chỉ khi bài không có chủ thể cụ thể** (vd luật vé, chính sách chung) hoặc 1–3 đều không có; ghi rõ "Ảnh minh họa".
+
+**Không lấy**
+- Ảnh của **báo/trang tin khác** (Tuổi Trẻ, VnExpress, Kenh14, Billboard, Rolling Stone…) — đó là sản phẩm báo chí của họ; lấy lại làm bìa ảnh hưởng khai thác bình thường, không phải trích dẫn hợp lý. `official_image.py` tự chặn.
+- Kho ảnh thương mại (Getty, Shutterstock, Reuters/AP/AFP), ảnh có watermark, Pinterest.
+- Ảnh từ tài khoản cá nhân không phải chính chủ, fancam, ảnh paparazzi/đời tư, ảnh người không liên quan.
+- Video không chính thức (fancam, cover, reaction, lyrics video do fan làm) — `official_image.py` chặn theo tiêu đề; LUÔN dùng `--expect-channel` và nhìn tên kênh (vd "SOOBIN Official" ≠ "HYBE LABELS 수빈" của TXT).
+
+**Kỹ thuật**: ảnh ngang ≥ 960px; build tự lưu mọi ảnh bìa ngoài về `img/covers/` (trừ ảnh ban biên tập tải lên Supabase Storage). Không trùng ảnh 15 bài gần nhất trừ bài tiếp nối cùng sự kiện. Mẫu credit:
+- `Ảnh: khung hình MV "<tên>" — kênh YouTube chính thức <kênh> (<link video>)`
+- `Ảnh: <bối cảnh — ><tác giả/chủ thể>, nguồn: <chủ thể> (<trang nguồn>)`
+- `Ảnh: <tác giả>, Wikimedia Commons, <giấy phép> (<link File:>)` · ảnh minh họa chung thêm tiền tố "Ảnh minh họa".
 
 ## 7. Trang chủ
 
@@ -98,7 +119,8 @@ Kỹ thuật: WebFetch bị chặn → dùng nhiều truy vấn WebSearch song s
 | Link nội bộ hiện markdown thô | đã sửa (PR #125) — chỉ dùng dạng `ten-trang.html` |
 | Facebook: User token | script tự đổi sang Page token; insights dùng `post_media_view`/`page_media_view` (impressions đã bị Meta bỏ) |
 | Gắn tag Page nghệ sĩ qua API | không làm được (thiếu Page Mentioning) — người dùng đã quyết định bỏ |
-| Ảnh dọc/nhỏ lọt làm bìa | luôn qua `commons_image.py` |
+| Ảnh dọc/nhỏ lọt làm bìa | luôn qua `official_image.py` / `commons_image.py` |
+| Kết quả tìm YouTube trùng tên nghệ sĩ khác (SOOBIN vs Soobin TXT) | `--expect-channel` + đọc tên kênh |
 | Bộ lọc CSS `[class*=sticky]` ẩn cả `<body>` khi chụp màn hình | chỉ ẩn `.promo-banner` |
 
 ## 9. Chỉ số chất lượng (rà soát tuần chấm)
@@ -107,7 +129,7 @@ Kỹ thuật: WebFetch bị chặn → dùng nhiều truy vấn WebSearch song s
 |---|---|
 | Bài lint ERROR sau khi đăng | 0 |
 | Cụm văn phong cấm | 0 |
-| Bài có ảnh bìa hợp lệ (ngang ≥ 960px, giấy phép) | ≥ 95% |
+| Bài có ảnh bìa hợp lệ, LIÊN QUAN TRỰC TIẾP (không phải ảnh minh họa chung) | ≥ 90% |
 | Bài đạt khung độ dài | ≥ 90% |
 | Link nguồn ngoài / bài (trừ BXH) | ≥ 4 |
 | Bài có ≥ 1 link nội bộ | ≥ 80% |
@@ -117,6 +139,8 @@ Kỹ thuật: WebFetch bị chặn → dùng nhiều truy vấn WebSearch song s
 | Đính chính sau đăng | ghi lại 100% |
 
 ## 10. Bài học (rà soát tuần cập nhật — mới nhất ở trên)
+
+- 2026-12-05 — Người dùng: ảnh minh họa chung (phố đi bộ, sân khấu chung) làm bài kém hấp dẫn → chuyển sang ảnh liên quan trực tiếp theo Điều 25 Luật SHTT + Điều 28 NĐ 17/2023; đã thay 15 bìa bằng khung hình MV chính thức.
 
 - 2026-12-05 — Sửa ảnh bìa xong, build success, trang 200 nhưng vẫn là bản cũ → kiểm tra "đã lên" phải dựa trên nội dung mới (`--expect`), không chỉ mã HTTP.
 
