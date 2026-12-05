@@ -120,6 +120,7 @@ Kỹ thuật: WebFetch bị chặn → dùng nhiều truy vấn WebSearch song s
 | Facebook: User token | script tự đổi sang Page token; insights dùng `post_media_view`/`page_media_view` (impressions đã bị Meta bỏ) |
 | Gắn tag Page nghệ sĩ qua API | không làm được (thiếu Page Mentioning) — người dùng đã quyết định bỏ |
 | Ảnh dọc/nhỏ lọt làm bìa | luôn qua `official_image.py` / `commons_image.py` |
+| Ảnh từ YouTube Shorts (khung dọc kéo giãn) | `official_image.py` chặn; chọn video ngang hoặc Commons |
 | Kết quả tìm YouTube trùng tên nghệ sĩ khác (SOOBIN vs Soobin TXT) | `--expect-channel` + đọc tên kênh |
 | Bộ lọc CSS `[class*=sticky]` ẩn cả `<body>` khi chụp màn hình | chỉ ẩn `.promo-banner` |
 
@@ -139,6 +140,9 @@ Kỹ thuật: WebFetch bị chặn → dùng nhiều truy vấn WebSearch song s
 | Đính chính sau đăng | ghi lại 100% |
 
 ## 10. Bài học (rà soát tuần cập nhật — mới nhất ở trên)
+
+- 2026-12-05 — Kênh chính thức chỉ có Shorts dọc (VTV) → ảnh maxres là khung dọc kéo giãn có chữ đè; `official_image.py` nay chặn video ≤ 3 phút không phải MV/#shorts. Khi đó dùng ảnh Commons đúng địa điểm/sự kiện, ghi rõ năm chụp.
+- 2026-12-05 — Phát hiện bài vừa Hero vừa Cover (Mai Vàng) → mỗi lượt UPDATE trang chủ phải kiểm featured ∉ hero.
 
 - 2026-12-05 — Người dùng: ảnh minh họa chung (phố đi bộ, sân khấu chung) làm bài kém hấp dẫn → chuyển sang ảnh liên quan trực tiếp theo Điều 25 Luật SHTT + Điều 28 NĐ 17/2023; đã thay 15 bìa bằng khung hình MV chính thức.
 

@@ -81,7 +81,7 @@ def check(path, t_end, expect=()):
         probs.append("'**' thô")
     og = re.search(r'property="og:image" content="([^"]+)"', html)
     res["og_image"] = og.group(1) if og else ""
-    if not og or og.group(1).endswith("og-default.png"):
+    if path.startswith("article-") and (not og or og.group(1).endswith("og-default.png")):
         probs.append("không có ảnh bìa riêng")
     for m in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S):
         try:

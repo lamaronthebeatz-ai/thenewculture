@@ -72,7 +72,7 @@ def fetch(url):
 def youtube(vid, expect_channel):
     m = re.search(r"(?:v=|youtu\.be/|shorts/|embed/)([\w-]{11})", vid)
     vid = m.group(1) if m else vid
-    url = f"https://www.googleapis.com/youtube/v3/videos?part=snippet,status&id={vid}"
+    url = f"https://www.googleapis.com/youtube/v3/videos?part=snippet,status,contentDetails&id={vid}"
     d = json.load(urllib.request.urlopen(url, timeout=30))
     out = {"ok": False, "problems": []}
     if not d.get("items"):
@@ -89,6 +89,14 @@ def youtube(vid, expect_channel):
         out["problems"].append("video không có ảnh maxres 1280×720 — ảnh 4:3 có thể có viền đen")
     if expect_channel and expect_channel.lower() not in sn["channelTitle"].lower():
         out["problems"].insert(0, f"FATAL kênh '{sn['channelTitle']}' không khớp '{expect_channel}' — có thể không phải kênh chính thức")
+    # Shorts (video dọc ≤ 3 phút): ảnh maxres là khung dọc bị kéo giãn + chữ đè → không dùng làm bìa
+    dur = d["items"][0].get("contentDetails", {}).get("duration", "")
+    m = re.match(r"PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$", dur)
+    secs = (int(m.group(1) or 0) * 3600 + int(m.group(2) or 0) * 60 + int(m.group(3) or 0)) if m else 0
+    out["duration_s"] = secs
+    is_music = re.search(r"\b(MV|M/V|Official|Visualizer|Music Video|Lyric)\b", sn["title"], re.I)
+    if "#shorts" in (sn["title"] + sn.get("description", "")).lower() or (secs and secs <= 180 and not is_music):
+        out["problems"].insert(0, f"FATAL nhiều khả năng là Shorts dọc ({secs}s) — ảnh bìa sẽ là khung dọc kéo giãn, chọn video ngang khác")
     if re.search(r"\b(fancam|cover|reaction|karaoke|lyrics? video by|fan ?made|8d|slowed|sped up|nightcore)\b", sn["title"], re.I):
         out["problems"].insert(0, "FATAL tiêu đề có dấu hiệu video không chính thức (fancam/cover/reaction/…)")
     kind = "MV" if re.search(r"\b(MV|M/V|Official (Music )?Video)\b", sn["title"], re.I) else "video"
