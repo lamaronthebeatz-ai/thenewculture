@@ -10,6 +10,7 @@
  * Dùng:
  *   node scripts/social/chart_cards.js <thư mục ra> [slug ...]
  *     không truyền slug → bảng tuần mới nhất của Nhạc Việt, Underground, Indie
+ *     (bảng tháng: truyền slug, vd tnc-selects-viet-thang-12-2026)
  * In ra JSON: [{slug, label, file}]
  *
  * Dùng Playwright có sẵn trong môi trường (require('playwright')).
@@ -24,7 +25,9 @@ const CHARTS = [
   { key: 'viet', label: 'Nhạc Việt', file: 'bxh-nhac-viet', re: /^tnc-selects-viet-tuan-\d{4}-\d{2}-\d{2}$/ },
   { key: 'underground', label: 'Hip-hop Underground', file: 'bxh-underground', re: /^tnc-selects-(underground-)?tuan-\d{4}-\d{2}-\d{2}$/ },
   { key: 'indie', label: 'Indie', file: 'bxh-indie', re: /^tnc-selects-indie-tuan-\d{4}-\d{2}-\d{2}$/ },
-  { key: 'thang', label: 'Tháng', file: 'bxh-thang', re: /^tnc-selects-thang-\d{1,2}-\d{4}$/ },
+  { key: 'thang-viet', label: 'Nhạc Việt', file: 'bxh-thang-nhac-viet', re: /^tnc-selects-viet-thang-\d{1,2}-\d{4}$/ },
+  { key: 'thang-underground', label: 'Hip-hop Underground', file: 'bxh-thang-underground', re: /^tnc-selects-(underground-)?thang-\d{1,2}-\d{4}$/ },
+  { key: 'thang-indie', label: 'Indie', file: 'bxh-thang-indie', re: /^tnc-selects-indie-thang-\d{1,2}-\d{4}$/ },
 ];
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -57,7 +60,7 @@ function html(article, chart) {
       <div class="badge">${move(it)}</div>
     </div>`;
   }).join('');
-  const period = chart.key === 'thang' ? 'THÁNG' : 'TUẦN';
+  const period = chart.key.startsWith('thang') ? 'THÁNG' : 'TUẦN';
   return `<!doctype html><html lang="vi" style="--h1:${chart.label.length > 12 ? 76 : 112}px"><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
@@ -82,12 +85,13 @@ h1 span{color:#E11D0F}
 .mv-up{color:#3ecf6a}.mv-down{color:#ff6b5e}.mv-same{color:#8a857c}
 .foot{display:flex;justify-content:space-between;align-items:flex-end;font-family:'IBM Plex Mono',monospace;font-size:24px;color:#8a857c;border-top:2px solid #2c2c2c;padding-top:22px;margin-top:22px}
 .foot b{color:#f4f1ea;font-weight:600}
+.foot span{white-space:nowrap}
 </style></head><body>
 <div class="top"><span class="brand">THE NEW CULTURE</span><span>TNC SELECTS · ${period}</span></div>
 <h1>Top 5<br><span>${esc(chart.label)}</span></h1>
 <div class="sub">${esc(weekRange(article.title))} · Spotify + YouTube</div>
 <div class="list">${rows}</div>
-<div class="foot"><span>Bảng đầy đủ: <b>thenewculture.pages.dev/${chart.file}</b></span><span>#TNCSelects</span></div>
+<div class="foot"><span>Bảng đầy đủ: <b>thenewculture.pages.dev/${chart.file}</b></span></div>
 </body></html>`;
 }
 
