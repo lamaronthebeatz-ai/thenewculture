@@ -42,7 +42,7 @@
 4. **Lint** — `python3 scripts/newsdesk/lint_article.py bai.md --type <loại> --title … --dek … --slug …`. ERROR → sửa đến khi hết. WARN → đọc từng cái, sửa nếu đúng.
 5. **Ảnh** — `python3 scripts/newsdesk/commons_image.py "File:…" [--illustration --context "…"]`; chỉ dùng khi `ok: true`.
 6. **SQL** — viết spec JSON rồi `python3 scripts/newsdesk/make_sql.py spec.json > pub.sql` (tự lint lại, kiểm slug, chặn `$tnc$`). Dán vào `execute_sql`; mỗi lần < 30KB.
-7. **Build & kiểm trang** — `python3 scripts/newsdesk/verify_live.py --dispatch <slug> …` (chờ build, lặp tới khi 200, bắt markdown thô/JSON-LD lỗi/thiếu ảnh). Lỗi → sửa ngay rồi chạy lại.
+7. **Build & kiểm trang** — `python3 scripts/newsdesk/verify_live.py --dispatch [--expect "chuỗi mới"] <slug> …` (chờ build, lặp tới khi 200, bắt markdown thô/JSON-LD lỗi/thiếu ảnh). Khi SỬA bài/ảnh đã có, BẮT BUỘC `--expect` một chuỗi chỉ có trong bản mới (Cloudflare có thể trả bản cũ vài phút sau build). Lỗi → sửa ngay rồi chạy lại.
 8. **Nhật ký** — `python3 scripts/newsdesk/runlog.py --job … --status … --published … --metric … --issue … --lesson …` → dán SQL. Ghi cả lượt bị bỏ qua (`skipped`) và thất bại (`failed`).
 9. **Báo cáo** ngắn cho người dùng (định dạng riêng của từng lịch).
 
@@ -88,6 +88,7 @@ Kỹ thuật: WebFetch bị chặn → dùng nhiều truy vấn WebSearch song s
 | Sự cố | Xử lý |
 |---|---|
 | Cloudflare trả 404 1–3 phút sau build | `verify_live.py` tự lặp; không kết luận lỗi sớm |
+| Cloudflare trả bản CŨ (200) vài phút sau build khi sửa bài | `verify_live.py --expect "<chuỗi mới>"` |
 | kworb `vn_weekly` chưa cập nhật | dùng cột 7Day của `vn_daily`, ghi rõ trong bài; trang nghệ sĩ kworb cũ > 14 ngày → S = 0 |
 | Spotify API: endpoint lô 403, gọi dồn bị khóa ~22h | chỉ gọi từng mục, ≤ 20 lượt/lần, gặp 429 thì dừng |
 | Wikimedia API/search 429 | dùng `index.php?search=…&ns6=1&fulltext=1` và đọc trang File: |
@@ -116,6 +117,8 @@ Kỹ thuật: WebFetch bị chặn → dùng nhiều truy vấn WebSearch song s
 | Đính chính sau đăng | ghi lại 100% |
 
 ## 10. Bài học (rà soát tuần cập nhật — mới nhất ở trên)
+
+- 2026-12-05 — Sửa ảnh bìa xong, build success, trang 200 nhưng vẫn là bản cũ → kiểm tra "đã lên" phải dựa trên nội dung mới (`--expect`), không chỉ mã HTTP.
 
 - 2026-12-05 — Ảnh bìa bài nhạc mới 4/12 là ảnh dọc 500px: đã thêm `commons_image.py` chặn ảnh dọc/nhỏ/trùng.
 - 2026-12-05 — Tuổi Trẻ đọc được bằng curl → dùng để đối chiếu danh sách đề cử; ghi chú cũ "nhóm hát 7 ứng viên" sai (thực tế 3) → luôn đối chiếu danh sách với bài gốc trước khi đăng.
