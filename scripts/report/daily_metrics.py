@@ -95,9 +95,10 @@ def facebook(days):
 def cloudflare(account, site, days):
     if not (account and site):
         return {"error": "chưa cấu hình (thiếu --cf-account / --cf-site)"}
-    end = dt.date.today()
-    start = end - dt.timedelta(days=days)
-    flt = {"AND": [{"date_geq": str(start)}, {"date_lt": str(end)}, {"siteTag": site}]}
+    # gồm cả HÔM NAY (ngày UTC; báo cáo 21:23 VN = 14:23 UTC) — trước đây date_lt bỏ sót hôm nay
+    end = dt.datetime.utcnow().date()
+    start = end - dt.timedelta(days=days - 1)
+    flt = {"AND": [{"date_geq": str(start)}, {"date_leq": str(end)}, {"siteTag": site}]}
     q = """query($a:String!,$f:AccountRumPageloadEventsAdaptiveGroupsFilter_InputObject){viewer{accounts(filter:{accountTag:$a}){
       total: rumPageloadEventsAdaptiveGroups(filter:$f,limit:1){count sum{visits}}
       byDay: rumPageloadEventsAdaptiveGroups(filter:$f,limit:31,orderBy:[date_ASC]){count sum{visits} dimensions{date}}
