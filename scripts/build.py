@@ -3801,7 +3801,13 @@ def render_homepage_blocks(ctx):
 
 def render_index():
     ctx = _compute_homepage_ctx()
-    html = head("The New Culture - Tạp chí âm nhạc đương đại đầu tiên tại Việt Nam", append_site_name=False) + masthead()
+    _site_ld = _ld({"@context": "https://schema.org", "@graph": [
+        {"@type": "Organization", "@id": SITE_URL + "/#org", "name": SITE_SETTINGS["site_name"], "url": SITE_URL + "/",
+         "logo": f"{SITE_URL}{SITE_SETTINGS['favicon_image']}",
+         "sameAs": [u for u in ["https://www.facebook.com/" + "1069205212951720"]]},
+        {"@type": "WebSite", "@id": SITE_URL + "/#website", "name": SITE_SETTINGS["site_name"], "url": SITE_URL + "/",
+         "inLanguage": "vi-VN", "publisher": {"@id": SITE_URL + "/#org"}}]})
+    html = head("The New Culture - Tạp chí âm nhạc đương đại đầu tiên tại Việt Nam", append_site_name=False, schema_json=_site_ld) + masthead()
 
     body = render_homepage_blocks(ctx)
     if body is None:
@@ -4496,7 +4502,7 @@ def render_ranking(items):
                      f'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" '
                      f'allowfullscreen></iframe></div>')
         note_html = f'<p class="rank-item__note">{note}</p>' if note else ""
-        artist_html = f'<span class="rank-item__artist">{artist}</span>' if artist else ""
+        artist_html = f'<span class="rank-item__artist">{_artist_links_html(it["artist"])}</span>' if artist else ""
         move_badge, move_meta = _rank_movement(it)
         if move_meta:
             artist_html += f'<span class="rank-item__meta">{_html.escape(move_meta)}</span>'
@@ -4575,12 +4581,15 @@ def article_schema_json(a, s, path):
     img_url = img if img.startswith("http") else f"{SITE_URL}/{img.lstrip('/')}" if img else f"{SITE_URL}/og-default.png"
     data = {
         "@context": "https://schema.org",
-        "@type": "Article",
-        "headline": a["title"],
+        "@type": "NewsArticle",
+        "headline": a["title"][:110],
         "description": a["dek"],
         "image": [img_url],
-        "datePublished": a["date"],
-        "author": {"@type": "Person", "name": a["author"]},
+        "datePublished": a.get("published_iso") or a["date"],
+        "dateModified": a.get("published_iso") or a["date"],
+        "inLanguage": "vi-VN",
+        "author": ({"@type": "Person", "name": a["author"], "url": f"{SITE_URL}/{author_url(a['author'])}"}
+                   if a["author"] in EDITORS else {"@type": "Organization", "name": a["author"], "url": SITE_URL + "/"}),
         "publisher": {"@type": "Organization", "name": SITE_SETTINGS["site_name"],
                        "logo": {"@type": "ImageObject", "url": f"{SITE_URL}{SITE_SETTINGS['favicon_image']}"}},
         "mainEntityOfPage": {"@type": "WebPage", "@id": f"{SITE_URL}/{path}"},
@@ -4652,6 +4661,17 @@ def render_article_page(a):
 
     _path = article_url(a["slug"])
     schema = article_schema_json(a, s, _path)
+    schema += _ld(_breadcrumb_ld([("Trang chủ", ""), (s["name"], series_url(s["slug"])), (a["title"], None)]))
+    _is_chart = bool(a.get("ranking")) and a["slug"].startswith("tnc-selects")
+    if a.get("ranking"):
+        schema += _ld(_itemlist_ld(a, _path, a["title"]))
+    chart_links = ""
+    if _is_chart:
+        _k, _lbl = _chart_kind(a["slug"])
+        _fname = next((f for k, l, f, _p in CHART_PAGES if k == _k), CHART_HUB)
+        chart_links = (f'<p class="byline chart-method">Bảng {_lbl} mới nhất luôn ở <a class="artist-link" href="{_fname}">{_fname.replace(".html","")}</a>'
+                       f' · <a class="artist-link" href="{CHART_HUB}">Tất cả bảng xếp hạng</a>'
+                       f' · <a class="artist-link" href="{ARTIST_INDEX}">Nghệ sĩ</a></p>')
     html = head(a["title"], a["dek"], path=_path, image=a.get("cover",""), og_type="article", schema_json=schema) + masthead(active=a["series"])
     html += f"""
 <main>
@@ -4680,7 +4700,7 @@ def render_article_page(a):
 {body}
     </div>
 
-    <div class="container ranking-wrap">{render_ranking(a.get('ranking'))}
+    <div class="container ranking-wrap">{render_ranking(a.get('ranking'))}{chart_links}
     </div>
 
     <div class="container" style="max-width:680px;margin-top:var(--s-6);display:flex;gap:var(--s-2);flex-wrap:wrap;">
@@ -4845,6 +4865,15 @@ def build_sitemap():
             art_lastmod[f"{SITE_URL}/{article_url(a['slug'])}"] = a["published_iso"][:10]
     for tslug in TAGS_BY_SLUG:
         urls.append(f"{SITE_URL}/{tag_url(tslug)}")
+    _latest_chart = (_chart_articles() or [{}])[0].get("published_iso", "")[:10]
+    for _f in [f for k, l, f, _p in CHART_PAGES if _chart_articles(k)] + [CHART_HUB, ARTIST_INDEX]:
+        urls.append(f"{SITE_URL}/{_f}")
+        if _latest_chart:
+            art_lastmod[f"{SITE_URL}/{_f}"] = _latest_chart
+    for _info in ARTIST_INDEX_DATA.values():
+        _u = f"{SITE_URL}/{artist_page_url(_info['slug'])}"
+        urls.append(_u)
+        art_lastmod[_u] = max(e["date_iso"] for e in _info["entries"])
     for issue in MAGAZINE_ISSUES:
         urls.append(f"{SITE_URL}/{magazine.issue_url(issue)}")
     for extra in ["all-series.html","all-categories.html","all-tags.html","archive.html","magazine-archive.html","video.html","search.html","su-kien.html",
@@ -6061,6 +6090,396 @@ def render_article_magazine_notice(a):
       </div>
     </div>"""
 
+# -----------------------------------------------------------------
+# Rev 24 — SEO: TRANG NGHỆ SĨ tự động + TRANG BẢNG XẾP HẠNG cố định
+# Nguồn duy nhất: cột ranking (jsonb) của các bài TNC Selects đã đăng —
+# không cần bảng chart_* (bị RLS chặn với anon key), không nhập tay.
+#   nghe-si-<slug>.html : lịch sử thứ hạng, bài hát, video mới nhất, bài
+#                         viết liên quan của từng nghệ sĩ từng lọt bảng.
+#   nghe-si.html        : danh mục mọi nghệ sĩ.
+#   bxh-<loai>.html     : URL cố định luôn hiện bảng mới nhất + kho lưu.
+#   bxh.html            : trang tổng hợp các bảng.
+# -----------------------------------------------------------------
+import collections as _collections
+import json as _json_seo
+
+CHART_PAGES = [
+    # key, nhãn, file, regex slug bài tuần
+    ("viet", "Nhạc Việt", "bxh-nhac-viet.html", r"^tnc-selects-viet-tuan-\d{4}-\d{2}-\d{2}$"),
+    ("underground", "Hip-hop Underground", "bxh-underground.html", r"^tnc-selects-(underground-)?tuan-\d{4}-\d{2}-\d{2}$"),
+    ("indie", "Indie", "bxh-indie.html", r"^tnc-selects-indie-tuan-\d{4}-\d{2}-\d{2}$"),
+    ("thang", "Tháng", "bxh-thang.html", r"^tnc-selects-thang-\d{1,2}-\d{4}$"),
+]
+CHART_HUB = "bxh.html"
+ARTIST_INDEX = "nghe-si.html"
+
+def artist_page_url(slug):
+    return f"nghe-si-{slug}.html"
+
+def _abs_url(path):
+    return f"{SITE_URL}/{path}" if path else SITE_URL + "/"
+
+def _ld(data):
+    """1 thẻ JSON-LD an toàn (chặn '</script' trong chuỗi)."""
+    return ('<script type="application/ld+json">'
+            + _json_seo.dumps(data, ensure_ascii=False).replace("</", "<\\/") + "</script>")
+
+def _breadcrumb_ld(items):
+    """items: [(tên, path|None)] — path None = trang hiện tại."""
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList",
+            "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n,
+                                 **({"item": _abs_url(p)} if p is not None else {})}
+                                for i, (n, p) in enumerate(items)]}
+
+def _chart_kind(slug):
+    for key, label, fname, pat in CHART_PAGES:
+        if re.match(pat, slug):
+            return key, label
+    return "khac", "TNC Selects"
+
+def _chart_articles(kind=None):
+    """Bài TNC Selects có ranking, mới nhất trước (theo published_iso)."""
+    out = [a for a in ARTICLES if a.get("ranking") and a["slug"].startswith("tnc-selects")]
+    if kind:
+        out = [a for a in out if _chart_kind(a["slug"])[0] == kind]
+    return sorted(out, key=lambda a: (a.get("published_iso") or "", a["slug"]), reverse=True)
+
+_SPLIT_RE = re.compile(r"\s*,\s*|\s+&\s+|\s+x\s+", re.I)
+_FT_RE = re.compile(r"\s+(?:ft|feat|featuring)\.?\s+", re.I)
+
+def _chart_artist_names(artist_str):
+    """'A ft. B, C' -> [('A','main'),('B','guest'),('C','guest')]. Bỏ phần
+    trong ngoặc (prod. …, tên chương trình 'Tinh Hà \"Say Hi\"', tên nhóm)."""
+    s = re.sub(r"\([^)]*\)", " ", artist_str or "")
+    s = re.sub(r"\s+", " ", s).strip()
+    if not s:
+        return []
+    parts = _FT_RE.split(s, maxsplit=1)
+    out = []
+    for i, chunk in enumerate(parts):
+        for n in _SPLIT_RE.split(chunk):
+            n = n.strip(" -·")
+            if n and slugify(n) not in ("", "bai-viet"):
+                out.append((n, "main" if i == 0 else "guest"))
+    return out
+
+def _build_artist_index():
+    forms = _collections.defaultdict(_collections.Counter)
+    entries = _collections.defaultdict(list)
+    for a in _chart_articles():
+        kind, label = _chart_kind(a["slug"])
+        for it in a["ranking"]:
+            seen = set()
+            for name, role in _chart_artist_names(it.get("artist", "")):
+                sl = slugify(name)
+                if sl in seen:
+                    continue
+                seen.add(sl)
+                forms[sl][name] += 1
+                entries[sl].append({"article": a, "kind": kind, "label": label, "rank": it.get("rank"),
+                                    "song": it.get("song", ""), "youtube": it.get("youtube") or "",
+                                    "points": it.get("points"), "role": role,
+                                    "date_iso": (a.get("published_iso") or "")[:10]})
+    index = {}
+    for sl, ents in entries.items():
+        name = forms[sl].most_common(1)[0][0]
+        index[sl] = {"slug": sl, "name": name, "entries": ents}
+    # bài viết liên quan (không tính chính các bài bảng xếp hạng)
+    non_chart = [a for a in ARTICLES if not a["slug"].startswith("tnc-selects")]
+    for sl, info in index.items():
+        nm = info["name"]
+        flags = 0 if len(nm) <= 3 else re.I
+        pat = re.compile(r"(?<![\w])" + re.escape(nm) + r"(?![\w])", flags)
+        rel = []
+        for a in non_chart:
+            tag_slugs = {slugify(t) for t in a.get("tags", [])}
+            if sl in tag_slugs or pat.search(a["title"]):
+                rel.append(a)
+        rel.sort(key=lambda a: a.get("published_iso") or "", reverse=True)
+        info["related"] = rel
+        # hồ sơ biên tập (TNC Profiles) nếu có
+        info["profile"] = next((p for p in PROFILES if sl in p.get("match_slugs", set())), None)
+    return index
+
+ARTIST_INDEX_DATA = _build_artist_index()
+
+def _artist_links_html(artist_str):
+    """Chuỗi nghệ sĩ của 1 mục ranking, đã escape, tên nào có trang nghệ sĩ
+    thì thành link (internal link SEO)."""
+    import html as _html
+    text = _html.escape(artist_str or "")
+    names = sorted({n for n, _ in _chart_artist_names(artist_str)}, key=len, reverse=True)
+    for n in names:
+        sl = slugify(n)
+        if sl not in ARTIST_INDEX_DATA:
+            continue
+        esc = _html.escape(n)
+        text = re.sub(r"(?<![\w>/])" + re.escape(esc) + r"(?![\w<])",
+                      f'<a class="artist-link" href="{artist_page_url(sl)}">{esc}</a>', text, count=1)
+    return text
+
+def _short_date(iso):
+    try:
+        y, m, d = iso[:10].split("-")
+        return f"{int(d)}/{int(m)}/{y}"
+    except Exception:
+        return iso
+
+def _chart_nav_html(active=None):
+    links = []
+    for key, label, fname, _ in CHART_PAGES:
+        if not _chart_articles(key):
+            continue
+        cls = "tag tag--active" if key == active else "tag"
+        links.append(f'<a class="{cls}" href="{fname}">{label}</a>')
+    links.append(f'<a class="tag" href="{ARTIST_INDEX}">Nghệ sĩ</a>')
+    return '<nav class="chart-nav" aria-label="Các bảng xếp hạng">' + "".join(links) + "</nav>"
+
+def _itemlist_ld(a, path, name):
+    items = []
+    for it in a.get("ranking", [])[:50]:
+        rec = {"@type": "MusicRecording", "name": it.get("song", "")}
+        names = [n for n, _ in _chart_artist_names(it.get("artist", ""))]
+        if names:
+            rec["byArtist"] = [{"@type": "MusicGroup", "name": n,
+                                **({"url": _abs_url(artist_page_url(slugify(n)))} if slugify(n) in ARTIST_INDEX_DATA else {})}
+                               for n in names]
+        if it.get("youtube"):
+            rec["url"] = f"https://www.youtube.com/watch?v={it['youtube']}"
+        items.append({"@type": "ListItem", "position": it.get("rank") or len(items) + 1, "item": rec})
+    return {"@context": "https://schema.org", "@type": "ItemList", "name": name,
+            "url": _abs_url(path), "numberOfItems": len(items), "itemListOrder": "https://schema.org/ItemListOrderAscending",
+            "itemListElement": items}
+
+def render_chart_page(key, label, fname):
+    arts = _chart_articles(key)
+    if not arts:
+        return None
+    latest = arts[0]
+    when = _short_date(latest.get("published_iso", ""))
+    period = "tháng" if key == "thang" else "tuần"
+    title = f"Bảng xếp hạng {label} {period} này — TNC Selects"
+    desc = (f"Bảng xếp hạng {label} TNC Selects mới nhất (cập nhật {when}): xếp hạng theo lượt nghe Spotify "
+            f"và lượt xem YouTube tại Việt Nam, kèm video và lịch sử các kỳ.")
+    top = latest["ranking"][0] if latest["ranking"] else None
+    top_line = (f'Số 1 hiện tại: <strong>{_esc(top["song"])}</strong> — {_artist_links_html(top["artist"])}.'
+                if top else "")
+    archive = ""
+    for a in arts[1:40]:
+        t1 = a["ranking"][0] if a["ranking"] else None
+        first = f' · #1 {_esc(t1["song"])} — {_esc(t1["artist"])}' if t1 else ""
+        archive += f'<li><a href="{article_url(a["slug"])}">{_esc(a["title"])}</a><span class="byline">{_short_date(a.get("published_iso",""))}{first}</span></li>'
+    archive_html = (f'<section class="container chart-archive"><h2>Các kỳ trước</h2><ul>{archive}</ul></section>'
+                    if archive else "")
+    schema = _ld(_itemlist_ld(latest, fname, f"Bảng xếp hạng {label} — TNC Selects ({when})"))
+    schema += _ld(_breadcrumb_ld([("Trang chủ", ""), ("Bảng xếp hạng", CHART_HUB), (label, None)]))
+    inner = f"""
+  <section class="container" style="max-width:820px;padding-top:var(--s-6);">
+    <nav class="byline" style="margin-bottom:var(--s-5);" aria-label="breadcrumb">
+      <a href="index.html">Trang chủ</a> / <a href="{CHART_HUB}">Bảng xếp hạng</a> / {label}
+    </nav>
+    <span class="eyebrow">TNC Selects · cập nhật {when}</span>
+    <h1 style="font-size:var(--t-3xl);margin:var(--s-4) 0;">Bảng xếp hạng {label}</h1>
+    <p style="font-size:var(--t-lg);color:var(--c-ink-2);line-height:1.45;">{_esc(latest['dek'])}</p>
+    <p class="chart-top">{top_line}</p>
+    {_chart_nav_html(key)}
+    <p class="chart-cta"><a href="{article_url(latest['slug'])}">Đọc phân tích đầy đủ kỳ này →</a></p>
+  </section>
+  <div class="container ranking-wrap">{render_ranking(latest['ranking'])}
+  </div>
+  <section class="container" style="max-width:820px;">
+    <p class="byline chart-method">Điểm = 50 × thị phần lượt nghe Spotify + 50 × thị phần lượt xem YouTube trong nhóm ứng viên của bảng (tối đa 100). Bảng tuần cập nhật vào thứ Bảy.</p>
+  </section>
+  {archive_html}"""
+    return page_wrap(title, desc, inner, path=fname, image=latest.get("cover", ""), schema_json=schema)
+
+def render_chart_hub():
+    blocks = ""
+    for key, label, fname, _ in CHART_PAGES:
+        arts = _chart_articles(key)
+        if not arts:
+            continue
+        a = arts[0]
+        rows = "".join(
+            f'<li><span class="chart-hub__rank">{it["rank"]:02d}</span><span><strong>{_esc(it["song"])}</strong>'
+            f'<span class="byline">{_artist_links_html(it["artist"])}</span></span></li>'
+            for it in a["ranking"][:5])
+        blocks += f"""
+      <div class="chart-hub__card">
+        <h2><a href="{fname}">{label}</a></h2>
+        <span class="byline">Cập nhật {_short_date(a.get('published_iso',''))}</span>
+        <ol>{rows}</ol>
+        <a class="more" href="{fname}">Xem đủ bảng →</a>
+      </div>"""
+    if not blocks:
+        return None
+    desc = "Các bảng xếp hạng TNC Selects: Nhạc Việt, Hip-hop Underground, Indie và bảng tháng — xếp hạng theo lượt nghe Spotify và lượt xem YouTube."
+    schema = _ld(_breadcrumb_ld([("Trang chủ", ""), ("Bảng xếp hạng", None)]))
+    inner = f"""
+  <section class="container" style="padding-top:var(--s-6);">
+    <nav class="byline" style="margin-bottom:var(--s-5);" aria-label="breadcrumb"><a href="index.html">Trang chủ</a> / Bảng xếp hạng</nav>
+    <h1 style="font-size:var(--t-3xl);margin:var(--s-4) 0;">Bảng xếp hạng TNC Selects</h1>
+    <p style="font-size:var(--t-lg);color:var(--c-ink-2);max-width:720px;">{desc}</p>
+    <div class="chart-hub">{blocks}
+    </div>
+    <p style="margin-top:var(--s-6);"><a class="more" href="{ARTIST_INDEX}">Tất cả nghệ sĩ trên bảng xếp hạng →</a></p>
+  </section>"""
+    return page_wrap("Bảng xếp hạng TNC Selects", desc, inner, path=CHART_HUB, schema_json=schema)
+
+def render_artist_page(info):
+    import html as _html
+    name, sl, ents = info["name"], info["slug"], info["entries"]
+    path = artist_page_url(sl)
+    ename = _html.escape(name)
+    n_entries = len(ents)
+    songs = _collections.OrderedDict()
+    for e in sorted(ents, key=lambda e: e["date_iso"], reverse=True):
+        k = slugify(e["song"])
+        s = songs.setdefault(k, {"song": e["song"], "best": None, "count": 0, "kinds": [], "youtube": e["youtube"]})
+        s["count"] += 1
+        if isinstance(e["rank"], int) and (s["best"] is None or e["rank"] < s["best"][0]):
+            s["best"] = (e["rank"], e["label"])
+        if e["label"] not in s["kinds"]:
+            s["kinds"].append(e["label"])
+        if not s["youtube"] and e["youtube"]:
+            s["youtube"] = e["youtube"]
+    best = min((e for e in ents if isinstance(e["rank"], int)), key=lambda e: (e["rank"], e["date_iso"]), default=None)
+    summary = [f"{n_entries} lượt lọt bảng TNC Selects", f"{len(songs)} bài hát"]
+    if best:
+        summary.append(f"hạng cao nhất #{best['rank']} ({best['label']})")
+    latest_vid = next((e for e in sorted(ents, key=lambda e: e["date_iso"], reverse=True) if e["youtube"]), None)
+    video_html = ""
+    if latest_vid:
+        video_html = f"""
+    <h2>Video: {_html.escape(latest_vid['song'])}</h2>
+    <div class="rank-item__video"><iframe src="https://www.youtube.com/embed/{latest_vid['youtube']}" title="{_html.escape(latest_vid['song'])}" loading="lazy" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>"""
+    song_rows = "".join(
+        f"<tr><td><strong>{_html.escape(s['song'])}</strong></td>"
+        f"<td>{('#' + str(s['best'][0]) + ' · ' + s['best'][1]) if s['best'] else '—'}</td>"
+        f"<td>{s['count']}</td><td>{', '.join(s['kinds'])}</td></tr>" for s in songs.values())
+    hist_rows = "".join(
+        f"<tr><td><a href=\"{article_url(e['article']['slug'])}\">{_short_date(e['date_iso'])}</a></td>"
+        f"<td>{e['label']}</td><td>#{e['rank']}</td><td>{_html.escape(e['song'])}</td>"
+        f"<td>{'Khách mời' if e['role'] == 'guest' else 'Chính'}</td></tr>"
+        for e in sorted(ents, key=lambda e: (e["date_iso"], -(e["rank"] or 0)), reverse=True)[:60])
+    rel_html = ""
+    if info["related"]:
+        cards = ""
+        for r in info["related"][:9]:
+            rs = SERIES_BY_SLUG.get(r["series"], {"name": "", "accent": ""})
+            cards += f"""
+      <a class="card" href="{article_url(r['slug'])}">
+        <div class="media media--3-2">{zoom(r)}</div>
+        <span class="eyebrow eyebrow{rs['accent']}">{rs['name']}</span>
+        <h3>{_esc(r['title'])}</h3>
+        <span class="byline">{r['date']}</span>
+      </a>"""
+        rel_html = f"""
+  <section class="section container js-reveal">
+    <div class="section-head"><h2>Bài viết về {ename}</h2></div>
+    <div class="grid grid-3">{cards}
+    </div>
+  </section>"""
+    profile_html = ""
+    if info.get("profile"):
+        profile_html = f'<p class="chart-cta"><a href="{profile_url(info["profile"]["slug"])}">Đọc hồ sơ {ename} trên TNC Profiles →</a></p>'
+    top_song = next(iter(songs.values()))["song"] if songs else ""
+    desc = (f"{name} trên bảng xếp hạng TNC Selects: {len(songs)} bài hát"
+            + (f", hạng cao nhất #{best['rank']} ({best['label']})" if best else "")
+            + (f". Mới nhất: {top_song}." if top_song else ".")
+            + " Video, lịch sử thứ hạng và bài viết mới nhất.")
+    schema = _ld({"@context": "https://schema.org", "@type": "ProfilePage", "url": _abs_url(path),
+                  "name": f"{name} — TNC Selects",
+                  "mainEntity": {"@type": "MusicGroup", "name": name, "url": _abs_url(path),
+                                 "track": [{"@type": "MusicRecording", "name": s["song"]} for s in list(songs.values())[:20]]}})
+    schema += _ld(_breadcrumb_ld([("Trang chủ", ""), ("Nghệ sĩ", ARTIST_INDEX), (name, None)]))
+    inner = f"""
+  <section class="container" style="max-width:820px;padding-top:var(--s-6);">
+    <nav class="byline" style="margin-bottom:var(--s-5);" aria-label="breadcrumb">
+      <a href="index.html">Trang chủ</a> / <a href="{ARTIST_INDEX}">Nghệ sĩ</a> / {ename}
+    </nav>
+    <span class="eyebrow">Nghệ sĩ · TNC Selects</span>
+    <h1 style="font-size:var(--t-3xl);margin:var(--s-4) 0;">{ename}</h1>
+    <p class="artist-summary">{" · ".join(summary)}</p>
+    {profile_html}
+    {_chart_nav_html()}
+    <div class="artist-sec">{video_html}
+    <h2>Bài hát trên bảng xếp hạng</h2>
+    <div class="table-scroll"><table class="artist-table"><thead><tr><th>Bài hát</th><th>Hạng cao nhất</th><th>Số kỳ</th><th>Bảng</th></tr></thead><tbody>{song_rows}</tbody></table></div>
+    <h2>Lịch sử thứ hạng</h2>
+    <div class="table-scroll"><table class="artist-table"><thead><tr><th>Kỳ</th><th>Bảng</th><th>Hạng</th><th>Bài hát</th><th>Vai trò</th></tr></thead><tbody>{hist_rows}</tbody></table></div>
+    </div>
+  </section>{rel_html}"""
+    title = f"{name} — bài hát, bảng xếp hạng và tin mới nhất"
+    img = f"https://img.youtube.com/vi/{latest_vid['youtube']}/hqdefault.jpg" if latest_vid else ""
+    return page_wrap(title, desc, inner, path=path, image=img, og_type="profile", schema_json=schema)
+
+def render_artist_index():
+    rows = sorted(ARTIST_INDEX_DATA.values(), key=lambda i: (-len(i["entries"]), slugify(i["name"])))
+    if not rows:
+        return None
+    items = "".join(
+        f'<li><a href="{artist_page_url(i["slug"])}">{_esc(i["name"])}</a><span class="byline">{len(i["entries"])} lượt lọt bảng</span></li>'
+        for i in rows)
+    desc = "Danh sách nghệ sĩ từng lọt bảng xếp hạng TNC Selects (Nhạc Việt, Hip-hop Underground, Indie): bài hát, thứ hạng, video."
+    schema = _ld(_breadcrumb_ld([("Trang chủ", ""), ("Nghệ sĩ", None)]))
+    inner = f"""
+  <section class="container" style="max-width:820px;padding-top:var(--s-6);">
+    <nav class="byline" style="margin-bottom:var(--s-5);" aria-label="breadcrumb"><a href="index.html">Trang chủ</a> / Nghệ sĩ</nav>
+    <h1 style="font-size:var(--t-3xl);margin:var(--s-4) 0;">Nghệ sĩ trên bảng xếp hạng TNC Selects</h1>
+    <p style="font-size:var(--t-lg);color:var(--c-ink-2);">{desc}</p>
+    {_chart_nav_html()}
+    <ul class="artist-index">{items}</ul>
+  </section>"""
+    return page_wrap("Nghệ sĩ trên bảng xếp hạng TNC Selects", desc, inner, path=ARTIST_INDEX, schema_json=schema)
+
+def seo_extra_pages():
+    """{tên file: html} cho mọi trang SEO Rev 24 (bỏ trang rỗng)."""
+    pages = {}
+    for key, label, fname, _ in CHART_PAGES:
+        html = render_chart_page(key, label, fname)
+        if html:
+            pages[fname] = html
+    hub = render_chart_hub()
+    if hub:
+        pages[CHART_HUB] = hub
+    idx = render_artist_index()
+    if idx:
+        pages[ARTIST_INDEX] = idx
+    for info in ARTIST_INDEX_DATA.values():
+        pages[artist_page_url(info["slug"])] = render_artist_page(info)
+    return pages
+
+SEO_CSS = """
+/* ----- Rev 24: trang BXH cố định + trang nghệ sĩ ----- */
+.artist-link{color:inherit;text-decoration:underline;text-decoration-color:var(--c-line-strong);text-underline-offset:2px;}
+.artist-link:hover{color:var(--c-red);}
+.chart-nav{display:flex;flex-wrap:wrap;gap:var(--s-2);margin:var(--s-5) 0;}
+.chart-nav .tag--active{background:var(--c-ink);color:var(--c-bg);}
+.chart-top{font-size:var(--t-md);margin:var(--s-3) 0;}
+.chart-cta a{color:var(--c-red);font-weight:700;}
+.chart-method{margin-top:var(--s-6);}
+.chart-archive{max-width:820px;margin-top:var(--s-7);}
+.chart-archive ul,.artist-index{list-style:none;padding:0;margin:var(--s-4) 0 0;}
+.chart-archive li,.artist-index li{display:flex;flex-direction:column;gap:2px;padding:var(--s-3) 0;border-top:1px solid var(--c-line);}
+.artist-index{columns:2;column-gap:var(--s-6);}
+.artist-index li{break-inside:avoid;}
+.chart-hub{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--s-5);margin-top:var(--s-6);}
+.chart-hub__card{border-top:3px solid var(--c-ink);padding-top:var(--s-4);}
+.chart-hub__card ol{list-style:none;padding:0;margin:var(--s-4) 0;}
+.chart-hub__card li{display:flex;gap:var(--s-3);padding:var(--s-2) 0;border-top:1px solid var(--c-line);}
+.chart-hub__card li .byline{display:block;}
+.chart-hub__rank{font-family:var(--f-display);font-weight:900;color:var(--c-red);min-width:2ch;}
+.artist-summary{font-family:var(--f-mono);font-size:var(--t-sm);color:var(--c-ink-2);}
+.artist-sec h2{font-size:var(--t-lg);margin:var(--s-7) 0 var(--s-3);}
+.table-scroll{overflow-x:auto;}
+.artist-table{width:100%;border-collapse:collapse;font-size:var(--t-sm);}
+.artist-table th,.artist-table td{text-align:left;padding:var(--s-2) var(--s-3);border-top:1px solid var(--c-line);vertical-align:top;}
+.artist-table th{font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:0.04em;color:var(--c-ink-3);}
+.artist-table a{color:var(--c-red);}
+@media (max-width:680px){.artist-index{columns:1;}}
+"""
+
 def main():
     import shutil, glob as _glob
     os.makedirs(OUT, exist_ok=True)
@@ -6078,6 +6497,7 @@ def main():
     shutil.copy(src_css, dst_css)
     with open(dst_css, "a", encoding="utf-8") as f:
         f.write(ARTICLE_CSS)
+        f.write(SEO_CSS)
 
     # Trang 404 tùy chỉnh
     page_404 = head("Không tìm thấy trang", "Trang bạn tìm không tồn tại hoặc đã bị di chuyển.", path="404.html", append_site_name=True) + masthead()
@@ -6212,6 +6632,7 @@ self.addEventListener('fetch',e=>{
         "newsletter.html": render_subscribe_page("Newsletter", "Nhận tóm tắt tin tức, phỏng vấn và nghiên cứu underground mỗi tuần — thẳng vào hộp thư.", "Newsletter"),
         "theo-doi.html": render_subscribe_page("Theo dõi TNC", "Đăng ký để không bỏ lỡ nội dung mới từ The New Culture trên mọi nền tảng.", "Theo dõi"),
     }
+    extra.update(seo_extra_pages())
     for fname, content in extra.items():
         with open(os.path.join(OUT, fname),"w",encoding="utf-8") as f:
             f.write(content)
