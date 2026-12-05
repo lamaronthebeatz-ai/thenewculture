@@ -221,6 +221,10 @@ def _inline_md(text):
     # link [text](url)
     text = re.sub(r'\[([^\]]+)\]\((https?://[^\s)]+)\)',
                   r'<a href="\2" target="_blank" rel="noopener">\1</a>', text)
+    # link NỘI BỘ tương đối [text](article-x.html) — chỉ nhận tên trang .html
+    # an toàn (chữ thường, số, gạch ngang; tùy chọn #neo), mở cùng tab
+    text = re.sub(r'\[([^\]]+)\]\(([a-z0-9][a-z0-9-]*\.html(?:#[\w-]+)?)\)',
+                  r'<a href="\2">\1</a>', text)
     # in đậm **text** hoặc __text__
     text = re.sub(r'\*\*([^*]+)\*\*', r'<strong>\1</strong>', text)
     text = re.sub(r'__([^_]+)__', r'<strong>\1</strong>', text)
@@ -302,6 +306,15 @@ def _md_body_to_blocks(md):
             text = " ".join(line[2:].strip() if line.startswith('> ') else line.strip()
                              for line in para.split('\n'))
             blocks.append(("blockquote", _inline_md(text)))
+            continue
+
+        # Bảng markdown: | a | b |  /  |---|---|  /  | 1 | 2 |
+        _tl = [l.strip() for l in para.split('\n') if l.strip()]
+        if (len(_tl) >= 2 and all(l.startswith('|') and l.endswith('|') for l in _tl)
+                and re.match(r'^\|(\s*:?-{2,}:?\s*\|)+$', _tl[1])):
+            def _cells(l):
+                return [_inline_md(c.strip()) for c in l.strip('|').split('|')]
+            blocks.append(("table", {"head": _cells(_tl[0]), "rows": [_cells(l) for l in _tl[2:]]}))
             continue
 
         # Danh sách gạch đầu dòng
@@ -4540,6 +4553,10 @@ def render_body_blocks(blocks):
         elif kind == "ordered_list":
             items = "".join(f"<li>{it}</li>" for it in payload)
             out.append(f"      <ol class=\"body-list body-list--ordered\">{items}</ol>")
+        elif kind == "table":
+            th = "".join(f"<th>{c}</th>" for c in payload["head"])
+            trs = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in payload["rows"])
+            out.append(f'      <div class="table-scroll body-table-wrap"><table class="body-table"><thead><tr>{th}</tr></thead><tbody>{trs}</tbody></table></div>')
         elif kind == "image":
             src = payload["src"]; alt = payload.get("alt", ""); cap = payload.get("caption", "")
             cap_html = f'<figcaption>{cap}</figcaption>' if cap else ''
@@ -4741,6 +4758,11 @@ ARTICLE_CSS = """
 .article-body .body-list{margin:0 0 1.4em 1.2em;padding:0;}
 .article-body .body-list li{margin-bottom:0.5em;padding-left:0.3em;list-style:disc;}
 .article-body .body-list--ordered li{list-style:decimal;}
+/* Bảng trong bài (markdown | a | b |) */
+.article-body .body-table-wrap{margin:1.6em 0;}
+.article-body .body-table{width:100%;border-collapse:collapse;font-size:var(--t-sm);line-height:1.5;}
+.article-body .body-table th,.article-body .body-table td{text-align:left;vertical-align:top;padding:var(--s-2) var(--s-3);border-top:1px solid var(--c-line);}
+.article-body .body-table thead th{font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:0.04em;color:var(--c-ink-3);border-top:2px solid var(--c-ink);}
 /* Ảnh trong bài */
 .article-body .body-figure{margin:2em 0;}
 .article-body .body-figure img{width:100%;height:auto;display:block;border:1px solid var(--c-line);}
