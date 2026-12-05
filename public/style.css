@@ -1859,3 +1859,31 @@ img.media__zoom{position:absolute;inset:0;z-index:1;}
   .rank-item__media{grid-column:2;max-width:160px;}
   .rank-item__body{grid-column:1 / -1;}
 }
+
+/* ----- Rev 24: trang BXH cố định + trang nghệ sĩ ----- */
+.artist-link{color:inherit;text-decoration:underline;text-decoration-color:var(--c-line-strong);text-underline-offset:2px;}
+.artist-link:hover{color:var(--c-red);}
+.chart-nav{display:flex;flex-wrap:wrap;gap:var(--s-2);margin:var(--s-5) 0;}
+.chart-nav .tag--active{background:var(--c-ink);color:var(--c-bg);}
+.chart-top{font-size:var(--t-md);margin:var(--s-3) 0;}
+.chart-cta a{color:var(--c-red);font-weight:700;}
+.chart-method{margin-top:var(--s-6);}
+.chart-archive{max-width:820px;margin-top:var(--s-7);}
+.chart-archive ul,.artist-index{list-style:none;padding:0;margin:var(--s-4) 0 0;}
+.chart-archive li,.artist-index li{display:flex;flex-direction:column;gap:2px;padding:var(--s-3) 0;border-top:1px solid var(--c-line);}
+.artist-index{columns:2;column-gap:var(--s-6);}
+.artist-index li{break-inside:avoid;}
+.chart-hub{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--s-5);margin-top:var(--s-6);}
+.chart-hub__card{border-top:3px solid var(--c-ink);padding-top:var(--s-4);}
+.chart-hub__card ol{list-style:none;padding:0;margin:var(--s-4) 0;}
+.chart-hub__card li{display:flex;gap:var(--s-3);padding:var(--s-2) 0;border-top:1px solid var(--c-line);}
+.chart-hub__card li .byline{display:block;}
+.chart-hub__rank{font-family:var(--f-display);font-weight:900;color:var(--c-red);min-width:2ch;}
+.artist-summary{font-family:var(--f-mono);font-size:var(--t-sm);color:var(--c-ink-2);}
+.artist-sec h2{font-size:var(--t-lg);margin:var(--s-7) 0 var(--s-3);}
+.table-scroll{overflow-x:auto;}
+.artist-table{width:100%;border-collapse:collapse;font-size:var(--t-sm);}
+.artist-table th,.artist-table td{text-align:left;padding:var(--s-2) var(--s-3);border-top:1px solid var(--c-line);vertical-align:top;}
+.artist-table th{font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:0.04em;color:var(--c-ink-3);}
+.artist-table a{color:var(--c-red);}
+@media (max-width:680px){.artist-index{columns:1;}}
