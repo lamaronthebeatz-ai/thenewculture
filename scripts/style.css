@@ -59,8 +59,8 @@
   --overlay-88: rgba(11,11,11,0.88);
 
   /* Typography */
-  --f-display: 'Archivo', -apple-system, BlinkMacSystemFont, sans-serif;
-  --f-body:    'Archivo', -apple-system, BlinkMacSystemFont, sans-serif;
+  --f-display: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --f-body:    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --f-mono:    'IBM Plex Mono', ui-monospace, monospace;
 
   /* Type scale (fluid, oversized cho hero) */
@@ -1803,3 +1803,24 @@ body.reader-mode{background:var(--c-bg);}
 .spot-tab[aria-selected="true"]{background:var(--c-ink);color:var(--c-bg);border-color:var(--c-ink);}
 .spot-panel[hidden]{display:none;}
 .spot-panel .ranking-spotlight__title-link{margin-top:var(--s-4);}
+
+/* =================================================================
+   Rev 25 — KIỂU CHỮ "HIỆN ĐẠI CAO CẤP": tiêu đề Newsreader (có chân,
+   optical size tự động), thân bài Inter, nhãn/ngày IBM Plex Mono.
+   Archivo cũ dùng độ đậm 800–900; chữ có chân ở mức đó quá nặng nên
+   hạ về 600 cho tiêu đề, 700 cho số thứ hạng. Đặt cuối file để thắng
+   các rule cũ có cùng độ ưu tiên.
+   ================================================================= */
+html{font-optical-sizing:auto;}
+h1,h2,h3,h4,
+.type-display,.type-h1,.type-h2,.type-h3,.type-h4,
+.hero-full__title,.gif-hero__song,
+.magazine-spread__coverstory h3,.magazine-spread__contents-title,.magazine-toc__title,.magazine-notice__issue,
+.profile-card__name,.poster-card__title,
+.card h3,.section-head h2,
+.rank-item__song,.spot-row__song,.ranking-spotlight__title-link{font-weight:600 !important;letter-spacing:-0.01em !important;}
+.type-display,.hero-full__title{letter-spacing:-0.015em !important;}
+.rank-item__num,.spot-row__num,.trending__num,.chart-hub__rank{font-weight:700 !important;letter-spacing:-0.02em !important;font-variant-numeric:lining-nums;}
+.type-quote,.article-body blockquote{font-family:var(--f-display);}
+body{font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased;}
+.hero-full__title,.gif-hero__song{text-shadow:0 2px 18px rgba(0,0,0,.45),0 1px 2px rgba(0,0,0,.35);}
