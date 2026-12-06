@@ -9,6 +9,7 @@
 - **Tôn chỉ (từ 06/12/2026):** tạp chí độc lập về **âm nhạc Việt Nam** — mọi dòng nhạc, từ underground
   đến mainstream. Trước đây TNC chỉ dành cho hip-hop underground Việt Nam; giọng văn, chuẩn biên tập,
   thiết kế giữ nguyên, chỉ **quy mô** mở rộng. Tin quốc tế vẫn có khi có ý nghĩa với ngành/khán giả Việt.
+- Mô tả chính thức (Site Settings + Footer): **"Tạp chí nghiên cứu âm nhạc đương đại đầu tiên tại Việt Nam."**
 - Site tĩnh: https://thenewculture.pages.dev (Cloudflare Pages; **không có tên miền .vn**).
 - Dashboard biên tập (TNCOS): https://thenewculturedashboard.pages.dev — mã nguồn `dashboard/` (React + Vite + Supabase).
 - Facebook Page "The New Culture" (id 1069205212951720).
