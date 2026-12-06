@@ -1880,3 +1880,10 @@ img,video,iframe,table{max-width:100%;}
   a.card[style*="flex-direction:row"]{flex-direction:column !important;align-items:stretch !important;}
   a.card[style*="flex-direction:row"] > .media{flex:0 0 auto !important;width:100%;}
 }
+
+
+/* ----- Rev 29: iPhone — header dính bị mờ dưới thanh trạng thái -------------
+   Trang dùng viewport-fit=cover nên nội dung vẽ cả dưới thanh trạng thái; Safari
+   iOS làm mờ mép trên ("scroll edge effect") đè lên header dính ở top:0. Đệm
+   phần an toàn (safe-area) phía trên để logo/menu nằm dưới vùng bị làm mờ. */
+.masthead{padding-top:env(safe-area-inset-top,0px);}
