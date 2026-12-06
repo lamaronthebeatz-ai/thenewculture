@@ -61,7 +61,7 @@
   /* Typography */
   --f-display: 'Newsreader', Georgia, 'Times New Roman', serif;
   --f-body:    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --f-mono:    'IBM Plex Mono', ui-monospace, monospace;
+  --f-mono:    'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; /* 07/12: bỏ IBM Plex Mono theo yêu cầu — nhãn/tag/nút dùng Inter cho đồng bộ */
 
   /* Type scale (fluid, oversized cho hero) */
   --t-xs:   0.75rem;
@@ -1806,7 +1806,7 @@ body.reader-mode{background:var(--c-bg);}
 
 /* =================================================================
    Rev 25 — KIỂU CHỮ "HIỆN ĐẠI CAO CẤP": tiêu đề Newsreader (có chân,
-   optical size tự động), thân bài Inter, nhãn/ngày IBM Plex Mono.
+   optical size tự động), thân bài Inter, nhãn/ngày cũng dùng Inter (bỏ IBM Plex Mono từ 07/12).
    Archivo cũ dùng độ đậm 800–900; chữ có chân ở mức đó quá nặng nên
    hạ về 600 cho tiêu đề, 700 cho số thứ hạng. Đặt cuối file để thắng
    các rule cũ có cùng độ ưu tiên.
