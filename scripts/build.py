@@ -18,7 +18,7 @@ os.makedirs(OUT, exist_ok=True)
 # -----------------------------------------------------------------
 SITE_URL = "https://thenewculture.pages.dev"   # không có dấu / ở cuối
 SITE_NAME = "The New Culture"
-SITE_DESC = "Tạp chí độc lập tài liệu hóa và phân tích âm nhạc Việt Nam."  # fallback; nguồn chính: Dashboard › Site Settings › Mô tả site
+SITE_DESC = "Tạp chí nghiên cứu âm nhạc đương đại đầu tiên tại Việt Nam."  # fallback; nguồn chính: Dashboard › Site Settings › Mô tả site
 
 def _today_vn():
     """Sinh chuỗi ngày hiện tại theo định dạng Việt: 'Thứ Ba · 02.07.2026'."""
@@ -2101,8 +2101,7 @@ def load_footer_settings():
     """Module 9 — Footer Builder. Đọc footer_settings (Supabase); fallback về
     đúng 2 dòng text hardcode hiện tại nếu bảng rỗng/chưa migrate."""
     fallback = {
-        "description": "Tạp chí âm nhạc đương đại về âm nhạc Việt Nam — từ hip-hop, underground "
-                        "đến mọi dòng nhạc Việt. Lưu giữ để không giá trị nào bị lãng quên.",
+        "description": "Tạp chí nghiên cứu âm nhạc đương đại đầu tiên tại Việt Nam.",
         "copyright_text": "© 2026 The New Culture — Bản demo",
     }
     try:
