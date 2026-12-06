@@ -6513,6 +6513,35 @@ SEO_CSS = """
 @media (max-width:680px){.artist-index{columns:1;}}
 """
 
+def _canonicalize_abs_urls(out_dir):
+    """Rev 26 (SEO): Cloudflare Pages trả 308 từ /x.html sang /x. Mọi URL TUYỆT ĐỐI của site
+    (canonical, og:url, JSON-LD, sitemap, news-sitemap, RSS, IndexNow) phải trỏ thẳng URL cuối,
+    không qua chuyển hướng — Google coi canonical/sitemap trỏ tới URL redirect là tín hiệu mâu thuẫn.
+    Link TƯƠNG ĐỐI trong trang giữ nguyên (vẫn chạy, Pages tự chuyển)."""
+    import re as _re
+    base = _re.escape(SITE_URL)
+    pat = _re.compile(base + r"/([A-Za-z0-9_\-./%]*?)\.html(?=[\"'<\s#?)\]]|$)")
+    def _sub(m):
+        path = m.group(1)
+        if path == "index" or path.endswith("/index"):
+            path = path[:-5]
+        return f"{SITE_URL}/{path}"
+    n = 0
+    for root, _d, files in os.walk(out_dir):
+        for fn in files:
+            if not fn.endswith((".html", ".xml", ".txt", ".json")):
+                continue
+            fp = os.path.join(root, fn)
+            with open(fp, encoding="utf-8", errors="surrogateescape") as f:
+                txt = f.read()
+            new, k = pat.subn(_sub, txt)
+            if k:
+                n += k
+                with open(fp, "w", encoding="utf-8", errors="surrogateescape") as f:
+                    f.write(new)
+    print(f"Canonical URL: bỏ đuôi .html ở {n} URL tuyệt đối")
+
+
 def main():
     import shutil, glob as _glob
     os.makedirs(OUT, exist_ok=True)
@@ -6749,6 +6778,8 @@ self.addEventListener('fetch',e=>{
     robots_txt += f"Sitemap: {SITE_URL}/news-sitemap.xml\n"
     with open(os.path.join(OUT,"robots.txt"),"w",encoding="utf-8") as f:
         f.write(robots_txt)
+
+    _canonicalize_abs_urls(OUT)
 
     generated_authors = len(authors) - len(skipped_authors)
     print(f"Build v3 xong: 1 index + {len(SERIES)} series + {len(ARTICLES)} article + {len(extra)} trang phụ + {generated_authors} trang tác giả + {len(TAGS_BY_SLUG)} trang tag")

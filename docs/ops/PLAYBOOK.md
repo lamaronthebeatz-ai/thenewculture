@@ -128,6 +128,7 @@ Kỹ thuật: WebFetch bị chặn → dùng nhiều truy vấn WebSearch song s
 | Gắn tag Page nghệ sĩ qua API | không làm được (thiếu Page Mentioning) — người dùng đã quyết định bỏ |
 | Ảnh dọc/nhỏ lọt làm bìa | luôn qua `official_image.py` / `commons_image.py` |
 | Ảnh từ YouTube Shorts (khung dọc kéo giãn) | `official_image.py` chặn; chọn video ngang hoặc Commons |
+| Canonical/sitemap trỏ URL `.html` bị 308 (tín hiệu mâu thuẫn với Google) | đã sửa Rev 26: build bỏ đuôi .html ở mọi URL tuyệt đối; link tương đối giữ nguyên |
 | `curl` trang `.html` trả 308 (Pages bỏ đuôi .html) | dùng `curl -L` hoặc `verify_live.py` |
 | `verify_live --expect` báo lỗi giả ở trang khác | gắn chuỗi theo trang: `--expect "<slug>::chuỗi"` |
 | Kết quả tìm YouTube trùng tên nghệ sĩ khác (SOOBIN vs Soobin TXT) | `--expect-channel` + đọc tên kênh |
