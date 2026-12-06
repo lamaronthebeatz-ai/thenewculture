@@ -193,7 +193,8 @@ def _cover(slug):
 def _last_format(tok):
     """Định dạng post gần nhất (đã đăng hoặc hẹn giờ): 'photo' | 'link' | None."""
     best = (0, None)
-    for edge, tf in (("published_posts", "created_time"), ("scheduled_posts", "scheduled_publish_time")):
+    # so theo THỜI ĐIỂM TẠO post (không theo giờ hẹn) để 2 post hẹn trong cùng tối vẫn xen kẽ
+    for edge, tf in (("published_posts", "created_time"), ("scheduled_posts", "created_time")):
         r = call(f"{PAGE_ID}/{edge}", with_tok({"fields": f"{tf},attachments{{media_type,type}}", "limit": "10"}, tok))
         for p in r.get("data", []):
             t = p.get(tf)
