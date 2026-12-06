@@ -50,7 +50,7 @@ Slug cũ được giữ nguyên để không gãy link (vì vậy có vài slug 
 | Đánh giá `danh-gia` | Album & EP `danh-gia-album` · Single & MV `danh-gia-single-mv` · Concert & Live `danh-gia-live` |
 | Nghệ sĩ `phong-van` | Phỏng vấn `phong-van-nghe-si` · Chân dung `chan-dung` · Nghệ sĩ mới `nghe-si-moi` · Người làm nghề `phong-van-hau-truong` |
 | Dòng nhạc `am-nhac` | Rap / Hip-hop `hip-hop-rap` · V-pop `v-pop` · Indie `indie-alternative` · R&B / Soul `rnb-soul` · Rock / Metal `rock-metal` · Điện tử `dien-tu-edm` · Dân gian đương đại `dan-gian-duong-dai` · Bolero & Trữ tình `bolero-tru-tinh` · K-pop & Châu Á `k-pop-chau-a` |
-| Chuyên sâu `nghien-cuu` | Phân tích `phan-tich` · Lịch sử nhạc Việt `lich-su-am-nhac` · Dữ liệu & Xu hướng `du-lieu-xu-huong` · Kiến thức âm nhạc `kien-thuc-am-nhac` |
+| Chuyên sâu `nghien-cuu` | Phân tích `phan-tich` · Lịch sử nhạc Việt `lich-su-am-nhac` · Dữ liệu & Xu hướng `du-lieu-xu-huong` · Kiến thức âm nhạc `kien-thuc-am-nhac` · Góc nhìn `goc-nhin` (bài quan điểm của ban biên tập) |
 | Văn hóa `van-hoa` | Thời trang & Phong cách `thoi-trang-phong-cach` · Nhạc phim & Truyền hình `nhac-phim-giai-tri` · Mạng xã hội & Trend `mang-xa-hoi-trend` |
 | Cộng đồng `cong-dong` | Scene địa phương `scene-dia-phuong` · Sự kiện TNC `su-kien-tnc` |
 | Hình ảnh `hinh-anh` | Phóng sự ảnh `phong-su-anh` · Video `video` |
@@ -62,20 +62,41 @@ Slug cũ được giữ nguyên để không gãy link (vì vậy có vài slug 
   Công nghiệp âm nhạc, Phỏng vấn (mục) → Nghệ sĩ, Producer & Hậu trường → Người làm nghề, Thể loại nhạc → Dòng nhạc,
   Lịch sử âm nhạc → Lịch sử nhạc Việt, Nhạc phim & Giải trí → Nhạc phim & Truyền hình, Live & Concert → Concert & Live.
 
-## 4. Series (giữ tên — là thương hiệu)
+## 4. Series — đã GỘP vào chuyên mục (06/12/2026)
 
-TNC Origins · TNC Profiles · TNC Records · TNC Tracks · TNC Breakdown · TNC Editorial · TNC Reviews · TNC Timeline ·
-TNC Culture · Inside The Culture · TNC Community · TNC Radar · TNC Discovery · TNC Music 101 · TNC Selects ·
-Behind The Culture · TNC Premium. Mô tả của Origins, Timeline, Culture, Radar, Music 101 đã viết lại theo phạm vi
-âm nhạc Việt (06/12/2026). Mặc định khi đăng: tin `tnc-radar`, review `tnc-reviews`, phân tích `tnc-breakdown`,
-lịch sử `tnc-origins`, nghệ sĩ mới `tnc-discovery`, BXH `tnc-selects`. Series là BẮT BUỘC (build lỗi nếu thiếu).
+Series không còn là tầng điều hướng trên site. Bảng `series` có cột `merge_category_id`
+(Dashboard › Series › "Gộp vào chuyên mục"):
+
+| Series | Gộp vào |
+|---|---|
+| TNC Radar | Tin tức |
+| TNC Selects | Tin tức › Bảng xếp hạng (menu BXH) |
+| TNC Reviews · Records · Tracks | Đánh giá · Album & EP · Single & MV |
+| TNC Profiles · Discovery | Nghệ sĩ › Chân dung · Nghệ sĩ mới |
+| TNC Breakdown | Chuyên sâu › Phân tích |
+| TNC Editorial | Chuyên sâu › **Góc nhìn** (tiểu mục mới cho bài quan điểm) |
+| TNC Origins · Timeline | Chuyên sâu › Lịch sử nhạc Việt |
+| TNC Music 101 | Chuyên sâu › Kiến thức âm nhạc |
+| TNC Culture | Văn hóa |
+| TNC Community · Behind The Culture | Cộng đồng › Sự kiện TNC |
+| **Giữ riêng** | **TNC Premium** (phát triển sau) · **Inside The Culture** (series phỏng vấn sau này; menu Nghệ sĩ › Inside The Culture tự hiện khi có bài) |
+
+Cách hiển thị (`_apply_series_merge()` trong build.py): bài thuộc series đã gộp (hoặc không có series)
+hiển thị **chuyên mục của chính bài** ở nhãn thẻ, breadcrumb, bài trước/sau. Tên series **không** hiện trong
+trang bài. Trang `series-<slug>.html` cũ chuyển hướng về chuyên mục; `all-series.html` → `all-categories.html`.
+Ngoại lệ giữ trang: `series-tnc-profiles.html` = danh bạ "Hồ sơ nghệ sĩ", `series-tnc-community.html` = "Cộng đồng TNC"
+(các khối trang chủ dẫn tới). Khối "Series" trang chủ đã tắt (Bố cục Trang chủ › `series_grid`).
+Khi đăng bài vẫn gán series nội bộ như cũ (tin `tnc-radar`, review `tnc-reviews`, phân tích `tnc-breakdown`,
+quan điểm `tnc-editorial`, lịch sử `tnc-origins`, nghệ sĩ mới `tnc-discovery`, kiến thức `tnc-music-101`,
+BXH `tnc-selects`) — chỉ để thống kê; người đọc thấy chuyên mục.
 
 ## 5. Menu đầu trang
 
 - Dữ liệu: Menu Builder, key `header_primary`, 2 cấp. Thứ tự: Tin tức ▾ · Đánh giá ▾ · Nghệ sĩ ▾ · Dòng nhạc ▾ ·
-  Chuyên sâu ▾ · Văn hóa ▾ · Cộng đồng ▾ · Hình ảnh ▾ · BXH ▾ (3 bảng TNC Selects + bảng tháng) · Series ▾ (mọi series) · Quốc tế (trang tag `quoc-te`).
+  Chuyên sâu ▾ · Văn hóa ▾ · Cộng đồng ▾ · Hình ảnh ▾ · BXH ▾ (3 bảng TNC Selects + bảng tháng) · Quốc tế (trang tag `quoc-te`).
+  Bấm vào mục chỉ MỞ danh sách tiểu mục (dòng đầu "Tất cả … →" vào trang mục). Footer cũng nằm trong Menu Builder (key `footer`).
 - Hiển thị (`masthead()` + `_visible_menu()` trong `scripts/build.py`): máy tính — rê chuột hiện tiểu mục;
-  điện thoại — menu ☰ có cột "Chuyên mục" dạng mở/đóng. Mục/tiểu mục **chuyên mục chưa có bài tự ẩn**,
+  điện thoại — menu ☰ có cột "Chuyên mục" dạng mở/đóng. Mục/tiểu mục **chuyên mục (hoặc series) chưa có bài tự ẩn**,
   có bài là tự hiện lại (dữ liệu menu không cần sửa).
 - Thêm tiểu mục mới → thêm mục tương ứng trong Menu Builder.
 

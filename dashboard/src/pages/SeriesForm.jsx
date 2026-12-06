@@ -11,6 +11,7 @@ const EMPTY_FORM = {
   cover_image_url: "",
   accent_color: "",
   sort_order: 0,
+  merge_category_id: "",
 };
 
 export default function SeriesForm() {
@@ -22,6 +23,18 @@ export default function SeriesForm() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
+  const [categories, setCategories] = useState([]);
+
+  // Rev 28 (06/12/2026): series có thể "gộp vào chuyên mục" — site ẩn series,
+  // nhãn bài hiển thị chuyên mục, trang series cũ chuyển hướng về chuyên mục.
+  useEffect(() => {
+    supabase
+      .from("categories")
+      .select("id, name, sort_order, parent:parent_id(name)")
+      .is("deleted_at", null)
+      .order("sort_order")
+      .then(({ data }) => setCategories(data || []));
+  }, []);
 
   useEffect(() => {
     if (isNew) {
@@ -49,6 +62,7 @@ export default function SeriesForm() {
             cover_image_url: data.cover_image_url || "",
             accent_color: data.accent_color || "",
             sort_order: data.sort_order,
+            merge_category_id: data.merge_category_id || "",
           });
         }
         setLoading(false);
@@ -79,6 +93,7 @@ export default function SeriesForm() {
       cover_image_url: form.cover_image_url.trim() || null,
       accent_color: form.accent_color.trim() || null,
       sort_order: Number(form.sort_order) || 0,
+      merge_category_id: form.merge_category_id || null,
     };
     const query = isNew
       ? supabase.from("series").insert(payload)
@@ -139,6 +154,21 @@ export default function SeriesForm() {
             <input type="number" value={form.sort_order} onChange={(e) => update("sort_order", e.target.value)} />
           </label>
         </div>
+
+        <label>
+          Gộp vào chuyên mục
+          <select value={form.merge_category_id} onChange={(e) => update("merge_category_id", e.target.value)}>
+            <option value="">— Không gộp: hiển thị như series riêng —</option>
+            {categories.map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.parent?.name ? `${c.parent.name} › ${c.name}` : c.name}
+              </option>
+            ))}
+          </select>
+          <small style={{ display: "block", marginTop: 4, opacity: 0.7 }}>
+            Khi gộp: series ẩn khỏi site, bài hiển thị theo chuyên mục của bài, trang series cũ tự chuyển về chuyên mục này.
+          </small>
+        </label>
 
         {error && <p className="field-error">{error}</p>}
 

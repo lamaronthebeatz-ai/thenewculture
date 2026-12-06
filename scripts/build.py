@@ -128,12 +128,18 @@ def _esc(value):
 def load_series():
     rows = _supabase_get(
         "series",
-        "select=slug,name,description,accent_color,sort_order"
+        "select=slug,name,description,accent_color,sort_order,merge_category_id"
         "&deleted_at=is.null&order=sort_order.asc"
     )
+    # Rev 28: series đã gộp vào chuyên mục (Dashboard › Series › "Gộp vào chuyên mục")
+    try:
+        _cat_slug_by_id = {r["id"]: r["slug"] for r in _supabase_get("categories", "select=id,slug&deleted_at=is.null")}
+    except RuntimeError:
+        _cat_slug_by_id = {}
     series = []
     for i, row in enumerate(rows):
         series.append({
+            "merge_category": _cat_slug_by_id.get(row.get("merge_category_id")) or "",
             "slug": row["slug"],
             "num": f"{i + 1:02d}",
             "name": row["name"],
@@ -142,7 +148,11 @@ def load_series():
         })
     return series
 
-SERIES = load_series()
+SERIES_ALL = load_series()
+# Rev 28 (06/12/2026): chỉ series CHƯA gộp (TNC Premium, Inside The Culture) còn hiện
+# như series riêng; series đã gộp được thay bằng chuyên mục của bài (xem _apply_series_merge).
+SERIES = [x for x in SERIES_ALL if not x["merge_category"]] or SERIES_ALL[:1]
+SERIES_MERGE = {x["slug"]: x["merge_category"] for x in SERIES_ALL if x["merge_category"]}
 SERIES_BY_SLUG = {s["slug"]: s for s in SERIES}
 
 # ---------------------------------------------------------------
@@ -691,7 +701,11 @@ def _visible_menu(tree):
     vào trang trống). Mục có tiểu mục hiển thị thì luôn hiện. Dữ liệu menu vẫn
     giữ nguyên trong Menu Builder — chuyên mục có bài là tự hiện lại."""
     def has_posts(it):
-        return it["link_kind"] != "category" or bool(ARTICLES_BY_CATEGORY.get(it["link_value"]))
+        if it["link_kind"] == "category":
+            return bool(ARTICLES_BY_CATEGORY.get(it["link_value"]))
+        if it["link_kind"] == "series":
+            return bool(ARTICLES_BY_SERIES.get(it["link_value"]))
+        return True
     out = []
     for m in tree or []:
         kids = [k for k in m.get("children", []) if has_posts(k)]
@@ -1520,6 +1534,24 @@ if _featured:
     ARTICLES.remove(hero)
     ARTICLES.insert(0, hero)
 
+def _apply_series_merge():
+    """Rev 28: bài thuộc series đã gộp (hoặc không có series) mang "series" hiển thị là
+    chuyên mục của chính bài — nhãn thẻ, breadcrumb, bài trước/sau đều theo chuyên mục."""
+    for i, a in enumerate(ARTICLES):
+        if a.get("series") in SERIES_BY_SLUG and not SERIES_BY_SLUG[a["series"]].get("is_category"):
+            continue
+        cat = a.get("category") or SERIES_MERGE.get(a.get("series"), "") or "tin-tuc"
+        if cat not in CATEGORIES_BY_SLUG:
+            cat = next(iter(CATEGORIES_BY_SLUG), "tin-tuc")
+        key = f"cat-{cat}"
+        if key not in SERIES_BY_SLUG:
+            c = CATEGORIES_BY_SLUG.get(cat, {"name": cat, "desc": ""})
+            SERIES_BY_SLUG[key] = {"slug": key, "num": "", "name": c["name"], "desc": c.get("desc", ""),
+                                   "tag_color": "", "merge_category": "", "is_category": True, "category": cat,
+                                   "code": "TNC", "accent": accent_for(len(SERIES_BY_SLUG))}
+        a["series"] = key
+_apply_series_merge()
+
 ARTICLES_BY_SERIES = {}
 for a in ARTICLES:
     ARTICLES_BY_SERIES.setdefault(a["series"], []).append(a)
@@ -1923,7 +1955,7 @@ def masthead(active=None):
         for url, label in nav_pairs:
             cls = ' class="is-active"' if url == active_url else ""
             nav_links += f'<a href="{url}"{cls}>{label}</a>'
-        nav_links += '<a href="all-series.html">Tất cả Series →</a>'
+        nav_links += '<a href="all-categories.html">Tất cả chuyên mục →</a>'
 
     # overlay: đủ 16 series + link phụ
     menu_series = ""
@@ -1936,7 +1968,7 @@ def masthead(active=None):
     if QUICK_LINK_MENU:
         quick_links_html = "".join(f'<a href="{_menu_item_url(m)}">{m["label"]}</a>' for m in QUICK_LINK_MENU)
     else:
-        quick_links_html = """<a href="all-series.html">Series</a>
+        quick_links_html = """<a href="all-categories.html">Chuyên mục</a>
         <a href="tnc-sessions.html">TNC Sessions</a>
         <a href="hop-tac.html">Hợp tác</a>"""
 
@@ -1950,7 +1982,7 @@ def masthead(active=None):
     else:
         mega_columns_html = """<div class="menu-col">
       <h4>Khám phá</h4>
-      <a href="all-series.html">Tất cả Series</a>
+      <a href="all-categories.html">Tất cả chuyên mục</a>
       <a href="archive.html">Toàn bộ bài viết</a>
       <a href="all-categories.html">Chuyên mục</a>
       <a href="all-tags.html">Tất cả chủ đề</a>
@@ -2015,10 +2047,6 @@ def masthead(active=None):
   </div>
   <div class="container menu-overlay__body">
     {tree_col}
-    <div class="menu-col menu-col--series">
-      <h4>{len(SERIES)} Series</h4>
-      <div class="menu-series">{menu_series}</div>
-    </div>
     {mega_columns_html}
   </div>
 </div>
@@ -2141,18 +2169,19 @@ FOOTER_PARTNERS = load_footer_partners()
 # dùng làm fallback đúng nguyên trạng khi menus.key='footer' chưa có dữ liệu.
 _FOOTER_FALLBACK_COLUMNS = [
     ("Khám phá", [
-        ("Toàn bộ Series", "all-series.html"),
+        ("Toàn bộ chuyên mục", "all-categories.html"),
         ("Toàn bộ bài viết", "archive.html"),
         ("TNC Magazine", "magazine-archive.html"),
         ("Video", "video.html"),
         ("Sự kiện", "su-kien.html"),
         ("Newsletter", "newsletter.html"),
     ]),
-    ("Series chính", [
-        ("TNC Origins", "series-tnc-origins.html"),
-        ("TNC Profiles", "series-tnc-profiles.html"),
-        ("Inside The Culture", "series-inside-the-culture.html"),
-        ("TNC Radar", "series-tnc-radar.html"),
+    ("Chuyên mục", [
+        ("Tin tức", "category-tin-tuc.html"),
+        ("Đánh giá", "category-danh-gia.html"),
+        ("Nghệ sĩ", "category-phong-van.html"),
+        ("Chuyên sâu", "category-nghien-cuu.html"),
+        ("Bảng xếp hạng", "bxh.html"),
     ]),
     ("Tổ chức", [
         ("Về TNC", "ve-tnc.html"),
@@ -2928,7 +2957,11 @@ document.addEventListener('click',function(e){
 </html>"""
 
 def article_url(slug): return f"article-{slug}.html"
-def series_url(slug): return f"series-{slug}.html"
+def series_url(slug):
+    # Rev 28: "series" giả đại diện chuyên mục (series đã gộp) → trang chuyên mục
+    if slug.startswith("cat-") and slug[4:] in CATEGORIES_BY_SLUG:
+        return category_url(slug[4:])
+    return f"series-{slug}.html"
 def tag_url(slug): return f"tag-{slug}.html"
 def category_url(slug): return f"category-{slug}.html"
 
@@ -3504,16 +3537,6 @@ def _render_hardcoded_homepage_body(ctx):
 {render_ranking_spotlight()}
 {render_profiles_homepage_block()}
 {render_community_homepage_block()}
-  <section class="series-band js-reveal">
-    <div class="container">
-      <div class="section-head">
-        <h2>Series</h2>
-        <a class="more" href="all-series.html">{len(SERIES)} tuyến nội dung — bản đồ tri thức TNC</a>
-      </div>
-      <div class="series-grid">{cells}
-      </div>
-    </div>
-  </section>
 {render_homepage_ad_block()}
   <section class="section container js-reveal">
     <div class="section-head"><h2>Mới đăng</h2><a class="more" href="archive.html">Xem thêm →</a></div>
@@ -3619,6 +3642,8 @@ def _render_block_community_homepage(block, ctx):
     return render_community_homepage_block()
 
 def _render_block_series_grid(block, ctx):
+    # Rev 28: series đã gộp vào chuyên mục — khối "Series" không còn hiển thị.
+    return ""
     if not SERIES:
         return ""
     cells = ""
@@ -4217,7 +4242,7 @@ def render_profile_page(p):
 <main>
   <section class="container" style="padding-top:var(--s-6);">
     <nav class="byline" style="margin-bottom:var(--s-6);" aria-label="breadcrumb">
-      <a href="index.html">Trang chủ</a> / <a href="series-tnc-profiles.html">TNC Profiles</a> / {p['name']}
+      <a href="index.html">Trang chủ</a> / <a href="series-tnc-profiles.html">Hồ sơ nghệ sĩ</a> / {p['name']}
     </nav>
     <div class="profile-hero">
       {avatar_html}
@@ -4977,7 +5002,7 @@ def build_sitemap():
         art_lastmod[_u] = max(e["date_iso"] for e in _info["entries"])
     for issue in MAGAZINE_ISSUES:
         urls.append(f"{SITE_URL}/{magazine.issue_url(issue)}")
-    for extra in ["all-series.html","all-categories.html","all-tags.html","archive.html","magazine-archive.html","video.html","search.html","su-kien.html",
+    for extra in ["all-categories.html","all-tags.html","archive.html","magazine-archive.html","video.html","search.html","su-kien.html",
                   "ve-tnc.html","lien-he.html","hop-tac.html","tuyen-dung.html","tnc-sessions.html"]:
         urls.append(f"{SITE_URL}/{extra}")
     items = "\n".join(
@@ -6617,6 +6642,16 @@ def _canonicalize_abs_urls(out_dir):
     print(f"Canonical URL: bỏ đuôi .html ở {n} URL tuyệt đối")
 
 
+def _redirect_page(target):
+    """Rev 28: trang chuyển hướng tĩnh (Pages không có redirect phía máy chủ ở đây)."""
+    url = f"{SITE_URL}/{target}"
+    return (f'<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8">'
+            f'<meta http-equiv="refresh" content="0; url={target}"><link rel="canonical" href="{url}">'
+            f'<meta name="robots" content="noindex"><title>Đã chuyển — {SITE_NAME}</title></head>'
+            f'<body><p>Trang đã chuyển tới <a href="{target}">{url}</a>.</p>'
+            f'<script>location.replace({json.dumps(target)});</script></body></html>')
+
+
 def main():
     import shutil, glob as _glob
     os.makedirs(OUT, exist_ok=True)
@@ -6732,6 +6767,21 @@ self.addEventListener('fetch',e=>{
                 f.write(render_premium_landing_page(s))
             else:
                 f.write(render_series_page(s))
+    # Rev 28: series đã gộp → trang cũ chuyển hướng về chuyên mục (không gãy link cũ)
+    # Ngoại lệ: 2 trang danh bạ gắn với khối trang chủ vẫn giữ (đổi tên hiển thị):
+    # series-tnc-profiles.html = danh bạ "Hồ sơ nghệ sĩ", series-tnc-community.html = "Cộng đồng TNC".
+    _keep_pages = {"tnc-profiles": ("Hồ sơ nghệ sĩ", render_profiles_series_page),
+                   "tnc-community": ("Cộng đồng TNC", render_community_series_page)}
+    _all_by_slug = {x["slug"]: x for x in SERIES_ALL}
+    for _sl, _cat in SERIES_MERGE.items():
+        with open(os.path.join(OUT, f"series-{_sl}.html"), "w", encoding="utf-8") as f:
+            if _sl in _keep_pages and _sl in _all_by_slug:
+                _label, _fn = _keep_pages[_sl]
+                _s = {**_all_by_slug[_sl], "name": _label}
+                _s.setdefault("code", "TNC"); _s.setdefault("accent", accent_for(0))
+                f.write(_fn(_s))
+            else:
+                f.write(_redirect_page(category_url(_cat)))
     for a in ARTICLES:
         with open(os.path.join(OUT, article_url(a["slug"])),"w",encoding="utf-8") as f:
             f.write(render_article_page(a))
@@ -6753,7 +6803,7 @@ self.addEventListener('fetch',e=>{
 
     # trang phụ
     extra = {
-        "all-series.html": render_all_series(),
+        "all-series.html": _redirect_page("all-categories.html"),
         "all-categories.html": render_all_categories(),
         "all-tags.html": render_all_tags(),
         "archive.html": render_archive_page(),
