@@ -76,7 +76,7 @@
         "slug": "tnc-origins",
         "num": "01",
         "name": "TNC Origins",
-        "desc": "Những con người, tập thể và cột mốc đặt nền móng cho underground Việt Nam.",
+        "desc": "Những con người, tập thể và cột mốc đặt nền móng cho âm nhạc Việt Nam hiện đại.",
         "tag_color": "red",
         "code": "TNC·TNC",
         "accent": ""
@@ -130,7 +130,7 @@
         "slug": "tnc-radar",
         "num": "12",
         "name": "TNC Radar",
-        "desc": "Cập nhật những xu hướng, nghệ sĩ, sản phẩm và chuyển động mới trong underground.",
+        "desc": "Cập nhật những xu hướng, nghệ sĩ, sản phẩm và chuyển động mới của âm nhạc Việt Nam.",
         "tag_color": "gold",
         "code": "TNC·TNC",
         "accent": "--blue"
@@ -148,7 +148,7 @@
         "slug": "tnc-music-101",
         "num": "14",
         "name": "TNC Music 101",
-        "desc": "Chia sẻ kiến thức về rap, hip hop, sản xuất âm nhạc và công nghiệp âm nhạc theo cách dễ tiếp cận.",
+        "desc": "Chia sẻ kiến thức về sáng tác, sản xuất, trình diễn và công nghiệp âm nhạc theo cách dễ hiểu.",
         "tag_color": "gold",
         "code": "TNC·TNC",
         "accent": "--purple"
