@@ -121,6 +121,8 @@ Kỹ thuật: WebFetch bị chặn → dùng nhiều truy vấn WebSearch song s
 | Gắn tag Page nghệ sĩ qua API | không làm được (thiếu Page Mentioning) — người dùng đã quyết định bỏ |
 | Ảnh dọc/nhỏ lọt làm bìa | luôn qua `official_image.py` / `commons_image.py` |
 | Ảnh từ YouTube Shorts (khung dọc kéo giãn) | `official_image.py` chặn; chọn video ngang hoặc Commons |
+| `curl` trang `.html` trả 308 (Pages bỏ đuôi .html) | dùng `curl -L` hoặc `verify_live.py` |
+| `verify_live --expect` báo lỗi giả ở trang khác | gắn chuỗi theo trang: `--expect "<slug>::chuỗi"` |
 | Kết quả tìm YouTube trùng tên nghệ sĩ khác (SOOBIN vs Soobin TXT) | `--expect-channel` + đọc tên kênh |
 | Bộ lọc CSS `[class*=sticky]` ẩn cả `<body>` khi chụp màn hình | chỉ ẩn `.promo-banner` |
 
@@ -140,6 +142,11 @@ Kỹ thuật: WebFetch bị chặn → dùng nhiều truy vấn WebSearch song s
 | Đính chính sau đăng | ghi lại 100% |
 
 ## 10. Bài học (rà soát tuần cập nhật — mới nhất ở trên)
+
+- 2026-12-06 — Kiểm định ngẫu nhiên: "Choosin' Texas 29 tuần số 1 trong kỳ theo dõi Year-End" sai mốc (29 tuần là tính đến bảng 28/11; kỳ Year-End kết thúc 17/10). Với bảng tổng kết năm, luôn tách *kỳ theo dõi* và *số tuần tính đến hiện tại*.
+- 2026-12-06 — Kiểm định: thứ hạng Spotify Wrapped năm trước (2025) được viết như sự thật nhưng không có nguồn. Thứ hạng/so sánh với năm trước phải có link riêng; không suy từ tiêu đề báo.
+- 2026-12-06 — `verify_live --expect` áp cho MỌI trang → báo lỗi giả. Dùng `--expect "index.html::chuỗi"` / `--expect "<slug>::chuỗi"` để gắn chuỗi vào đúng trang.
+- 2026-12-06 — Đọc trạng thái hero/featured luôn lọc `deleted_at is null` (bản xoá mềm cùng slug từng gây hiểu nhầm).
 
 - 2026-12-05 — Kênh chính thức chỉ có Shorts dọc (VTV) → ảnh maxres là khung dọc kéo giãn có chữ đè; `official_image.py` nay chặn video ≤ 3 phút không phải MV/#shorts. Khi đó dùng ảnh Commons đúng địa điểm/sự kiện, ghi rõ năm chụp.
 - 2026-12-05 — Phát hiện bài vừa Hero vừa Cover (Mai Vàng) → mỗi lượt UPDATE trang chủ phải kiểm featured ∉ hero.

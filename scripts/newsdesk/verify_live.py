@@ -2,7 +2,7 @@
 """Sau khi ghi DB: kích hoạt build (tùy chọn), chờ build xong, kiểm trang trên site thật.
 
 Dùng:
-  python3 scripts/newsdesk/verify_live.py [--dispatch] [--timeout 900] [--expect "chuỗi mới"] <slug|đường-dẫn.html> ...
+  python3 scripts/newsdesk/verify_live.py [--dispatch] [--timeout 900] [--expect "chuỗi mới" | --expect "index.html::chuỗi"] <slug|đường-dẫn.html> ...
   (slug → article-<slug>.html; đường dẫn kết thúc .html dùng nguyên, vd bxh-nhac-viet.html)
 In JSON từng trang: status, có ảnh bìa (og:image), JSON-LD hợp lệ, markdown thô sót,
 ảnh bìa đã được mirror về img/covers/ chưa. Thoát mã 1 nếu trang nào lỗi.
@@ -56,7 +56,18 @@ def fetch(url):
 
 def check(path, t_end, expect=()):
     """Lặp tới khi 200 VÀ (nếu có) trang chứa mọi chuỗi expect — Cloudflare có thể
-    trả bản CŨ vài phút sau khi build xong, nên 200 thôi chưa đủ."""
+    trả bản CŨ vài phút sau khi build xong, nên 200 thôi chưa đủ.
+    expect dạng "trang::chuỗi" chỉ áp cho trang đó (slug hoặc tên .html); không có "::" = mọi trang."""
+    mine = []
+    for e in expect:
+        if "::" in e:
+            pg, e2 = e.split("::", 1)
+            pg = pg if pg.endswith(".html") else f"article-{pg}.html"
+            if pg == path:
+                mine.append(e2)
+        else:
+            mine.append(e)
+    expect = mine
     url = f"{SITE}/{path}"
     status, html = 0, ""
     while time.time() < t_end:
@@ -103,7 +114,7 @@ def main():
     ap.add_argument("--dispatch", action="store_true")
     ap.add_argument("--timeout", type=int, default=900)
     ap.add_argument("--expect", action="append", default=[],
-                    help="chuỗi phải xuất hiện trên MỌI trang (vd tiêu đề/credit mới); lặp được")
+                    help="chuỗi phải xuất hiện trên MỌI trang, hoặc \"<slug|trang.html>::chuỗi\" cho riêng 1 trang; lặp được")
     a = ap.parse_args()
     t_end = time.time() + a.timeout
     since = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() - 60))
