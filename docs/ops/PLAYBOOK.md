@@ -38,7 +38,7 @@
 
 1. **Ngữ cảnh** — `git fetch origin main` + reset nhánh; đọc file này; truy vấn DB các bài gần nhất (tránh trùng).
 2. **Tìm & xác minh** — xem §4. Ghi lại cho mỗi dữ kiện: nguồn (URL), bậc nguồn, loại khẳng định.
-3. **Viết** ra file `.md` trong scratchpad (không viết thẳng trong SQL).
+3. **Viết** ra file `.md` trong scratchpad (không viết thẳng trong SQL). **Link nội bộ** (từ 06/12): bài tin/phân tích/review/chuyên sâu cần ≥ 2 link tới bài TNC, trang nghệ sĩ hoặc trang BXH — `python3 scripts/newsdesk/suggest_links.py --file bai.md --tags <tag,…> [--category <tiểu mục>]` gợi ý sẵn cú pháp markdown; chỉ chèn link thật sự liên quan, đặt trong câu hoặc mục Góc nhìn TNC.
 4. **Lint** — `python3 scripts/newsdesk/lint_article.py bai.md --type <loại> --title … --dek … --slug …`. ERROR → sửa đến khi hết. WARN → đọc từng cái, sửa nếu đúng.
 5. **Ảnh** — `python3 scripts/newsdesk/commons_image.py "File:…" [--illustration --context "…"]`; chỉ dùng khi `ok: true`.
 6. **SQL** — viết spec JSON rồi `python3 scripts/newsdesk/make_sql.py spec.json > pub.sql` (tự lint lại, kiểm slug, chặn `$tnc$`). Dán vào `execute_sql`; mỗi lần < 30KB.
@@ -143,7 +143,7 @@ Kỹ thuật: WebFetch bị chặn → dùng nhiều truy vấn WebSearch song s
 | Bài có ảnh bìa hợp lệ, LIÊN QUAN TRỰC TIẾP (không phải ảnh minh họa chung) | ≥ 90% |
 | Bài đạt khung độ dài | ≥ 90% |
 | Link nguồn ngoài / bài (trừ BXH) | ≥ 4 |
-| Bài có ≥ 1 link nội bộ | ≥ 80% |
+| Bài có ≥ 1 link nội bộ (lint bắt ≥ 2 với bài mới từ 06/12) | ≥ 80% |
 | Trang lỗi (≠ 200, markdown thô) | 0 |
 | Lượt chạy `failed` | 0; `partial` có lý do |
 | Bài Việt Nam / ngày | ≥ 1 |
