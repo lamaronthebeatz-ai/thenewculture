@@ -1625,8 +1625,7 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
          '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?'
          'family=Newsreader:ital,opsz,wght@0,6..72,400..800;1,6..72,400..700&'
-         'family=Inter:wght@400..800&'
-         'family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">'
+         'family=Inter:wght@400..800&display=swap" rel="stylesheet">'
          '<meta name="view-transition" content="same-origin">')
 
 def head(title, desc=None, path="", image="", og_type="website", append_site_name=True, schema_json=""):
