@@ -18,8 +18,9 @@ Dùng:
         # hiển thị ảnh hơn link. Link bài KHÔNG tự thêm — đặt link trong message.
   python3 scripts/social/fb_post.py --slug <slug> --message-file msg.txt --at 19:15 --format auto
         # --format link  : post link (mặc định cũ)
-        # --format photo : post ẢNH BÌA của bài (lấy og:image đã mirror trên site), tự thêm
-        #                  dòng link bài + dòng credit ảnh vào cuối message
+        # --format photo : post ẢNH BÌA của bài (og:image đã mirror trên site); chữ KHÔNG có
+        #                  link/credit — link bài ở bình luận đầu tiên (đăng ngay: tự bình luận;
+        #                  hẹn giờ: lịch "FB link comments" chạy `--comment <post_id> --slug <slug>`)
         # --format auto  : thử nghiệm xen kẽ (PLAYBOOK §7b) — ngược định dạng của post gần nhất
         #                  (đã đăng hoặc đang hẹn giờ) để so lượt xem/reach 2 dạng
   python3 scripts/social/fb_post.py --check      # chỉ kiểm tra token/quyền/hạn dùng
@@ -139,6 +140,9 @@ def _upload_photo(path, tok, temporary):
     return r["id"]
 
 
+_LAST_POST_ID = None
+
+
 def post_photos(slug, message, images, at=None):
     tok = page_token()
     if not 1 <= len(images) <= 10:
@@ -155,6 +159,8 @@ def post_photos(slug, message, images, at=None):
     if "id" not in r:
         sys.exit(f"LỖI đăng bài: {r}")
     info = call(r["id"], with_tok({"fields": "permalink_url"}, tok))
+    global _LAST_POST_ID
+    _LAST_POST_ID = r["id"]
     out = {"post_id": r["id"], "permalink": info.get("permalink_url"), "images": len(ids),
            "link": f"{SITE}/article-{slug}.html" if slug else None}
     if when:
@@ -213,11 +219,22 @@ def post_format(slug, message, fmt, at=None):
         print(f"[format auto] post gần nhất: {last} → đăng dạng {fmt}", file=sys.stderr)
     if fmt == "link":
         return post(slug, message, at)
-    img, credit = _cover(slug)
-    msg = message.rstrip() + f"\n\n👉 {SITE}/article-{slug}.html"
-    if credit:
-        msg += f"\n📷 {credit}"
-    post_photos(slug, msg, [img], at)
+    # 06/12/2026 (yêu cầu chủ tạp chí): post ảnh KHÔNG chứa link/credit trong chữ.
+    # Link bài đi ở BÌNH LUẬN đầu tiên: đăng ngay thì tự bình luận; hẹn giờ thì lịch
+    # "FB link comments" thêm bình luận sau giờ đăng (`--comment <post_id> --slug <slug>`).
+    img, _credit = _cover(slug)
+    post_photos(slug, message.rstrip(), [img], at)
+    if not at and _LAST_POST_ID:
+        comment_link(_LAST_POST_ID, slug)
+
+
+def comment_link(post_id, slug):
+    """Bình luận đầu tiên chứa link bài (URL chuẩn, không đuôi .html)."""
+    tok = page_token()
+    r = call(f"{post_id}/comments", data=with_tok({"message": f"Đọc bài đầy đủ trên TNC: {SITE}/article-{slug}"}, tok))
+    if "id" not in r:
+        sys.exit(f"LỖI bình luận link: {r}")
+    print(json.dumps({"post_id": post_id, "comment_id": r["id"], "slug": slug}, ensure_ascii=False))
 
 
 def _vn(ts):
@@ -264,12 +281,15 @@ if __name__ == "__main__":
     ap.add_argument("--stats", action="store_true")
     ap.add_argument("--images", nargs="+", help="đăng dạng album ảnh (1–10 file)")
     ap.add_argument("--days", type=int, default=7)
+    ap.add_argument("--comment", metavar="POST_ID", help="thêm bình luận link bài (cần --slug) vào post đã đăng")
     ap.add_argument("--format", choices=["link", "photo", "auto"], help="định dạng post một bài (xem docstring)")
     a = ap.parse_args()
     if a.check:
         check()
     elif a.stats:
         stats(a.days)
+    elif a.comment:
+        comment_link(a.comment, a.slug)
     elif a.format:
         post_format(a.slug, open(a.message_file, encoding="utf-8").read().strip(), a.format, a.at)
     elif a.images:
