@@ -2,19 +2,19 @@
   "Lamar": {
     "metrics": {
       "article_count": 28,
-      "series_count": 9,
+      "series_count": 11,
       "category_count": 44,
       "first_article": {
         "slug": "viet-dragon-vd-vi-vua-gangsta-rap-viet-nam-va-di-san-bat-diet-cua-viet-rap",
         "title": "Viet Dragon: \"VD là Ví Dụ của Rap Việt\"",
         "date": "1 Tháng 7, 2026",
-        "series": "tnc-origins"
+        "series": "cat-lich-su-am-nhac"
       },
       "latest_article": {
         "slug": "Luxuria",
         "title": "LUXURIA: TRẦN BẢO VÀ YOUNG TRÊN MÁ EM BƯỚC VÀO THẾ GIỚI CỦA DỤC VỌNG VÀ CÁM DỖ",
         "date": "20 Tháng 10, 2026",
-        "series": "tnc-discovery"
+        "series": "cat-nghe-si-moi"
       },
       "active_years": 1,
       "published_since": 2026
@@ -24,19 +24,19 @@
         "slug": "Luxuria",
         "title": "LUXURIA: TRẦN BẢO VÀ YOUNG TRÊN MÁ EM BƯỚC VÀO THẾ GIỚI CỦA DỤC VỌNG VÀ CÁM DỖ",
         "date": "20 Tháng 10, 2026",
-        "series": "tnc-discovery"
+        "series": "cat-nghe-si-moi"
       },
       {
         "slug": "marketing-trong-am-nhac",
         "title": "Marketing trong âm nhạc: Làm đúng hướng nhưng không cần đốt quá nhiều tiền",
         "date": "3 Tháng 9, 2026",
-        "series": "tnc-music-101"
+        "series": "cat-kien-thuc-am-nhac"
       },
       {
         "slug": "hoc-duoc-gi-tu-dj-khaled",
         "title": "Học được gì từ DJ Khaled trong việc kinh doanh và quảng bá âm nhạc?",
         "date": "24 Tháng 8, 2026",
-        "series": "tnc-breakdown"
+        "series": "cat-phan-tich"
       }
     ],
     "recent_articles": [
@@ -44,116 +44,34 @@
         "slug": "Luxuria",
         "title": "LUXURIA: TRẦN BẢO VÀ YOUNG TRÊN MÁ EM BƯỚC VÀO THẾ GIỚI CỦA DỤC VỌNG VÀ CÁM DỖ",
         "date": "20 Tháng 10, 2026",
-        "series": "tnc-discovery"
+        "series": "cat-nghe-si-moi"
       },
       {
         "slug": "marketing-trong-am-nhac",
         "title": "Marketing trong âm nhạc: Làm đúng hướng nhưng không cần đốt quá nhiều tiền",
         "date": "3 Tháng 9, 2026",
-        "series": "tnc-music-101"
+        "series": "cat-kien-thuc-am-nhac"
       },
       {
         "slug": "hoc-duoc-gi-tu-dj-khaled",
         "title": "Học được gì từ DJ Khaled trong việc kinh doanh và quảng bá âm nhạc?",
         "date": "24 Tháng 8, 2026",
-        "series": "tnc-breakdown"
+        "series": "cat-phan-tich"
       },
       {
         "slug": "Tieu-diem-tuong-wala",
         "title": "TIÊU ĐIỂM TƯỚNG: Wala",
         "date": "22 Tháng 8, 2026",
-        "series": "tnc-discovery"
+        "series": "cat-nghe-si-moi"
       },
       {
         "slug": "Sliding-off-the-beat",
         "title": "Sliding Off the Beat (Lazy Tails): Nghệ thuật \"đi sau nhịp\" trong rap và vì sao West Coast biến nó thành bản sắc",
         "date": "3 Tháng 8, 2026",
-        "series": "tnc-music-101"
+        "series": "cat-kien-thuc-am-nhac"
       }
     ],
-    "series": [
-      {
-        "slug": "tnc-origins",
-        "num": "01",
-        "name": "TNC Origins",
-        "desc": "Những con người, tập thể và cột mốc đặt nền móng cho âm nhạc Việt Nam hiện đại.",
-        "tag_color": "red",
-        "code": "TNC·TNC",
-        "accent": ""
-      },
-      {
-        "slug": "tnc-records",
-        "num": "03",
-        "name": "TNC Records",
-        "desc": "Phân tích và lưu trữ những album, EP, mixtape có giá trị.",
-        "tag_color": "red",
-        "code": "TNC·TNC",
-        "accent": "--green"
-      },
-      {
-        "slug": "tnc-breakdown",
-        "num": "05",
-        "name": "TNC Breakdown",
-        "desc": "Phân tích chuyên sâu về hiện tượng, xu hướng, sản phẩm và các vấn đề trong công nghiệp âm nhạc.",
-        "tag_color": "red",
-        "code": "TNC·TNC",
-        "accent": "--amber"
-      },
-      {
-        "slug": "tnc-editorial",
-        "num": "06",
-        "name": "TNC Editorial",
-        "desc": "Góc nhìn, quan điểm và bài bình luận của ban biên tập về những chủ đề đáng quan tâm.",
-        "tag_color": "gold",
-        "code": "TNC·TNC",
-        "accent": ""
-      },
-      {
-        "slug": "tnc-reviews",
-        "num": "07",
-        "name": "TNC Reviews",
-        "desc": "Đánh giá album, EP, MV, concert, showcase, festival và các sản phẩm âm nhạc.",
-        "tag_color": "red",
-        "code": "TNC·TNC",
-        "accent": "--blue"
-      },
-      {
-        "slug": "tnc-community",
-        "num": "11",
-        "name": "TNC Community",
-        "desc": "Phản ánh hoạt động của cộng đồng, sự kiện, workshop, cypher, showcase và các dự án đáng chú ý.",
-        "tag_color": "red",
-        "code": "TNC·TNC",
-        "accent": ""
-      },
-      {
-        "slug": "tnc-radar",
-        "num": "12",
-        "name": "TNC Radar",
-        "desc": "Cập nhật những xu hướng, nghệ sĩ, sản phẩm và chuyển động mới của âm nhạc Việt Nam.",
-        "tag_color": "gold",
-        "code": "TNC·TNC",
-        "accent": "--blue"
-      },
-      {
-        "slug": "tnc-discovery",
-        "num": "13",
-        "name": "TNC Discovery",
-        "desc": "Giới thiệu những nghệ sĩ, producer, nhóm nhạc, label và dự án mới đầy tiềm năng.",
-        "tag_color": "red",
-        "code": "TNC·TNC",
-        "accent": "--green"
-      },
-      {
-        "slug": "tnc-music-101",
-        "num": "14",
-        "name": "TNC Music 101",
-        "desc": "Chia sẻ kiến thức về sáng tác, sản xuất, trình diễn và công nghiệp âm nhạc theo cách dễ hiểu.",
-        "tag_color": "gold",
-        "code": "TNC·TNC",
-        "accent": "--purple"
-      }
-    ],
+    "series": [],
     "categories": [
       "#131km",
       "#24k.right",
@@ -209,169 +127,169 @@
             "slug": "viet-dragon-vd-vi-vua-gangsta-rap-viet-nam-va-di-san-bat-diet-cua-viet-rap",
             "title": "Viet Dragon: \"VD là Ví Dụ của Rap Việt\"",
             "date": "1 Tháng 7, 2026",
-            "series": "tnc-origins"
+            "series": "cat-lich-su-am-nhac"
           },
           {
             "slug": "kosmik-2026-khi-spacespeakers-ua-san-khau-cua-minh-en-las-vegas",
             "title": "KOSMIK 2026: Khi SpaceSpeakers đưa sân khấu của mình đến Las Vegas",
             "date": "10 Tháng 7, 2026",
-            "series": "tnc-radar"
+            "series": "cat-su-kien-luu-dien"
           },
           {
             "slug": "ladykillah-va-mot-chuong-khong-the-thieu-cua-rap-viet",
             "title": "LadyKillah và một chương không thể thiếu của rap Việt.",
             "date": "10 Tháng 7, 2026",
-            "series": "tnc-origins"
+            "series": "cat-lich-su-am-nhac"
           },
           {
             "slug": "hieu-thu-nhat-phia-sau-hieuthuhai",
             "title": "Hiếu thứ nhất phía sau HIEUTHUHAI",
             "date": "10 Tháng 7, 2026",
-            "series": "tnc-radar"
+            "series": "cat-phong-van-hau-truong"
           },
           {
             "slug": "pjpo-va-hanh-trinh-131km-ban-anh-hung-ca-cua-ai-tuong-mien-tay",
             "title": "PJPO và hành trình \"131KM\": Bản anh hùng ca của \"Đại tướng Miền Tây\"",
             "date": "10 Tháng 7, 2026",
-            "series": "tnc-records"
+            "series": "cat-danh-gia-album"
           },
           {
             "slug": "gap-lai-cua-binz-hanh-trinh-tro-ve-voi-chinh-minh-sau-anh-hao-quang",
             "title": "\"Gặp Lại\" của Binz: Hành trình trở về với chính mình sau ánh hào quang",
             "date": "10 Tháng 7, 2026",
-            "series": "tnc-records"
+            "series": "cat-danh-gia-album"
           },
           {
             "slug": "tnc-community-he-sinh-thai-danh-rieng-cho-nhung-nguoi-ban-cua-the-new-culture",
             "title": "TNC Community - Hệ sinh thái \"dành riêng\" cho những người bạn của The New Culture",
             "date": "10 Tháng 7, 2026",
-            "series": "tnc-community"
+            "series": "cat-su-kien-tnc"
           },
           {
             "slug": "back-2-da-culture",
             "title": "BACK 2 DA CULTURE 🚀",
             "date": "10 Tháng 7, 2026",
-            "series": "tnc-community"
+            "series": "cat-su-kien-tnc"
           },
           {
             "slug": "kts2026-khi-hanh-or-rocky-cde-va-freaky-ke-cau-chuyen-ve-khu-tao-song",
             "title": "KTS2026: Khi Hành Or, Rocky CDE và Freaky kể câu chuyện về \"khu tao sống\"",
             "date": "10 Tháng 7, 2026",
-            "series": "tnc-reviews"
+            "series": "cat-danh-gia-single-mv"
           },
           {
             "slug": "g-family-khi-southside-viet-tiep-cau-chuyen-cua-chinh-minh",
             "title": "G Family - Khi Southside viết tiếp câu chuyện của chính mình",
             "date": "12 Tháng 7, 2026",
-            "series": "tnc-origins"
+            "series": "cat-lich-su-am-nhac"
           },
           {
             "slug": "24k-right-tu-def-jam-en-con-uong-tro-thanh-nguoi-inh-hinh-the-he-nghe-si-tiep-theo",
             "title": "24k.Right: Từ Def Jam đến con đường trở thành người định hình thế hệ nghệ sĩ tiếp theo",
             "date": "13 Tháng 7, 2026",
-            "series": "tnc-radar"
+            "series": "cat-chan-dung"
           },
           {
             "slug": "rap-viet-a-lon-hon-nhung-he-sinh-thai-van-chua-theo-kip",
             "title": "Rap Việt đã lớn hơn, nhưng hệ sinh thái vẫn chưa theo kịp",
             "date": "13 Tháng 7, 2026",
-            "series": "tnc-breakdown"
+            "series": "cat-phan-tich"
           },
           {
             "slug": "kimmese-cong-bo-concert-solo-au-tien-sau-hon-20-nam-hoat-ong",
             "title": "Kimmese công bố concert solo đầu tiên sau hơn 20 năm hoạt động",
             "date": "16 Tháng 7, 2026",
-            "series": "tnc-radar"
+            "series": "cat-su-kien-luu-dien"
           },
           {
             "slug": "southside-va-northside-hai-dong-chay-ang-cung-inh-hinh-rap-viet",
             "title": "Southside và Northside: Hai dòng chảy đang cùng định hình rap Việt",
             "date": "16 Tháng 7, 2026",
-            "series": "tnc-breakdown"
+            "series": "cat-phan-tich"
           },
           {
             "slug": "amapiano-xu-huong-toan-cau-hay-chi-la-mot-con-song-ngan-tai-viet-nam",
             "title": "Amapiano: Xu hướng toàn cầu hay chỉ là một cơn sóng ngắn tại Việt Nam?",
             "date": "18 Tháng 7, 2026",
-            "series": "tnc-editorial"
+            "series": "cat-goc-nhin"
           },
           {
             "slug": "mot-album-uoc-trien-khai-nhu-the-nao-trong-nganh-cong-nghiep-am-nhac-hien-ai",
             "title": "Một album được triển khai như thế nào trong ngành công nghiệp âm nhạc hiện đại?",
             "date": "18 Tháng 7, 2026",
-            "series": "tnc-music-101"
+            "series": "cat-kien-thuc-am-nhac"
           },
           {
             "slug": "dsk-khi-ua-con-cua-mat-troi-cat-tieng",
             "title": "DSK: Khi \"đứa con của mặt trời\" cất tiếng",
             "date": "19 Tháng 7, 2026",
-            "series": "tnc-origins"
+            "series": "cat-lich-su-am-nhac"
           },
           {
             "slug": "gvr-ky-uc-cua-mot-the-he-rap-viet",
             "title": "GVR - Ký ức của một thế hệ rap Việt",
             "date": "19 Tháng 7, 2026",
-            "series": "tnc-origins"
+            "series": "cat-lich-su-am-nhac"
           },
           {
             "slug": "persona-la-gi",
             "title": "Persona là gì? Điều đầu tiên mọi nghệ sĩ nên hiểu trước khi nghĩ đến việc xây dựng thương hiệu (Phần 1)",
             "date": "30 Tháng 7, 2026",
-            "series": "tnc-music-101"
+            "series": "cat-kien-thuc-am-nhac"
           },
           {
             "slug": "persona-la-gi-2",
             "title": "Persona là gì? Điều đầu tiên mọi nghệ sĩ nên hiểu trước khi nghĩ đến việc xây dựng thương hiệu (Phần 2)",
             "date": "31 Tháng 7, 2026",
-            "series": "tnc-music-101"
+            "series": "cat-kien-thuc-am-nhac"
           },
           {
             "slug": "persona-la-gi-3",
             "title": "Persona là gì? Điều đầu tiên mọi nghệ sĩ nên hiểu trước khi nghĩ đến việc xây dựng thương hiệu (Phần 3)",
             "date": "1 Tháng 8, 2026",
-            "series": "tnc-music-101"
+            "series": "cat-kien-thuc-am-nhac"
           },
           {
             "slug": "persona-la-gi-4",
             "title": "Persona là gì? Điều đầu tiên mọi nghệ sĩ nên hiểu trước khi nghĩ đến việc xây dựng thương hiệu (Phần 4)",
             "date": "1 Tháng 8, 2026",
-            "series": "tnc-music-101"
+            "series": "cat-kien-thuc-am-nhac"
           },
           {
             "slug": "thuan-phong-my-tuc-mck",
             "title": "Có hay không sự bóp nghẹt sáng tạo của nghệ sĩ thông qua “thuần phong mỹ tục”?",
             "date": "1 Tháng 8, 2026",
-            "series": "tnc-radar"
+            "series": "cat-phan-tich"
           },
           {
             "slug": "Sliding-off-the-beat",
             "title": "Sliding Off the Beat (Lazy Tails): Nghệ thuật \"đi sau nhịp\" trong rap và vì sao West Coast biến nó thành bản sắc",
             "date": "3 Tháng 8, 2026",
-            "series": "tnc-music-101"
+            "series": "cat-kien-thuc-am-nhac"
           },
           {
             "slug": "Tieu-diem-tuong-wala",
             "title": "TIÊU ĐIỂM TƯỚNG: Wala",
             "date": "22 Tháng 8, 2026",
-            "series": "tnc-discovery"
+            "series": "cat-nghe-si-moi"
           },
           {
             "slug": "hoc-duoc-gi-tu-dj-khaled",
             "title": "Học được gì từ DJ Khaled trong việc kinh doanh và quảng bá âm nhạc?",
             "date": "24 Tháng 8, 2026",
-            "series": "tnc-breakdown"
+            "series": "cat-phan-tich"
           },
           {
             "slug": "marketing-trong-am-nhac",
             "title": "Marketing trong âm nhạc: Làm đúng hướng nhưng không cần đốt quá nhiều tiền",
             "date": "3 Tháng 9, 2026",
-            "series": "tnc-music-101"
+            "series": "cat-kien-thuc-am-nhac"
           },
           {
             "slug": "Luxuria",
             "title": "LUXURIA: TRẦN BẢO VÀ YOUNG TRÊN MÁ EM BƯỚC VÀO THẾ GIỚI CỦA DỤC VỌNG VÀ CÁM DỖ",
             "date": "20 Tháng 10, 2026",
-            "series": "tnc-discovery"
+            "series": "cat-nghe-si-moi"
           }
         ]
       }

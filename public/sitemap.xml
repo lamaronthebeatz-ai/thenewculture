@@ -1,22 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://thenewculture.pages.dev/</loc></url>
-  <url><loc>https://thenewculture.pages.dev/series-tnc-origins</loc></url>
-  <url><loc>https://thenewculture.pages.dev/series-tnc-profiles</loc></url>
-  <url><loc>https://thenewculture.pages.dev/series-tnc-records</loc></url>
-  <url><loc>https://thenewculture.pages.dev/series-tnc-tracks</loc></url>
-  <url><loc>https://thenewculture.pages.dev/series-tnc-breakdown</loc></url>
-  <url><loc>https://thenewculture.pages.dev/series-tnc-editorial</loc></url>
-  <url><loc>https://thenewculture.pages.dev/series-tnc-reviews</loc></url>
-  <url><loc>https://thenewculture.pages.dev/series-tnc-timeline</loc></url>
-  <url><loc>https://thenewculture.pages.dev/series-tnc-culture</loc></url>
   <url><loc>https://thenewculture.pages.dev/series-inside-the-culture</loc></url>
-  <url><loc>https://thenewculture.pages.dev/series-tnc-community</loc></url>
-  <url><loc>https://thenewculture.pages.dev/series-tnc-radar</loc></url>
-  <url><loc>https://thenewculture.pages.dev/series-tnc-discovery</loc></url>
-  <url><loc>https://thenewculture.pages.dev/series-tnc-music-101</loc></url>
-  <url><loc>https://thenewculture.pages.dev/series-tnc-selects</loc></url>
-  <url><loc>https://thenewculture.pages.dev/series-behind-the-culture</loc></url>
   <url><loc>https://thenewculture.pages.dev/series-tnc-premium</loc></url>
   <url><loc>https://thenewculture.pages.dev/category-tin-tuc</loc></url>
   <url><loc>https://thenewculture.pages.dev/category-danh-gia</loc></url>
@@ -51,6 +36,7 @@
   <url><loc>https://thenewculture.pages.dev/category-lich-su-am-nhac</loc></url>
   <url><loc>https://thenewculture.pages.dev/category-du-lieu-xu-huong</loc></url>
   <url><loc>https://thenewculture.pages.dev/category-kien-thuc-am-nhac</loc></url>
+  <url><loc>https://thenewculture.pages.dev/category-goc-nhin</loc></url>
   <url><loc>https://thenewculture.pages.dev/category-thoi-trang-phong-cach</loc></url>
   <url><loc>https://thenewculture.pages.dev/category-nhac-phim-giai-tri</loc></url>
   <url><loc>https://thenewculture.pages.dev/category-mang-xa-hoi-trend</loc></url>
@@ -332,7 +318,6 @@
   <url><loc>https://thenewculture.pages.dev/magazine-issue-001</loc></url>
   <url><loc>https://thenewculture.pages.dev/magazine-issue-002</loc></url>
   <url><loc>https://thenewculture.pages.dev/magazine-issue-003</loc></url>
-  <url><loc>https://thenewculture.pages.dev/all-series</loc></url>
   <url><loc>https://thenewculture.pages.dev/all-categories</loc></url>
   <url><loc>https://thenewculture.pages.dev/all-tags</loc></url>
   <url><loc>https://thenewculture.pages.dev/archive</loc></url>
