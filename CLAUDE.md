@@ -109,7 +109,7 @@ BXH `tnc-selects`) — chỉ để thống kê; người đọc thấy chuyên m
 | SEO | Canonical/og:url/JSON-LD/sitemap/news-sitemap/RSS/IndexNow dùng URL **không đuôi .html** (Pages chuyển 308) — `_canonicalize_abs_urls()`. Search Console đã xác minh (meta tag). |
 | Bảng xếp hạng | TNC Selects tuần (Nhạc Việt top 20, Hip-hop Underground top 10, Indie top 10) & tháng; dữ liệu `chart_*`, `data/chart/README.md`; trang `bxh*.html`, `nghe-si-*.html`. |
 | Newsdesk tools | `scripts/newsdesk/` — `lint_article.py` (≥ 2 link nội bộ, cụm cấm, độ dài), `suggest_links.py`, `official_image.py`, `commons_image.py`, `make_sql.py`, `verify_live.py` (`--expect "<trang>::chuỗi"`), `runlog.py`, `audit_week.py`. |
-| Facebook | `scripts/social/fb_post.py` (`--check`, `--stats`, `--at HH:MM`, `--format auto|photo|link`, `--images`), `chart_cards.js` (ảnh BXH). Token do proxy gắn — không in/không tự thêm token. |
+| Facebook | `scripts/social/fb_post.py` (`--check`, `--stats`, `--at HH:MM`, `--format auto|photo|link`, `--images`, `--comment`), `chart_cards.js` (ảnh BXH). Post ảnh/album: chữ KHÔNG có link và credit ảnh; link bài nằm ở **bình luận đầu tiên** (PLAYBOOK §7b). Token do proxy gắn — không in/không tự thêm token. |
 | Báo cáo | `scripts/report/daily_metrics.py` + `data/report/config.json` (Cloudflare account/site tag). |
 | Git | Nhánh làm việc `claude/new-culture-homepage-hhwbgh`. Chỉ `gh api` REST. Luồng: commit → PR → squash merge → `git reset --hard origin/main` → `git push --force-with-lease`. |
 
@@ -119,6 +119,7 @@ BXH `tnc-selects`) — chỉ để thống kê; người đọc thấy chuyên m
 |---|---|
 | 06:35 hằng ngày | Bản tin công nghiệp âm nhạc (chỉ đăng site, không Facebook) |
 | 07:53 / 14:53 | Tin tức 2 đợt (đợt chiều ưu tiên Việt Nam & châu Á) + biên tập Hero/Cover + hẹn giờ Facebook |
+| 19:50 / 20:50 | Thêm bình luận link cho post Facebook dạng ảnh/album đã lên sóng (`fb_link_comments`) |
 | 21:23 | Báo cáo hằng ngày (đề xuất tăng trưởng phải organic và Claude tự làm được) |
 | Thứ Bảy 09:43 | 3 BXH TNC Selects tuần + album ảnh Facebook 19:30 |
 | Ngày 1 hằng tháng 10:17 | 3 BXH tháng |
