@@ -1,0 +1,120 @@
+# CLAUDE.md — The New Culture (TNC)
+
+> Đọc file này đầu tiên ở mọi phiên. Quy trình vận hành tòa soạn tự động chi tiết nằm ở
+> [`docs/ops/PLAYBOOK.md`](docs/ops/PLAYBOOK.md) — nguồn sự thật cho mọi lượt tự động.
+> Cập nhật lần cuối: 06/12/2026 (tái cấu trúc theo tôn chỉ mới).
+
+## 1. TNC là gì
+
+- **Tôn chỉ (từ 06/12/2026):** tạp chí độc lập về **âm nhạc Việt Nam** — mọi dòng nhạc, từ underground
+  đến mainstream. Trước đây TNC chỉ dành cho hip-hop underground Việt Nam; giọng văn, chuẩn biên tập,
+  thiết kế giữ nguyên, chỉ **quy mô** mở rộng. Tin quốc tế vẫn có khi có ý nghĩa với ngành/khán giả Việt.
+- Site tĩnh: https://thenewculture.pages.dev (Cloudflare Pages; **không có tên miền .vn**).
+- Dashboard biên tập (TNCOS): https://thenewculturedashboard.pages.dev — mã nguồn `dashboard/` (React + Vite + Supabase).
+- Facebook Page "The New Culture" (id 1069205212951720).
+- Ngôn ngữ làm việc với chủ tạp chí: **tiếng Việt**, ngắn gọn.
+
+## 2. Nguyên tắc số 1: Dashboard là trung tâm biên tập
+
+Mọi thứ biên tập viên có thể muốn đổi **phải nằm trong dữ liệu Dashboard quản lý**, không viết cứng vào code:
+
+| Nội dung | Bảng Supabase | Màn hình Dashboard |
+|---|---|---|
+| Bài viết, ảnh bìa, credit, hero/featured | `articles`, `article_tags`, `tags` | Articles, Tags, Hero Manager |
+| Chuyên mục & tiểu mục | `categories` (`parent_id`, `sort_order`) | Categories |
+| Series | `series` | Series |
+| Menu đầu trang 2 cấp | `menus` (key `header_primary`) + `menu_items` (`parent_id`, `link_kind` = category/series/article/external/custom_path) | Menu Builder |
+| Menu phụ | `menus` key `quick_link`, `header_mega`, `footer`, `social` | Menu Builder |
+| Mô tả site, logo, mạng xã hội, analytics | `site_settings` | Site Settings |
+| Footer | `footer_settings`, `footer_partners` | Footer Builder |
+| Nghệ sĩ BXH (duyệt cờ Việt/Underground/Indie) | `chart_artists` | Nghệ sĩ BXH |
+| Bố cục trang | `page_layouts`, `layout_blocks` | Bố cục Website |
+| Nhật ký thay đổi | `activity_log` | Activity Log |
+
+Quy tắc khi Claude sửa dữ liệu:
+1. Ghi thẳng vào đúng bảng trên (qua MCP Supabase `execute_sql`, project `fbszztwnkyvvrrstpcmr`) để thay đổi **hiện ngay trong Dashboard**.
+2. Mỗi thay đổi cấu trúc (chuyên mục, series, menu, cài đặt) → thêm 1 dòng `activity_log` (`actor_email='claude-newsroom'`, `action`, `target_type`, `metadata` mô tả).
+3. Code (`scripts/build.py`) chỉ **đọc** dữ liệu để hiển thị; chỉ giữ giá trị viết cứng làm *fallback* khi bảng rỗng.
+4. Trước khi đổi cấu trúc/định hướng: **gửi đề xuất, chờ chủ tạp chí đồng ý** rồi mới làm.
+5. Không đụng `hero_slots` (GIF hero do chủ tạp chí quản lý). Không xoá bài (chỉ xoá mềm khi được yêu cầu).
+
+## 3. Cây chuyên mục (06/12/2026)
+
+Trục chuyên mục = **loại bài**. Khu vực (`viet-nam` / `quoc-te`), dòng nhạc, nghệ sĩ đi bằng **tag**.
+Slug cũ được giữ nguyên để không gãy link (vì vậy có vài slug không khớp tên, vd `phong-van` = "Nghệ sĩ").
+
+| Mục (slug) | Tiểu mục (slug) |
+|---|---|
+| Tin tức `tin-tuc` | Phát hành mới `phat-hanh-moi` · Concert & Sự kiện `su-kien-luu-dien` · Giải thưởng `giai-thuong` · Bảng xếp hạng `bang-xep-hang` · Công nghiệp âm nhạc `cong-nghiep-am-nhac` |
+| Đánh giá `danh-gia` | Album & EP `danh-gia-album` · Single & MV `danh-gia-single-mv` · Concert & Live `danh-gia-live` |
+| Nghệ sĩ `phong-van` | Phỏng vấn `phong-van-nghe-si` · Chân dung `chan-dung` · Nghệ sĩ mới `nghe-si-moi` · Người làm nghề `phong-van-hau-truong` |
+| Dòng nhạc `am-nhac` | Rap / Hip-hop `hip-hop-rap` · V-pop `v-pop` · Indie `indie-alternative` · R&B / Soul `rnb-soul` · Rock / Metal `rock-metal` · Điện tử `dien-tu-edm` · Dân gian đương đại `dan-gian-duong-dai` · Bolero & Trữ tình `bolero-tru-tinh` · K-pop & Châu Á `k-pop-chau-a` |
+| Chuyên sâu `nghien-cuu` | Phân tích `phan-tich` · Lịch sử nhạc Việt `lich-su-am-nhac` · Dữ liệu & Xu hướng `du-lieu-xu-huong` · Kiến thức âm nhạc `kien-thuc-am-nhac` |
+| Văn hóa `van-hoa` | Thời trang & Phong cách `thoi-trang-phong-cach` · Nhạc phim & Truyền hình `nhac-phim-giai-tri` · Mạng xã hội & Trend `mang-xa-hoi-trend` |
+| Cộng đồng `cong-dong` | Scene địa phương `scene-dia-phuong` · Sự kiện TNC `su-kien-tnc` |
+| Hình ảnh `hinh-anh` | Phóng sự ảnh `phong-su-anh` · Video `video` |
+
+- Bài gán vào **tiểu mục** cụ thể nhất; trang mục cha tự gộp bài của tiểu mục.
+- Trang tiểu mục gom thêm bài có **tag trùng slug tiểu mục** hoặc bí danh trong `CATEGORY_TAG_ALIASES`
+  (`scripts/build.py`) — vì thế các trang "Dòng nhạc" có bài dù bài thuộc chuyên mục loại bài khác.
+- Đã xoá mềm: `pop-quoc-te` (0 bài). Đã đổi tên: Sự kiện & Lưu diễn → Concert & Sự kiện, Ngành công nghiệp →
+  Công nghiệp âm nhạc, Phỏng vấn (mục) → Nghệ sĩ, Producer & Hậu trường → Người làm nghề, Thể loại nhạc → Dòng nhạc,
+  Lịch sử âm nhạc → Lịch sử nhạc Việt, Nhạc phim & Giải trí → Nhạc phim & Truyền hình, Live & Concert → Concert & Live.
+
+## 4. Series (giữ tên — là thương hiệu)
+
+TNC Origins · TNC Profiles · TNC Records · TNC Tracks · TNC Breakdown · TNC Editorial · TNC Reviews · TNC Timeline ·
+TNC Culture · Inside The Culture · TNC Community · TNC Radar · TNC Discovery · TNC Music 101 · TNC Selects ·
+Behind The Culture · TNC Premium. Mô tả của Origins, Timeline, Culture, Radar, Music 101 đã viết lại theo phạm vi
+âm nhạc Việt (06/12/2026). Mặc định khi đăng: tin `tnc-radar`, review `tnc-reviews`, phân tích `tnc-breakdown`,
+lịch sử `tnc-origins`, nghệ sĩ mới `tnc-discovery`, BXH `tnc-selects`. Series là BẮT BUỘC (build lỗi nếu thiếu).
+
+## 5. Menu đầu trang
+
+- Dữ liệu: Menu Builder, key `header_primary`, 2 cấp. Thứ tự: Tin tức ▾ · Đánh giá ▾ · Nghệ sĩ ▾ · Dòng nhạc ▾ ·
+  Chuyên sâu ▾ · Văn hóa ▾ · Cộng đồng ▾ · Hình ảnh ▾ · BXH ▾ (3 bảng TNC Selects + bảng tháng) · Series ▾ (mọi series) · Quốc tế (trang tag `quoc-te`).
+- Hiển thị (`masthead()` + `_visible_menu()` trong `scripts/build.py`): máy tính — rê chuột hiện tiểu mục;
+  điện thoại — menu ☰ có cột "Chuyên mục" dạng mở/đóng. Mục/tiểu mục **chuyên mục chưa có bài tự ẩn**,
+  có bài là tự hiện lại (dữ liệu menu không cần sửa).
+- Thêm tiểu mục mới → thêm mục tương ứng trong Menu Builder.
+
+## 6. Kiến trúc kỹ thuật
+
+| Phần | Vị trí / ghi chú |
+|---|---|
+| Build site | `scripts/build.py` (**python3.12**), đọc Supabase REST (publishable key), ghi `public/`. CI (`.github/workflows/main.yml`) build & commit `public/` khi push main, theo lịch, hoặc dispatch. Không commit `public/` từ build thử cục bộ (`git checkout -- public && git clean -fdq public`). |
+| CSS | `scripts/style.css` → `public/style.css`. Font: **Newsreader** (tiêu đề) + **Inter** (thân bài và mọi nhãn/tag/nút). IBM Plex Mono đã bỏ (06/12/2026) — biến `--f-mono` nay trỏ Inter. |
+| SEO | Canonical/og:url/JSON-LD/sitemap/news-sitemap/RSS/IndexNow dùng URL **không đuôi .html** (Pages chuyển 308) — `_canonicalize_abs_urls()`. Search Console đã xác minh (meta tag). |
+| Bảng xếp hạng | TNC Selects tuần (Nhạc Việt top 20, Hip-hop Underground top 10, Indie top 10) & tháng; dữ liệu `chart_*`, `data/chart/README.md`; trang `bxh*.html`, `nghe-si-*.html`. |
+| Newsdesk tools | `scripts/newsdesk/` — `lint_article.py` (≥ 2 link nội bộ, cụm cấm, độ dài), `suggest_links.py`, `official_image.py`, `commons_image.py`, `make_sql.py`, `verify_live.py` (`--expect "<trang>::chuỗi"`), `runlog.py`, `audit_week.py`. |
+| Facebook | `scripts/social/fb_post.py` (`--check`, `--stats`, `--at HH:MM`, `--format auto|photo|link`, `--images`), `chart_cards.js` (ảnh BXH). Token do proxy gắn — không in/không tự thêm token. |
+| Báo cáo | `scripts/report/daily_metrics.py` + `data/report/config.json` (Cloudflare account/site tag). |
+| Git | Nhánh làm việc `claude/new-culture-homepage-hhwbgh`. Chỉ `gh api` REST. Luồng: commit → PR → squash merge → `git reset --hard origin/main` → `git push --force-with-lease`. |
+
+## 7. Lịch tự động (giờ Việt Nam) — prompt nằm trong scheduled tasks, kỹ thuật theo PLAYBOOK
+
+| Giờ | Việc |
+|---|---|
+| 06:35 hằng ngày | Bản tin công nghiệp âm nhạc (chỉ đăng site, không Facebook) |
+| 07:53 / 14:53 | Tin tức 2 đợt (đợt chiều ưu tiên Việt Nam & châu Á) + biên tập Hero/Cover + hẹn giờ Facebook |
+| 21:23 | Báo cáo hằng ngày (đề xuất tăng trưởng phải organic và Claude tự làm được) |
+| Thứ Bảy 09:43 | 3 BXH TNC Selects tuần + album ảnh Facebook 19:30 |
+| Ngày 1 hằng tháng 10:17 | 3 BXH tháng |
+| Chủ nhật 10:37 | Rà soát chất lượng tuần |
+| Sáng thứ Hai (đợt tin sáng) | Cập nhật bài sống "Theo dõi Mai Vàng 2026" tới 7/1/2027 |
+
+## 8. Chuẩn biên tập (tóm tắt — đầy đủ trong PLAYBOOK §4–§6)
+
+- **Chính xác trước hết**: 1 nguồn chính chủ hoặc ≥ 2 nguồn uy tín độc lập; không bịa số liệu/trích dẫn/tiểu sử.
+- **Văn phong nguồn**: KHÔNG "theo [báo]", "đưa tin", "dẫn lại", "báo chí ghi nhận", "nhiều trang tin", dòng "Nguồn: …"; gắn link thẳng vào cụm dữ kiện. Billboard/Luminate được nêu với tư cách đơn vị công bố BXH.
+- **Ảnh bìa liên quan trực tiếp** (điểm đ khoản 1 Điều 25 Luật SHTT, Điều 28 NĐ 17/2023): MV/video chính thức → ảnh chính chủ → Commons đúng chủ thể → minh họa chung chỉ khi không có chủ thể. Luôn ghi tác giả + nguồn. Cấm ảnh báo khác, kho ảnh thương mại, watermark, fancam, Shorts dọc, ảnh AI giả nghệ sĩ.
+- **Độ dài chuẩn quốc tế**: tin 600–900 từ · phân tích 900–1.400 · review album 900–1.300 · chuyên sâu 1.500–2.500 · bản tin 1.800–3.000.
+- Mỗi ngày ≥ 1 bài Việt Nam; mỗi bài tin/phân tích/review ≥ 2 link nội bộ.
+
+## 9. An toàn & bảo mật
+
+- Không in, không yêu cầu dán token/secret vào chat; token đi qua Network secrets của môi trường.
+- Email và thông tin cá nhân của chủ tạp chí là riêng tư — không gửi ra dịch vụ ngoài.
+- Không dùng API không chính thức của YouTube; không giả User-Agent trình duyệt với Wikimedia.
+- Không chi tiền quảng cáo, không mua like/follow, không spam nhóm/bình luận.
+- Không chép nguyên văn nguồn.
