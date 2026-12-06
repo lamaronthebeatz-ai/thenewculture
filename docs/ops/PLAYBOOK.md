@@ -104,6 +104,13 @@ Kỹ thuật: WebFetch bị chặn → dùng nhiều truy vấn WebSearch song s
 - COVER STORY = 1 bài `featured`, ưu tiên phân tích/feature dài, giữ tối đa 3–4 ngày.
 - Mọi UPDATE trang chủ → dispatch build.
 
+## 7b. Facebook Page — định dạng post (thử nghiệm 06/12 → 13/12/2026)
+
+- Mọi post bài lẻ dùng `fb_post.py --slug <slug> --message-file <f> --at <HH:MM> --format auto`: script tự đăng NGƯỢC định dạng post gần nhất (ảnh bìa ↔ link), để 2 dạng có số mẫu ngang nhau.
+- Dạng ảnh: ảnh bìa đã mirror trên site (đúng ảnh hợp lệ của bài), script tự thêm dòng `👉 <link bài>` và `📷 <credit ảnh>` — KHÔNG tự viết link/credit trong message.
+- Album BXH thứ Bảy giữ nguyên dạng album 3 ảnh.
+- Đo: `fb_post.py --stats` có trường `format`; báo cáo tối so trung bình views/reach/clicks 2 dạng. 13/12 chốt dạng thắng (chênh ≥ 30% views trung bình), ghi kết quả vào §10.
+
 ## 8. Sự cố đã biết → cách xử lý
 
 | Sự cố | Xử lý |

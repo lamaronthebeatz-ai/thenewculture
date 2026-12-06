@@ -16,6 +16,12 @@ Dùng:
         --images a.png b.png c.png
         # post nhiều ảnh (album, tối đa 10) thay cho post link: Facebook ưu tiên
         # hiển thị ảnh hơn link. Link bài KHÔNG tự thêm — đặt link trong message.
+  python3 scripts/social/fb_post.py --slug <slug> --message-file msg.txt --at 19:15 --format auto
+        # --format link  : post link (mặc định cũ)
+        # --format photo : post ẢNH BÌA của bài (lấy og:image đã mirror trên site), tự thêm
+        #                  dòng link bài + dòng credit ảnh vào cuối message
+        # --format auto  : thử nghiệm xen kẽ (PLAYBOOK §7b) — ngược định dạng của post gần nhất
+        #                  (đã đăng hoặc đang hẹn giờ) để so lượt xem/reach 2 dạng
   python3 scripts/social/fb_post.py --check      # chỉ kiểm tra token/quyền/hạn dùng
   python3 scripts/social/fb_post.py --stats [--days 7]
         # số liệu cho báo cáo: follower, lượt xem/tương tác Page theo ngày,
@@ -156,6 +162,63 @@ def post_photos(slug, message, images, at=None):
     print(json.dumps(out, ensure_ascii=False))
 
 
+def _cover(slug):
+    """Ảnh bìa đã mirror trên site (og:image) + credit từ DB (bỏ URL trong ngoặc)."""
+    import re, tempfile
+    url = f"{SITE}/article-{slug}.html"
+    req = urllib.request.Request(url, headers={"User-Agent": "TNCNewsdeskBot/1.0"})
+    html = urllib.request.urlopen(req, timeout=40).read().decode("utf-8", "replace")
+    m = re.search(r'property="og:image" content="([^"]+)"', html)
+    if not m or m.group(1).endswith("og-default.png"):
+        sys.exit("LỖI: bài chưa có ảnh bìa riêng trên site — dùng --format link")
+    img = m.group(1)
+    cm = re.search(r'class="[^"]*cover-credit[^"]*"[^>]*>(.*?)<', html, re.S)
+    credit = ""
+    try:
+        sys.path.insert(0, __file__.rsplit("/", 2)[0] + "/newsdesk")
+        import common
+        row = common.rest("articles", f"select=cover_credit&slug=eq.{slug}&deleted_at=is.null")
+        credit = (row[0].get("cover_credit") or "") if row else ""
+    except Exception:
+        credit = re.sub(r"<[^>]+>", "", cm.group(1)).strip() if cm else ""
+    credit = re.sub(r"\s*\(https?://[^)]*\)\s*$", "", credit).strip()
+    data = urllib.request.urlopen(urllib.request.Request(img, headers={"User-Agent": "TNCNewsdeskBot/1.0"}), timeout=60).read()
+    ext = ".png" if data[:4] == b"\x89PNG" else ".jpg"
+    f = tempfile.NamedTemporaryFile(suffix=ext, delete=False)
+    f.write(data)
+    f.close()
+    return f.name, credit
+
+
+def _last_format(tok):
+    """Định dạng post gần nhất (đã đăng hoặc hẹn giờ): 'photo' | 'link' | None."""
+    best = (0, None)
+    for edge, tf in (("published_posts", "created_time"), ("scheduled_posts", "scheduled_publish_time")):
+        r = call(f"{PAGE_ID}/{edge}", with_tok({"fields": f"{tf},attachments{{media_type,type}}", "limit": "10"}, tok))
+        for p in r.get("data", []):
+            t = p.get(tf)
+            ts = int(t) if str(t).isdigit() else int(time.mktime(time.strptime(t[:19], "%Y-%m-%dT%H:%M:%S")))
+            att = ((p.get("attachments") or {}).get("data") or [{}])[0]
+            fmt = "photo" if att.get("media_type") == "photo" or att.get("type") in ("photo", "album") else "link"
+            if ts > best[0]:
+                best = (ts, fmt)
+    return best[1]
+
+
+def post_format(slug, message, fmt, at=None):
+    if fmt == "auto":
+        last = _last_format(page_token())
+        fmt = "link" if last == "photo" else "photo"
+        print(f"[format auto] post gần nhất: {last} → đăng dạng {fmt}", file=sys.stderr)
+    if fmt == "link":
+        return post(slug, message, at)
+    img, credit = _cover(slug)
+    msg = message.rstrip() + f"\n\n👉 {SITE}/article-{slug}.html"
+    if credit:
+        msg += f"\n📷 {credit}"
+    post_photos(slug, msg, [img], at)
+
+
 def _vn(ts):
     return time.strftime("%d/%m %H:%M", time.gmtime(ts + 7 * 3600))
 
@@ -169,13 +232,15 @@ def stats(days=7):
         vals = (r.get("data") or [{}])[0].get("values", [])
         out["page_daily"][m] = {v["end_time"][:10]: v["value"] for v in vals}
     since = int(time.time()) - days * 86400
-    r = call(f"{PAGE_ID}/published_posts", with_tok({"fields": "id,created_time,message,permalink_url,shares,reactions.summary(total_count),comments.summary(total_count),attachments{url}", "since": str(since), "limit": "50"}, tok))
+    r = call(f"{PAGE_ID}/published_posts", with_tok({"fields": "id,created_time,message,permalink_url,shares,reactions.summary(total_count),comments.summary(total_count),attachments{url,media_type,type}", "since": str(since), "limit": "50"}, tok))
     for p in r.get("data", []):
         ins = {}
         for m in ("post_media_view", "post_total_media_view_unique", "post_clicks"):
             x = call(f"{p['id']}/insights", with_tok({"metric": m}, tok))
             ins[m] = ((x.get("data") or [{}])[0].get("values") or [{}])[0].get("value")
+        att = ((p.get("attachments") or {}).get("data") or [{}])[0]
         out["posts"].append({
+            "format": "photo" if att.get("media_type") == "photo" or att.get("type") in ("photo", "album") else "link",
             "id": p["id"], "created": p["created_time"], "text": (p.get("message") or "")[:80].replace("\n", " "),
             "permalink": p.get("permalink_url"),
             "reactions": p.get("reactions", {}).get("summary", {}).get("total_count", 0),
@@ -198,11 +263,14 @@ if __name__ == "__main__":
     ap.add_argument("--stats", action="store_true")
     ap.add_argument("--images", nargs="+", help="đăng dạng album ảnh (1–10 file)")
     ap.add_argument("--days", type=int, default=7)
+    ap.add_argument("--format", choices=["link", "photo", "auto"], help="định dạng post một bài (xem docstring)")
     a = ap.parse_args()
     if a.check:
         check()
     elif a.stats:
         stats(a.days)
+    elif a.format:
+        post_format(a.slug, open(a.message_file, encoding="utf-8").read().strip(), a.format, a.at)
     elif a.images:
         post_photos(a.slug, open(a.message_file, encoding="utf-8").read().strip(), a.images, a.at)
     else:
