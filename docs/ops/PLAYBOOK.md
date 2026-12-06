@@ -39,12 +39,13 @@ Trục chuyên mục = **LOẠI BÀI**; khu vực (`viet-nam`/`quoc-te`), dòng 
 | Đánh giá (`danh-gia`) | Album & EP `danh-gia-album` · Single & MV `danh-gia-single-mv` · Concert & Live `danh-gia-live` |
 | Nghệ sĩ (`phong-van`) | Phỏng vấn `phong-van-nghe-si` (chỉ khi có phỏng vấn thật) · Chân dung `chan-dung` · Nghệ sĩ mới `nghe-si-moi` · Người làm nghề `phong-van-hau-truong` |
 | Dòng nhạc (`am-nhac`) | Rap / Hip-hop `hip-hop-rap` · V-pop `v-pop` · Indie `indie-alternative` · R&B / Soul `rnb-soul` · Rock / Metal `rock-metal` · Điện tử `dien-tu-edm` · Dân gian đương đại `dan-gian-duong-dai` · Bolero & Trữ tình `bolero-tru-tinh` · K-pop & Châu Á `k-pop-chau-a` — chỉ cho feature mà DÒNG NHẠC là trọng tâm |
-| Chuyên sâu (`nghien-cuu`) | Phân tích `phan-tich` · Lịch sử nhạc Việt `lich-su-am-nhac` · Dữ liệu & Xu hướng `du-lieu-xu-huong` · Kiến thức âm nhạc `kien-thuc-am-nhac` |
+| Chuyên sâu (`nghien-cuu`) | Phân tích `phan-tich` · Lịch sử nhạc Việt `lich-su-am-nhac` · Dữ liệu & Xu hướng `du-lieu-xu-huong` · Kiến thức âm nhạc `kien-thuc-am-nhac` · Góc nhìn `goc-nhin` (quan điểm ban biên tập, series `tnc-editorial`) |
 | Văn hóa (`van-hoa`) | Thời trang & Phong cách `thoi-trang-phong-cach` · Nhạc phim & Truyền hình `nhac-phim-giai-tri` · Mạng xã hội & Trend `mang-xa-hoi-trend` |
 | Cộng đồng (`cong-dong`) | Scene địa phương `scene-dia-phuong` · Sự kiện TNC `su-kien-tnc` |
 | Hình ảnh (`hinh-anh`) | Phóng sự ảnh `phong-su-anh` · Video `video` |
 
 - Trang tiểu mục **Dòng nhạc** tự gom thêm bài có tag trùng slug tiểu mục hoặc bí danh (`CATEGORY_TAG_ALIASES` trong build.py: hip-hop, rap-viet, v-pop, indie, k-pop…) → luôn gắn tag dòng nhạc chuẩn cho mỗi bài.
+- Series đã GỘP vào chuyên mục (06/12/2026, xem CLAUDE.md §4): site chỉ hiện chuyên mục; series vẫn gán khi đăng để thống kê. Giữ riêng: TNC Premium, Inside The Culture.
 - Menu đầu trang (Dashboard › Menu Builder, key `header_primary`) có 2 cấp; mục/tiểu mục chưa có bài tự ẩn trên site.
 - Tạo tiểu mục mới chỉ khi chủ đề sẽ lặp lại; KHÔNG tạo mục gốc mới khi chưa hỏi người dùng. Thêm tiểu mục → thêm luôn mục tương ứng trong Menu Builder.
 
