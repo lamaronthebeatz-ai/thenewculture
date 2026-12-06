@@ -4,6 +4,10 @@
 > Đây là nguồn sự thật duy nhất; prompt của từng lịch chỉ mô tả phần riêng của lịch đó.
 > Khi quy tắc ở đây mâu thuẫn với trí nhớ/thói quen → theo file này. Khi người dùng ra lệnh mới → theo người dùng, rồi cập nhật file này.
 
+## 0. Tôn chỉ (từ 06/12/2026)
+
+TNC là **tạp chí về âm nhạc Việt Nam** — mọi dòng nhạc, từ underground đến mainstream (trước đây: riêng hip-hop underground). Giọng văn, chuẩn xác minh, chuẩn ảnh giữ nguyên; chỉ quy mô mở rộng. Tin quốc tế vẫn đăng khi có ý nghĩa với ngành/khán giả Việt, gắn tag `quoc-te`. **Dashboard là trung tâm biên tập**: chuyên mục, series, menu, mô tả site, footer đều nằm trong bảng mà Dashboard quản lý — không viết cứng vào code (chi tiết: `CLAUDE.md`).
+
 ## 1. Thứ tự ưu tiên
 
 1. **Chính xác** — không bịa, không đoán số liệu/ngày/tiểu sử. Thiếu xác minh → bỏ hoặc nói rõ "chưa xác nhận".
@@ -20,9 +24,29 @@
 | Repo | `lamaronthebeatz-ai/thenewculture`, nhánh làm việc `claude/new-culture-homepage-hhwbgh`; chỉ `gh api` REST (GraphQL/porcelain bị chặn). Luồng: commit → PR → squash merge → `git reset --hard origin/main` → `git push --force-with-lease` |
 | Build | `scripts/build.py` cần **python3.12**; dispatch `gh api -X POST repos/…/actions/workflows/main.yml/dispatches -f ref=main`; UPDATE DB không tự build |
 | Tác giả | `tnc-editorial` (không dùng tên người thật) |
+| Chuyên mục | xem §2b (cây mới 06/12/2026) |
 | Series | tin `tnc-radar` · review `tnc-reviews` · phân tích `tnc-breakdown` · lịch sử `tnc-origins` · nghệ sĩ mới `tnc-discovery` · BXH `tnc-selects` |
 | Facebook | Page 1069205212951720; `scripts/social/fb_post.py` (`--check`, `--stats`, `--at HH:MM`, `--images`) |
 | Báo cáo | `scripts/report/daily_metrics.py` + `data/report/config.json` (Cloudflare account/site tag) |
+
+### 2b. Cây chuyên mục (bảng `categories`, sửa trong Dashboard › Categories)
+
+Trục chuyên mục = **LOẠI BÀI**; khu vực (`viet-nam`/`quoc-te`), dòng nhạc, nghệ sĩ đi bằng **TAG**. Gán bài vào TIỂU MỤC cụ thể nhất (make_sql nhận slug). Slug cũ giữ nguyên để không gãy link.
+
+| Mục (slug) | Tiểu mục (slug) |
+|---|---|
+| Tin tức (`tin-tuc`) | Phát hành mới `phat-hanh-moi` · Concert & Sự kiện `su-kien-luu-dien` · Giải thưởng `giai-thuong` · Bảng xếp hạng `bang-xep-hang` · Công nghiệp âm nhạc `cong-nghiep-am-nhac` |
+| Đánh giá (`danh-gia`) | Album & EP `danh-gia-album` · Single & MV `danh-gia-single-mv` · Concert & Live `danh-gia-live` |
+| Nghệ sĩ (`phong-van`) | Phỏng vấn `phong-van-nghe-si` (chỉ khi có phỏng vấn thật) · Chân dung `chan-dung` · Nghệ sĩ mới `nghe-si-moi` · Người làm nghề `phong-van-hau-truong` |
+| Dòng nhạc (`am-nhac`) | Rap / Hip-hop `hip-hop-rap` · V-pop `v-pop` · Indie `indie-alternative` · R&B / Soul `rnb-soul` · Rock / Metal `rock-metal` · Điện tử `dien-tu-edm` · Dân gian đương đại `dan-gian-duong-dai` · Bolero & Trữ tình `bolero-tru-tinh` · K-pop & Châu Á `k-pop-chau-a` — chỉ cho feature mà DÒNG NHẠC là trọng tâm |
+| Chuyên sâu (`nghien-cuu`) | Phân tích `phan-tich` · Lịch sử nhạc Việt `lich-su-am-nhac` · Dữ liệu & Xu hướng `du-lieu-xu-huong` · Kiến thức âm nhạc `kien-thuc-am-nhac` |
+| Văn hóa (`van-hoa`) | Thời trang & Phong cách `thoi-trang-phong-cach` · Nhạc phim & Truyền hình `nhac-phim-giai-tri` · Mạng xã hội & Trend `mang-xa-hoi-trend` |
+| Cộng đồng (`cong-dong`) | Scene địa phương `scene-dia-phuong` · Sự kiện TNC `su-kien-tnc` |
+| Hình ảnh (`hinh-anh`) | Phóng sự ảnh `phong-su-anh` · Video `video` |
+
+- Trang tiểu mục **Dòng nhạc** tự gom thêm bài có tag trùng slug tiểu mục hoặc bí danh (`CATEGORY_TAG_ALIASES` trong build.py: hip-hop, rap-viet, v-pop, indie, k-pop…) → luôn gắn tag dòng nhạc chuẩn cho mỗi bài.
+- Menu đầu trang (Dashboard › Menu Builder, key `header_primary`) có 2 cấp; mục/tiểu mục chưa có bài tự ẩn trên site.
+- Tạo tiểu mục mới chỉ khi chủ đề sẽ lặp lại; KHÔNG tạo mục gốc mới khi chưa hỏi người dùng. Thêm tiểu mục → thêm luôn mục tương ứng trong Menu Builder.
 
 ### Lịch (giờ VN)
 | Giờ | Lịch | job (runlog) |
@@ -68,6 +92,7 @@ Kỹ thuật: WebFetch bị chặn → dùng nhiều truy vấn WebSearch song s
 - **Cấu trúc**: lede nêu điều mới nhất trong 1–2 câu đầu; H2 rõ; kết "Góc nhìn TNC" (tin/phân tích/review); dek 1–2 câu ≤ 320 ký tự; title ≤ 110 ký tự, có tên riêng + điều mới.
 - **Liên kết nội bộ**: [chữ](article-<slug>.html), trang nghệ sĩ `nghe-si-<slug>.html`, BXH `bxh-nhac-viet.html`… ≥ 1 link nội bộ/bài khi có bài liên quan. Bảng markdown `| a | b |` + `|---|---|` được hỗ trợ.
 - **BXH**: trường `artist` dạng "Nghệ sĩ ft. Khách" / nhiều người cách dấu phẩy / phần trong ngoặc bị bỏ qua — build tách tên để sinh trang nghệ sĩ.
+- Ưu tiên tin Việt Nam (tôn chỉ §0): mỗi ngày ≥ 1 bài Việt Nam, đợt CHIỀU ưu tiên Việt Nam; tin quốc tế chỉ chọn khi có ý nghĩa với ngành/khán giả Việt.
 - Mỗi ngày ≥ 1 bài Việt Nam. Không bịa trích dẫn/phỏng vấn. Không review khi chưa đủ thông tin về tác phẩm.
 
 ## 6. Chuẩn ảnh — LIÊN QUAN TRỰC TIẾP tới bài (quyết định của người dùng, 05/12/2026)

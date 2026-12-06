@@ -18,7 +18,7 @@ os.makedirs(OUT, exist_ok=True)
 # -----------------------------------------------------------------
 SITE_URL = "https://thenewculture.pages.dev"   # không có dấu / ở cuối
 SITE_NAME = "The New Culture"
-SITE_DESC = "Nền tảng tài liệu hóa và phân tích văn hóa hip-hop underground Việt Nam."
+SITE_DESC = "Tạp chí độc lập tài liệu hóa và phân tích âm nhạc Việt Nam."  # fallback; nguồn chính: Dashboard › Site Settings › Mô tả site
 
 def _today_vn():
     """Sinh chuỗi ngày hiện tại theo định dạng Việt: 'Thứ Ba · 02.07.2026'."""
@@ -686,6 +686,19 @@ def _menu_item_url(item):
     # 'external' hoặc 'custom_path' — value đã là URL/đường dẫn đầy đủ
     return value
 
+def _visible_menu(tree):
+    """Rev 27: ẩn mục/tiểu mục trỏ tới CHUYÊN MỤC chưa có bài (độc giả không bấm
+    vào trang trống). Mục có tiểu mục hiển thị thì luôn hiện. Dữ liệu menu vẫn
+    giữ nguyên trong Menu Builder — chuyên mục có bài là tự hiện lại."""
+    def has_posts(it):
+        return it["link_kind"] != "category" or bool(ARTICLES_BY_CATEGORY.get(it["link_value"]))
+    out = []
+    for m in tree or []:
+        kids = [k for k in m.get("children", []) if has_posts(k)]
+        if kids or has_posts(m):
+            out.append({**m, "children": kids})
+    return out
+
 def load_menu(key):
     """Đọc 1 menu (theo `key`) từ bảng menus/menu_items. Trả về cây menu
     (list, có thể lồng `children`) nếu có dữ liệu, hoặc None nếu bảng chưa
@@ -812,7 +825,7 @@ EDITOR_BADGES = {
     },
     "dai-su-cong-dong": {
         "label": "Đại sứ Cộng đồng", "category": "cong-dong", "rarity": "noi-bat",
-        "desc": "Đại diện tích cực cho tiếng nói và giá trị của cộng đồng underground.",
+        "desc": "Đại diện tích cực cho tiếng nói và giá trị của cộng đồng âm nhạc Việt.",
     },
 }
 
@@ -1519,11 +1532,38 @@ for a in ARTICLES:
     if a.get("category"):
         ARTICLES_BY_CATEGORY.setdefault(a["category"], []).append(a)
 
+# Rev 27 (06/12/2026 — tôn chỉ mới "âm nhạc Việt Nam"): bài chỉ có 1 chuyên mục
+# theo LOẠI BÀI, còn dòng nhạc đi bằng TAG. Vì vậy trang tiểu mục còn gom thêm
+# mọi bài có tag trùng slug tiểu mục (biên tập viên gắn tag trong Dashboard là
+# bài tự xuất hiện), cộng vài bí danh tag thông dụng của mục "Dòng nhạc".
+CATEGORY_TAG_ALIASES = {
+    "hip-hop-rap": {"hip-hop", "hiphop", "rap-viet", "rap", "underground", "trap", "drill"},
+    "v-pop": {"v-pop", "vpop"},
+    "indie-alternative": {"indie", "alternative"},
+    "rnb-soul": {"rnb", "r-b", "soul"},
+    "rock-metal": {"rock", "metal", "punk"},
+    "dien-tu-edm": {"edm", "dien-tu", "electronic", "techno", "house"},
+    "dan-gian-duong-dai": {"dan-gian", "dan-gian-duong-dai"},
+    "bolero-tru-tinh": {"bolero", "tru-tinh"},
+    "k-pop-chau-a": {"k-pop", "kpop", "j-pop", "c-pop"},
+}
+for _c in CATEGORIES:
+    if not _c["parent"]:
+        continue
+    _want = {_c["slug"]} | CATEGORY_TAG_ALIASES.get(_c["slug"], set())
+    _have = {a["slug"] for a in ARTICLES_BY_CATEGORY.get(_c["slug"], [])}
+    _extra = [a for a in ARTICLES if a["slug"] not in _have
+              and {slugify(t) for t in a.get("tags", [])} & _want]
+    if _extra:
+        ARTICLES_BY_CATEGORY[_c["slug"]] = [a for a in ARTICLES
+                                            if a["slug"] in _have or a in _extra]
+
 # Rev 20: chuyên mục cha gộp bài của các tiểu mục (giữ thứ tự của ARTICLES).
 for _c in CATEGORIES:
     if _c["children"]:
         _fam = {_c["slug"], *_c["children"]}
-        _merged = [a for a in ARTICLES if a.get("category") in _fam]
+        _child_slugs = {x["slug"] for k in _c["children"] for x in ARTICLES_BY_CATEGORY.get(k, [])}
+        _merged = [a for a in ARTICLES if a.get("category") in _fam or a["slug"] in _child_slugs]
         if _merged:
             ARTICLES_BY_CATEGORY[_c["slug"]] = _merged
 
@@ -1856,15 +1896,32 @@ def masthead(active=None):
     # 'header_primary') nếu đã có dữ liệu; rỗng/chưa migrate thì dùng đúng
     # NAV_ITEMS hardcode như trước — không bao giờ mất menu giữa lúc chuyển đổi.
     if HEADER_PRIMARY_MENU:
-        nav_pairs = [(_menu_item_url(m), m["label"]) for m in HEADER_PRIMARY_MENU]
+        # Rev 27: menu 2 cấp (mục ▸ tiểu mục) dựng hoàn toàn từ Menu Builder.
+        nav_pairs = None
         active_url = f"series-{active}.html" if active else None
     else:
         nav_pairs = [(f"series-{slug}.html", label) for slug, label in NAV_ITEMS]
         active_url = f"series-{active}.html" if active else None
     nav_links = ""
-    for url, label in nav_pairs:
-        cls = ' class="is-active"' if url == active_url else ""
-        nav_links += f'<a href="{url}"{cls}>{label}</a>'
+    menu_tree_html = ""
+    if nav_pairs is None:
+        for m in _visible_menu(HEADER_PRIMARY_MENU):
+            url = _menu_item_url(m)
+            kids = m["children"]
+            if kids:
+                panel = "".join(f'<a href="{_menu_item_url(k)}">{_esc(k["label"])}</a>' for k in kids)
+                nav_links += (f'<div class="nav-dd"><a href="{url}" class="nav-dd__top" aria-haspopup="true">{_esc(m["label"])}</a>'
+                              f'<div class="nav-dd__panel">{panel}</div></div>')
+                menu_tree_html += (f'<details class="menu-tree__item"><summary>{_esc(m["label"])}</summary>'
+                                   f'<a href="{url}">Tất cả {_esc(m["label"])}</a>{panel}</details>')
+            else:
+                nav_links += f'<a href="{url}">{_esc(m["label"])}</a>'
+                menu_tree_html += f'<a class="menu-tree__leaf" href="{url}">{_esc(m["label"])}</a>'
+    else:
+        for url, label in nav_pairs:
+            cls = ' class="is-active"' if url == active_url else ""
+            nav_links += f'<a href="{url}"{cls}>{label}</a>'
+        nav_links += '<a href="all-series.html">Tất cả Series →</a>'
 
     # overlay: đủ 16 series + link phụ
     menu_series = ""
@@ -1909,6 +1966,8 @@ def masthead(active=None):
       <a href="theo-doi.html">Theo dõi TNC</a>
     </div>"""
 
+    tree_col = (f'<div class="menu-col menu-col--tree"><h4>Chuyên mục</h4><div class="menu-tree">{menu_tree_html}</div></div>'
+                if menu_tree_html else "")
     # Module 5 — Announcement Manager: hiển thị phía trên masthead. Không có
     # announcement hợp lệ -> render_announcement_bar() trả về "", không đổi
     # gì so với trước Rev 9.
@@ -1936,10 +1995,9 @@ def masthead(active=None):
       </div>
     </div>
   </div>
-  <nav class="masthead__nav" aria-label="Chuyên mục Series">
+  <nav class="masthead__nav" aria-label="Chuyên mục">
     <div class="container">
       {nav_links}
-      <a href="all-series.html">Tất cả Series →</a>
     </div>
   </nav>
 </header>
@@ -1954,6 +2012,7 @@ def masthead(active=None):
     </div>
   </div>
   <div class="container menu-overlay__body">
+    {tree_col}
     <div class="menu-col menu-col--series">
       <h4>{len(SERIES)} Series</h4>
       <div class="menu-series">{menu_series}</div>
@@ -1969,7 +2028,7 @@ def newsletter():
   <div class="container">
     <div>
       <h2>Theo dõi Archive của TNC</h2>
-      <p>Tóm tắt tin tức, phỏng vấn và nghiên cứu underground mỗi tuần — thẳng vào hộp thư.</p>
+      <p>Tóm tắt tin tức, phỏng vấn và nghiên cứu về âm nhạc Việt mỗi tuần — thẳng vào hộp thư.</p>
     </div>
     <form action="newsletter.html" method="get">
       <input type="email" name="email" placeholder="email@example.com" aria-label="Địa chỉ email" required>
@@ -2042,8 +2101,8 @@ def load_footer_settings():
     """Module 9 — Footer Builder. Đọc footer_settings (Supabase); fallback về
     đúng 2 dòng text hardcode hiện tại nếu bảng rỗng/chưa migrate."""
     fallback = {
-        "description": "Nền tảng tài liệu hóa và phân tích văn hóa hip-hop underground Việt Nam. "
-                        "Lưu giữ để không giá trị nào bị lãng quên.",
+        "description": "Tạp chí âm nhạc đương đại về âm nhạc Việt Nam — từ hip-hop, underground "
+                        "đến mọi dòng nhạc Việt. Lưu giữ để không giá trị nào bị lãng quên.",
         "copyright_text": "© 2026 The New Culture — Bản demo",
     }
     try:
@@ -4356,7 +4415,7 @@ def render_premium_landing_page(s):
   <section class="premium-section container js-reveal">
     <p class="premium-kicker">Giới thiệu</p>
     {mask("Không phải agency. Là một ngôi nhà biên tập cao cấp.", tag="h2")}
-    <p class="premium-lead">The New Culture xây dựng uy tín trong âm nhạc underground Việt Nam bằng sự chính xác, độc lập và chiều sâu biên tập — trong hơn một thập kỷ. TNC Premium là nơi uy tín đó trở thành một nguồn lực chiến lược cho nghệ sĩ, thương hiệu và những đơn vị đang tìm đúng khán giả, đúng bối cảnh, đúng thời điểm.</p>
+    <p class="premium-lead">The New Culture xây dựng uy tín trong âm nhạc Việt Nam bằng sự chính xác, độc lập và chiều sâu biên tập — trong hơn một thập kỷ. TNC Premium là nơi uy tín đó trở thành một nguồn lực chiến lược cho nghệ sĩ, thương hiệu và những đơn vị đang tìm đúng khán giả, đúng bối cảnh, đúng thời điểm.</p>
     <p class="premium-lead">Không phải một nền tảng đặt quảng cáo. Đây là một không gian biên tập chọn lọc, nơi câu chuyện của bạn được kể đúng cách.</p>
     <p class="premium-lead premium-lead--accent">A private media lounge for those who value context over noise.</p>
   </section>
@@ -4955,7 +5014,7 @@ def build_rss():
         items.append(f"<item><title>{_x(a['title'])}</title><link>{link}</link><guid isPermaLink=\"true\">{link}</guid>"
                      f"<pubDate>{pub}</pubDate><description>{_x(a.get('dek') or '')}</description>{enc}</item>")
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>'
-            f"<title>{_x(SITE_NAME)}</title><link>{SITE_URL}/</link><description>{_x(SITE_DESC)}</description>"
+            f"<title>{_x(SITE_NAME)}</title><link>{SITE_URL}/</link><description>{_x(SITE_SETTINGS["site_description"])}</description>"
             "<language>vi</language>" + "".join(items) + "</channel></rss>")
 
 INDEXNOW_KEY = "7d4c1f9a2b8e4e3f9a6c5d2e1b0f8a37"
@@ -5575,7 +5634,7 @@ def render_all_series():
     <div class="page-hero">
       <span class="eyebrow">Bản đồ tri thức — TNCOS</span>
       <h1>{len(SERIES)} Series của The New Culture</h1>
-      <p>Toàn bộ hệ thống tuyến nội dung của TNC. Mỗi series là một vùng tích lũy tri thức và lưu trữ riêng biệt về văn hóa hip-hop underground Việt Nam.</p>
+      <p>Toàn bộ hệ thống tuyến nội dung của TNC. Mỗi series là một vùng tích lũy tri thức và lưu trữ riêng biệt về âm nhạc Việt Nam.</p>
     </div>
   </section>
   <section class="series-band js-reveal" style="margin-top:0;">
@@ -5668,13 +5727,13 @@ def render_events_page():
     <div class="page-hero">
       <span class="eyebrow eyebrow--green">Sự kiện</span>
       <h1>Sự kiện cộng đồng</h1>
-      <p>Lịch các sự kiện, workshop, cypher và showcase mà TNC theo dõi và đồng hành cùng cộng đồng underground.</p>
+      <p>Lịch các sự kiện, workshop, cypher và showcase mà TNC theo dõi và đồng hành cùng cộng đồng âm nhạc Việt.</p>
     </div>
     <div class="grid" style="grid-template-columns:1fr;gap:var(--s-5);">{rows}
     </div>
   </section>
 """
-    return page_wrap("Sự kiện", "Lịch sự kiện cộng đồng underground", inner)
+    return page_wrap("Sự kiện", "Lịch sự kiện âm nhạc Việt", inner)
 
 def render_about_page():
     inner = f"""
@@ -5682,10 +5741,10 @@ def render_about_page():
     <div class="page-hero">
       <span class="eyebrow">Về chúng tôi</span>
       <h1>The New Culture</h1>
-      <p>Nền tảng truyền thông độc lập tài liệu hóa, phân tích và hệ thống hóa văn hóa hip-hop underground Việt Nam đương đại.</p>
+      <p>Nền tảng truyền thông độc lập tài liệu hóa, phân tích và hệ thống hóa âm nhạc Việt Nam đương đại — từ underground đến mainstream.</p>
     </div>
     <div class="prose">
-      <p>The New Culture (TNC) ra đời từ một niềm tin đơn giản: văn hóa underground Việt Nam đang vận động mỗi ngày, nhưng phần lớn giá trị của nó không được ghi lại một cách có hệ thống. Khi những nhân chứng và tác phẩm của một thời kỳ biến mất, cả một thế hệ sau phải bắt đầu lại từ đầu.</p>
+      <p>The New Culture (TNC) ra đời từ một niềm tin đơn giản: âm nhạc Việt Nam đang vận động mỗi ngày, nhưng phần lớn giá trị của nó không được ghi lại một cách có hệ thống. Khi những nhân chứng và tác phẩm của một thời kỳ biến mất, cả một thế hệ sau phải bắt đầu lại từ đầu.</p>
       <p>TNC tồn tại để giải quyết khoảng trống đó — không chỉ đưa tin, mà xây dựng một kho lưu trữ sống (Archive) về con người, tác phẩm, cột mốc và tư tưởng đã và đang định hình scene.</p>
       <h2>Cách chúng tôi làm việc</h2>
       <p>Toàn bộ nội dung được tổ chức theo {len(SERIES)} tuyến series, mỗi tuyến là một vùng tri thức chuyên biệt — từ hồ sơ nghệ sĩ, phân tích tác phẩm, đến ghi chép văn hóa và phỏng vấn chuyên sâu. Đây là cách chúng tôi biến thông tin rời rạc thành tài sản tri thức có cấu trúc.</p>
@@ -5694,7 +5753,7 @@ def render_about_page():
     </div>
     <div class="info-cards">
       <div class="info-card"><div class="k">Định dạng</div><h3>Đa nền tảng</h3><p>Facebook, Instagram, YouTube và TikTok — mỗi nền tảng một vai trò riêng.</p></div>
-      <div class="info-card"><div class="k">Nội dung</div><h3>{len(SERIES)} Series</h3><p>Hệ thống tuyến nội dung bao phủ toàn bộ hệ sinh thái underground.</p></div>
+      <div class="info-card"><div class="k">Nội dung</div><h3>{len(SERIES)} Series</h3><p>Hệ thống tuyến nội dung bao phủ toàn bộ hệ sinh thái âm nhạc Việt.</p></div>
       <div class="info-card"><div class="k">Sứ mệnh</div><h3>Archive</h3><p>Lưu giữ giá trị văn hóa để không thế hệ nào phải bắt đầu lại từ đầu.</p></div>
     </div>
   </section>
@@ -5730,7 +5789,7 @@ def render_partner_page():
     <div class="page-hero">
       <span class="eyebrow eyebrow--amber">Hợp tác</span>
       <h1>Hợp tác cùng TNC</h1>
-      <p>Chúng tôi hợp tác với nghệ sĩ, label, thương hiệu và nhà tổ chức chia sẻ cam kết với văn hóa underground.</p>
+      <p>Chúng tôi hợp tác với nghệ sĩ, label, thương hiệu và nhà tổ chức chia sẻ cam kết với âm nhạc Việt Nam.</p>
     </div>
     <div class="info-cards">
       <div class="info-card"><div class="k">01</div><h3>Nội dung tài trợ</h3><p>Bài viết, phỏng vấn và series được sản xuất theo tiêu chuẩn biên tập của TNC.</p></div>
@@ -5764,7 +5823,7 @@ def render_careers_page():
     <div class="page-hero">
       <span class="eyebrow eyebrow--purple">Tuyển dụng</span>
       <h1>Gia nhập TNC</h1>
-      <p>Chúng tôi tìm những người tin vào giá trị của việc ghi lại và hệ thống hóa văn hóa underground.</p>
+      <p>Chúng tôi tìm những người tin vào giá trị của việc ghi lại và hệ thống hóa âm nhạc Việt Nam.</p>
     </div>
     <div class="grid" style="grid-template-columns:1fr;gap:var(--s-5);">{rows}
     </div>
@@ -6566,7 +6625,7 @@ def main():
 <main>
   <section class="container page-404">
     <div class="page-404__code">404</div>
-    <h1 class="page-404__title">Trang này đã lạc trong underground.</h1>
+    <h1 class="page-404__title">Trang này đã lạc nhịp.</h1>
     <p class="page-404__desc">Đường dẫn không tồn tại hoặc đã bị gỡ. Quay lại trang chủ để tiếp tục khám phá.</p>
     <a href="/" class="btn btn--solid">Về trang chủ</a>
   </section>
@@ -6690,7 +6749,7 @@ self.addEventListener('fetch',e=>{
         "hop-tac.html": render_partner_page(),
         "tuyen-dung.html": render_careers_page(),
         "tnc-sessions.html": render_sessions_page(),
-        "newsletter.html": render_subscribe_page("Newsletter", "Nhận tóm tắt tin tức, phỏng vấn và nghiên cứu underground mỗi tuần — thẳng vào hộp thư.", "Newsletter"),
+        "newsletter.html": render_subscribe_page("Newsletter", "Nhận tóm tắt tin tức, phỏng vấn và nghiên cứu về âm nhạc Việt mỗi tuần — thẳng vào hộp thư.", "Newsletter"),
         "theo-doi.html": render_subscribe_page("Theo dõi TNC", "Đăng ký để không bỏ lỡ nội dung mới từ The New Culture trên mọi nền tảng.", "Theo dõi"),
     }
     extra.update(seo_extra_pages())
