@@ -82,6 +82,13 @@ def lint(md, kind, title="", dek="", slug=""):
                 elif not p.startswith(("article-", "nghe-si-")) and p not in STATIC_PAGES:
                     warns.append(f"link nội bộ lạ (kiểm tra lại): {p}")
 
+    # tối thiểu 2 link nội bộ (PLAYBOOK §3, §9) cho bài tin/phân tích/review
+    pages = {p for p in re.findall(r"\]\(((?:article-|nghe-si-|bxh)[a-z0-9-]*\.html)", md) if p != f"article-{slug}.html"}
+    info["internal_links"] = len(pages)
+    if kind in NEEDS_GOC_NHIN and len(pages) < 2:
+        errs.append(f"link nội bộ: {len(pages)} < 2 — chạy `python3 scripts/newsdesk/suggest_links.py --file <bài.md> --tags <tag,…>` "
+                    "rồi chèn link vào câu có liên quan (hoặc 'Góc nhìn TNC')")
+
     # cấu trúc
     h2 = re.findall(r"(?m)^## (.+)$", md)
     info["h2"] = len(h2)

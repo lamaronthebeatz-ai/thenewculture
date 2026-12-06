@@ -82,6 +82,8 @@ def main():
         words = common.word_count(body)
         kind = guess_type(r, words)
         res = lint(body, kind, r["title"], r.get("dek") or "", r["slug"])
+        # thiếu link nội bộ đã đo riêng bằng internal_link_pct → không tính vào lint_error_articles
+        res["errors"] = [e for e in res["errors"] if not e.startswith("link nội bộ:")]
         banned = [e for e in res["errors"] if e.startswith("cụm cấm")]
         banned_hits += len(banned)
         lo, hi = common.LENGTH[kind]
