@@ -111,6 +111,12 @@ Kỹ thuật: WebFetch bị chặn → dùng nhiều truy vấn WebSearch song s
 - Album BXH thứ Bảy giữ nguyên dạng album 3 ảnh.
 - Đo: `fb_post.py --stats` có trường `format`; báo cáo tối so trung bình views/reach/clicks 2 dạng. 13/12 chốt dạng thắng (chênh ≥ 30% views trung bình), ghi kết quả vào §10.
 
+## 7c. Bài sống: Theo dõi Mai Vàng 2026 (`mai-vang-2026-theo-doi-binh-chon`)
+
+- Đợt tin SÁNG mỗi thứ Hai (07/12, 14/12, 21/12, 28/12/2026, 04/01/2027) và lần chốt sau 07/01/2027: tìm bảng xếp hạng tuần mới nhất của vòng BẦU CHỌN do ban tổ chức (Báo Người Lao Động) công bố, kiểm chéo ≥ 2 nguồn.
+- Cập nhật bằng UPDATE body (giữ slug): thêm khối **Cập nhật dd/mm/yyyy** mới lên ĐẦU mục "Bảng theo dõi theo tuần" (giữ các khối cũ bên dưới), kèm link nguồn; sửa câu "mỗi sáng thứ Hai…" nếu vòng bầu chọn đã đóng. Chưa có bảng mới → ghi rõ "ban tổ chức chưa công bố", không suy đoán.
+- Lint lại body mới (`--type tin`), `verify_live --expect "<slug>::Cập nhật dd/mm"`. Không đăng Facebook cho mỗi lần cập nhật; chỉ post khi có biến động lớn (đổi ngôi đầu) hoặc kết quả chung cuộc.
+
 ## 8. Sự cố đã biết → cách xử lý
 
 | Sự cố | Xử lý |
