@@ -1852,3 +1852,31 @@ body{font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased;}
 .menu-tree__item a{display:block;padding:7px 0 7px 14px;color:var(--c-ink-2);}
 .menu-tree__item a:last-child{padding-bottom:14px;}
 .menu-tree__leaf{display:block;padding:12px 0;font-weight:600;font-size:var(--t-md);border-bottom:1px solid var(--c-line);}
+
+
+/* ----- Rev 28: menu bấm để mở + khoá tràn ngang trên mobile/tablet ---------- */
+.nav-dd.is-open .nav-dd__panel{display:block;}
+.nav-dd.is-open .nav-dd__top{color:var(--c-ink);}
+.nav-dd.is-open .nav-dd__top::after{content:"▴";}
+.masthead__nav .nav-dd__panel a.nav-dd__all{font-weight:700;color:var(--c-ink);border-bottom:1px solid var(--c-line);}
+@media (max-width:1023.98px){
+  .nav-dd__panel{
+    position:fixed;left:0;right:0;z-index:80;max-height:65vh;overflow-y:auto;
+    background:var(--c-bg);border-top:1px solid var(--c-line);border-bottom:1px solid var(--c-line);
+    box-shadow:0 16px 32px rgba(0,0,0,.14);padding:6px 16px 10px;
+  }
+  .masthead__nav .nav-dd__panel a{
+    display:block;padding:12px 0;text-transform:none;letter-spacing:0;font-weight:500;font-size:var(--t-md);
+    color:var(--c-ink-2);border-bottom:1px solid var(--c-line);white-space:normal;
+  }
+  .masthead__nav .nav-dd__panel a:last-child{border-bottom:0;}
+}
+/* Khoá cuộn ngang toàn trang: mọi thành phần rộng hơn màn hình bị cắt thay vì
+   kéo cả trang sang ngang (thanh menu ngang vẫn cuộn riêng trong khung của nó). */
+html,body{max-width:100%;overflow-x:hidden;}
+@supports (overflow:clip){html,body{overflow-x:clip;}}
+img,video,iframe,table{max-width:100%;}
+@media (max-width:640px){
+  a.card[style*="flex-direction:row"]{flex-direction:column !important;align-items:stretch !important;}
+  a.card[style*="flex-direction:row"] > .media{flex:0 0 auto !important;width:100%;}
+}

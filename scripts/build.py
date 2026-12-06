@@ -1910,8 +1910,10 @@ def masthead(active=None):
             kids = m["children"]
             if kids:
                 panel = "".join(f'<a href="{_menu_item_url(k)}">{_esc(k["label"])}</a>' for k in kids)
-                nav_links += (f'<div class="nav-dd"><a href="{url}" class="nav-dd__top" aria-haspopup="true">{_esc(m["label"])}</a>'
-                              f'<div class="nav-dd__panel">{panel}</div></div>')
+                # Rev 28: bấm vào mục chỉ MỞ danh sách tiểu mục (không chuyển trang) —
+                # trang của chính mục nằm ở dòng đầu "Tất cả …" trong danh sách.
+                nav_links += (f'<div class="nav-dd"><a href="{url}" class="nav-dd__top" role="button" aria-haspopup="true" aria-expanded="false">{_esc(m["label"])}</a>'
+                              f'<div class="nav-dd__panel"><a class="nav-dd__all" href="{url}">Tất cả {_esc(m["label"])} →</a>{panel}</div></div>')
                 menu_tree_html += (f'<details class="menu-tree__item"><summary>{_esc(m["label"])}</summary>'
                                    f'<a href="{url}">Tất cả {_esc(m["label"])}</a>{panel}</details>')
             else:
@@ -2237,6 +2239,22 @@ def footer():
   if(close)close.addEventListener('click',hide);
   menu.addEventListener('click',function(e){if(e.target===menu)hide();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hidden)hide();});
+})();
+// Rev 28 — Menu 2 cấp: bấm mục để mở/đóng tiểu mục (mọi thiết bị); trên màn
+// hình < 1024px danh sách hiện thành tấm phủ toàn chiều ngang ngay dưới thanh menu.
+(function(){
+  var dds=document.querySelectorAll('.nav-dd');
+  if(!dds.length)return;
+  function closeAll(except){dds.forEach(function(d){if(d!==except){d.classList.remove('is-open');var t=d.querySelector('.nav-dd__top');if(t)t.setAttribute('aria-expanded','false');}});}
+  function place(d){var p=d.querySelector('.nav-dd__panel');var nav=d.closest('.masthead__nav');if(!p||!nav)return;
+    if(window.innerWidth<1024){p.style.top=Math.round(nav.getBoundingClientRect().bottom)+'px';}else{p.style.top='';}}
+  dds.forEach(function(d){var t=d.querySelector('.nav-dd__top');if(!t)return;
+    t.addEventListener('click',function(e){e.preventDefault();var willOpen=!d.classList.contains('is-open');closeAll(d);
+      d.classList.toggle('is-open',willOpen);t.setAttribute('aria-expanded',willOpen?'true':'false');if(willOpen)place(d);});});
+  document.addEventListener('click',function(e){if(!e.target.closest('.nav-dd'))closeAll(null);});
+  window.addEventListener('scroll',function(){if(window.innerWidth<1024)closeAll(null);},{passive:true});
+  window.addEventListener('resize',function(){closeAll(null);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll(null);});
 })();
 // Module 3 — Advertisement Manager: click/impression tracking. Chỉ những
 // quảng cáo thật từ Supabase (bảng ads, có data-ad-id) mới được đếm —
