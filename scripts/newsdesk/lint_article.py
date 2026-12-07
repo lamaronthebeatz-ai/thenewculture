@@ -56,8 +56,11 @@ def lint(md, kind, title="", dek="", slug=""):
         warns.append(f"số '[' ({md.count('[')}) khác ']' ({md.count(']')})")
     for m in re.finditer(r"\]\(\s*\)", md):
         errs.append("link rỗng '[...]()'")
-    for m in re.finditer(r"\]\((?!https?://|[a-z0-9][a-z0-9-]*\.html(?:#[\w-]+)?\))([^)]*)\)", md):
+    # ảnh nghệ sĩ cung cấp lưu trong site: ![..](/uploads/...) là hợp lệ (07/12/2026)
+    for m in re.finditer(r"(?<!!)\[[^\[\]]*\]\((?!https?://|[a-z0-9][a-z0-9-]*\.html(?:#[\w-]+)?\))([^)]*)\)", md):
         errs.append(f"link không hợp lệ (chỉ nhận https:// hoặc trang-noi-bo.html): ({m.group(1)[:60]})")
+    for m in re.finditer(r"!\[[^\]]*\]\((?!https?://|/uploads/)([^)]*)\)", md):
+        errs.append(f"ảnh không hợp lệ (chỉ nhận https:// hoặc /uploads/...): ({m.group(1)[:60]})")
     for blk in re.split(r"\n\s*\n", md):
         rows = [l.strip() for l in blk.strip().split("\n") if l.strip()]
         if len(rows) >= 2 and all(r.startswith("|") for r in rows):
