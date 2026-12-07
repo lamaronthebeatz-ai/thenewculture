@@ -237,6 +237,12 @@ h1,h2,h3,h4{font-family:var(--f-display);line-height:1.08;font-weight:800;letter
 .figure{margin:2em 0;}
 .figure img{width:100%;height:auto;display:block;border:var(--bw-hairline) solid var(--c-line);}
 .figure figcaption{font-family:var(--f-mono);font-size:var(--t-xs);color:var(--c-ink-3);margin-top:var(--s-2);text-align:center;}
+/* Ảnh chèn giữa bài (07/12/2026): ảnh dọc không chiếm quá 80% chiều cao màn hình;
+   nhiều ảnh liền nhau -> lưới 2 cột, ảnh cùng tỉ lệ 2:3 */
+.article-body figure.body-figure img{max-height:80vh;width:auto;max-width:100%;margin:0 auto;}
+.article-body .body-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-3,12px);margin:2em 0;}
+.article-body .body-gallery .body-figure{margin:0;}
+.article-body .body-gallery figure.body-figure img{width:100%;max-height:none;aspect-ratio:2/3;object-fit:cover;}
 
 /* ----- Reading Time (trước đây gộp chung trong .byline, không style
    độc lập được) ----- */

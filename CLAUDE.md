@@ -131,6 +131,7 @@ BXH `tnc-selects`) — chỉ để thống kê; người đọc thấy chuyên m
 - **Chính xác trước hết**: 1 nguồn chính chủ hoặc ≥ 2 nguồn uy tín độc lập; không bịa số liệu/trích dẫn/tiểu sử.
 - **Văn phong nguồn**: KHÔNG "theo [báo]", "đưa tin", "dẫn lại", "báo chí ghi nhận", "nhiều trang tin", dòng "Nguồn: …"; gắn link thẳng vào cụm dữ kiện. Billboard/Luminate được nêu với tư cách đơn vị công bố BXH.
 - **Ảnh bìa liên quan trực tiếp** (điểm đ khoản 1 Điều 25 Luật SHTT, Điều 28 NĐ 17/2023): MV/video chính thức → ảnh chính chủ → Commons đúng chủ thể → minh họa chung chỉ khi không có chủ thể. Luôn ghi tác giả + nguồn. Cấm ảnh báo khác, kho ảnh thương mại, watermark, fancam, Shorts dọc, ảnh AI giả nghệ sĩ.
+- **Ảnh nghệ sĩ cung cấp**: bài về nghệ sĩ có gửi tệp ảnh (đã đồng ý quyền dùng) phải chèn thêm ảnh giữa bài — chân dung 3–5 ảnh, tin phát hành 2–3 ảnh, chú thích ghi nhiếp ảnh gia; nhiều ảnh liền nhau tự thành lưới 2 cột (PLAYBOOK §6).
 - **Độ dài chuẩn quốc tế**: tin 600–900 từ · phân tích 900–1.400 · review album 900–1.300 · chuyên sâu 1.500–2.500 · bản tin 1.800–3.000.
 - Mỗi ngày ≥ 1 bài Việt Nam; mỗi bài tin/phân tích/review ≥ 2 link nội bộ.
 
