@@ -89,7 +89,7 @@ def main():
         lo, hi = common.LENGTH[kind]
         cover = r.get("cover_image_url") or ""
         credit = r.get("cover_credit") or ""
-        editor_upload = "/storage/v1/object/" in cover  # ảnh ban biên tập tự tải lên Dashboard
+        editor_upload = "/storage/v1/object/" in cover or cover.startswith("/uploads/")  # ảnh ban biên tập/nghệ sĩ cung cấp lưu trong site
         cover_ok = bool(cover) and (editor_upload or bool(re.match(r"^Ảnh( minh họa)?: .+\(https?://", credit)))
         generic_cover = credit.startswith("Ảnh minh họa")
         internal = len(re.findall(r"\]\((article-|nghe-si-|bxh)", body))
