@@ -271,6 +271,11 @@ def _soundcloud_url(url):
     """Nhận diện link SoundCloud đứng riêng dòng (track hoặc playlist/'sets')."""
     return url if re.match(r'^https?://(www\.)?soundcloud\.com/\S+$', url) else None
 
+def _html_attr(s):
+    """Thoát dấu nháy/ký tự đặc biệt cho thuộc tính HTML (alt ảnh có dấu \")."""
+    return str(s).replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;").replace(">", "&gt;")
+
+
 def _md_body_to_blocks(md):
     """Chuyển markdown thành list block (kind, payload) để render.
     Hỗ trợ: h2/h3, blockquote, ảnh, video YouTube, nhúng Spotify/SoundCloud,
@@ -279,6 +284,16 @@ def _md_body_to_blocks(md):
     for para in re.split(r'\n\s*\n', md.strip()):
         para = para.strip()
         if not para:
+            continue
+
+        # Nhiều ảnh liền nhau (mỗi dòng 1 ảnh, cùng 1 đoạn) -> lưới ảnh 2 cột
+        _img_lines = para.split('\n')
+        if len(_img_lines) > 1 and all(re.match(r'^!\[([^\]]*)\]\(([^)]+)\)\s*$', l.strip()) for l in _img_lines):
+            items = []
+            for l in _img_lines:
+                m = re.match(r'^!\[([^\]]*)\]\(([^)]+)\)\s*$', l.strip())
+                items.append({"src": m.group(2), "alt": m.group(1), "caption": m.group(1)})
+            blocks.append(("gallery", items))
             continue
 
         # Ảnh đứng riêng: ![alt](url)  — có thể kèm chú thích trên dòng kế
@@ -4665,8 +4680,14 @@ def render_body_blocks(blocks):
             cap_html = f'<figcaption>{cap}</figcaption>' if cap else ''
             out.append(
                 f'      <figure class="body-figure">'
-                f'<img src="{src}" alt="{alt}" loading="lazy">{cap_html}</figure>'
+                f'<img src="{src}" alt="{_html_attr(alt)}" loading="lazy">{cap_html}</figure>'
             )
+        elif kind == "gallery":
+            figs = "".join(
+                f'<figure class="body-figure"><img src="{it["src"]}" alt="{_html_attr(it.get("alt", ""))}" loading="lazy">'
+                + (f'<figcaption>{it["caption"]}</figcaption>' if it.get("caption") else '') + '</figure>'
+                for it in payload)
+            out.append(f'      <div class="body-gallery">{figs}</div>')
         elif kind == "youtube":
             out.append(
                 f'      <div class="body-video"><iframe src="https://www.youtube.com/embed/{payload}" '
