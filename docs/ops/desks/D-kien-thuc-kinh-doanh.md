@@ -1,0 +1,28 @@
+# Bàn D — Kiến thức kinh doanh âm nhạc (T2, T4, T6 10:00, runlog `desk-d`)
+
+Làm theo `docs/ops/desks/README.md` (§0–§3). Kỹ thuật: PLAYBOOK §4–§6.
+
+**Mục tiêu**: bài đọc lâu (evergreen) giải thích cách ngành âm nhạc vận hành, cho nghệ sĩ, người làm nghề và người đọc phổ thông; luôn có phần **"Ở Việt Nam"** (luật, tổ chức, nền tảng, ví dụ thật).
+
+**Mỗi lượt: 1 bài** 1.500–2.500 từ, type `chuyen-sau`, category `kinh-doanh-am-nhac` (Chuyên sâu › Kinh doanh âm nhạc), series `tnc-music-101`, tags `kinh-doanh-am-nhac` + 2–4 chủ đề.
+
+## Chọn chủ đề
+Xem các bài đã có trong tiểu mục (`select title,slug from articles a join categories c on c.id=a.category_id where c.slug='kinh-doanh-am-nhac' and a.deleted_at is null`) — không lặp. Ưu tiên chủ đề gắn với tin tuần này (vd tuần có tin Spotify cắt giảm → "Tiền streaming chảy về đâu"). Danh sách gợi ý (theo thứ tự nếu không có chủ đề thời sự):
+1. Tiền streaming: từ lượt nghe tới tài khoản nghệ sĩ (pro-rata, user-centric, artist-centric).
+2. Hai loại quyền của một bài hát: quyền tác giả và quyền liên quan (VCPMC, RIAV, Luật SHTT).
+3. Phân phối số: distributor làm gì, chia doanh thu ra sao (DistroKid, Believe, VIEENT…).
+4. Hợp đồng thu âm: master, tạm ứng, thu hồi, tỷ lệ chia.
+5. Kinh tế học một concert: vé, tài trợ, chi phí sân khấu, điểm hòa vốn.
+6. Publishing và sync: tiền từ phim, quảng cáo, game.
+7. Bảng xếp hạng được tính thế nào (Billboard, Spotify, TNC Selects).
+8. Marketing một bản phát hành: lịch, pre-save, playlist, TikTok.
+9. Bản quyền trên YouTube: Content ID, kiếm tiền, tranh chấp.
+10. AI và bản quyền âm nhạc: luật hiện hành ở Việt Nam và thế giới.
+11. Quản lý nghệ sĩ, công ty giải trí và các mô hình chia doanh thu.
+12. Thuế và thu nhập của nghệ sĩ tự do tại Việt Nam.
+
+## Chuẩn riêng
+- Nguồn bậc A cho cơ chế/luật/số liệu: văn bản luật (thuvienphapluat, Cổng TTĐT Chính phủ), trang chính thức nền tảng (Spotify Loud & Clear, YouTube Help, IFPI), báo cáo ngành. Số liệu ước tính phải ghi là ước tính và nêu nguồn.
+- Không tư vấn pháp lý/thuế cụ thể cho cá nhân; kết bài nhắc người đọc tham khảo luật sư/kế toán khi ký hợp đồng.
+- Cấu trúc: mở bằng 1 tình huống cụ thể → giải thích từng bước (bảng/sơ đồ chữ) → "Ở Việt Nam" → "Sai lầm thường gặp" → "Góc nhìn TNC". ≥ 2 link nội bộ.
+- Ảnh bìa: ảnh chính chủ của tổ chức/nền tảng nói tới (og:image trang chính thức ≥ 960px qua `official_image.py`) hoặc Commons đúng chủ thể; chủ đề không có chủ thể hình ảnh → ảnh minh họa (ghi "Ảnh minh họa"). Đề cử FB prio 2.

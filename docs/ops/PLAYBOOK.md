@@ -39,7 +39,7 @@ Trục chuyên mục = **LOẠI BÀI**; khu vực (`viet-nam`/`quoc-te`), dòng 
 | Đánh giá (`danh-gia`) | Album & EP `danh-gia-album` · Single & MV `danh-gia-single-mv` · Concert & Live `danh-gia-live` |
 | Nghệ sĩ (`phong-van`) | Phỏng vấn `phong-van-nghe-si` (chỉ khi có phỏng vấn thật) · Chân dung `chan-dung` · Nghệ sĩ mới `nghe-si-moi` · Người làm nghề `phong-van-hau-truong` |
 | Dòng nhạc (`am-nhac`) | Rap / Hip-hop `hip-hop-rap` · V-pop `v-pop` · Indie `indie-alternative` · R&B / Soul `rnb-soul` · Rock / Metal `rock-metal` · Điện tử `dien-tu-edm` · Dân gian đương đại `dan-gian-duong-dai` · Bolero & Trữ tình `bolero-tru-tinh` · K-pop & Châu Á `k-pop-chau-a` — chỉ cho feature mà DÒNG NHẠC là trọng tâm |
-| Chuyên sâu (`nghien-cuu`) | Phân tích `phan-tich` · Lịch sử nhạc Việt `lich-su-am-nhac` · Dữ liệu & Xu hướng `du-lieu-xu-huong` · Kiến thức âm nhạc `kien-thuc-am-nhac` · Góc nhìn `goc-nhin` (quan điểm ban biên tập, series `tnc-editorial`) |
+| Chuyên sâu (`nghien-cuu`) | Phân tích `phan-tich` · Lịch sử nhạc Việt `lich-su-am-nhac` · Dữ liệu & Xu hướng `du-lieu-xu-huong` · Kiến thức âm nhạc `kien-thuc-am-nhac` · Kinh doanh âm nhạc `kinh-doanh-am-nhac` (từ 10/12/2026, bàn D) · Góc nhìn `goc-nhin` (quan điểm ban biên tập, series `tnc-editorial`) |
 | Văn hóa (`van-hoa`) | Thời trang & Phong cách `thoi-trang-phong-cach` · Nhạc phim & Truyền hình `nhac-phim-giai-tri` · Mạng xã hội & Trend `mang-xa-hoi-trend` |
 | Cộng đồng (`cong-dong`) | Scene địa phương `scene-dia-phuong` · Sự kiện TNC `su-kien-tnc` |
 | Hình ảnh (`hinh-anh`) | Phóng sự ảnh `phong-su-anh` · Video `video` |
@@ -49,11 +49,19 @@ Trục chuyên mục = **LOẠI BÀI**; khu vực (`viet-nam`/`quoc-te`), dòng 
 - Menu đầu trang (Dashboard › Menu Builder, key `header_primary`) có 2 cấp; mục/tiểu mục chưa có bài tự ẩn trên site.
 - Tạo tiểu mục mới chỉ khi chủ đề sẽ lặp lại; KHÔNG tạo mục gốc mới khi chưa hỏi người dùng. Thêm tiểu mục → thêm luôn mục tương ứng trong Menu Builder.
 
-### Lịch (giờ VN)
+### Lịch (giờ VN) — từ 11/12/2026 chạy theo BÀN BIÊN TẬP, mỗi lượt một phiên mới
+Chi tiết từng bàn: `docs/ops/desks/` (README = quy tắc chung: khởi động, tiết kiệm hạn mức, chống trùng `desk_claims`, hàng đợi Facebook `fb_queue`).
+
 | Giờ | Lịch | job (runlog) |
 |---|---|---|
-| 06:35 hằng ngày | Bản tin công nghiệp âm nhạc | `brief` |
-| 07:53 / 14:53 | Tin tức đợt sáng / chiều | `news-sang` / `news-chieu` |
+| 06:35 | Bàn C — bản tin công nghiệp âm nhạc | `brief` |
+| 07:40 · 14:40 | Bàn A — tin Việt Nam | `desk-a` |
+| 08:20 · 16:20 | Bàn B — quốc tế & châu Á | `desk-b` |
+| 09:30 · 17:30 | Tổng biên tập — Hero/Cover, xếp lịch Facebook | `tbt` |
+| T2, T4, T6 10:00 | Bàn D — kiến thức kinh doanh âm nhạc | `desk-d` |
+| 11:30 | Bàn C — bài sâu kinh doanh/công nghiệp | `desk-c` |
+| T3, T5, T7 13:00 | Bàn E — đánh giá & chuyên sâu | `desk-e` |
+| 19:50 · 20:50 | Bình luận link Facebook | `fb_link_comments` |
 | 21:23 | Báo cáo ngày | `report` |
 | Thứ Bảy 09:43 | 3 BXH tuần | `bxh-tuan` |
 | Ngày 1, 10:17 | 3 BXH tháng | `bxh-thang` |

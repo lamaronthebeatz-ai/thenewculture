@@ -1,0 +1,66 @@
+# Các bàn biên tập TNC (từ 11/12/2026, người dùng duyệt 10/12/2026)
+
+Mỗi bàn là 1 lịch tự động, **mỗi lượt chạy trong một phiên mới**. File bàn = toàn bộ hướng dẫn của lượt đó; kỹ thuật chung vẫn theo `docs/ops/PLAYBOOK.md` (§4 nguồn, §5 viết, §6 ảnh, §8 sự cố, §10 bài học — chỉ đọc mục cần).
+
+| Bàn | File | Lịch (giờ VN) | runlog job |
+|---|---|---|---|
+| A. Tin Việt Nam | `A-tin-viet-nam.md` | 07:40 · 14:40 hằng ngày | `desk-a` |
+| B. Quốc tế & châu Á | `B-quoc-te-chau-a.md` | 08:20 · 16:20 hằng ngày | `desk-b` |
+| C. Kinh doanh & công nghiệp | `C-kinh-doanh.md` | 06:35 (bản tin) · 11:30 (bài sâu) | `brief` · `desk-c` |
+| D. Kiến thức kinh doanh âm nhạc | `D-kien-thuc-kinh-doanh.md` | T2, T4, T6 10:00 | `desk-d` |
+| E. Đánh giá & chuyên sâu | `E-danh-gia-chuyen-sau.md` | T3, T5, T7 13:00 | `desk-e` |
+| Tổng biên tập | `TBT-tong-bien-tap.md` | 09:30 · 17:30 | `tbt` |
+| Bình luận link Facebook | `FB-link-comments.md` | 19:50 · 20:50 | `fb_link_comments` |
+| Báo cáo ngày | `BC-bao-cao-ngay.md` | 21:23 | `report` |
+
+BXH tuần (T7 09:43), BXH tháng (ngày 1), rà soát tuần (CN 10:37) giữ lịch cũ.
+
+## 0. Khởi động mỗi lượt (bắt buộc, làm nhanh)
+
+```bash
+cd /home/user/thenewculture 2>/dev/null || { git clone -q https://github.com/lamaronthebeatz-ai/thenewculture /home/user/thenewculture && cd /home/user/thenewculture; }
+git fetch -q origin main && git checkout -q -B claude/new-culture-homepage-hhwbgh origin/main
+```
+Supabase project `fbszztwnkyvvrrstpcmr` (MCP execute_sql). Nếu MCP lỗi 503: đợi rồi ToolSearch "Supabase" để nạp lại.
+
+## 1. Tiết kiệm hạn mức (coi như chi phí — nhưng KHÔNG giảm chuẩn chất lượng)
+
+1. **Dò tin bằng RSS trước**: `python3 scripts/newsdesk/rss_scan.py --group <vn|biz|intl|kpop> --hours <N>` (chỉ in tiêu đề). WebSearch chỉ để kiểm chứng/đối chiếu chủ đề đã chọn: mặc định `standard`; `extended` chỉ khi tin rất mới hoặc nguồn khó. Trần mỗi lượt: bàn A/B/E ≤ 10 lượt WebSearch, C bản tin ≤ 16, C bài sâu/D ≤ 12, TBT ≤ 2.
+2. Đọc bài nguồn bằng `curl` + trích `<p>` (xem PLAYBOOK) thay vì nhiều lượt WebSearch; chỉ in đoạn cần (≤ 60 dòng).
+3. Không Read lại file vừa Write/Edit; không in cả JSON lớn — lọc bằng python trước khi in.
+4. Chọn chủ đề **trước** khi nghiên cứu sâu; chủ đề không đạt ngưỡng nguồn §4 sau 2–3 lượt tìm → bỏ ngay.
+5. Đăng nhiều bài trong 1 lệnh `make_sql.py a.json b.json` → 1 lần execute_sql (< 30KB).
+6. `verify_live.py --dispatch` 1 lần cho tất cả slug của lượt.
+7. Không có tin đạt chuẩn → runlog `skipped`, kết thúc ngay (không viết cho đủ).
+8. Báo cáo cuối lượt ≤ 8 dòng (người dùng đọc trên điện thoại).
+
+## 2. Chống trùng giữa các bàn
+
+Trước khi viết, xem bài đã có và chủ đề bàn khác đã nhận:
+```sql
+select title, slug, published_at from articles where deleted_at is null order by published_at desc limit 40;
+select rows from chart_snapshots where source='desk_claims' and period_end >= current_date - 1;
+```
+Nhận chủ đề (ghi ngay khi chọn, TRƯỚC khi viết):
+```sql
+insert into chart_snapshots(source, period_end, rows) values ('desk_claims', current_date,
+ '{"claims":[{"desk":"A","topic":"<sự kiện, 5–10 chữ>","slug":"<slug dự kiến>","at":"<HH:MM>"}]}'::jsonb)
+on conflict (source, period_end) do update set rows = jsonb_set(chart_snapshots.rows,'{claims}',
+ coalesce(chart_snapshots.rows->'claims','[]'::jsonb) || (excluded.rows->'claims'));
+```
+Chủ đề đã có bàn khác nhận hoặc đã có bài → bỏ (trừ khi có diễn biến mới đáng viết bài tiếp theo với góc mới). Bản tin ngành 06:35 là tóm tắt, không tính trùng.
+
+## 3. Đề cử Facebook (các bàn KHÔNG tự đăng Facebook, KHÔNG đổi Hero/Cover)
+
+Sau khi bài đã lên site, đề cử cho Tổng biên tập:
+```sql
+insert into chart_snapshots(source, period_end, rows) values ('fb_queue', current_date,
+ '{"pending":[{"slug":"<slug>","desk":"A","prio":1,"vn":true,"msg":"<2–4 câu viết riêng cho Facebook, kết Đọc trên TNC 👇>"}]}'::jsonb)
+on conflict (source, period_end) do update set rows = jsonb_set(chart_snapshots.rows,'{pending}',
+ coalesce(chart_snapshots.rows->'pending','[]'::jsonb) || (excluded.rows->'pending'));
+```
+prio 1 = rất nên đăng, 2 = nên, 3 = dự phòng. Message theo PLAYBOOK §7b (không link trong chữ nếu là dạng ảnh — TBT tự đổi câu kết khi chọn dạng ảnh).
+
+## 4. Chuẩn chung (không đổi)
+
+Nguồn §4 (1 bậc A hoặc ≥ 2 bậc B), văn phong nguồn (lint), ảnh bìa §6, độ dài theo loại, ≥ 2 link nội bộ, `lint_article.py` → `make_sql.py` → execute_sql → `verify_live.py --dispatch` → `runlog.py` (job theo bảng trên). Mỗi ngày ≥ 1 bài Việt Nam; mục tiêu ≥ 50% bài là Việt Nam.

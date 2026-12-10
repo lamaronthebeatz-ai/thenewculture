@@ -50,7 +50,7 @@ Slug cũ được giữ nguyên để không gãy link (vì vậy có vài slug 
 | Đánh giá `danh-gia` | Album & EP `danh-gia-album` · Single & MV `danh-gia-single-mv` · Concert & Live `danh-gia-live` |
 | Nghệ sĩ `phong-van` | Phỏng vấn `phong-van-nghe-si` · Chân dung `chan-dung` · Nghệ sĩ mới `nghe-si-moi` · Người làm nghề `phong-van-hau-truong` |
 | Dòng nhạc `am-nhac` | Rap / Hip-hop `hip-hop-rap` · V-pop `v-pop` · Indie `indie-alternative` · R&B / Soul `rnb-soul` · Rock / Metal `rock-metal` · Điện tử `dien-tu-edm` · Dân gian đương đại `dan-gian-duong-dai` · Bolero & Trữ tình `bolero-tru-tinh` · K-pop & Châu Á `k-pop-chau-a` |
-| Chuyên sâu `nghien-cuu` | Phân tích `phan-tich` · Lịch sử nhạc Việt `lich-su-am-nhac` · Dữ liệu & Xu hướng `du-lieu-xu-huong` · Kiến thức âm nhạc `kien-thuc-am-nhac` · Góc nhìn `goc-nhin` (bài quan điểm của ban biên tập) |
+| Chuyên sâu `nghien-cuu` | Phân tích `phan-tich` · Lịch sử nhạc Việt `lich-su-am-nhac` · Dữ liệu & Xu hướng `du-lieu-xu-huong` · Kiến thức âm nhạc `kien-thuc-am-nhac` · Góc nhìn `goc-nhin` (bài quan điểm của ban biên tập) · Kinh doanh âm nhạc `kinh-doanh-am-nhac` |
 | Văn hóa `van-hoa` | Thời trang & Phong cách `thoi-trang-phong-cach` · Nhạc phim & Truyền hình `nhac-phim-giai-tri` · Mạng xã hội & Trend `mang-xa-hoi-trend` |
 | Cộng đồng `cong-dong` | Scene địa phương `scene-dia-phuong` · Sự kiện TNC `su-kien-tnc` |
 | Hình ảnh `hinh-anh` | Phóng sự ảnh `phong-su-anh` · Video `video` |
@@ -113,18 +113,14 @@ BXH `tnc-selects`) — chỉ để thống kê; người đọc thấy chuyên m
 | Báo cáo | `scripts/report/daily_metrics.py` + `data/report/config.json` (Cloudflare account/site tag). |
 | Git | Nhánh làm việc `claude/new-culture-homepage-hhwbgh`. Chỉ `gh api` REST. Luồng: commit → PR → squash merge → `git reset --hard origin/main` → `git push --force-with-lease`. |
 
-## 7. Lịch tự động (giờ Việt Nam) — prompt nằm trong scheduled tasks, kỹ thuật theo PLAYBOOK
+## 7. Lịch tự động — BÀN BIÊN TẬP (từ 11/12/2026)
 
-| Giờ | Việc |
-|---|---|
-| 06:35 hằng ngày | Bản tin công nghiệp âm nhạc (chỉ đăng site, không Facebook) |
-| 07:53 / 14:53 | Tin tức 2 đợt (đợt chiều ưu tiên Việt Nam & châu Á) + biên tập Hero/Cover + hẹn giờ Facebook |
-| 19:50 / 20:50 | Thêm bình luận link cho post Facebook dạng ảnh/album đã lên sóng (`fb_link_comments`) |
-| 21:23 | Báo cáo hằng ngày (đề xuất tăng trưởng phải organic và Claude tự làm được) |
-| Thứ Bảy 09:43 | 3 BXH TNC Selects tuần + album ảnh Facebook 19:30 |
-| Ngày 1 hằng tháng 10:17 | 3 BXH tháng |
-| Chủ nhật 10:37 | Rà soát chất lượng tuần |
-| Sáng thứ Hai (đợt tin sáng) | Cập nhật bài sống "Theo dõi Mai Vàng 2026" tới 7/1/2027 |
+Mỗi lượt chạy trong một phiên mới; hướng dẫn nằm trong `docs/ops/desks/` (README + file từng bàn). Bảng lịch đầy đủ: PLAYBOOK §2 "Lịch".
+Bàn A tin Việt Nam (07:40, 14:40) · Bàn B quốc tế & châu Á (08:20, 16:20) · Bàn C kinh doanh & công nghiệp (bản tin 06:35, bài sâu 11:30) ·
+Bàn D kiến thức kinh doanh âm nhạc (T2/T4/T6 10:00, tiểu mục `kinh-doanh-am-nhac`) · Bàn E đánh giá & chuyên sâu (T3/T5/T7 13:00) ·
+Tổng biên tập (09:30, 17:30: Hero/Cover + xếp tối đa 4 post Facebook/ngày ở 12:15, 19:15, 20:15, 21:15) · Bình luận link FB 19:50/20:50 ·
+Báo cáo 21:23 · BXH tuần T7 09:43 · BXH tháng ngày 1 · Rà soát tuần CN 10:37. Các bàn viết bài KHÔNG tự đăng Facebook/đổi Hero.
+Phạm vi từ 10/12/2026: mọi thứ về âm nhạc, kể cả kinh doanh/công nghiệp âm nhạc và kiến thức kinh doanh âm nhạc; Việt Nam ≥ 50% số bài.
 
 ## 8. Chuẩn biên tập (tóm tắt — đầy đủ trong PLAYBOOK §4–§6)
 
