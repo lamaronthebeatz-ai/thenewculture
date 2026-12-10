@@ -11,6 +11,6 @@ Làm theo `docs/ops/desks/README.md` (§0 khởi động, §1 tiết kiệm, §2
 2. Nếu RSS mỏng: số liệu TNC tự có — `kworb.net/spotify/country/vn_daily.html` (bài mới vào bảng, tăng mạnh, ngôi đầu đổi chủ), lượt xem MV mới qua YouTube API, bảng TNC Selects. Bài dữ liệu phải ghi rõ ngày của bảng.
 3. Chọn chủ đề → claim (README §2) → kiểm chứng (≥ 1 nguồn bậc A hoặc ≥ 2 bậc B; báo Việt đọc bằng curl).
 4. Ảnh bìa theo PLAYBOOK §6 (khung hình MV/video chính thức → ảnh chính chủ → Commons; Commons hay bị 429 → ưu tiên kênh chính thức của nghệ sĩ/ban tổ chức). Không có ảnh hợp lệ → bỏ bài hoặc đổi chủ đề, không dùng ảnh báo khác.
-5. Viết → lint → make_sql (gộp các bài) → execute_sql → verify_live (1 lần) → đề cử FB (README §3) → runlog `desk-a`.
+5. Viết → lint → make_sql (gộp các bài) | db.py -x → verify_live (1 lần) → đề cử FB (README §3) → runlog `desk-a`.
 
 Tiểu mục thường dùng: phat-hanh-moi, su-kien-luu-dien, giai-thuong, bang-xep-hang, nhac-phim-giai-tri, chan-dung, nghe-si-moi. Tag khu vực `viet-nam` + dòng nhạc + nghệ sĩ. Series `tnc-radar`.

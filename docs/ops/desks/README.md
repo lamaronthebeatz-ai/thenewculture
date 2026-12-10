@@ -21,7 +21,13 @@ BXH tuần (T7 09:43), BXH tháng (ngày 1), rà soát tuần (CN 10:37) giữ l
 cd /home/user/thenewculture 2>/dev/null || { git clone -q https://github.com/lamaronthebeatz-ai/thenewculture /home/user/thenewculture && cd /home/user/thenewculture; }
 git fetch -q origin main && git checkout -q -B claude/new-culture-homepage-hhwbgh origin/main
 ```
-Supabase project `fbszztwnkyvvrrstpcmr` (MCP execute_sql). Nếu MCP lỗi 503: đợi rồi ToolSearch "Supabase" để nạp lại.
+Supabase project `fbszztwnkyvvrrstpcmr`: phiên tự động KHÔNG có MCP — mọi SQL chạy bằng `scripts/newsdesk/db.py`
+(khóa bí mật do proxy gắn vào header `apikey`; không tự thêm/in khóa):
+- Đọc: `python3 scripts/newsdesk/db.py -q "select …"` (in mỗi dòng 1 JSON).
+- Ghi: `python3 scripts/newsdesk/db.py -x "insert …"` hoặc `-x -f file.sql`.
+- Đăng bài không cần dán SQL: `python3 scripts/newsdesk/make_sql.py a.json b.json | python3 scripts/newsdesk/db.py -x`.
+- Nhật ký: `python3 scripts/newsdesk/runlog.py --job … | python3 scripts/newsdesk/db.py -x`.
+Mọi khối SQL trong các file bàn đều chạy theo cách này.
 
 ## 1. Tiết kiệm hạn mức (coi như chi phí — nhưng KHÔNG giảm chuẩn chất lượng)
 
@@ -29,7 +35,7 @@ Supabase project `fbszztwnkyvvrrstpcmr` (MCP execute_sql). Nếu MCP lỗi 503: 
 2. Đọc bài nguồn bằng `curl` + trích `<p>` (xem PLAYBOOK) thay vì nhiều lượt WebSearch; chỉ in đoạn cần (≤ 60 dòng).
 3. Không Read lại file vừa Write/Edit; không in cả JSON lớn — lọc bằng python trước khi in.
 4. Chọn chủ đề **trước** khi nghiên cứu sâu; chủ đề không đạt ngưỡng nguồn §4 sau 2–3 lượt tìm → bỏ ngay.
-5. Đăng nhiều bài trong 1 lệnh `make_sql.py a.json b.json` → 1 lần execute_sql (< 30KB).
+5. Đăng bằng ống `make_sql.py a.json b.json | db.py -x` — KHÔNG Read/dán SQL vào lệnh (tiết kiệm nhiều nhất).
 6. `verify_live.py --dispatch` 1 lần cho tất cả slug của lượt.
 7. Không có tin đạt chuẩn → runlog `skipped`, kết thúc ngay (không viết cho đủ).
 8. Báo cáo cuối lượt ≤ 8 dòng (người dùng đọc trên điện thoại).
@@ -63,4 +69,4 @@ prio 1 = rất nên đăng, 2 = nên, 3 = dự phòng. Message theo PLAYBOOK §7
 
 ## 4. Chuẩn chung (không đổi)
 
-Nguồn §4 (1 bậc A hoặc ≥ 2 bậc B), văn phong nguồn (lint), ảnh bìa §6, độ dài theo loại, ≥ 2 link nội bộ, `lint_article.py` → `make_sql.py` → execute_sql → `verify_live.py --dispatch` → `runlog.py` (job theo bảng trên). Mỗi ngày ≥ 1 bài Việt Nam; mục tiêu ≥ 50% bài là Việt Nam.
+Nguồn §4 (1 bậc A hoặc ≥ 2 bậc B), văn phong nguồn (lint), ảnh bìa §6, độ dài theo loại, ≥ 2 link nội bộ, `lint_article.py` → `make_sql.py … | db.py -x` → `verify_live.py --dispatch` → `runlog.py … | db.py -x` (job theo bảng trên). Mỗi ngày ≥ 1 bài Việt Nam; mục tiêu ≥ 50% bài là Việt Nam.
