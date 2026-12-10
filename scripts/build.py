@@ -2202,6 +2202,7 @@ _FOOTER_FALLBACK_COLUMNS = [
         ("Về TNC", "ve-tnc.html"),
         ("Hợp tác", "hop-tac.html"),
         ("Liên hệ", "lien-he.html"),
+        ("Quyền riêng tư", "chinh-sach-bao-mat.html"),
         ("Tuyển dụng", "tuyen-dung.html"),
     ]),
 ]
@@ -5024,7 +5025,7 @@ def build_sitemap():
     for issue in MAGAZINE_ISSUES:
         urls.append(f"{SITE_URL}/{magazine.issue_url(issue)}")
     for extra in ["all-categories.html","all-tags.html","archive.html","magazine-archive.html","video.html","search.html","su-kien.html",
-                  "ve-tnc.html","lien-he.html","hop-tac.html","tuyen-dung.html","tnc-sessions.html"]:
+                  "ve-tnc.html","lien-he.html","hop-tac.html","chinh-sach-bao-mat.html","tuyen-dung.html","tnc-sessions.html"]:
         urls.append(f"{SITE_URL}/{extra}")
     items = "\n".join(
         f"  <url><loc>{u}</loc><lastmod>{art_lastmod[u]}</lastmod></url>" if u in art_lastmod else f"  <url><loc>{u}</loc></url>"
@@ -5865,6 +5866,30 @@ def render_partner_page():
   </section>
 """
     return page_wrap("Hợp tác", "Cơ hội hợp tác cùng The New Culture", inner)
+
+def render_privacy_page():
+    inner = """
+  <section class="container">
+    <div class="page-hero">
+      <span class="eyebrow eyebrow--amber">Pháp lý</span>
+      <h1>Chính sách quyền riêng tư</h1>
+      <p>Cập nhật ngày 10/12/2026. Trang này mô tả dữ liệu The New Culture (TNC) thu thập và cách chúng tôi sử dụng.</p>
+    </div>
+    <div class="prose">
+      <h2>1. Website</h2>
+      <p>TNC không yêu cầu bạn tạo tài khoản để đọc bài. Chúng tôi dùng Cloudflare Web Analytics để đếm lượt truy cập ở dạng tổng hợp (trang được xem, nguồn truy cập, quốc gia, loại thiết bị). Công cụ này không dùng cookie theo dõi và không xác định danh tính từng người đọc.</p>
+      <h2>2. Facebook Page và ứng dụng đăng bài</h2>
+      <p>TNC dùng một ứng dụng nội bộ trên Meta for Developers để đăng bài, hẹn giờ bài và đọc số liệu tổng hợp (lượt xem, lượt tiếp cận, tương tác) của chính Facebook Page The New Culture. Ứng dụng không đăng nhập thay người dùng, không đọc tin nhắn và không thu thập dữ liệu cá nhân của người theo dõi Page.</p>
+      <h2>3. Liên hệ và gửi nhạc</h2>
+      <p>Khi bạn gửi email hoặc biểu mẫu cho TNC, chúng tôi chỉ dùng thông tin đó để trả lời và làm việc với bạn về nội dung đã gửi. TNC không bán hay chia sẻ thông tin liên hệ của bạn cho bên thứ ba.</p>
+      <h2>4. Yêu cầu xóa dữ liệu</h2>
+      <p>Bạn có thể yêu cầu TNC xóa mọi thông tin bạn đã gửi bằng cách viết email tới <a href="mailto:thenewculture.universe@gmail.com" style="color:var(--c-red);"><strong>thenewculture.universe@gmail.com</strong></a> với tiêu đề "Yêu cầu xóa dữ liệu". Chúng tôi xử lý trong vòng 30 ngày.</p>
+      <h2>5. Thay đổi chính sách</h2>
+      <p>Khi chính sách thay đổi, ngày cập nhật ở đầu trang sẽ được điều chỉnh.</p>
+    </div>
+  </section>
+"""
+    return page_wrap("Chính sách quyền riêng tư", "Chính sách quyền riêng tư và yêu cầu xóa dữ liệu của The New Culture", inner)
 
 def render_careers_page():
     roles = [
@@ -6835,6 +6860,7 @@ self.addEventListener('fetch',e=>{
         "ve-tnc.html": render_about_page(),
         "lien-he.html": render_contact_page(),
         "hop-tac.html": render_partner_page(),
+        "chinh-sach-bao-mat.html": render_privacy_page(),
         "tuyen-dung.html": render_careers_page(),
         "tnc-sessions.html": render_sessions_page(),
         "newsletter.html": render_subscribe_page("Newsletter", "Nhận tóm tắt tin tức, phỏng vấn và nghiên cứu về âm nhạc Việt mỗi tuần — thẳng vào hộp thư.", "Newsletter"),
