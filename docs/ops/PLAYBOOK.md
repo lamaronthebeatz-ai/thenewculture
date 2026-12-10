@@ -150,6 +150,7 @@ Kỹ thuật: WebFetch bị chặn → dùng nhiều truy vấn WebSearch song s
 
 | Sự cố | Xử lý |
 |---|---|
+| Post Facebook tự động chỉ chủ Page thấy (reach 1, người ngoài "không xem được") | App Meta "The New Culture" (id 1601497768672929) phải ở trạng thái đã Xuất bản/Live (10/12/2026 đã xuất bản; Privacy URL = /chinh-sach-bao-mat). Kiểm hiển thị công khai: tải `https://www.facebook.com/plugins/post.php?href=<permalink>` không đăng nhập — phải thấy chữ của post |
 | Cloudflare trả 404 1–3 phút sau build | `verify_live.py` tự lặp; không kết luận lỗi sớm |
 | Cloudflare trả bản CŨ (200) vài phút sau build khi sửa bài | `verify_live.py --expect "<chuỗi mới>"` |
 | kworb `vn_weekly` chưa cập nhật | dùng cột 7Day của `vn_daily`, ghi rõ trong bài; trang nghệ sĩ kworb cũ > 14 ngày → S = 0 |
