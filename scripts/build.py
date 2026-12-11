@@ -3383,47 +3383,37 @@ def _spot_panel_inner(a):
       {more_note}"""
 
 def render_ranking_spotlight():
-    """Khối BXH TNC Selects trên trang chủ. Có từ 2 bảng tuần còn mới trở lên
-    (Rev 23) → 1 khối DUY NHẤT với các tab Nhạc Việt / Hip-hop Underground /
-    Indie (giữ nguyên vị trí và khung của khối, chỉ thêm hàng tab). Ít hơn
-    → hành vi cũ: 1 bảng, bài ranking mới nhất (latest_ranking_article)."""
+    """Khối BXH trang chủ — Rev 33 (12/12/2026): đồng bộ thiết kế + animation với trang BXH
+    (thanh màu nhấn, tab, dòng thẻ trắng có Tuần trước/Đỉnh/Số tuần, nút + mở lịch sử/video).
+    Giữ hợp đồng cũ cho lịch BXH tuần: section[data-spot-tabs] + .spot-tab[data-href=bài kỳ mới]."""
     charts = latest_weekly_charts()
-    if len(charts) < 2:
-        a = latest_ranking_article()
-        if not a:
-            return ""
-        s = SERIES_BY_SLUG[a["series"]]
-        return f"""
-  <section class="ranking-spotlight js-reveal">
-    <div class="container">
-      <div class="section-head">
-        <h2>Bảng Xếp Hạng — {s['name']}</h2>
-        <a class="more" href="{article_url(a['slug'])}">Xem toàn bộ →</a>
-      </div>{_spot_panel_inner(a)}
-    </div>
-  </section>
-"""
-    s = SERIES_BY_SLUG[charts[0][2]["series"]]
+    if not charts:
+        return ""
+    fname_of = {k: f for k, _l, f, _p in CHART_PAGES}
     tabs, panels = "", ""
-    for i, (key, label, a) in enumerate(charts):
-        sel = "true" if i == 0 else "false"
+    for n, (key, label, a) in enumerate(charts):
+        arts = _chart_articles(key)
+        i = next((j for j, x in enumerate(arts) if x["slug"] == a["slug"]), 0)
+        fname = fname_of.get(key, CHART_HUB)
+        sel = "true" if n == 0 else "false"
         tabs += (f'<button type="button" class="spot-tab" role="tab" id="spot-tab-{key}" '
                  f'aria-controls="spot-panel-{key}" aria-selected="{sel}" '
-                 f'data-href="{article_url(a["slug"])}">{label}</button>')
-        hidden = "" if i == 0 else " hidden"
-        panels += (f'\n    <div class="spot-panel" role="tabpanel" id="spot-panel-{key}" '
-                   f'aria-labelledby="spot-tab-{key}"{hidden}>{_spot_panel_inner(a)}\n    </div>')
-    first = charts[0][2]
+                 f'data-href="{article_url(a["slug"])}">TNC Selects {_esc(label)}</button>')
+        more = len(a.get("ranking") or []) - 5
+        panels += (f'\n    <div class="spot-panel bbx-panel" role="tabpanel" id="spot-panel-{key}" '
+                   f'aria-labelledby="spot-tab-{key}"{"" if n == 0 else " hidden"}>'
+                   f'<p class="bbx-sec__meta">{_chart_period_label(key, a).capitalize()}</p>'
+                   f'{render_chart_list(arts, i, key, limit=5, idp=key + "-") if arts else ""}'
+                   f'<a class="bbx-homemore" href="{fname}">Xem đủ {len(a.get("ranking") or [])} bài →</a></div>'
+                   if more >= 0 else "")
     return f"""
-  <section class="ranking-spotlight js-reveal" data-spot-tabs>
-    <div class="container">
-      <div class="section-head">
-        <h2>Bảng Xếp Hạng — {s['name']}</h2>
-        <a class="more" data-spot-more href="{article_url(first['slug'])}">Xem toàn bộ →</a>
-      </div>
-      <div class="spot-tabs" role="tablist" aria-label="Chọn bảng xếp hạng">{tabs}</div>{panels}
+  <section class="bbx bbx--home ranking-spotlight" data-spot-tabs>
+    <div class="container bbx-home__in">
+      {_bbx_secbar("Bảng xếp hạng", CHART_HUB, "Xem toàn bộ")}
+      <div class="spot-tabs bbx-tabs" role="tablist" aria-label="Chọn bảng xếp hạng">{tabs}</div>{panels}
     </div>
   </section>
+  {CHART_JS}
 """
 
 def select_hero_articles(articles, count=3):
@@ -6593,7 +6583,7 @@ def _bbx_stats(it, arts, i, unit, compact=False):
     rows.append(("SỐ " + unit.upper(), f"Số {unit} trên bảng", it.get("weeks") or 1))
     return rows
 
-def render_chart_list(arts, i, key):
+def render_chart_list(arts, i, key, limit=None, idp=""):
     a = arts[i]
     ranking = a.get("ranking") or []
     unit = "tháng" if key.startswith("thang") else "tuần"
@@ -6603,7 +6593,7 @@ def render_chart_list(arts, i, key):
     for k, it in hl.items():
         hl_of.setdefault(id(it), []).append(k)
     rows = []
-    for n, it in enumerate(ranking):
+    for n, it in enumerate(ranking[:limit] if limit else ranking):
         r = it.get("rank") or n + 1
         one = r == 1
         mv_cls, mv_html, mv_label = _bbx_move(it)
@@ -6628,7 +6618,7 @@ def render_chart_list(arts, i, key):
             tiles += f'<div class="bbx-dtile"><span>Điểm TNC</span><strong>{str(round(it["points"], 1)).replace(".", ",")}</strong></div>'
         awards = "".join(f'<span class="bbx-award">{_SVG_STAR}{_HL_LABEL[k]}</span>' for k in kinds)
         detail = f"""
-        <div class="bbx-detail" id="bbx-d{r}"><div class="bbx-detail__in">
+        <div class="bbx-detail" id="{idp}bbx-d{r}"><div class="bbx-detail__in">
           <div class="bbx-detail__col">
             <h4 class="bbx-dh">Lịch sử thứ hạng</h4>
             {_bbx_graph(hist, size, wide=True)}
@@ -6641,7 +6631,7 @@ def render_chart_list(arts, i, key):
           <div class="bbx-detail__col bbx-detail__col--v">{_lite_video(it.get("youtube") or "", it.get("song", ""))}</div>
         </div></div>"""
         rows.append(f"""
-      <li class="bbx-row{' bbx-row--one' if one else ''}" id="hang-{r}" style="--i:{min(n, 12)}">
+      <li class="bbx-row{' bbx-row--one' if one else ''}" id="{idp}hang-{r}" style="--i:{min(n, 12)}">
         <div class="bbx-row__main">
           <div class="bbx-rank"><span class="bbx-rank__n">{r}</span><span class="bbx-mv bbx-mv--{mv_cls} bbx-mv--m" title="{mv_label}">{mv_html}</span></div>
           <div class="bbx-cover">{cover}</div>
@@ -6650,7 +6640,7 @@ def render_chart_list(arts, i, key):
             <span class="bbx-statsm">{stats_m}</span></div>
           <div class="bbx-starcol">{star}</div>
           <dl class="bbx-stats">{stats_html}</dl>
-          <button type="button" class="bbx-plus" aria-expanded="false" aria-controls="bbx-d{r}" aria-label="Xem chi tiết {_esc(it.get('song', ''))}">{_SVG_PLUS}</button>
+          <button type="button" class="bbx-plus" aria-expanded="false" aria-controls="{idp}bbx-d{r}" aria-label="Xem chi tiết {_esc(it.get('song', ''))}">{_SVG_PLUS}</button>
         </div>{detail}
       </li>""")
     return '<ol class="bbx-list">' + "".join(rows) + "\n    </ol>"
