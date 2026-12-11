@@ -5033,6 +5033,11 @@ def build_sitemap():
         urls.append(f"{SITE_URL}/{_f}")
         if _latest_chart:
             art_lastmod[f"{SITE_URL}/{_f}"] = _latest_chart
+    for _k, _l, _fn, _p in CHART_PAGES:  # Rev 31: trang lưu trữ từng kỳ
+        for _a in _chart_articles(_k)[1:]:
+            _u = f"{SITE_URL}/{_chart_archive_fname(_fn, _a)}"
+            urls.append(_u)
+            art_lastmod[_u] = (_a.get("published_iso") or "")[:10]
     for _info in ARTIST_INDEX_DATA.values():
         _u = f"{SITE_URL}/{artist_page_url(_info['slug'])}"
         urls.append(_u)
@@ -6445,79 +6450,384 @@ def _itemlist_ld(a, path, name):
             "url": _abs_url(path), "numberOfItems": len(items), "itemListOrder": "https://schema.org/ItemListOrderAscending",
             "itemListElement": items}
 
+# -----------------------------------------------------------------
+# Rev 31 (11/12/2026) — Trang BXH kiểu "chart" (học bố cục Billboard, giữ nhận diện TNC):
+#   1) dòng gọn: hạng · ▲▼ · ảnh MV · bài/nghệ sĩ · Tuần trước/Đỉnh/Số tuần · nút "+"
+#   2) khối Số 1 nổi bật          3) trang tổng bxh.html dạng thẻ ảnh + tab
+#   4) huy hiệu kỳ (tăng mạnh nhất, vào bảng cao nhất, bền bỉ nhất)
+#   5) lưu trữ từng kỳ: bxh-<loai>-<kỳ>.html + nút kỳ trước/sau + ô chọn kỳ
+#   6) lịch sử thứ hạng (biểu đồ nhỏ) trong phần mở rộng của mỗi dòng
+# Nguồn: cột ranking của bài TNC Selects (không thêm dữ liệu).
+# -----------------------------------------------------------------
+def _chart_period_id(a):
+    """'2026-12-04' (tuần) hoặc '11-2026' (tháng) từ slug bài."""
+    m = re.search(r"tuan-(\d{4}-\d{2}-\d{2})$", a["slug"]) or re.search(r"thang-(\d{1,2}-\d{4})$", a["slug"])
+    return m.group(1) if m else (a.get("published_iso") or "")[:10]
+
+def _chart_period_label(key, a):
+    pid = _chart_period_id(a)
+    if key.startswith("thang"):
+        mo, y = pid.split("-") if "-" in pid else (pid, "")
+        return f"tháng {mo}/{y}"
+    return f"tuần {_short_date(pid)}"
+
+def _chart_archive_fname(fname, a):
+    return f"{fname[:-5]}-{_chart_period_id(a)}.html"
+
+def _chart_item_ids(it):
+    ids = set()
+    if it.get("key"):
+        ids.add("k:" + str(it["key"]).lower())
+    if it.get("youtube"):
+        ids.add("y:" + it["youtube"])
+    if it.get("spotify_track_id"):
+        ids.add("s:" + it["spotify_track_id"])
+    ids.add("n:" + slugify((it.get("artist") or "").split(" ft.")[0] + " " + (it.get("song") or "")))
+    return ids
+
+def _chart_find(ranking, it):
+    ids = _chart_item_ids(it)
+    for x in ranking or []:
+        if ids & _chart_item_ids(x):
+            return x
+    return None
+
+def _yt_thumb(vid, size="mqdefault"):
+    return f"https://i.ytimg.com/vi/{vid}/{size}.jpg" if vid else ""
+
+def _chart_history(arts, i, it, n=8):
+    """[(nhãn ngày, hạng|None)] từ cũ → mới, gồm kỳ hiện tại."""
+    seq = list(reversed(arts[i:i + n]))
+    out = []
+    for a in seq:
+        x = _chart_find(a.get("ranking"), it)
+        pid = _chart_period_id(a)
+        lab = pid if "-" in pid and len(pid) <= 7 else _short_date(pid)[:-5]
+        out.append((lab, x.get("rank") if x else None))
+    return out
+
+def _chart_weeks_at_one(arts, i, it):
+    n = 0
+    for a in arts[i:]:
+        r = a.get("ranking") or []
+        if r and _chart_find(r[:1], it):
+            n += 1
+        else:
+            break
+    return n
+
+def _sparkline_svg(hist, size):
+    pts = [(k, r) for k, (_, r) in enumerate(hist)]
+    if not any(r for _, r in pts):
+        return ""
+    W, H, P = 168, 44, 5
+    n = max(len(pts) - 1, 1)
+    def xy(k, r):
+        x = P + (W - 2 * P) * (k / n if len(pts) > 1 else 0.5)
+        y = P + (H - 2 * P) * ((r - 1) / max(size - 1, 1))
+        return round(x, 1), round(y, 1)
+    segs, cur = [], []
+    for k, r in pts:
+        if r:
+            cur.append(xy(k, r))
+        elif cur:
+            segs.append(cur); cur = []
+    if cur:
+        segs.append(cur)
+    lines = "".join(f'<polyline points="{" ".join(f"{x},{y}" for x, y in s)}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>' for s in segs if len(s) > 1)
+    dots = "".join(f'<circle cx="{x}" cy="{y}" r="3"/>' for s in segs for x, y in s)
+    return (f'<svg class="cl-spark" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" '
+            f'aria-label="Lịch sử thứ hạng">{lines}<g fill="currentColor">{dots}</g></svg>')
+
+def _chart_highlights(ranking):
+    """{'gainer': it, 'debut': it, 'stayer': it} — mục nào không có thì bỏ."""
+    out = {}
+    ups = [(it["last_week"] - it["rank"], it) for it in ranking
+           if isinstance(it.get("last_week"), int) and isinstance(it.get("rank"), int) and it["last_week"] > it["rank"]]
+    if ups:
+        out["gainer"] = max(ups, key=lambda t: (t[0], -t[1]["rank"]))[1]
+    debuts = [it for it in ranking if (it.get("status") or "").lower() == "new"]
+    if debuts:
+        out["debut"] = min(debuts, key=lambda it: it.get("rank") or 999)
+    stay = [it for it in ranking if isinstance(it.get("weeks"), int) and it["weeks"] > 1]
+    if stay:
+        out["stayer"] = max(stay, key=lambda it: (it["weeks"], -(it.get("rank") or 0)))
+    return out
+
+_HL_LABEL = {"gainer": "Tăng mạnh nhất", "debut": "Vào bảng cao nhất", "stayer": "Bền bỉ nhất"}
+
+def _hl_metric(kind, it, unit):
+    if kind == "gainer":
+        return f"▲{it['last_week'] - it['rank']} bậc · lên #{it['rank']}"
+    if kind == "debut":
+        return f"Vào thẳng #{it['rank']}"
+    return f"{it['weeks']} {unit} trên bảng · #{it['rank']}"
+
+def _lite_video(vid, title, big=False):
+    if not vid:
+        return ""
+    t = _esc(title)
+    return (f'<button type="button" class="cl-video{" cl-video--big" if big else ""}" data-yt="{vid}" aria-label="Phát video {t}">'
+            f'<img src="{_yt_thumb(vid, "hqdefault")}" alt="" loading="lazy"><span class="cl-video__play" aria-hidden="true">▶</span></button>')
+
+def render_chart_list(arts, i, key):
+    """HTML danh sách dòng gọn cho kỳ arts[i] của 1 bảng."""
+    a = arts[i]
+    ranking = a.get("ranking") or []
+    monthly = key.startswith("thang")
+    unit = "tháng" if monthly else "tuần"
+    size = max(len(ranking), 2)
+    hl = _chart_highlights(ranking)
+    hl_by_id = {}
+    for k, it in hl.items():
+        hl_by_id.setdefault(id(it), []).append(k)
+    rows = []
+    for it in ranking:
+        r = it.get("rank") or 0
+        vid = it.get("youtube") or ""
+        thumb = (f'<img class="cl-thumb" src="{it.get("cover") or _yt_thumb(vid)}" alt="" loading="lazy">'
+                 if (it.get("cover") or vid) else '<span class="cl-thumb cl-thumb--ph"></span>')
+        badge, _meta = _rank_movement(it)
+        last = it.get("last_week")
+        chips = "".join(f'<span class="cl-chip">{_HL_LABEL[k]}</span>' for k in hl_by_id.get(id(it), []))
+        stats = (f'<dl class="cl-stats">'
+                 f'<div><dt>{"Tháng" if monthly else "Tuần"} trước</dt><dd>{last if isinstance(last, int) else "–"}</dd></div>'
+                 f'<div><dt>Đỉnh</dt><dd>{it.get("peak") or r}</dd></div>'
+                 f'<div><dt>Số {unit}</dt><dd>{it.get("weeks") or 1}</dd></div></dl>')
+        hist = _chart_history(arts, i, it)
+        spark = _sparkline_svg(hist, size)
+        hist_txt = " → ".join(f"{d}: #{rk}" if rk else f"{d}: —" for d, rk in hist)
+        score = _rank_score_line(it)
+        note = _inline_md(it["note"]) if it.get("note") else ""
+        artist_pages = [n for n, _ in _chart_artist_names(it.get("artist", "")) if slugify(n) in ARTIST_INDEX_DATA]
+        artist_link = (f'<a class="cl-more" href="{artist_page_url(slugify(artist_pages[0]))}">Hồ sơ {_esc(artist_pages[0])} trên BXH →</a>'
+                       if artist_pages else "")
+        detail = f"""<div class="cl-detail" id="cl-d{r}"><div class="cl-detail__in">
+            <div class="cl-detail__text">
+              {f'<p class="cl-note">{note}</p>' if note else ''}
+              {f'<p class="cl-score">{_esc(score)}</p>' if score else ''}
+              <div class="cl-hist"><span class="cl-label">Lịch sử thứ hạng</span>{spark}<span class="cl-hist__txt">{_esc(hist_txt)}</span></div>
+              {artist_link}
+            </div>
+            {_lite_video(vid, it.get("song", ""))}
+          </div></div>"""
+        rows.append(f"""
+      <li class="cl-row{' cl-row--one' if r == 1 else ''}" id="hang-{r}">
+        <div class="cl-main">
+          <span class="cl-rank">{r}</span>
+          <span class="cl-move">{badge or '<span class="move move--same">–</span>'}</span>
+          {thumb}
+          <div class="cl-title"><h3>{_esc(it.get("song", ""))}</h3><span class="cl-artist">{_artist_links_html(it.get("artist", ""))}</span>{chips}</div>
+          {stats}
+          <button type="button" class="cl-toggle" aria-expanded="false" aria-controls="cl-d{r}" aria-label="Xem thêm về {_esc(it.get('song', ''))}"><span aria-hidden="true">+</span></button>
+        </div>{detail}
+      </li>""")
+    return '<ol class="cl-list">' + "".join(rows) + "\n    </ol>"
+
+def _chart_hero(arts, i, key, label):
+    a = arts[i]
+    ranking = a.get("ranking") or []
+    if not ranking:
+        return ""
+    it = ranking[0]
+    unit = "tháng" if key.startswith("thang") else "tuần"
+    w1 = _chart_weeks_at_one(arts, i, it)
+    vid = it.get("youtube") or ""
+    img = (f'<img src="{_yt_thumb(vid, "maxresdefault")}" alt="{_esc(it.get("song", ""))}" '
+           f'onerror="this.onerror=null;this.src=\'{_yt_thumb(vid, "hqdefault")}\'">') if vid else '<span class="cl-thumb--ph"></span>'
+    badge, _ = _rank_movement(it)
+    facts = [f"{w1} {unit} giữ hạng 1" if w1 > 1 else f"{unit.capitalize()} đầu tiên ở hạng 1",
+             f"{it.get('weeks') or 1} {unit} trên bảng"]
+    score = _rank_score_line(it)
+    note = _inline_md(it["note"]) if it.get("note") else ""
+    return f"""
+  <section class="cl-hero">
+    <button type="button" class="cl-hero__media cl-video cl-video--hero" data-yt="{vid}" aria-label="Phát video {_esc(it.get('song', ''))}">{img}<span class="cl-video__play" aria-hidden="true">▶</span></button>
+    <div class="cl-hero__body">
+      <span class="cl-hero__eyebrow">Số 1 · {_esc(_chart_label(key, label))} · {_chart_period_label(key, a)}</span>
+      <h2 class="cl-hero__song">{_esc(it.get("song", ""))}</h2>
+      <p class="cl-hero__artist">{_artist_links_html(it.get("artist", ""))} {badge}</p>
+      <p class="cl-hero__facts">{" · ".join(facts)}</p>
+      {f'<p class="cl-hero__score">{_esc(score)}</p>' if score else ''}
+      {f'<p class="cl-hero__note">{note}</p>' if note else ''}
+      <a class="cl-hero__cta" href="{article_url(a['slug'])}">Đọc phân tích kỳ này →</a>
+    </div>
+  </section>"""
+
+def _chart_hl_strip(a, key):
+    hl = _chart_highlights(a.get("ranking") or [])
+    if not hl:
+        return ""
+    unit = "tháng" if key.startswith("thang") else "tuần"
+    cards = ""
+    for k in ("gainer", "debut", "stayer"):
+        it = hl.get(k)
+        if not it:
+            continue
+        vid = it.get("youtube") or ""
+        cards += (f'<a class="cl-hl" href="#hang-{it.get("rank")}">'
+                  f'{f"<img src=\"{_yt_thumb(vid)}\" alt=\"\" loading=\"lazy\">" if vid else ""}'
+                  f'<span class="cl-hl__label">{_HL_LABEL[k]}</span>'
+                  f'<strong>{_esc(it.get("song", ""))}</strong><span class="cl-hl__artist">{_esc(it.get("artist", ""))}</span>'
+                  f'<span class="cl-hl__metric">{_hl_metric(k, it, unit)}</span></a>')
+    return f'<section class="cl-hls" aria-label="Điểm nhấn {"tháng" if key.startswith("thang") else "tuần"}">{cards}</section>'
+
+def _chart_period_nav(arts, i, key, fname):
+    """← kỳ trước · ô chọn kỳ · kỳ sau →  (arts mới nhất trước)."""
+    def href(j):
+        return fname if j == 0 else _chart_archive_fname(fname, arts[j])
+    prev_html = (f'<a class="cl-pnav__btn" href="{href(i + 1)}" rel="prev">← {_chart_period_label(key, arts[i + 1]).capitalize()}</a>'
+                 if i + 1 < len(arts) else '<span class="cl-pnav__btn is-off">← Kỳ trước</span>')
+    next_html = (f'<a class="cl-pnav__btn" href="{href(i - 1)}" rel="next">{"Mới nhất" if i - 1 == 0 else _chart_period_label(key, arts[i - 1]).capitalize()} →</a>'
+                 if i > 0 else '<span class="cl-pnav__btn is-off">Kỳ sau →</span>')
+    opts = "".join(f'<option value="{href(j)}"{" selected" if j == i else ""}>{_chart_period_label(key, x).capitalize()}{" (mới nhất)" if j == 0 else ""}</option>'
+                   for j, x in enumerate(arts[:104]))
+    return (f'<nav class="cl-pnav" aria-label="Các kỳ bảng xếp hạng">{prev_html}'
+            f'<label class="cl-pnav__sel"><span class="sr-only">Chọn kỳ</span><select onchange="location.href=this.value">{opts}</select></label>'
+            f'{next_html}</nav>')
+
+CHART_JS = """<script>
+(function(){
+  document.querySelectorAll('.cl-toggle').forEach(function(b){
+    b.addEventListener('click',function(){var row=b.closest('.cl-row');var on=!row.classList.contains('is-open');
+      row.classList.toggle('is-open',on);b.setAttribute('aria-expanded',on?'true':'false');});});
+  document.addEventListener('click',function(e){var v=e.target.closest('.cl-video');if(!v||!v.dataset.yt)return;
+    var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+v.dataset.yt+'?autoplay=1';
+    f.title='Video';f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;
+    f.className='cl-video__frame';v.replaceWith(f);});
+  document.querySelectorAll('[data-cl-tabs]').forEach(function(w){var tabs=w.querySelectorAll('[role=tab]');
+    tabs.forEach(function(t){t.addEventListener('click',function(){tabs.forEach(function(o){var on=o===t;o.setAttribute('aria-selected',on?'true':'false');
+      var p=document.getElementById(o.getAttribute('aria-controls'));if(p)p.hidden=!on;});});});});
+  if(location.hash&&/^#hang-/.test(location.hash)){var r=document.querySelector(location.hash);if(r){r.classList.add('is-open');}}
+})();
+</script>"""
+
+def _render_chart_view(arts, i, key, label, fname):
+    a = arts[i]
+    latest = i == 0
+    when = _short_date(a.get("published_iso", ""))
+    plabel = _chart_period_label(key, a)
+    path = fname if latest else _chart_archive_fname(fname, a)
+    full = f"Bảng xếp hạng {label}{' tháng' if key.startswith('thang') else ''}"
+    if latest:
+        title = f"Bảng xếp hạng {label} {'tháng' if key.startswith('thang') else 'tuần'} này — TNC Selects"
+    else:
+        title = f"Bảng xếp hạng {label} {plabel} — TNC Selects"
+    desc = (f"{full} TNC Selects {plabel} (cập nhật {when}): xếp hạng theo lượt nghe Spotify và lượt xem YouTube "
+            f"tại Việt Nam, kèm lên/xuống hạng, đỉnh, số tuần, video và lịch sử thứ hạng.")
+    schema = _ld(_itemlist_ld(a, path, f"{full} — TNC Selects ({plabel})"))
+    crumbs = [("Trang chủ", ""), ("Bảng xếp hạng", CHART_HUB), (_chart_label(key, label), None if latest else fname)]
+    if not latest:
+        crumbs.append((plabel.capitalize(), None))
+    schema += _ld(_breadcrumb_ld(crumbs))
+    crumb_html = (f'<a href="index.html">Trang chủ</a> / <a href="{CHART_HUB}">Bảng xếp hạng</a> / '
+                  + (_chart_label(key, label) if latest else f'<a href="{fname}">{_chart_label(key, label)}</a> / {plabel.capitalize()}'))
+    archive = ""
+    for j, x in enumerate(arts[:40]):
+        if j == i:
+            continue
+        t1 = (x.get("ranking") or [None])[0]
+        first = f' · Số 1: {_esc(t1["song"])} — {_esc(t1["artist"])}' if t1 else ""
+        href = fname if j == 0 else _chart_archive_fname(fname, x)
+        archive += (f'<li><a href="{href}">{full} {_chart_period_label(key, x)}</a>'
+                    f'<span class="byline">{first.lstrip(" ·")} · <a href="{article_url(x["slug"])}">bài phân tích</a></span></li>')
+    archive_html = f'<section class="chart-archive"><h2>Các kỳ khác</h2><ul>{archive}</ul></section>' if archive else ""
+    inner = f"""
+  <div class="container cl-page">
+    <nav class="byline cl-crumb" aria-label="breadcrumb">{crumb_html}</nav>
+    <header class="cl-head">
+      <span class="eyebrow">TNC Selects · {plabel} · cập nhật {when}</span>
+      <h1>{full}</h1>
+      <p class="cl-dek">{_esc(a.get('dek', ''))}</p>
+      {_chart_nav_html(key)}
+    </header>
+    {_chart_period_nav(arts, i, key, fname)}
+    {_chart_hero(arts, i, key, label)}
+    {_chart_hl_strip(a, key)}
+    <div class="cl-legend" aria-hidden="true"><span>Hạng</span><span>Bài hát</span><span class="cl-legend__stats"><span>{"Tháng" if key.startswith("thang") else "Tuần"} trước</span><span>Đỉnh</span><span>Số {"tháng" if key.startswith("thang") else "tuần"}</span></span></div>
+    {render_chart_list(arts, i, key)}
+    <p class="byline chart-method">Điểm = 50 × thị phần lượt nghe Spotify + 50 × thị phần lượt xem YouTube trong nhóm ứng viên của bảng (tối đa 100). Bảng tuần cập nhật vào thứ Bảy, bảng tháng vào ngày 1. ▲▼ so với kỳ trước · MỚI: lần đầu lên bảng · TRỞ LẠI: từng lên bảng, kỳ trước vắng mặt.</p>
+    {_chart_period_nav(arts, i, key, fname)}
+    {archive_html}
+  </div>
+  {CHART_JS}"""
+    return path, page_wrap(title, desc, inner, path=path, image=a.get("cover", ""), schema_json=schema)
+
 def render_chart_page(key, label, fname):
     arts = _chart_articles(key)
     if not arts:
         return None
-    latest = arts[0]
-    when = _short_date(latest.get("published_iso", ""))
-    period = "tháng" if key.startswith("thang") else "tuần"
-    title = f"Bảng xếp hạng {label} {period} này — TNC Selects"
-    desc = (f"Bảng xếp hạng {label} TNC Selects mới nhất (cập nhật {when}): xếp hạng theo lượt nghe Spotify "
-            f"và lượt xem YouTube tại Việt Nam, kèm video và lịch sử các kỳ.")
-    top = latest["ranking"][0] if latest["ranking"] else None
-    top_line = (f'Số 1 hiện tại: <strong>{_esc(top["song"])}</strong> — {_artist_links_html(top["artist"])}.'
-                if top else "")
-    archive = ""
-    for a in arts[1:40]:
-        t1 = a["ranking"][0] if a["ranking"] else None
-        first = f' · #1 {_esc(t1["song"])} — {_esc(t1["artist"])}' if t1 else ""
-        archive += f'<li><a href="{article_url(a["slug"])}">{_esc(a["title"])}</a><span class="byline">{_short_date(a.get("published_iso",""))}{first}</span></li>'
-    archive_html = (f'<section class="container chart-archive"><h2>Các kỳ trước</h2><ul>{archive}</ul></section>'
-                    if archive else "")
-    schema = _ld(_itemlist_ld(latest, fname, f"Bảng xếp hạng {label} — TNC Selects ({when})"))
-    schema += _ld(_breadcrumb_ld([("Trang chủ", ""), ("Bảng xếp hạng", CHART_HUB), (_chart_label(key, label), None)]))
-    inner = f"""
-  <section class="container" style="max-width:820px;padding-top:var(--s-6);">
-    <nav class="byline" style="margin-bottom:var(--s-5);" aria-label="breadcrumb">
-      <a href="index.html">Trang chủ</a> / <a href="{CHART_HUB}">Bảng xếp hạng</a> / {_chart_label(key, label)}
-    </nav>
-    <span class="eyebrow">TNC Selects · cập nhật {when}</span>
-    <h1 style="font-size:var(--t-3xl);margin:var(--s-4) 0;">Bảng xếp hạng {label}{" tháng" if key.startswith("thang") else ""}</h1>
-    <p style="font-size:var(--t-lg);color:var(--c-ink-2);line-height:1.45;">{_esc(latest['dek'])}</p>
-    <p class="chart-top">{top_line}</p>
-    {_chart_nav_html(key)}
-    <p class="chart-cta"><a href="{article_url(latest['slug'])}">Đọc phân tích đầy đủ kỳ này →</a></p>
-  </section>
-  <div class="container ranking-wrap">{render_ranking(latest['ranking'])}
-  </div>
-  <section class="container" style="max-width:820px;">
-    <p class="byline chart-method">Điểm = 50 × thị phần lượt nghe Spotify + 50 × thị phần lượt xem YouTube trong nhóm ứng viên của bảng (tối đa 100). Bảng tuần cập nhật vào thứ Bảy.</p>
-  </section>
-  {archive_html}"""
-    return page_wrap(title, desc, inner, path=fname, image=latest.get("cover", ""), schema_json=schema)
+    return _render_chart_view(arts, 0, key, label, fname)[1]
 
-def render_chart_hub():
-    blocks = ""
+def render_chart_archives():
+    """{file: html} cho mọi kỳ cũ (kỳ mới nhất dùng URL cố định bxh-<loai>.html)."""
+    out = {}
     for key, label, fname, _ in CHART_PAGES:
         arts = _chart_articles(key)
-        if not arts:
-            continue
-        a = arts[0]
-        rows = "".join(
-            f'<li><span class="chart-hub__rank">{it["rank"]:02d}</span><span><strong>{_esc(it["song"])}</strong>'
-            f'<span class="byline">{_artist_links_html(it["artist"])}</span></span></li>'
-            for it in a["ranking"][:5])
-        blocks += f"""
-      <div class="chart-hub__card">
-        <h2><a href="{fname}">{_chart_label(key, label)}</a></h2>
-        <span class="byline">Cập nhật {_short_date(a.get('published_iso',''))}</span>
-        <ol>{rows}</ol>
-        <a class="more" href="{fname}">Xem đủ bảng →</a>
-      </div>"""
-    if not blocks:
+        for i in range(1, len(arts)):
+            p, html = _render_chart_view(arts, i, key, label, fname)
+            out[p] = html
+    return out
+
+def render_chart_hub():
+    charts = [(key, label, fname, _chart_articles(key)) for key, label, fname, _ in CHART_PAGES]
+    charts = [c for c in charts if c[3]]
+    if not charts:
         return None
-    desc = "Các bảng xếp hạng TNC Selects: Nhạc Việt, Hip-hop Underground, Indie và bảng tháng — xếp hạng theo lượt nghe Spotify và lượt xem YouTube."
+    ones = ""
+    for key, label, fname, arts in charts:
+        a = arts[0]
+        it = (a.get("ranking") or [None])[0]
+        if not it:
+            continue
+        vid = it.get("youtube") or ""
+        ones += (f'<a class="hub-one" href="{fname}"><span class="hub-one__chart">{_esc(_chart_label(key, label))}</span>'
+                 f'<span class="hub-tile__img">{f"<img src=\"{_yt_thumb(vid)}\" alt=\"\" loading=\"lazy\">" if vid else ""}<span class="hub-tile__rank">1</span></span>'
+                 f'<strong>{_esc(it.get("song", ""))}</strong><span class="byline">{_esc(it.get("artist", ""))}</span>'
+                 f'<span class="byline">{_chart_period_label(key, a).capitalize()}</span></a>')
+    tabs, panels = "", ""
+    for n, (key, label, fname, arts) in enumerate(charts):
+        a = arts[0]
+        tiles = ""
+        for it in (a.get("ranking") or [])[:5]:
+            vid = it.get("youtube") or ""
+            badge, _ = _rank_movement(it)
+            tiles += (f'<a class="hub-tile" href="{fname}#hang-{it.get("rank")}">'
+                      f'<span class="hub-tile__img">{f"<img src=\"{_yt_thumb(vid)}\" alt=\"\" loading=\"lazy\">" if vid else ""}<span class="hub-tile__rank">{it.get("rank")}</span></span>'
+                      f'<strong>{_esc(it.get("song", ""))}</strong><span class="byline">{_esc(it.get("artist", ""))}</span>{badge}</a>')
+        sel = "true" if n == 0 else "false"
+        tabs += f'<button type="button" role="tab" id="hub-t-{key}" aria-controls="hub-p-{key}" aria-selected="{sel}">{_esc(_chart_label(key, label))}</button>'
+        panels += (f'<div class="hub-panel" role="tabpanel" id="hub-p-{key}" aria-labelledby="hub-t-{key}"{"" if n == 0 else " hidden"}>'
+                   f'<div class="hub-panel__head"><span class="byline">{_chart_period_label(key, a).capitalize()} · cập nhật {_short_date(a.get("published_iso", ""))}</span>'
+                   f'<a class="hub-panel__all" href="{fname}">Xem đủ bảng →</a></div><div class="hub-tiles">{tiles}</div></div>')
+    desc = ("Các bảng xếp hạng TNC Selects: Nhạc Việt, Hip-hop Underground, Indie và bảng tháng — "
+            "xếp hạng theo lượt nghe Spotify và lượt xem YouTube tại Việt Nam.")
     schema = _ld(_breadcrumb_ld([("Trang chủ", ""), ("Bảng xếp hạng", None)]))
     inner = f"""
-  <section class="container" style="padding-top:var(--s-6);">
-    <nav class="byline" style="margin-bottom:var(--s-5);" aria-label="breadcrumb"><a href="index.html">Trang chủ</a> / Bảng xếp hạng</nav>
-    <h1 style="font-size:var(--t-3xl);margin:var(--s-4) 0;">Bảng xếp hạng TNC Selects</h1>
-    <p style="font-size:var(--t-lg);color:var(--c-ink-2);max-width:720px;">{desc}</p>
-    <div class="chart-hub">{blocks}
-    </div>
-    <p style="margin-top:var(--s-6);"><a class="more" href="{ARTIST_INDEX}">Tất cả nghệ sĩ trên bảng xếp hạng →</a></p>
-  </section>"""
+  <div class="container cl-page cl-page--hub">
+    <nav class="byline cl-crumb" aria-label="breadcrumb"><a href="index.html">Trang chủ</a> / Bảng xếp hạng</nav>
+    <header class="cl-head">
+      <span class="eyebrow">TNC Selects</span>
+      <h1>Bảng xếp hạng</h1>
+      <p class="cl-dek">{desc}</p>
+    </header>
+    <section class="hub-sec">
+      <h2 class="hub-sec__title">Top 5 kỳ này</h2>
+      <div class="hub-tabs" data-cl-tabs><div class="hub-tabs__bar" role="tablist" aria-label="Chọn bảng">{tabs}</div>{panels}</div>
+    </section>
+    <section class="hub-sec">
+      <h2 class="hub-sec__title">Số 1 kỳ này</h2>
+      <div class="hub-ones">{ones}</div>
+    </section>
+    <section class="hub-sec hub-browse">
+      <h2 class="hub-sec__title">Tra cứu</h2>
+      <div class="hub-browse__links">
+        {"".join(f'<a href="{f}">{_esc(_chart_label(k, l))} →</a>' for k, l, f, _a in charts)}
+        <a href="{ARTIST_INDEX}">Tất cả nghệ sĩ trên bảng xếp hạng →</a>
+      </div>
+    </section>
+  </div>
+  {CHART_JS}"""
     return page_wrap("Bảng xếp hạng TNC Selects", desc, inner, path=CHART_HUB, schema_json=schema)
 
 def render_artist_page(info):
@@ -6637,6 +6947,7 @@ def seo_extra_pages():
     hub = render_chart_hub()
     if hub:
         pages[CHART_HUB] = hub
+    pages.update(render_chart_archives())
     idx = render_artist_index()
     if idx:
         pages[ARTIST_INDEX] = idx
