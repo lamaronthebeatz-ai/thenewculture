@@ -2239,3 +2239,43 @@ img,video,iframe,table{max-width:100%;}
 .bbx--home .bbx-tabs .spot-tab{font-family:var(--f-body) !important;font-weight:600 !important;font-size:16px !important;text-transform:none !important;letter-spacing:0 !important;color:#000 !important;background:#fff !important;border:1px solid #000 !important;border-radius:4px !important;padding:8px 14px !important;}
 .bbx--home .bbx-tabs .spot-tab[aria-selected=true]{font-weight:800 !important;box-shadow:inset 0 0 0 2px #000 !important;}
 @media (max-width:700px){.bbx--home .bbx-tabs{padding:0 16px;}.bbx--home .bbx-tabs .spot-tab{font-size:14px !important;white-space:nowrap;}}
+/* Rev 34 (12/12/2026): top 3 nổi bật — vàng / bạc / đồng, ánh kim quét qua khi hiện + khi rê chuột */
+.bbx-row--t1{--medal:#d4a017;--medal-hi:#ffe9a3;--medal-lo:#a87700;}
+.bbx-row--t2{--medal:#9aa3ad;--medal-hi:#f1f4f7;--medal-lo:#6c757e;}
+.bbx-row--t3{--medal:#b8733a;--medal-hi:#f3c08f;--medal-lo:#8a4f20;}
+.bbx-row--top{position:relative;overflow:hidden;background:linear-gradient(100deg,color-mix(in srgb,var(--medal) 16%,#fff) 0%,#fff 46%);box-shadow:inset 6px 0 0 var(--medal);}
+.bbx-row--top .bbx-rank__n{background:linear-gradient(160deg,var(--medal-hi) 0%,var(--medal) 45%,var(--medal-lo) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:40px;filter:drop-shadow(0 1px 0 rgba(0,0,0,.18));}
+.bbx-row--top .bbx-cover{box-shadow:0 10px 26px color-mix(in srgb,var(--medal) 45%,transparent);}
+.bbx-row--t2 .bbx-row__main,.bbx-row--t3 .bbx-row__main{grid-template-columns:60px 120px 50px minmax(0,1fr) 40px 190px 56px;}
+.bbx-row--t2 .bbx-cover,.bbx-row--t3 .bbx-cover{width:120px;height:120px;}
+.bbx-row--t1 .bbx-rank{background:linear-gradient(160deg,var(--medal-hi),var(--medal) 50%,var(--medal-lo));color:#1a1200;position:relative;}
+.bbx-row--t1 .bbx-rank__n{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#1a1200;filter:none;}
+.bbx-row--t1 .bbx-cover{border-left-color:var(--medal);}
+.bbx-crown{position:absolute;top:-17px;left:50%;transform:translateX(-50%);color:var(--medal);filter:drop-shadow(0 2px 2px rgba(0,0,0,.25));}
+.bbx-row--t1 .bbx-rank{overflow:visible;}
+.bbx-row--t1 .bbx-row__main{padding-top:22px;}
+.bbx-row--top::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:35%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-18deg);pointer-events:none;opacity:0;}
+.bbx-row--top.is-in::after{animation:bbxShine 1.3s var(--ease) calc(var(--i) * 120ms + .35s) 1;}
+.bbx-row--top:hover::after{animation:bbxShine 1.1s var(--ease) 1;}
+.bbx-row--top.is-in .bbx-crown{animation:bbxCrown .8s var(--ease) .5s both;}
+@keyframes bbxShine{0%{left:-40%;opacity:0}15%{opacity:1}100%{left:120%;opacity:0}}
+@keyframes bbxCrown{0%{transform:translate(-50%,-14px) rotate(-20deg);opacity:0}60%{transform:translate(-50%,2px) rotate(6deg);opacity:1}100%{transform:translate(-50%,0) rotate(0)}}
+@media (max-width:1100px){.bbx-row--t2 .bbx-row__main,.bbx-row--t3 .bbx-row__main{grid-template-columns:56px 104px 40px minmax(0,1fr) 34px 170px 50px;}.bbx-row--t2 .bbx-cover,.bbx-row--t3 .bbx-cover{width:104px;height:104px;}}
+@media (max-width:700px){
+  .bbx-row--top{box-shadow:inset 5px 0 0 var(--medal);}
+  .bbx-row--t2 .bbx-row__main,.bbx-row--t3 .bbx-row__main{grid-template-columns:44px 104px minmax(0,1fr);}
+  .bbx-row--t2 .bbx-cover,.bbx-row--t3 .bbx-cover{width:104px;height:104px;}
+  .bbx-row--top .bbx-rank__n{font-size:34px;}
+  .bbx-row--t1 .bbx-rank{background:none;}
+  .bbx-row--t1 .bbx-rank__n{background:linear-gradient(160deg,var(--medal-hi) 0%,var(--medal) 45%,var(--medal-lo) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 rgba(0,0,0,.18));}
+  .bbx-row--t1 .bbx-cover{box-shadow:inset 0 -5px 0 var(--medal),0 10px 26px color-mix(in srgb,var(--medal) 45%,transparent);}
+  .bbx-crown{top:-18px;}
+  .bbx-row--t1 .bbx-rank{position:relative;}
+}
+@media (prefers-reduced-motion:reduce){.bbx-row--top::after{display:none;}}
+.bbx-crown{position:static;transform:none;display:block;margin:0 auto 3px;color:#5a3d00;filter:none;}
+.bbx-row--t1 .bbx-rank{height:78px;}
+.bbx-row--t1 .bbx-row__main{padding-top:8px;}
+.bbx-row--top.is-in .bbx-crown{animation:bbxCrown2 .8s var(--ease) .6s both;}
+@keyframes bbxCrown2{0%{transform:translateY(-8px) rotate(-20deg) scale(.6);opacity:0}60%{transform:translateY(1px) rotate(6deg) scale(1.1);opacity:1}100%{transform:none}}
+@media (max-width:700px){.bbx-row--t1 .bbx-rank{height:auto;}.bbx-crown{color:var(--medal);margin-bottom:0;}}
