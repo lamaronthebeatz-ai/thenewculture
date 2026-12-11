@@ -103,10 +103,7 @@
       <a href="index.html">Trang chủ</a> / <a href="all-categories.html">Chuyên mục</a> / <a href="category-van-hoa.html">Văn hóa</a>
     </nav>
     <div style="border-bottom:2px solid var(--c-line-strong);padding-bottom:var(--s-6);margin-bottom:var(--s-7);">
-      <span class="eyebrow" style="font-size:var(--t-sm);">Tiểu mục · Văn hóa</span>
-      <h1 style="font-size:var(--t-3xl);margin:var(--s-3) 0;">Thời trang &amp; Phong cách</h1>
-      <p style="font-size:var(--t-md);color:var(--c-ink-2);">Âm nhạc và thời trang, hình ảnh nghệ sĩ.</p>
-      <p style="font-size:var(--t-md);color:var(--c-ink-2);margin-top:var(--s-2);">0 bài viết trong tiểu mục này.</p><div style="display:flex;flex-wrap:wrap;gap:var(--s-2);margin-top:var(--s-5);" aria-label="Tiểu mục"><a class="tag" href="category-van-hoa.html">Tất cả</a><a class="tag" href="category-thoi-trang-phong-cach.html" style="background:var(--c-ink);color:var(--c-bg);" aria-current="page">Thời trang &amp; Phong cách</a><a class="tag" href="category-nhac-phim-giai-tri.html">Nhạc phim &amp; Truyền hình · 1</a><a class="tag" href="category-mang-xa-hoi-trend.html">Mạng xã hội &amp; Trend · 1</a></div>
+      <h1 style="font-size:var(--t-3xl);margin:0;">Thời trang &amp; Phong cách</h1>
     </div>
     <div class="grid js-reveal" style="grid-template-columns:1fr;gap:var(--s-6);">
       <div style="grid-column:1/-1;padding:var(--s-8);text-align:center;border:1px dashed var(--c-line);">
@@ -122,7 +119,6 @@
   <div class="container">
     <div>
       <h2>Theo dõi Archive của TNC</h2>
-      <p>Tóm tắt tin tức, phỏng vấn và nghiên cứu về âm nhạc Việt mỗi tuần — thẳng vào hộp thư.</p>
     </div>
     <form action="newsletter.html" method="get">
       <input type="email" name="email" placeholder="email@example.com" aria-label="Địa chỉ email" required>
@@ -455,7 +451,7 @@
     entries.forEach(function(en){
       if(en.isIntersecting){en.target.classList.add('is-visible');io.unobserve(en.target);}
     });
-  },{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+  },{threshold:0,rootMargin:'0px 0px -40px 0px'});
   els.forEach(function(el){io.observe(el);});
 })();
 

@@ -103,10 +103,7 @@
       <a href="index.html">Trang chủ</a> / <a href="all-categories.html">Chuyên mục</a>
     </nav>
     <div style="border-bottom:2px solid var(--c-line-strong);padding-bottom:var(--s-6);margin-bottom:var(--s-7);">
-      <span class="eyebrow" style="font-size:var(--t-sm);">Chuyên mục</span>
-      <h1 style="font-size:var(--t-3xl);margin:var(--s-3) 0;">Chuyên sâu</h1>
-      <p style="font-size:var(--t-md);color:var(--c-ink-2);">Phân tích, lịch sử nhạc Việt, dữ liệu và kiến thức âm nhạc — các bài viết dài, có nghiên cứu.</p>
-      <p style="font-size:var(--t-md);color:var(--c-ink-2);margin-top:var(--s-2);">26 bài viết trong chuyên mục này.</p><div style="display:flex;flex-wrap:wrap;gap:var(--s-2);margin-top:var(--s-5);" aria-label="Tiểu mục"><a class="tag" href="category-nghien-cuu.html" style="background:var(--c-ink);color:var(--c-bg);" aria-current="page">Tất cả</a><a class="tag" href="category-phan-tich.html">Phân tích · 8</a><a class="tag" href="category-lich-su-am-nhac.html">Lịch sử nhạc Việt · 5</a><a class="tag" href="category-du-lieu-xu-huong.html">Dữ liệu &amp; Xu hướng · 4</a><a class="tag" href="category-kien-thuc-am-nhac.html">Kiến thức âm nhạc · 7</a><a class="tag" href="category-goc-nhin.html">Góc nhìn · 1</a><a class="tag" href="category-kinh-doanh-am-nhac.html">Kinh doanh âm nhạc · 1</a></div>
+      <h1 style="font-size:var(--t-3xl);margin:0;">Chuyên sâu</h1>
     </div>
     <div class="grid js-reveal" style="grid-template-columns:1fr;gap:var(--s-6);">
       <a class="card" href="article-tien-streaming-chay-ve-dau-tu-luot-nghe-toi-tai-khoan-nghe-si.html" style="flex-direction:row;gap:var(--s-5);align-items:center;">
@@ -352,7 +349,6 @@
   <div class="container">
     <div>
       <h2>Theo dõi Archive của TNC</h2>
-      <p>Tóm tắt tin tức, phỏng vấn và nghiên cứu về âm nhạc Việt mỗi tuần — thẳng vào hộp thư.</p>
     </div>
     <form action="newsletter.html" method="get">
       <input type="email" name="email" placeholder="email@example.com" aria-label="Địa chỉ email" required>
@@ -685,7 +681,7 @@
     entries.forEach(function(en){
       if(en.isIntersecting){en.target.classList.add('is-visible');io.unobserve(en.target);}
     });
-  },{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+  },{threshold:0,rootMargin:'0px 0px -40px 0px'});
   els.forEach(function(el){io.observe(el);});
 })();
 

@@ -601,8 +601,7 @@
         </div></div>
       </li>
     </ol>
-        <p class="byline bbx-method">Điểm = 50 × thị phần lượt nghe Spotify + 50 × thị phần lượt xem YouTube trong nhóm ứng viên của bảng (tối đa 100). Cập nhật 1/12/2026.</p>
-        <section class="bbx-archive"><h2>Các kỳ khác</h2><ul><li><a href="bxh-nhac-viet.html">Bảng xếp hạng Nhạc Việt tuần 4/12/2026</a><span class="byline">Số 1: Như Một Người Rưng — Osad ft. Hà An Huy · <a href="article-tnc-selects-viet-tuan-2026-12-04.html">bài phân tích</a></span></li></ul></section>
+        <section class="bbx-archive"><h2>Các kỳ khác</h2><ul><li><a href="bxh-nhac-viet.html">Bảng xếp hạng Nhạc Việt tuần 4/12/2026</a></li></ul></section>
       </div>
     </div>
   </div>
@@ -635,7 +634,6 @@
   <div class="container">
     <div>
       <h2>Theo dõi Archive của TNC</h2>
-      <p>Tóm tắt tin tức, phỏng vấn và nghiên cứu về âm nhạc Việt mỗi tuần — thẳng vào hộp thư.</p>
     </div>
     <form action="newsletter.html" method="get">
       <input type="email" name="email" placeholder="email@example.com" aria-label="Địa chỉ email" required>
@@ -968,7 +966,7 @@
     entries.forEach(function(en){
       if(en.isIntersecting){en.target.classList.add('is-visible');io.unobserve(en.target);}
     });
-  },{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+  },{threshold:0,rootMargin:'0px 0px -40px 0px'});
   els.forEach(function(el){io.observe(el);});
 })();
 

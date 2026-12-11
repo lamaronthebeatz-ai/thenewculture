@@ -103,10 +103,7 @@
       <a href="index.html">Trang chủ</a> / <a href="all-categories.html">Chuyên mục</a> / <a href="category-tin-tuc.html">Tin tức</a>
     </nav>
     <div style="border-bottom:2px solid var(--c-line-strong);padding-bottom:var(--s-6);margin-bottom:var(--s-7);">
-      <span class="eyebrow" style="font-size:var(--t-sm);">Tiểu mục · Tin tức</span>
-      <h1 style="font-size:var(--t-3xl);margin:var(--s-3) 0;">Phát hành mới</h1>
-      <p style="font-size:var(--t-md);color:var(--c-ink-2);">Album, EP, single và MV vừa ra mắt.</p>
-      <p style="font-size:var(--t-md);color:var(--c-ink-2);margin-top:var(--s-2);">12 bài viết trong tiểu mục này.</p><div style="display:flex;flex-wrap:wrap;gap:var(--s-2);margin-top:var(--s-5);" aria-label="Tiểu mục"><a class="tag" href="category-tin-tuc.html">Tất cả</a><a class="tag" href="category-phat-hanh-moi.html" style="background:var(--c-ink);color:var(--c-bg);" aria-current="page">Phát hành mới · 12</a><a class="tag" href="category-su-kien-luu-dien.html">Concert &amp; Sự kiện · 14</a><a class="tag" href="category-giai-thuong.html">Giải thưởng · 6</a><a class="tag" href="category-bang-xep-hang.html">Bảng xếp hạng · 13</a><a class="tag" href="category-cong-nghiep-am-nhac.html">Công nghiệp âm nhạc · 16</a></div>
+      <h1 style="font-size:var(--t-3xl);margin:0;">Phát hành mới</h1>
     </div>
     <div class="grid js-reveal" style="grid-template-columns:1fr;gap:var(--s-6);">
       <a class="card" href="article-tnc-selects-tuan-nay.html" style="flex-direction:row;gap:var(--s-5);align-items:center;">
@@ -226,7 +223,6 @@
   <div class="container">
     <div>
       <h2>Theo dõi Archive của TNC</h2>
-      <p>Tóm tắt tin tức, phỏng vấn và nghiên cứu về âm nhạc Việt mỗi tuần — thẳng vào hộp thư.</p>
     </div>
     <form action="newsletter.html" method="get">
       <input type="email" name="email" placeholder="email@example.com" aria-label="Địa chỉ email" required>
@@ -559,7 +555,7 @@
     entries.forEach(function(en){
       if(en.isIntersecting){en.target.classList.add('is-visible');io.unobserve(en.target);}
     });
-  },{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+  },{threshold:0,rootMargin:'0px 0px -40px 0px'});
   els.forEach(function(el){io.observe(el);});
 })();
 

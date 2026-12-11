@@ -103,10 +103,7 @@
       <a href="index.html">Trang chủ</a> / <a href="all-categories.html">Chuyên mục</a> / <a href="category-danh-gia.html">Đánh giá</a>
     </nav>
     <div style="border-bottom:2px solid var(--c-line-strong);padding-bottom:var(--s-6);margin-bottom:var(--s-7);">
-      <span class="eyebrow" style="font-size:var(--t-sm);">Tiểu mục · Đánh giá</span>
-      <h1 style="font-size:var(--t-3xl);margin:var(--s-3) 0;">Single &amp; MV</h1>
-      <p style="font-size:var(--t-md);color:var(--c-ink-2);">Review single và music video.</p>
-      <p style="font-size:var(--t-md);color:var(--c-ink-2);margin-top:var(--s-2);">1 bài viết trong tiểu mục này.</p><div style="display:flex;flex-wrap:wrap;gap:var(--s-2);margin-top:var(--s-5);" aria-label="Tiểu mục"><a class="tag" href="category-danh-gia.html">Tất cả</a><a class="tag" href="category-danh-gia-album.html">Album &amp; EP · 2</a><a class="tag" href="category-danh-gia-single-mv.html" style="background:var(--c-ink);color:var(--c-bg);" aria-current="page">Single &amp; MV · 1</a><a class="tag" href="category-danh-gia-live.html">Concert &amp; Live</a></div>
+      <h1 style="font-size:var(--t-3xl);margin:0;">Single &amp; MV</h1>
     </div>
     <div class="grid js-reveal" style="grid-template-columns:1fr;gap:var(--s-6);">
       <a class="card" href="article-kts2026-khi-hanh-or-rocky-cde-va-freaky-ke-cau-chuyen-ve-khu-tao-song.html" style="flex-direction:row;gap:var(--s-5);align-items:center;">
@@ -127,7 +124,6 @@
   <div class="container">
     <div>
       <h2>Theo dõi Archive của TNC</h2>
-      <p>Tóm tắt tin tức, phỏng vấn và nghiên cứu về âm nhạc Việt mỗi tuần — thẳng vào hộp thư.</p>
     </div>
     <form action="newsletter.html" method="get">
       <input type="email" name="email" placeholder="email@example.com" aria-label="Địa chỉ email" required>
@@ -460,7 +456,7 @@
     entries.forEach(function(en){
       if(en.isIntersecting){en.target.classList.add('is-visible');io.unobserve(en.target);}
     });
-  },{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+  },{threshold:0,rootMargin:'0px 0px -40px 0px'});
   els.forEach(function(el){io.observe(el);});
 })();
 
