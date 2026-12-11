@@ -654,7 +654,8 @@ def load_site_settings():
         "site_name": (row.get("site_name") or "").strip() or fallback["site_name"],
         "site_description": (row.get("site_description") or "").strip() or fallback["site_description"],
         "logo_image": (row.get("logo") or {}).get("url") or fallback["logo_image"],
-        "header_bg_image": (row.get("header_bg") or {}).get("url") or fallback["header_bg_image"],
+        # Dashboard xoá ảnh nền (null) = không có nền; không rơi về site.yml cũ.
+        "header_bg_image": (row.get("header_bg") or {}).get("url") or "",
         "favicon_image": (row.get("favicon") or {}).get("url") or fallback["favicon_image"],
         "default_og_image": (row.get("default_og") or {}).get("url") or fallback["default_og_image"],
         "cloudflare_analytics_token": (row.get("cloudflare_analytics_token") or "").strip()
