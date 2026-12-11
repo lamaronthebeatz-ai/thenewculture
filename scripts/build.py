@@ -1713,7 +1713,7 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
          '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?'
          'family=Newsreader:ital,opsz,wght@0,6..72,400..800;1,6..72,400..700&'
-         'family=Inter:wght@400..800&display=swap" rel="stylesheet">'
+         'family=Inter:wght@400..900&family=Anton&display=swap" rel="stylesheet">'
          '<meta name="view-transition" content="same-origin">')
 
 def head(title, desc=None, path="", image="", og_type="website", append_site_name=True, schema_json=""):
@@ -6451,16 +6451,14 @@ def _itemlist_ld(a, path, name):
             "itemListElement": items}
 
 # -----------------------------------------------------------------
-# Rev 31 (11/12/2026) — Trang BXH kiểu "chart" (học bố cục Billboard, giữ nhận diện TNC):
-#   1) dòng gọn: hạng · ▲▼ · ảnh MV · bài/nghệ sĩ · Tuần trước/Đỉnh/Số tuần · nút "+"
-#   2) khối Số 1 nổi bật          3) trang tổng bxh.html dạng thẻ ảnh + tab
-#   4) huy hiệu kỳ (tăng mạnh nhất, vào bảng cao nhất, bền bỉ nhất)
-#   5) lưu trữ từng kỳ: bxh-<loai>-<kỳ>.html + nút kỳ trước/sau + ô chọn kỳ
-#   6) lịch sử thứ hạng (biểu đồ nhỏ) trong phần mở rộng của mỗi dòng
+# Rev 32 (11/12/2026) — Trang BXH kiểu "chart" bám sát bố cục Billboard
+# (thanh BXH đen · cột trái danh mục · banner · tiêu đề lớn · ô tuần · dòng thẻ trắng
+#  với cột LW/PEAK/WEEKS · nút "+" mở lịch sử thứ hạng + video · trang tổng nhiều khối
+#  thanh màu nhấn + thẻ ảnh có ô số hạng · Nghệ sĩ hàng đầu · Tra cứu · Số 1 tuần này).
+# Giữ nhận diện TNC: không dùng logo/tên/màu của Billboard; màu nhấn = --bbx-accent.
 # Nguồn: cột ranking của bài TNC Selects (không thêm dữ liệu).
 # -----------------------------------------------------------------
 def _chart_period_id(a):
-    """'2026-12-04' (tuần) hoặc '11-2026' (tháng) từ slug bài."""
     m = re.search(r"tuan-(\d{4}-\d{2}-\d{2})$", a["slug"]) or re.search(r"thang-(\d{1,2}-\d{4})$", a["slug"])
     return m.group(1) if m else (a.get("published_iso") or "")[:10]
 
@@ -6495,52 +6493,29 @@ def _chart_find(ranking, it):
 def _yt_thumb(vid, size="mqdefault"):
     return f"https://i.ytimg.com/vi/{vid}/{size}.jpg" if vid else ""
 
-def _chart_history(arts, i, it, n=8):
-    """[(nhãn ngày, hạng|None)] từ cũ → mới, gồm kỳ hiện tại."""
-    seq = list(reversed(arts[i:i + n]))
+def _item_img(it, size="hqdefault"):
+    return it.get("cover") or _yt_thumb(it.get("youtube") or "", size)
+
+def _chart_history(arts, i, it, n=10):
     out = []
-    for a in seq:
+    for a in reversed(arts[i:i + n]):
         x = _chart_find(a.get("ranking"), it)
         pid = _chart_period_id(a)
-        lab = pid if "-" in pid and len(pid) <= 7 else _short_date(pid)[:-5]
+        lab = pid if len(pid) <= 7 else _short_date(pid)[:-5]
         out.append((lab, x.get("rank") if x else None))
     return out
 
-def _chart_weeks_at_one(arts, i, it):
+def _chart_weeks_at_one(arts, i, it, streak=True):
     n = 0
     for a in arts[i:]:
         r = a.get("ranking") or []
         if r and _chart_find(r[:1], it):
             n += 1
-        else:
+        elif streak:
             break
     return n
 
-def _sparkline_svg(hist, size):
-    pts = [(k, r) for k, (_, r) in enumerate(hist)]
-    if not any(r for _, r in pts):
-        return ""
-    W, H, P = 168, 44, 5
-    n = max(len(pts) - 1, 1)
-    def xy(k, r):
-        x = P + (W - 2 * P) * (k / n if len(pts) > 1 else 0.5)
-        y = P + (H - 2 * P) * ((r - 1) / max(size - 1, 1))
-        return round(x, 1), round(y, 1)
-    segs, cur = [], []
-    for k, r in pts:
-        if r:
-            cur.append(xy(k, r))
-        elif cur:
-            segs.append(cur); cur = []
-    if cur:
-        segs.append(cur)
-    lines = "".join(f'<polyline points="{" ".join(f"{x},{y}" for x, y in s)}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>' for s in segs if len(s) > 1)
-    dots = "".join(f'<circle cx="{x}" cy="{y}" r="3"/>' for s in segs for x, y in s)
-    return (f'<svg class="cl-spark" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" '
-            f'aria-label="Lịch sử thứ hạng">{lines}<g fill="currentColor">{dots}</g></svg>')
-
 def _chart_highlights(ranking):
-    """{'gainer': it, 'debut': it, 'stayer': it} — mục nào không có thì bỏ."""
     out = {}
     ups = [(it["last_week"] - it["rank"], it) for it in ranking
            if isinstance(it.get("last_week"), int) and isinstance(it.get("rank"), int) and it["last_week"] > it["rank"]]
@@ -6556,163 +6531,205 @@ def _chart_highlights(ranking):
 
 _HL_LABEL = {"gainer": "Tăng mạnh nhất", "debut": "Vào bảng cao nhất", "stayer": "Bền bỉ nhất"}
 
-def _hl_metric(kind, it, unit):
-    if kind == "gainer":
-        return f"▲{it['last_week'] - it['rank']} bậc · lên #{it['rank']}"
-    if kind == "debut":
-        return f"Vào thẳng #{it['rank']}"
-    return f"{it['weeks']} {unit} trên bảng · #{it['rank']}"
+_SVG_UP = '<svg viewBox="0 0 13 14" width="13" height="14" aria-hidden="true"><path fill="currentColor" d="M6.2.4 1 5.4a1 1 0 0 0 1.4 1.5l3-2.9v9a1 1 0 0 0 2 0V4l3 2.9a1 1 0 0 0 1.4-1.5L6.8.4a.4.4 0 0 0-.6 0Z"/></svg>'
+_SVG_DOWN = _SVG_UP.replace('<svg ', '<svg style="transform:rotate(180deg)" ')
+_SVG_SAME = _SVG_UP.replace('<svg ', '<svg style="transform:rotate(90deg)" ')
+_SVG_PLUS = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" stroke-width="1"/><path d="M12 7v10M7 12h10" stroke="currentColor" stroke-width="1"/></svg>'
+_SVG_STAR = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>'
 
-def _lite_video(vid, title, big=False):
+def _bbx_move(it):
+    """(class, html, nhãn) cho cột mũi tên."""
+    status = (it.get("status") or "").lower()
+    last, rank = it.get("last_week"), it.get("rank")
+    if status == "new":
+        return "new", '<span class="bbx-tag">MỚI</span>', "Lần đầu lên bảng"
+    if status == "re":
+        return "re", '<span class="bbx-tag bbx-tag--re">TRỞ LẠI</span>', "Trở lại bảng"
+    if isinstance(last, int) and isinstance(rank, int):
+        if last > rank:
+            return "up", _SVG_UP, f"Tăng {last - rank} bậc"
+        if last < rank:
+            return "down", _SVG_DOWN, f"Giảm {rank - last} bậc"
+    return "same", _SVG_SAME, "Giữ hạng"
+
+def _bbx_graph(hist, size, wide=False):
+    """Biểu đồ lịch sử thứ hạng có lưới + nhãn (vẽ nét khi mở dòng)."""
+    if not any(r for _, r in hist):
+        return ""
+    W, H, L, R, T, B = (520 if wide else 360), 150, 34, 14, 14, 26
+    n = max(len(hist) - 1, 1)
+    def X(k):
+        return L + (W - L - R) * (k / n if len(hist) > 1 else 0.5)
+    def Y(r):
+        return T + (H - T - B) * ((r - 1) / max(size - 1, 1))
+    grid = ""
+    for r in sorted({1, max(1, (size + 1) // 2), size}):
+        grid += (f'<line x1="{L}" x2="{W - R}" y1="{Y(r):.1f}" y2="{Y(r):.1f}" class="g"/>'
+                 f'<text x="{L - 8}" y="{Y(r) + 4:.1f}" text-anchor="end">{r}</text>')
+    labels = "".join(f'<text x="{X(k):.1f}" y="{H - 6}" text-anchor="middle">{d}</text>' for k, (d, _) in enumerate(hist))
+    segs, cur = [], []
+    for k, (_, r) in enumerate(hist):
+        if r:
+            cur.append((X(k), Y(r)))
+        elif cur:
+            segs.append(cur); cur = []
+    if cur:
+        segs.append(cur)
+    lines = "".join(f'<polyline pathLength="1" class="ln" points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in s)}"/>' for s in segs if len(s) > 1)
+    dots = "".join(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4.5" class="dt"/>' for s in segs for x, y in s)
+    return (f'<svg class="bbx-graph" viewBox="0 0 {W} {H}" role="img" aria-label="Lịch sử thứ hạng">'
+            f'{grid}{labels}{lines}{dots}</svg>')
+
+def _lite_video(vid, title, cls=""):
     if not vid:
         return ""
-    t = _esc(title)
-    return (f'<button type="button" class="cl-video{" cl-video--big" if big else ""}" data-yt="{vid}" aria-label="Phát video {t}">'
-            f'<img src="{_yt_thumb(vid, "hqdefault")}" alt="" loading="lazy"><span class="cl-video__play" aria-hidden="true">▶</span></button>')
+    return (f'<button type="button" class="bbx-video {cls}" data-yt="{vid}" aria-label="Phát video {_esc(title)}">'
+            f'<img src="{_yt_thumb(vid, "hqdefault")}" alt="" loading="lazy"><span class="bbx-video__play" aria-hidden="true">'
+            f'<svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></span></button>')
+
+def _bbx_stats(it, arts, i, unit, compact=False):
+    last = it.get("last_week")
+    rows = [("TT", "Tuần trước" if unit == "tuần" else "Tháng trước", last if isinstance(last, int) else "–"),
+            ("ĐỈNH", "Đỉnh", it.get("peak") or it.get("rank"))]
+    w1 = _chart_weeks_at_one(arts, i, it, streak=False) if (it.get("peak") == 1) else 0
+    if w1:
+        rows.append(("Ở SỐ 1", f"Số {unit} ở hạng 1", w1))
+    rows.append(("SỐ " + unit.upper(), f"Số {unit} trên bảng", it.get("weeks") or 1))
+    return rows
 
 def render_chart_list(arts, i, key):
-    """HTML danh sách dòng gọn cho kỳ arts[i] của 1 bảng."""
     a = arts[i]
     ranking = a.get("ranking") or []
-    monthly = key.startswith("thang")
-    unit = "tháng" if monthly else "tuần"
+    unit = "tháng" if key.startswith("thang") else "tuần"
     size = max(len(ranking), 2)
     hl = _chart_highlights(ranking)
-    hl_by_id = {}
+    hl_of = {}
     for k, it in hl.items():
-        hl_by_id.setdefault(id(it), []).append(k)
+        hl_of.setdefault(id(it), []).append(k)
     rows = []
-    for it in ranking:
-        r = it.get("rank") or 0
-        vid = it.get("youtube") or ""
-        thumb = (f'<img class="cl-thumb" src="{it.get("cover") or _yt_thumb(vid)}" alt="" loading="lazy">'
-                 if (it.get("cover") or vid) else '<span class="cl-thumb cl-thumb--ph"></span>')
-        badge, _meta = _rank_movement(it)
-        last = it.get("last_week")
-        chips = "".join(f'<span class="cl-chip">{_HL_LABEL[k]}</span>' for k in hl_by_id.get(id(it), []))
-        stats = (f'<dl class="cl-stats">'
-                 f'<div><dt>{"Tháng" if monthly else "Tuần"} trước</dt><dd>{last if isinstance(last, int) else "–"}</dd></div>'
-                 f'<div><dt>Đỉnh</dt><dd>{it.get("peak") or r}</dd></div>'
-                 f'<div><dt>Số {unit}</dt><dd>{it.get("weeks") or 1}</dd></div></dl>')
+    for n, it in enumerate(ranking):
+        r = it.get("rank") or n + 1
+        one = r == 1
+        mv_cls, mv_html, mv_label = _bbx_move(it)
+        img = _item_img(it, "hqdefault" if one else "mqdefault")
+        cover = (f'<img src="{img}" alt="" loading="{"eager" if n < 4 else "lazy"}">' if img else "")
+        kinds = hl_of.get(id(it), [])
+        star = ""
+        if kinds:
+            k0 = kinds[0]
+            star = (f'<span class="bbx-star{" bbx-star--ring" if k0 == "debut" else ""}" title="{_HL_LABEL[k0]}">'
+                    f'{_SVG_STAR}<span class="sr-only">{_HL_LABEL[k0]}</span></span>')
+        stats = _bbx_stats(it, arts, i, unit)
+        stats_html = "".join(f'<div><dt>{lab}</dt><dd>{val}</dd></div>' for _s, lab, val in stats)
+        stats_m = "".join(f'<span><b>{s}</b> {val}</span>' for s, _l, val in stats)
         hist = _chart_history(arts, i, it)
-        spark = _sparkline_svg(hist, size)
-        hist_txt = " → ".join(f"{d}: #{rk}" if rk else f"{d}: —" for d, rk in hist)
         score = _rank_score_line(it)
         note = _inline_md(it["note"]) if it.get("note") else ""
-        artist_pages = [n for n, _ in _chart_artist_names(it.get("artist", "")) if slugify(n) in ARTIST_INDEX_DATA]
-        artist_link = (f'<a class="cl-more" href="{artist_page_url(slugify(artist_pages[0]))}">Hồ sơ {_esc(artist_pages[0])} trên BXH →</a>'
-                       if artist_pages else "")
-        detail = f"""<div class="cl-detail" id="cl-d{r}"><div class="cl-detail__in">
-            <div class="cl-detail__text">
-              {f'<p class="cl-note">{note}</p>' if note else ''}
-              {f'<p class="cl-score">{_esc(score)}</p>' if score else ''}
-              <div class="cl-hist"><span class="cl-label">Lịch sử thứ hạng</span>{spark}<span class="cl-hist__txt">{_esc(hist_txt)}</span></div>
-              {artist_link}
-            </div>
-            {_lite_video(vid, it.get("song", ""))}
-          </div></div>"""
+        aps = [nm for nm, _ in _chart_artist_names(it.get("artist", "")) if slugify(nm) in ARTIST_INDEX_DATA]
+        alink = (f'<a class="bbx-more" href="{artist_page_url(slugify(aps[0]))}">Xem hồ sơ {_esc(aps[0])} trên BXH →</a>' if aps else "")
+        tiles = "".join(f'<div class="bbx-dtile"><span>{lab}</span><strong>{val}</strong></div>' for _s, lab, val in stats)
+        if isinstance(it.get("points"), (int, float)):
+            tiles += f'<div class="bbx-dtile"><span>Điểm TNC</span><strong>{str(round(it["points"], 1)).replace(".", ",")}</strong></div>'
+        awards = "".join(f'<span class="bbx-award">{_SVG_STAR}{_HL_LABEL[k]}</span>' for k in kinds)
+        detail = f"""
+        <div class="bbx-detail" id="bbx-d{r}"><div class="bbx-detail__in">
+          <div class="bbx-detail__col">
+            <h4 class="bbx-dh">Lịch sử thứ hạng</h4>
+            {_bbx_graph(hist, size, wide=True)}
+            <div class="bbx-dtiles">{tiles}</div>
+            {f'<div class="bbx-awards">{awards}</div>' if awards else ''}
+            {f'<p class="bbx-note">{note}</p>' if note else ''}
+            {f'<p class="bbx-score">{_esc(score)}</p>' if score else ''}
+            {alink}
+          </div>
+          <div class="bbx-detail__col bbx-detail__col--v">{_lite_video(it.get("youtube") or "", it.get("song", ""))}</div>
+        </div></div>"""
         rows.append(f"""
-      <li class="cl-row{' cl-row--one' if r == 1 else ''}" id="hang-{r}">
-        <div class="cl-main">
-          <span class="cl-rank">{r}</span>
-          <span class="cl-move">{badge or '<span class="move move--same">–</span>'}</span>
-          {thumb}
-          <div class="cl-title"><h3>{_esc(it.get("song", ""))}</h3><span class="cl-artist">{_artist_links_html(it.get("artist", ""))}</span>{chips}</div>
-          {stats}
-          <button type="button" class="cl-toggle" aria-expanded="false" aria-controls="cl-d{r}" aria-label="Xem thêm về {_esc(it.get('song', ''))}"><span aria-hidden="true">+</span></button>
+      <li class="bbx-row{' bbx-row--one' if one else ''}" id="hang-{r}" style="--i:{min(n, 12)}">
+        <div class="bbx-row__main">
+          <div class="bbx-rank"><span class="bbx-rank__n">{r}</span><span class="bbx-mv bbx-mv--{mv_cls} bbx-mv--m" title="{mv_label}">{mv_html}</span></div>
+          <div class="bbx-cover">{cover}</div>
+          <div class="bbx-mv bbx-mv--{mv_cls} bbx-mv--d" title="{mv_label}">{mv_html}<span class="sr-only">{mv_label}</span></div>
+          <div class="bbx-title"><h3>{_esc(it.get("song", ""))}</h3><span class="bbx-artist">{_artist_links_html(it.get("artist", ""))}</span>
+            <span class="bbx-statsm">{stats_m}</span></div>
+          <div class="bbx-starcol">{star}</div>
+          <dl class="bbx-stats">{stats_html}</dl>
+          <button type="button" class="bbx-plus" aria-expanded="false" aria-controls="bbx-d{r}" aria-label="Xem chi tiết {_esc(it.get('song', ''))}">{_SVG_PLUS}</button>
         </div>{detail}
       </li>""")
-    return '<ol class="cl-list">' + "".join(rows) + "\n    </ol>"
+    return '<ol class="bbx-list">' + "".join(rows) + "\n    </ol>"
 
-def _chart_hero(arts, i, key, label):
-    a = arts[i]
-    ranking = a.get("ranking") or []
-    if not ranking:
-        return ""
-    it = ranking[0]
-    unit = "tháng" if key.startswith("thang") else "tuần"
-    w1 = _chart_weeks_at_one(arts, i, it)
-    vid = it.get("youtube") or ""
-    img = (f'<img src="{_yt_thumb(vid, "maxresdefault")}" alt="{_esc(it.get("song", ""))}" '
-           f'onerror="this.onerror=null;this.src=\'{_yt_thumb(vid, "hqdefault")}\'">') if vid else '<span class="cl-thumb--ph"></span>'
-    badge, _ = _rank_movement(it)
-    facts = [f"{w1} {unit} giữ hạng 1" if w1 > 1 else f"{unit.capitalize()} đầu tiên ở hạng 1",
-             f"{it.get('weeks') or 1} {unit} trên bảng"]
-    score = _rank_score_line(it)
-    note = _inline_md(it["note"]) if it.get("note") else ""
-    return f"""
-  <section class="cl-hero">
-    <button type="button" class="cl-hero__media cl-video cl-video--hero" data-yt="{vid}" aria-label="Phát video {_esc(it.get('song', ''))}">{img}<span class="cl-video__play" aria-hidden="true">▶</span></button>
-    <div class="cl-hero__body">
-      <span class="cl-hero__eyebrow">Số 1 · {_esc(_chart_label(key, label))} · {_chart_period_label(key, a)}</span>
-      <h2 class="cl-hero__song">{_esc(it.get("song", ""))}</h2>
-      <p class="cl-hero__artist">{_artist_links_html(it.get("artist", ""))} {badge}</p>
-      <p class="cl-hero__facts">{" · ".join(facts)}</p>
-      {f'<p class="cl-hero__score">{_esc(score)}</p>' if score else ''}
-      {f'<p class="cl-hero__note">{note}</p>' if note else ''}
-      <a class="cl-hero__cta" href="{article_url(a['slug'])}">Đọc phân tích kỳ này →</a>
-    </div>
-  </section>"""
+def _bbx_charts():
+    return [(k, l, f, _chart_articles(k)) for k, l, f, _p in CHART_PAGES if _chart_articles(k)]
 
-def _chart_hl_strip(a, key):
-    hl = _chart_highlights(a.get("ranking") or [])
-    if not hl:
-        return ""
-    unit = "tháng" if key.startswith("thang") else "tuần"
-    cards = ""
-    for k in ("gainer", "debut", "stayer"):
-        it = hl.get(k)
-        if not it:
-            continue
-        vid = it.get("youtube") or ""
-        cards += (f'<a class="cl-hl" href="#hang-{it.get("rank")}">'
-                  f'{f"<img src=\"{_yt_thumb(vid)}\" alt=\"\" loading=\"lazy\">" if vid else ""}'
-                  f'<span class="cl-hl__label">{_HL_LABEL[k]}</span>'
-                  f'<strong>{_esc(it.get("song", ""))}</strong><span class="cl-hl__artist">{_esc(it.get("artist", ""))}</span>'
-                  f'<span class="cl-hl__metric">{_hl_metric(k, it, unit)}</span></a>')
-    return f'<section class="cl-hls" aria-label="Điểm nhấn {"tháng" if key.startswith("thang") else "tuần"}">{cards}</section>'
+def _bbx_bar(active=None):
+    links = "".join(f'<a href="{f}"{" class=\"is-on\"" if k == active else ""}>{_esc(_chart_label(k, l))}</a>' for k, l, f, _a in _bbx_charts())
+    return (f'<nav class="bbx-bar" aria-label="Các bảng xếp hạng"><div class="bbx-bar__in">'
+            f'<a href="{CHART_HUB}"{" class=\"is-on\"" if active == "hub" else ""}>Tất cả BXH</a>{links}'
+            f'<a href="{ARTIST_INDEX}">Nghệ sĩ</a></div>'
+            f'<a class="bbx-bar__all" href="{CHART_HUB}">Tất cả BXH</a></nav>')
 
-def _chart_period_nav(arts, i, key, fname):
-    """← kỳ trước · ô chọn kỳ · kỳ sau →  (arts mới nhất trước)."""
-    def href(j):
-        return fname if j == 0 else _chart_archive_fname(fname, arts[j])
-    prev_html = (f'<a class="cl-pnav__btn" href="{href(i + 1)}" rel="prev">← {_chart_period_label(key, arts[i + 1]).capitalize()}</a>'
-                 if i + 1 < len(arts) else '<span class="cl-pnav__btn is-off">← Kỳ trước</span>')
-    next_html = (f'<a class="cl-pnav__btn" href="{href(i - 1)}" rel="next">{"Mới nhất" if i - 1 == 0 else _chart_period_label(key, arts[i - 1]).capitalize()} →</a>'
-                 if i > 0 else '<span class="cl-pnav__btn is-off">Kỳ sau →</span>')
-    opts = "".join(f'<option value="{href(j)}"{" selected" if j == i else ""}>{_chart_period_label(key, x).capitalize()}{" (mới nhất)" if j == 0 else ""}</option>'
-                   for j, x in enumerate(arts[:104]))
-    return (f'<nav class="cl-pnav" aria-label="Các kỳ bảng xếp hạng">{prev_html}'
-            f'<label class="cl-pnav__sel"><span class="sr-only">Chọn kỳ</span><select onchange="location.href=this.value">{opts}</select></label>'
-            f'{next_html}</nav>')
+def _bbx_side(active=None, arts=None, fname=None, key=None, i=0):
+    charts = _bbx_charts()
+    chart_opts = "".join(f'<option value="{f}"{" selected" if k == active else ""}>{_esc(_chart_label(k, l))}</option>' for k, l, f, _a in charts)
+    artists = sorted(ARTIST_INDEX_DATA.values(), key=lambda x: slugify(x["name"]))
+    art_opts = "".join(f'<option value="{artist_page_url(x["slug"])}">{_esc(x["name"])}</option>' for x in artists)
+    weekly = "".join(f'<a href="{f}"{" class=\"is-on\"" if k == active else ""}>{_esc(l)}</a>' for k, l, f, _a in charts if not k.startswith("thang"))
+    monthly = "".join(f'<a href="{f}"{" class=\"is-on\"" if k == active else ""}>{_esc(l)}</a>' for k, l, f, _a in charts if k.startswith("thang"))
+    groups = [("Bảng tuần", weekly, True), ("Bảng tháng", monthly, bool(active and str(active).startswith("thang")))]
+    if arts:
+        per = "".join(f'<a href="{fname if j == 0 else _chart_archive_fname(fname, x)}"{" class=\"is-on\"" if j == i else ""}>{_chart_period_label(key, x).capitalize()}</a>' for j, x in enumerate(arts[:30]))
+        groups.append(("Các kỳ của bảng này", per, False))
+    groups.append(("Nghệ sĩ", f'<a href="{ARTIST_INDEX}">Tất cả nghệ sĩ trên BXH</a>', False))
+    acc = "".join(f'<details class="bbx-acc"{" open" if op else ""}><summary>{t}<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary><div class="bbx-acc__in">{body}</div></details>'
+                  for t, body, op in groups if body)
+    return (f'<aside class="bbx-side" aria-label="Danh mục bảng xếp hạng">'
+            f'<label class="bbx-sel"><span class="sr-only">Tìm bảng</span><select onchange="if(this.value)location.href=this.value"><option value="">Tìm bảng xếp hạng</option>{chart_opts}</select></label>'
+            f'<label class="bbx-sel"><span class="sr-only">Tìm nghệ sĩ</span><select onchange="if(this.value)location.href=this.value"><option value="">Tìm nghệ sĩ</option>{art_opts}</select></label>'
+            f'{acc}</aside>')
+
+def _bbx_banner(items, big_text, sub=""):
+    imgs = [(_item_img(it, "hqdefault"), it) for it in items if _item_img(it)][:3]
+    tiles = "".join(f'<div class="bbx-banner__img" style="--d:{n}"><img src="{src}" alt="" loading="eager"></div>' for n, (src, _it) in enumerate(imgs))
+    return (f'<section class="bbx-banner" aria-hidden="true"><div class="bbx-banner__imgs">{tiles}</div>'
+            f'<div class="bbx-banner__shade"></div><div class="bbx-banner__text"><span class="bbx-banner__kicker">TNC Selects</span>'
+            f'<span class="bbx-banner__big">{_esc(big_text)}</span>{f"<span class=\"bbx-banner__sub\">{_esc(sub)}</span>" if sub else ""}</div>'
+            f'<span class="bbx-banner__ghost">{_esc(big_text)}</span></section>')
 
 CHART_JS = """<script>
 (function(){
-  document.querySelectorAll('.cl-toggle').forEach(function(b){
-    b.addEventListener('click',function(){var row=b.closest('.cl-row');var on=!row.classList.contains('is-open');
-      row.classList.toggle('is-open',on);b.setAttribute('aria-expanded',on?'true':'false');});});
-  document.addEventListener('click',function(e){var v=e.target.closest('.cl-video');if(!v||!v.dataset.yt)return;
-    var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+v.dataset.yt+'?autoplay=1';
-    f.title='Video';f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;
-    f.className='cl-video__frame';v.replaceWith(f);});
-  document.querySelectorAll('[data-cl-tabs]').forEach(function(w){var tabs=w.querySelectorAll('[role=tab]');
+  var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.documentElement.classList.add('bbx-js');
+  var io=('IntersectionObserver' in window&&!rm)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -6% 0px'}):null;
+  document.querySelectorAll('.bbx-row,.bbx-tile,.bbx-secbar').forEach(function(el){if(io)io.observe(el);else el.classList.add('is-in');});
+  document.querySelectorAll('.bbx-plus').forEach(function(b){b.addEventListener('click',function(){var row=b.closest('.bbx-row');var on=!row.classList.contains('is-open');
+    row.classList.toggle('is-open',on);b.setAttribute('aria-expanded',on?'true':'false');});});
+  document.addEventListener('click',function(e){var v=e.target.closest('.bbx-video');if(!v||!v.dataset.yt)return;
+    var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+v.dataset.yt+'?autoplay=1';f.title='Video';
+    f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;f.className='bbx-video__frame';v.replaceWith(f);});
+  document.querySelectorAll('[data-bbx-tabs]').forEach(function(w){var tabs=w.querySelectorAll('[role=tab]');var more=w.querySelector('[data-bbx-more]');
     tabs.forEach(function(t){t.addEventListener('click',function(){tabs.forEach(function(o){var on=o===t;o.setAttribute('aria-selected',on?'true':'false');
-      var p=document.getElementById(o.getAttribute('aria-controls'));if(p)p.hidden=!on;});});});});
-  if(location.hash&&/^#hang-/.test(location.hash)){var r=document.querySelector(location.hash);if(r){r.classList.add('is-open');}}
+      var p=document.getElementById(o.getAttribute('aria-controls'));if(p){p.hidden=!on;if(on){p.classList.remove('is-anim');void p.offsetWidth;p.classList.add('is-anim');}}});
+      if(more&&t.dataset.href)more.href=t.dataset.href;});});});
+  document.querySelectorAll('[data-bbx-pop]').forEach(function(b){var p=document.getElementById(b.getAttribute('aria-controls'));if(!p)return;
+    b.addEventListener('click',function(e){e.stopPropagation();var on=p.hidden;document.querySelectorAll('.bbx-pop').forEach(function(x){x.hidden=true;});p.hidden=!on;b.setAttribute('aria-expanded',on?'true':'false');});});
+  document.addEventListener('click',function(e){if(!e.target.closest('.bbx-pop'))document.querySelectorAll('.bbx-pop').forEach(function(x){x.hidden=true;});});
+  var sh=document.querySelector('[data-bbx-share]');if(sh)sh.addEventListener('click',function(){var u=location.href.split('#')[0];
+    if(navigator.share){navigator.share({title:document.title,url:u}).catch(function(){});}else if(navigator.clipboard){navigator.clipboard.writeText(u);sh.classList.add('is-done');setTimeout(function(){sh.classList.remove('is-done');},1500);}});
+  if(location.hash&&/^#hang-/.test(location.hash)){var r=document.querySelector(location.hash);if(r){r.classList.add('is-open','is-in');}}
 })();
 </script>"""
 
 def _render_chart_view(arts, i, key, label, fname):
     a = arts[i]
     latest = i == 0
+    monthly = key.startswith("thang")
     when = _short_date(a.get("published_iso", ""))
     plabel = _chart_period_label(key, a)
     path = fname if latest else _chart_archive_fname(fname, a)
-    full = f"Bảng xếp hạng {label}{' tháng' if key.startswith('thang') else ''}"
-    if latest:
-        title = f"Bảng xếp hạng {label} {'tháng' if key.startswith('thang') else 'tuần'} này — TNC Selects"
-    else:
-        title = f"Bảng xếp hạng {label} {plabel} — TNC Selects"
+    full = f"Bảng xếp hạng {label}{' tháng' if monthly else ''}"
+    title = (f"Bảng xếp hạng {label} {'tháng' if monthly else 'tuần'} này — TNC Selects" if latest
+             else f"Bảng xếp hạng {label} {plabel} — TNC Selects")
     desc = (f"{full} TNC Selects {plabel} (cập nhật {when}): xếp hạng theo lượt nghe Spotify và lượt xem YouTube "
             f"tại Việt Nam, kèm lên/xuống hạng, đỉnh, số tuần, video và lịch sử thứ hạng.")
     schema = _ld(_itemlist_ld(a, path, f"{full} — TNC Selects ({plabel})"))
@@ -6720,35 +6737,51 @@ def _render_chart_view(arts, i, key, label, fname):
     if not latest:
         crumbs.append((plabel.capitalize(), None))
     schema += _ld(_breadcrumb_ld(crumbs))
-    crumb_html = (f'<a href="index.html">Trang chủ</a> / <a href="{CHART_HUB}">Bảng xếp hạng</a> / '
-                  + (_chart_label(key, label) if latest else f'<a href="{fname}">{_chart_label(key, label)}</a> / {plabel.capitalize()}'))
+    def href(j):
+        return fname if j == 0 else _chart_archive_fname(fname, arts[j])
+    prev_a = (f'<a class="bbx-arrow" href="{href(i + 1)}" rel="prev" aria-label="Kỳ trước">‹</a>' if i + 1 < len(arts)
+              else '<span class="bbx-arrow is-off" aria-hidden="true">‹</span>')
+    next_a = (f'<a class="bbx-arrow" href="{href(i - 1)}" rel="next" aria-label="Kỳ sau">›</a>' if i > 0
+              else '<span class="bbx-arrow is-off" aria-hidden="true">›</span>')
+    periods = "".join(f'<a href="{href(j)}"{" class=\"is-on\"" if j == i else ""}>{_chart_period_label(key, x).capitalize()}{" · mới nhất" if j == 0 else ""}</a>'
+                      for j, x in enumerate(arts[:104]))
     archive = ""
     for j, x in enumerate(arts[:40]):
         if j == i:
             continue
         t1 = (x.get("ranking") or [None])[0]
-        first = f' · Số 1: {_esc(t1["song"])} — {_esc(t1["artist"])}' if t1 else ""
-        href = fname if j == 0 else _chart_archive_fname(fname, x)
-        archive += (f'<li><a href="{href}">{full} {_chart_period_label(key, x)}</a>'
-                    f'<span class="byline">{first.lstrip(" ·")} · <a href="{article_url(x["slug"])}">bài phân tích</a></span></li>')
-    archive_html = f'<section class="chart-archive"><h2>Các kỳ khác</h2><ul>{archive}</ul></section>' if archive else ""
+        archive += (f'<li><a href="{href(j)}">{full} {_chart_period_label(key, x)}</a><span class="byline">'
+                    f'{("Số 1: " + _esc(t1["song"]) + " — " + _esc(t1["artist"]) + " · ") if t1 else ""}'
+                    f'<a href="{article_url(x["slug"])}">bài phân tích</a></span></li>')
+    archive_html = f'<section class="bbx-archive"><h2>Các kỳ khác</h2><ul>{archive}</ul></section>' if archive else ""
+    big = label.upper() + (" THÁNG" if monthly else "")
     inner = f"""
-  <div class="container cl-page">
-    <nav class="byline cl-crumb" aria-label="breadcrumb">{crumb_html}</nav>
-    <header class="cl-head">
-      <span class="eyebrow">TNC Selects · {plabel} · cập nhật {when}</span>
-      <h1>{full}</h1>
-      <p class="cl-dek">{_esc(a.get('dek', ''))}</p>
-      {_chart_nav_html(key)}
-    </header>
-    {_chart_period_nav(arts, i, key, fname)}
-    {_chart_hero(arts, i, key, label)}
-    {_chart_hl_strip(a, key)}
-    <div class="cl-legend" aria-hidden="true"><span>Hạng</span><span>Bài hát</span><span class="cl-legend__stats"><span>{"Tháng" if key.startswith("thang") else "Tuần"} trước</span><span>Đỉnh</span><span>Số {"tháng" if key.startswith("thang") else "tuần"}</span></span></div>
-    {render_chart_list(arts, i, key)}
-    <p class="byline chart-method">Điểm = 50 × thị phần lượt nghe Spotify + 50 × thị phần lượt xem YouTube trong nhóm ứng viên của bảng (tối đa 100). Bảng tuần cập nhật vào thứ Bảy, bảng tháng vào ngày 1. ▲▼ so với kỳ trước · MỚI: lần đầu lên bảng · TRỞ LẠI: từng lên bảng, kỳ trước vắng mặt.</p>
-    {_chart_period_nav(arts, i, key, fname)}
-    {archive_html}
+  <div class="bbx">
+    {_bbx_bar(key)}
+    <div class="bbx-layout">
+      {_bbx_side(key, arts, fname, key, i)}
+      <div class="bbx-main">
+        {_bbx_banner((a.get("ranking") or [])[:3], big, plabel.capitalize())}
+        <nav class="byline bbx-crumb" aria-label="breadcrumb"><a href="index.html">Trang chủ</a> / <a href="{CHART_HUB}">Bảng xếp hạng</a> / {_chart_label(key, label) if latest else f'<a href="{fname}">{_chart_label(key, label)}</a> / {plabel.capitalize()}'}</nav>
+        <header class="bbx-head">
+          <h1 class="bbx-h1">TNC Selects {_esc(label)}{" tháng" if monthly else ""}</h1>
+          <div class="bbx-head__row">
+            <div class="bbx-week">{prev_a}<span class="bbx-week__box">{plabel.upper()}</span>{next_a}</div>
+            <div class="bbx-tools">
+              <button type="button" class="bbx-tool" data-bbx-pop aria-controls="bbx-pop-cal" aria-expanded="false" aria-label="Chọn kỳ"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 9.5h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.6"/></svg></button>
+              <button type="button" class="bbx-tool" data-bbx-pop aria-controls="bbx-pop-info" aria-expanded="false" aria-label="Cách tính"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 10v8" stroke="currentColor" stroke-width="3"/><circle cx="12" cy="5.5" r="1.9" fill="currentColor"/></svg></button>
+              <button type="button" class="bbx-tool" data-bbx-share aria-label="Chia sẻ"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v8h14v-8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+              <div class="bbx-pop" id="bbx-pop-cal" hidden><h4>Chọn kỳ</h4><div class="bbx-pop__list">{periods}</div></div>
+              <div class="bbx-pop" id="bbx-pop-info" hidden><h4>Cách tính</h4><p>Điểm = 50 × thị phần lượt nghe Spotify + 50 × thị phần lượt xem YouTube trong nhóm ứng viên của bảng (tối đa 100). Bảng tuần cập nhật thứ Bảy, bảng tháng ngày 1.</p><p><b>TT</b>: hạng kỳ trước · <b>Đỉnh</b>: hạng cao nhất · <b>MỚI</b>: lần đầu lên bảng · <b>TRỞ LẠI</b>: từng lên bảng, kỳ trước vắng mặt · ★ điểm nhấn kỳ.</p></div>
+            </div>
+          </div>
+          <p class="bbx-dek">{_esc(a.get('dek', ''))} <a href="{article_url(a['slug'])}">Đọc phân tích kỳ này →</a></p>
+        </header>
+        {render_chart_list(arts, i, key)}
+        <p class="byline bbx-method">Điểm = 50 × thị phần lượt nghe Spotify + 50 × thị phần lượt xem YouTube trong nhóm ứng viên của bảng (tối đa 100). Cập nhật {when}.</p>
+        {archive_html}
+      </div>
+    </div>
   </div>
   {CHART_JS}"""
     return path, page_wrap(title, desc, inner, path=path, image=a.get("cover", ""), schema_json=schema)
@@ -6760,7 +6793,6 @@ def render_chart_page(key, label, fname):
     return _render_chart_view(arts, 0, key, label, fname)[1]
 
 def render_chart_archives():
-    """{file: html} cho mọi kỳ cũ (kỳ mới nhất dùng URL cố định bxh-<loai>.html)."""
     out = {}
     for key, label, fname, _ in CHART_PAGES:
         arts = _chart_articles(key)
@@ -6769,63 +6801,99 @@ def render_chart_archives():
             out[p] = html
     return out
 
+def _bbx_tile(href, img, rank, title, sub, extra="", n=0, square_badge=True):
+    return (f'<a class="bbx-tile" href="{href}" style="--i:{n}"><span class="bbx-tile__img">'
+            f'{f"<img src=\"{img}\" alt=\"\" loading=\"lazy\">" if img else ""}'
+            f'{f"<span class=\"bbx-tile__rank\">{rank}</span>" if rank is not None else ""}</span>'
+            f'<strong>{_esc(title)}</strong>{f"<span class=\"bbx-tile__sub\">{_esc(sub)}</span>" if sub else ""}{extra}</a>')
+
+def _bbx_secbar(title, href=None, more="Xem bảng", attr=""):
+    return (f'<div class="bbx-secbar"><h2>{title}</h2>'
+            + (f'<a href="{href}"{attr}>{more}</a>' if href else "") + '</div>')
+
 def render_chart_hub():
-    charts = [(key, label, fname, _chart_articles(key)) for key, label, fname, _ in CHART_PAGES]
-    charts = [c for c in charts if c[3]]
+    charts = _bbx_charts()
     if not charts:
         return None
-    ones = ""
-    for key, label, fname, arts in charts:
+    weekly = [c for c in charts if not c[0].startswith("thang")] or charts
+    # Top charts: tab theo bảng tuần
+    tabs, panels = "", ""
+    for n, (key, label, fname, arts) in enumerate(weekly):
         a = arts[0]
-        it = (a.get("ranking") or [None])[0]
+        tiles = "".join(_bbx_tile(f"{fname}#hang-{it.get('rank')}", _item_img(it), it.get("rank"), it.get("song", ""), it.get("artist", ""), n=m)
+                        for m, it in enumerate((a.get("ranking") or [])[:5]))
+        tabs += (f'<button type="button" role="tab" id="bbx-t-{key}" aria-controls="bbx-p-{key}" data-href="{fname}" '
+                 f'aria-selected="{"true" if n == 0 else "false"}">TNC Selects {_esc(label)}</button>')
+        panels += (f'<div class="bbx-panel" role="tabpanel" id="bbx-p-{key}" aria-labelledby="bbx-t-{key}"{"" if n == 0 else " hidden"}>'
+                   f'<div class="bbx-tiles">{tiles}</div></div>')
+    # Nghệ sĩ hàng đầu (cộng điểm của nghệ sĩ chính trên bảng Nhạc Việt mới nhất)
+    base = next((c for c in charts if c[0] == "viet"), charts[0])
+    agg = {}
+    for it in (base[3][0].get("ranking") or []):
+        names = [nm for nm, role in _chart_artist_names(it.get("artist", "")) if role == "main"]
+        for nm in names[:1]:
+            sl = slugify(nm)
+            d = agg.setdefault(sl, {"name": nm, "pts": 0.0, "best": it})
+            d["pts"] += float(it.get("points") or 0) or (100 - (it.get("rank") or 50))
+            if (it.get("rank") or 99) < (d["best"].get("rank") or 99):
+                d["best"] = it
+    top_art = sorted(agg.values(), key=lambda d: -d["pts"])[:5]
+    art_tiles = "".join(_bbx_tile(artist_page_url(slugify(d["name"])) if slugify(d["name"]) in ARTIST_INDEX_DATA else base[2],
+                                  _item_img(d["best"]), m + 1, d["name"], "", n=m) for m, d in enumerate(top_art))
+    # Số 1 tuần này
+    ones = ""
+    for m, (key, label, fname, arts) in enumerate(charts):
+        it = (arts[0].get("ranking") or [None])[0]
         if not it:
             continue
-        vid = it.get("youtube") or ""
-        ones += (f'<a class="hub-one" href="{fname}"><span class="hub-one__chart">{_esc(_chart_label(key, label))}</span>'
-                 f'<span class="hub-tile__img">{f"<img src=\"{_yt_thumb(vid)}\" alt=\"\" loading=\"lazy\">" if vid else ""}<span class="hub-tile__rank">1</span></span>'
-                 f'<strong>{_esc(it.get("song", ""))}</strong><span class="byline">{_esc(it.get("artist", ""))}</span>'
-                 f'<span class="byline">{_chart_period_label(key, a).capitalize()}</span></a>')
-    tabs, panels = "", ""
-    for n, (key, label, fname, arts) in enumerate(charts):
+        ones += (f'<div class="bbx-one"><h3>{_esc(_chart_label(key, label))}</h3>'
+                 + _bbx_tile(fname, _item_img(it), "›", it.get("song", ""), it.get("artist", ""), n=m) + '</div>')
+    # mỗi bảng 1 khối
+    blocks = ""
+    for key, label, fname, arts in charts:
         a = arts[0]
-        tiles = ""
-        for it in (a.get("ranking") or [])[:5]:
-            vid = it.get("youtube") or ""
-            badge, _ = _rank_movement(it)
-            tiles += (f'<a class="hub-tile" href="{fname}#hang-{it.get("rank")}">'
-                      f'<span class="hub-tile__img">{f"<img src=\"{_yt_thumb(vid)}\" alt=\"\" loading=\"lazy\">" if vid else ""}<span class="hub-tile__rank">{it.get("rank")}</span></span>'
-                      f'<strong>{_esc(it.get("song", ""))}</strong><span class="byline">{_esc(it.get("artist", ""))}</span>{badge}</a>')
-        sel = "true" if n == 0 else "false"
-        tabs += f'<button type="button" role="tab" id="hub-t-{key}" aria-controls="hub-p-{key}" aria-selected="{sel}">{_esc(_chart_label(key, label))}</button>'
-        panels += (f'<div class="hub-panel" role="tabpanel" id="hub-p-{key}" aria-labelledby="hub-t-{key}"{"" if n == 0 else " hidden"}>'
-                   f'<div class="hub-panel__head"><span class="byline">{_chart_period_label(key, a).capitalize()} · cập nhật {_short_date(a.get("published_iso", ""))}</span>'
-                   f'<a class="hub-panel__all" href="{fname}">Xem đủ bảng →</a></div><div class="hub-tiles">{tiles}</div></div>')
+        tiles = "".join(_bbx_tile(f"{fname}#hang-{it.get('rank')}", _item_img(it), it.get("rank"), it.get("song", ""), it.get("artist", ""), n=m)
+                        for m, it in enumerate((a.get("ranking") or [])[:5]))
+        blocks += (f'<section class="bbx-sec">{_bbx_secbar("TNC Selects " + _esc(_chart_label(key, label)), fname)}'
+                   f'<p class="bbx-sec__meta">{_chart_period_label(key, a).capitalize()} · cập nhật {_short_date(a.get("published_iso", ""))}</p>'
+                   f'<div class="bbx-tiles">{tiles}</div></section>')
+    chart_opts = "".join(f'<option value="{f}">{_esc(_chart_label(k, l))}</option>' for k, l, f, _a in charts)
+    art_opts = "".join(f'<option value="{artist_page_url(x["slug"])}">{_esc(x["name"])}</option>'
+                       for x in sorted(ARTIST_INDEX_DATA.values(), key=lambda x: slugify(x["name"])))
+    hero_items = [(c[3][0].get("ranking") or [{}])[0] for c in weekly]
     desc = ("Các bảng xếp hạng TNC Selects: Nhạc Việt, Hip-hop Underground, Indie và bảng tháng — "
             "xếp hạng theo lượt nghe Spotify và lượt xem YouTube tại Việt Nam.")
     schema = _ld(_breadcrumb_ld([("Trang chủ", ""), ("Bảng xếp hạng", None)]))
     inner = f"""
-  <div class="container cl-page cl-page--hub">
-    <nav class="byline cl-crumb" aria-label="breadcrumb"><a href="index.html">Trang chủ</a> / Bảng xếp hạng</nav>
-    <header class="cl-head">
-      <span class="eyebrow">TNC Selects</span>
-      <h1>Bảng xếp hạng</h1>
-      <p class="cl-dek">{desc}</p>
-    </header>
-    <section class="hub-sec">
-      <h2 class="hub-sec__title">Top 5 kỳ này</h2>
-      <div class="hub-tabs" data-cl-tabs><div class="hub-tabs__bar" role="tablist" aria-label="Chọn bảng">{tabs}</div>{panels}</div>
-    </section>
-    <section class="hub-sec">
-      <h2 class="hub-sec__title">Số 1 kỳ này</h2>
-      <div class="hub-ones">{ones}</div>
-    </section>
-    <section class="hub-sec hub-browse">
-      <h2 class="hub-sec__title">Tra cứu</h2>
-      <div class="hub-browse__links">
-        {"".join(f'<a href="{f}">{_esc(_chart_label(k, l))} →</a>' for k, l, f, _a in charts)}
-        <a href="{ARTIST_INDEX}">Tất cả nghệ sĩ trên bảng xếp hạng →</a>
+  <div class="bbx bbx--hub">
+    {_bbx_bar("hub")}
+    <div class="bbx-layout">
+      {_bbx_side()}
+      <div class="bbx-main">
+        <h1 class="sr-only">Bảng xếp hạng TNC Selects</h1>
+        {_bbx_banner(hero_items, "BẢNG XẾP HẠNG", "Nhạc Việt · Hip-hop Underground · Indie")}
+        <section class="bbx-sec bbx-sec--top" data-bbx-tabs>
+          {_bbx_secbar("Top bảng xếp hạng", weekly[0][2], "Xem bảng", ' data-bbx-more')}
+          <div class="bbx-tabs" role="tablist" aria-label="Chọn bảng">{tabs}</div>
+          {panels}
+        </section>
+        <section class="bbx-sec">
+          {_bbx_secbar("Nghệ sĩ hàng đầu", ARTIST_INDEX, "Tất cả nghệ sĩ")}
+          <p class="bbx-sec__meta">Theo tổng điểm trên bảng Nhạc Việt {_chart_period_label(base[0], base[3][0])}</p>
+          <div class="bbx-tiles">{art_tiles}</div>
+        </section>
+        <section class="bbx-browse">
+          <span class="bbx-browse__t">Tra cứu <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M6 6l12 12M18 8v10H8" fill="none" stroke="currentColor" stroke-width="3"/></svg></span>
+          <label class="bbx-sel bbx-sel--dark"><span class="sr-only">Tìm bảng</span><select onchange="if(this.value)location.href=this.value"><option value="">Tìm bảng xếp hạng</option>{chart_opts}</select></label>
+          <label class="bbx-sel bbx-sel--dark"><span class="sr-only">Tìm nghệ sĩ</span><select onchange="if(this.value)location.href=this.value"><option value="">Tìm nghệ sĩ</option>{art_opts}</select></label>
+        </section>
+        <section class="bbx-sec">
+          {_bbx_secbar("Số 1 kỳ này")}
+          <div class="bbx-ones">{ones}</div>
+        </section>
+        {blocks}
       </div>
-    </section>
+    </div>
   </div>
   {CHART_JS}"""
     return page_wrap("Bảng xếp hạng TNC Selects", desc, inner, path=CHART_HUB, schema_json=schema)
