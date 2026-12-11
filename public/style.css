@@ -2213,6 +2213,17 @@ img,video,iframe,table{max-width:100%;}
 .bbx-banner__sub{margin-top:22px;}
 .bbx-crumb{margin-top:40px;}
 .bbx-banner__kicker{align-self:flex-start;background:var(--bbx-accent);color:#fff;padding:5px 10px;font-size:12px;}
+/* Rev 32b (11/12/2026): điện thoại — bỏ khung cuộn ngang/dọc trong trang BXH (kéo bị trôi); thẻ xếp lưới tĩnh */
+@media (max-width:700px){
+  .bbx-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;scroll-snap-type:none;padding-bottom:0;gap:16px 12px;}
+  .bbx-tiles .bbx-tile:nth-child(5){grid-column:1 / -1;}
+  .bbx-tiles .bbx-tile:nth-child(5) .bbx-tile__img{aspect-ratio:16/9;}
+  .bbx-tabs{flex-wrap:wrap;overflow:visible;gap:8px;}
+  .bbx-tabs [role=tab]{white-space:normal;font-size:13px;padding:7px 10px;}
+  .bbx-tile strong{font-size:15px;}
+}
+.bbx-tiles,.bbx-ones,.bbx-tabs,.bbx-list,.bbx-main{overscroll-behavior:contain;}
+@media (max-width:1023.98px){.bbx-bar__in{overflow:hidden;}}
 
 /* ----- ARTICLE BODY ----- */
 .article-body p{margin-bottom:1.4em;}
