@@ -6512,6 +6512,7 @@ _HL_LABEL = {"gainer": "Tăng mạnh nhất", "debut": "Vào bảng cao nhất",
 _SVG_UP = '<svg viewBox="0 0 13 14" width="13" height="14" aria-hidden="true"><path fill="currentColor" d="M6.2.4 1 5.4a1 1 0 0 0 1.4 1.5l3-2.9v9a1 1 0 0 0 2 0V4l3 2.9a1 1 0 0 0 1.4-1.5L6.8.4a.4.4 0 0 0-.6 0Z"/></svg>'
 _SVG_DOWN = _SVG_UP.replace('<svg ', '<svg style="transform:rotate(180deg)" ')
 _SVG_SAME = _SVG_UP.replace('<svg ', '<svg style="transform:rotate(90deg)" ')
+_SVG_CROWN = '<svg class="bbx-crown" viewBox="0 0 24 16" width="22" height="15" aria-hidden="true"><path fill="currentColor" d="M2 14h20l1.5-10-6 4.5L12 1 6.5 8.5.5 4z"/></svg>'
 _SVG_PLUS = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" stroke-width="1"/><path d="M12 7v10M7 12h10" stroke="currentColor" stroke-width="1"/></svg>'
 _SVG_STAR = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>'
 
@@ -6623,7 +6624,7 @@ def render_chart_list(arts, i, key, limit=None, idp=""):
           <div class="bbx-detail__col bbx-detail__col--v">{_lite_video(it.get("youtube") or "", it.get("song", ""))}</div>
         </div></div>"""
         rows.append(f"""
-      <li class="bbx-row{' bbx-row--one' if one else ''}" id="{idp}hang-{r}" style="--i:{min(n, 12)}">
+      <li class="bbx-row{' bbx-row--one' if one else ''}{f' bbx-row--top bbx-row--t{r}' if r <= 3 else ''}" id="{idp}hang-{r}" style="--i:{min(n, 12)}">
         <div class="bbx-row__main">
           <div class="bbx-rank"><span class="bbx-rank__n">{r}</span><span class="bbx-mv bbx-mv--{mv_cls} bbx-mv--m" title="{mv_label}">{mv_html}</span></div>
           <div class="bbx-cover">{cover}</div>

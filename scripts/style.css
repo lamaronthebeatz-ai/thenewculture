@@ -2239,3 +2239,22 @@ img,video,iframe,table{max-width:100%;}
 .bbx--home .bbx-tabs .spot-tab{font-family:var(--f-body) !important;font-weight:600 !important;font-size:16px !important;text-transform:none !important;letter-spacing:0 !important;color:#000 !important;background:#fff !important;border:1px solid #000 !important;border-radius:4px !important;padding:8px 14px !important;}
 .bbx--home .bbx-tabs .spot-tab[aria-selected=true]{font-weight:800 !important;box-shadow:inset 0 0 0 2px #000 !important;}
 @media (max-width:700px){.bbx--home .bbx-tabs{padding:0 16px;}.bbx--home .bbx-tabs .spot-tab{font-size:14px !important;white-space:nowrap;}}
+/* Rev 34 (12/12/2026): top 3 nổi bật kiểu tạp chí — tiết chế, dùng màu TNC (đen/đỏ), không hiệu ứng phô */
+.bbx-row--top{position:relative;}
+.bbx-row--top::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--bbx-accent);border-radius:6px 0 0 6px;transform:scaleY(0);transform-origin:top;}
+.bbx-row--top.is-in::before{transform:scaleY(1);transition:transform .7s var(--ease) calc(var(--i) * 45ms + .25s);}
+.bbx-row--t2 .bbx-rank__n,.bbx-row--t3 .bbx-rank__n{color:var(--bbx-accent);font-size:38px;}
+.bbx-row--t2 .bbx-row__main,.bbx-row--t3 .bbx-row__main{grid-template-columns:60px 120px 50px minmax(0,1fr) 40px 190px 56px;}
+.bbx-row--t2 .bbx-cover,.bbx-row--t3 .bbx-cover{width:120px;height:120px;}
+.bbx-row--top .bbx-title h3{font-size:19px;}
+.bbx-row--t1::before{display:none;}
+@media (max-width:1100px){.bbx-row--t2 .bbx-row__main,.bbx-row--t3 .bbx-row__main{grid-template-columns:56px 104px 40px minmax(0,1fr) 34px 170px 50px;}.bbx-row--t2 .bbx-cover,.bbx-row--t3 .bbx-cover{width:104px;height:104px;}}
+@media (max-width:700px){
+  .bbx-row--top::before{border-radius:0;width:3px;}
+  .bbx-row--t1::before{display:block;}
+  .bbx-row--t2 .bbx-row__main,.bbx-row--t3 .bbx-row__main{grid-template-columns:44px 104px minmax(0,1fr);}
+  .bbx-row--t2 .bbx-cover,.bbx-row--t3 .bbx-cover{width:104px;height:104px;}
+  .bbx-row--t2 .bbx-rank__n,.bbx-row--t3 .bbx-rank__n{font-size:30px;}
+  .bbx-row--top .bbx-title h3{font-size:17px;}
+}
+@media (prefers-reduced-motion:reduce){.bbx-row--top::before{transform:none;}}
