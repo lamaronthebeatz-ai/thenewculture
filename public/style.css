@@ -2223,6 +2223,22 @@ img,video,iframe,table{max-width:100%;}
   .bbx-js .bbx-tiles .bbx-tile.is-in{opacity:1;}
   .bbx-panel.is-anim .bbx-tiles .bbx-tile{animation:bbxFade .45s var(--ease) both;}
 }
+/* Rev 33 (12/12/2026): khối BXH trang chủ đồng bộ trang BXH */
+.bbx--home{padding:48px 0 56px;margin-top:var(--s-8);}
+.bbx--home::before{display:none;}
+.bbx-home__in{max-width:1080px;}
+.bbx--home .bbx-tabs{justify-content:flex-start;margin:24px 0 8px;}
+.bbx--home .bbx-tabs .spot-tab{font:inherit;}
+.bbx--home .bbx-sec__meta{margin:10px 0 16px;}
+.bbx--home .bbx-list{margin-top:0;}
+.bbx-homemore{display:inline-block;margin-top:8px;font-weight:800;font-size:12px;letter-spacing:.2em;text-transform:uppercase;background:#000;color:#fff !important;padding:14px 22px;transition:background .2s,transform .2s;}
+.bbx-homemore:hover{background:var(--bbx-accent);transform:translateY(-2px);}
+.bbx--home .spot-panel:not([hidden]) .bbx-row{animation:bbxUp .5s var(--ease) both;animation-delay:calc(var(--i) * 60ms);}
+@media (max-width:1023.98px){.bbx--home .bbx-home__in{padding:0;}.bbx--home .bbx-secbar{margin:0;}.bbx--home .bbx-homemore{margin-left:16px;}.bbx--home .bbx-sec__meta{padding:0 16px;}}
+@media (max-width:700px){.bbx--home{padding:28px 0 36px;}}
+.bbx--home .bbx-tabs .spot-tab{font-family:var(--f-body) !important;font-weight:600 !important;font-size:16px !important;text-transform:none !important;letter-spacing:0 !important;color:#000 !important;background:#fff !important;border:1px solid #000 !important;border-radius:4px !important;padding:8px 14px !important;}
+.bbx--home .bbx-tabs .spot-tab[aria-selected=true]{font-weight:800 !important;box-shadow:inset 0 0 0 2px #000 !important;}
+@media (max-width:700px){.bbx--home .bbx-tabs{padding:0 16px;}.bbx--home .bbx-tabs .spot-tab{font-size:14px !important;white-space:nowrap;}}
 
 /* ----- ARTICLE BODY ----- */
 .article-body p{margin-bottom:1.4em;}
