@@ -6626,7 +6626,7 @@ def render_chart_list(arts, i, key, limit=None, idp=""):
         rows.append(f"""
       <li class="bbx-row{' bbx-row--one' if one else ''}{f' bbx-row--top bbx-row--t{r}' if r <= 3 else ''}" id="{idp}hang-{r}" style="--i:{min(n, 12)}">
         <div class="bbx-row__main">
-          <div class="bbx-rank">{_SVG_CROWN if one else ''}<span class="bbx-rank__n">{r}</span><span class="bbx-mv bbx-mv--{mv_cls} bbx-mv--m" title="{mv_label}">{mv_html}</span></div>
+          <div class="bbx-rank"><span class="bbx-rank__n">{r}</span><span class="bbx-mv bbx-mv--{mv_cls} bbx-mv--m" title="{mv_label}">{mv_html}</span></div>
           <div class="bbx-cover">{cover}</div>
           <div class="bbx-mv bbx-mv--{mv_cls} bbx-mv--d" title="{mv_label}">{mv_html}<span class="sr-only">{mv_label}</span></div>
           <div class="bbx-title"><h3>{_esc(it.get("song", ""))}</h3><span class="bbx-artist">{_artist_links_html(it.get("artist", ""))}</span>
