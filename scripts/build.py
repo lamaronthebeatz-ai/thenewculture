@@ -2023,14 +2023,6 @@ def masthead(active=None):
     # gì so với trước Rev 9.
     return f"""{render_announcement_bar()}
 <header class="masthead">
-  <div class="masthead__util">
-    <div class="container">
-      <span id="mastheadDate">{TODAY_VN} · Sài Gòn</span>
-      <div class="u-links">
-        {quick_links_html}
-      </div>
-    </div>
-  </div>
   <div class="masthead__main{' masthead__main--has-bg' if SITE_SETTINGS.get('header_bg_image') else ''}"{f' style="background-image:url(\'{SITE_SETTINGS["header_bg_image"]}\')"' if SITE_SETTINGS.get('header_bg_image') else ''}>
     <div class="container">
       <button class="icon-btn masthead__burger" id="menuToggle" aria-label="Mở menu" aria-expanded="false" aria-controls="siteMenu">
