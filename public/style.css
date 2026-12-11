@@ -2213,17 +2213,16 @@ img,video,iframe,table{max-width:100%;}
 .bbx-banner__sub{margin-top:22px;}
 .bbx-crumb{margin-top:40px;}
 .bbx-banner__kicker{align-self:flex-start;background:var(--bbx-accent);color:#fff;padding:5px 10px;font-size:12px;}
-/* Rev 32b (11/12/2026): điện thoại — bỏ khung cuộn ngang/dọc trong trang BXH (kéo bị trôi); thẻ xếp lưới tĩnh */
+/* Rev 32b (11/12/2026): điện thoại — giữ kéo ngang các hàng thẻ/tab BXH nhưng KHOÁ trục dọc
+   (overflow-x:auto tự bật cuộn dọc khi thẻ có hiệu ứng dịch lên/xuống → kéo ngang bị trôi lên xuống) */
 @media (max-width:700px){
-  .bbx-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;scroll-snap-type:none;padding-bottom:0;gap:16px 12px;}
-  .bbx-tiles .bbx-tile:nth-child(5){grid-column:1 / -1;}
-  .bbx-tiles .bbx-tile:nth-child(5) .bbx-tile__img{aspect-ratio:16/9;}
-  .bbx-tabs{flex-wrap:wrap;overflow:visible;gap:8px;}
-  .bbx-tabs [role=tab]{white-space:normal;font-size:13px;padding:7px 10px;}
-  .bbx-tile strong{font-size:15px;}
+  .bbx-tiles,.bbx-tabs{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;overscroll-behavior-y:auto;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;}
+  .bbx-tiles{padding-top:4px;}
+  .bbx-tiles .bbx-tile{transform:none !important;}
+  .bbx-js .bbx-tiles .bbx-tile{opacity:0;transition:opacity .5s var(--ease) calc(var(--i) * 70ms);}
+  .bbx-js .bbx-tiles .bbx-tile.is-in{opacity:1;}
+  .bbx-panel.is-anim .bbx-tiles .bbx-tile{animation:bbxFade .45s var(--ease) both;}
 }
-.bbx-tiles,.bbx-ones,.bbx-tabs,.bbx-list,.bbx-main{overscroll-behavior:contain;}
-@media (max-width:1023.98px){.bbx-bar__in{overflow:hidden;}}
 
 /* ----- ARTICLE BODY ----- */
 .article-body p{margin-bottom:1.4em;}
