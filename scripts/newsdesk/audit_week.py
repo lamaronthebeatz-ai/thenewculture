@@ -41,7 +41,7 @@ def guess_type(a, words):
         return "review-single"
     if cat == "danh-gia-live":
         return "review-live"
-    if cat in ("phan-tich", "lich-su-am-nhac", "du-lieu-xu-huong") and words > 1400:
+    if cat in ("phan-tich", "lich-su-am-nhac", "du-lieu-xu-huong", "kinh-doanh-am-nhac", "kien-thuc-am-nhac", "goc-nhin") and words > 1400:
         return "chuyen-sau"
     if words > 900 or cat in ("phan-tich", "lich-su-am-nhac"):
         return "phan-tich"
