@@ -8,4 +8,4 @@ Làm theo `docs/ops/desks/README.md` §0 (chỉ cần repo + Supabase). Không W
    - Album BXH (có `extra_links`): 1 bình luận 3 dòng "Nhạc Việt: …", "Hip-hop Underground: …", "Indie: …".
    - Lỗi "post chưa đăng" → để lượt sau.
 3. Cập nhật mục đó thành `done:true` + `comment_id` (jsonb_agg CASE theo post_id).
-4. Không có mục nào → dừng im lặng (không báo cáo, không runlog). Lỗi token → 1 dòng báo người dùng.
+4. Luôn ghi runlog (để báo cáo ngày không báo thiếu): `python3 scripts/newsdesk/runlog.py --job fb_link_comments --status ok|skipped|failed --metric comments=<số> | python3 scripts/newsdesk/db.py -x` — không có mục nào thì `--status skipped`, không nhắn gì thêm. Lỗi token → 1 dòng báo người dùng.
