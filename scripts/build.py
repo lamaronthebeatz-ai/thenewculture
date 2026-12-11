@@ -2033,15 +2033,15 @@ def masthead(active=None):
   </div>
   <div class="masthead__main{' masthead__main--has-bg' if SITE_SETTINGS.get('header_bg_image') else ''}"{f' style="background-image:url(\'{SITE_SETTINGS["header_bg_image"]}\')"' if SITE_SETTINGS.get('header_bg_image') else ''}>
     <div class="container">
+      <button class="icon-btn masthead__burger" id="menuToggle" aria-label="Mở menu" aria-expanded="false" aria-controls="siteMenu">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 6.5h18M3 12h18M3 17.5h18"/></svg>
+      </button>
       {wordmark_html('lead')}
       <div class="masthead__actions">
         <a href="search.html" class="icon-btn" aria-label="Tìm kiếm">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
         </a>
         <a href="{follow_button_url()}"{' target="_blank" rel="noopener"' if SITE_SETTINGS['social_facebook'] else ''} class="btn btn--solid">Theo dõi</a>
-        <button class="icon-btn" id="menuToggle" aria-label="Mở menu" aria-expanded="false" aria-controls="siteMenu">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
-        </button>
       </div>
     </div>
   </div>
