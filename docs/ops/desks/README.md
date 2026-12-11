@@ -36,7 +36,7 @@ Mọi khối SQL trong các file bàn đều chạy theo cách này.
 3. Không Read lại file vừa Write/Edit; không in cả JSON lớn — lọc bằng python trước khi in.
 4. Chọn chủ đề **trước** khi nghiên cứu sâu; chủ đề không đạt ngưỡng nguồn §4 sau 2–3 lượt tìm → bỏ ngay.
 5. Đăng bằng ống `make_sql.py a.json b.json | db.py -x` — KHÔNG Read/dán SQL vào lệnh (tiết kiệm nhiều nhất).
-6. `verify_live.py --dispatch` 1 lần cho tất cả slug của lượt.
+6. `verify_live.py --dispatch` 1 lần cho tất cả slug của lượt. Phiên tự động thường KHÔNG có quyền GitHub API: script tự bỏ dispatch và chờ trang (bài mới build qua webhook ~2–4 phút; đổi Hero/Cover chờ cron 15 phút) — không thử gh api lại, không chờ thủ công. Cần sửa code (build.py/script) → ghi runlog issue để phiên chính xử lý, không tự PR.
 7. Không có tin đạt chuẩn → runlog `skipped`, kết thúc ngay (không viết cho đủ).
 8. Báo cáo cuối lượt ≤ 8 dòng (người dùng đọc trên điện thoại).
 

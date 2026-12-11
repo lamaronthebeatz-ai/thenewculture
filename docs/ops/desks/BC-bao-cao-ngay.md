@@ -6,8 +6,8 @@ Làm theo `docs/ops/desks/README.md` §0. Không sửa nội dung đã đăng, k
 - `python3 scripts/report/daily_metrics.py --days 1 --cf-account <data/report/config.json> --cf-site <…>` và `--days 7`.
 - `python3 scripts/social/fb_post.py --stats --days 7`.
 - `python3 scripts/newsdesk/audit_week.py --days 1`.
-- Supabase: `ops_runlog` hôm nay (job/status/issues), `daily_metrics` 7 ngày trước (so cùng mốc giờ cắt 14:23 UTC), `chart_artists` note "chờ duyệt", Hero/Cover hiện tại, `desk_claims`/`fb_queue` hôm nay.
-- Token: `fb_post.py --check`; Spotify (`curl -s -X POST https://accounts.spotify.com/api/token -d grant_type=client_credentials` → có access_token?); YouTube (1 videos.list); Cloudflare (`/client/v4/user/tokens/verify`). Build 24h từ daily_metrics (`builds`).
+- Supabase: `ops_runlog` hôm nay (job/status/issues), `daily_metrics` 7 ngày trước (so cùng mốc giờ cắt 14:23 UTC), `chart_artists` note "chờ duyệt", Hero/Cover hiện tại (`articles.hero_priority=true` = Hero, `featured=true` = Cover; KHÔNG dùng bảng `hero_slots` — đó là GIF của chủ tạp chí), `desk_claims`/`fb_queue` hôm nay.
+- Token: `fb_post.py --check`; Spotify (`curl -s -X POST https://accounts.spotify.com/api/token -d grant_type=client_credentials` → có access_token?); YouTube (1 videos.list); Cloudflare (`/client/v4/user/tokens/verify`). Build 24h: phiên tự động không có quyền GitHub API → bỏ mục này, không ghi thành bất cập; chỉ báo nếu trang bài mới không lên (curl 200).
 - Lưu `daily_metrics` hôm nay (on conflict update): followers, page_media_view, post views/reactions/comments/shares, pageviews, visits, top pages, referrers, quốc gia, thiết bị, số bài (VN/QT, theo bàn), số post FB, điểm audit.
 
 ## 2. Gửi báo cáo (đọc trên điện thoại ~2 phút), đúng mẫu
