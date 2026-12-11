@@ -2074,7 +2074,6 @@ def newsletter():
   <div class="container">
     <div>
       <h2>Theo dõi Archive của TNC</h2>
-      <p>Tóm tắt tin tức, phỏng vấn và nghiên cứu về âm nhạc Việt mỗi tuần — thẳng vào hộp thư.</p>
     </div>
     <form action="newsletter.html" method="get">
       <input type="email" name="email" placeholder="email@example.com" aria-label="Địa chỉ email" required>
@@ -2572,7 +2571,7 @@ def footer():
     entries.forEach(function(en){
       if(en.isIntersecting){en.target.classList.add('is-visible');io.unobserve(en.target);}
     });
-  },{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+  },{threshold:0,rootMargin:'0px 0px -40px 0px'});
   els.forEach(function(el){io.observe(el);});
 })();
 
@@ -5625,10 +5624,7 @@ def render_category_page(c):
       <a href="index.html">Trang chủ</a> / <a href="all-categories.html">Chuyên mục</a>{crumb_parent}
     </nav>
     <div style="border-bottom:2px solid var(--c-line-strong);padding-bottom:var(--s-6);margin-bottom:var(--s-7);">
-      <span class="eyebrow" style="font-size:var(--t-sm);">{eyebrow}</span>
-      <h1 style="font-size:var(--t-3xl);margin:var(--s-3) 0;">{_esc(c['name'])}</h1>
-      {desc_html}
-      <p style="font-size:var(--t-md);color:var(--c-ink-2);margin-top:var(--s-2);">{len(arts)} bài viết trong {"tiểu mục" if parent else "chuyên mục"} này.</p>{subs_html}
+      <h1 style="font-size:var(--t-3xl);margin:0;">{_esc(c['name'])}</h1>
     </div>
     <div class="grid js-reveal" style="grid-template-columns:1fr;gap:var(--s-6);">{rows}
     </div>
@@ -6749,10 +6745,7 @@ def _render_chart_view(arts, i, key, label, fname):
     for j, x in enumerate(arts[:40]):
         if j == i:
             continue
-        t1 = (x.get("ranking") or [None])[0]
-        archive += (f'<li><a href="{href(j)}">{full} {_chart_period_label(key, x)}</a><span class="byline">'
-                    f'{("Số 1: " + _esc(t1["song"]) + " — " + _esc(t1["artist"]) + " · ") if t1 else ""}'
-                    f'<a href="{article_url(x["slug"])}">bài phân tích</a></span></li>')
+        archive += f'<li><a href="{href(j)}">{full} {_chart_period_label(key, x)}</a></li>'
     archive_html = f'<section class="bbx-archive"><h2>Các kỳ khác</h2><ul>{archive}</ul></section>' if archive else ""
     big = label.upper() + (" THÁNG" if monthly else "")
     inner = f"""
@@ -6778,7 +6771,6 @@ def _render_chart_view(arts, i, key, label, fname):
           <p class="bbx-dek">{_esc(a.get('dek', ''))} <a href="{article_url(a['slug'])}">Đọc phân tích kỳ này →</a></p>
         </header>
         {render_chart_list(arts, i, key)}
-        <p class="byline bbx-method">Điểm = 50 × thị phần lượt nghe Spotify + 50 × thị phần lượt xem YouTube trong nhóm ứng viên của bảng (tối đa 100). Cập nhật {when}.</p>
         {archive_html}
       </div>
     </div>
