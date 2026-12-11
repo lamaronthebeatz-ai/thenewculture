@@ -1904,6 +1904,44 @@ img,video,iframe,table{max-width:100%;}
 .footer .wordmark--img img{height:72px;max-width:260px;filter:invert(1) hue-rotate(180deg) brightness(1.35);}
 .menu-overlay__bar .wordmark--img img{height:48px;max-width:200px;}
 
+/* ----- Rev 29 (11/12/2026): animation menu ----------------------------------
+   1) Tiểu mục thanh menu trượt xuống (thay display:none/block).
+   2) Menu tổng (☰) trượt + mờ dần, các cột hiện lần lượt.
+   3) Mục "Chuyên mục" trong menu tổng mở/đóng có chiều cao chuyển động (JS). */
+.nav-dd__panel,
+.nav-dd:hover .nav-dd__panel,.nav-dd:focus-within .nav-dd__panel,.nav-dd.is-open .nav-dd__panel{display:block;}
+.nav-dd__panel{
+  visibility:hidden;opacity:0;pointer-events:none;
+  transform:translateY(-6px);clip-path:inset(0 0 100% 0);
+  transition:opacity .22s var(--ease),transform .28s var(--ease),clip-path .32s var(--ease),visibility 0s linear .32s;
+}
+.nav-dd.is-open .nav-dd__panel{
+  visibility:visible;opacity:1;pointer-events:auto;transform:none;clip-path:inset(0 0 0 0);
+  transition:opacity .22s var(--ease),transform .28s var(--ease),clip-path .32s var(--ease),visibility 0s;
+}
+@media (min-width:1024px) and (hover:hover){
+  .nav-dd:hover .nav-dd__panel,.nav-dd:focus-within .nav-dd__panel{
+    visibility:visible;opacity:1;pointer-events:auto;transform:none;clip-path:inset(0 0 0 0);
+    transition:opacity .22s var(--ease),transform .28s var(--ease),clip-path .32s var(--ease),visibility 0s;
+  }
+}
+.nav-dd__top::after{display:inline-block;transition:transform .25s var(--ease);}
+.nav-dd.is-open .nav-dd__top::after{content:"▾";transform:rotate(180deg);}
+
+.menu-overlay{transform:translateY(-14px);transition:opacity .3s var(--ease),transform .38s var(--ease);will-change:opacity,transform;}
+.menu-overlay.is-open{transform:none;}
+.menu-overlay__body > *{opacity:0;transform:translateY(10px);transition:opacity .35s var(--ease),transform .4s var(--ease);}
+.menu-overlay.is-open .menu-overlay__body > *{opacity:1;transform:none;}
+.menu-overlay.is-open .menu-overlay__body > *:nth-child(2){transition-delay:.06s;}
+.menu-overlay.is-open .menu-overlay__body > *:nth-child(3){transition-delay:.12s;}
+.menu-overlay.is-open .menu-overlay__body > *:nth-child(n+4){transition-delay:.18s;}
+.menu-tree__item{overflow:hidden;}
+.menu-tree__item summary::after{transition:transform .25s var(--ease);}
+
+@media (prefers-reduced-motion:reduce){
+  .nav-dd__panel,.menu-overlay,.menu-overlay__body > *{transition:none !important;transform:none !important;}
+}
+
 /* ----- ARTICLE BODY ----- */
 .article-body p{margin-bottom:1.4em;}
 .article-body h2{font-size:var(--t-lg);margin:1.6em 0 0.6em;}

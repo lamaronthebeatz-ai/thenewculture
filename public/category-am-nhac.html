@@ -510,11 +510,25 @@
   var menu=document.getElementById('siteMenu');
   if(!open||!menu)return;
   function show(){menu.hidden=false;document.body.style.overflow='hidden';open.setAttribute('aria-expanded','true');requestAnimationFrame(function(){menu.classList.add('is-open');});}
-  function hide(){menu.classList.remove('is-open');document.body.style.overflow='';open.setAttribute('aria-expanded','false');setTimeout(function(){menu.hidden=true;},280);}
+  function hide(){menu.classList.remove('is-open');document.body.style.overflow='';open.setAttribute('aria-expanded','false');setTimeout(function(){if(!menu.classList.contains('is-open'))menu.hidden=true;},400);}
   open.addEventListener('click',show);
   if(close)close.addEventListener('click',hide);
   menu.addEventListener('click',function(e){if(e.target===menu)hide();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hidden)hide();});
+})();
+// Rev 29 — mục "Chuyên mục" trong menu tổng (<details>) mở/đóng có chuyển động chiều cao.
+(function(){
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  document.querySelectorAll('.menu-tree__item').forEach(function(d){
+    var s=d.querySelector('summary');if(!s||!d.animate)return;var anim=null;
+    s.addEventListener('click',function(e){e.preventDefault();if(anim)anim.cancel();
+      var start=d.offsetHeight;
+      if(d.open){var end=s.offsetHeight;anim=d.animate({height:[start+'px',end+'px']},{duration:260,easing:'cubic-bezier(0.2,0.6,0.2,1)'});
+        anim.onfinish=function(){d.open=false;anim=null;};}
+      else{d.open=true;var end2=d.offsetHeight;anim=d.animate({height:[start+'px',end2+'px']},{duration:300,easing:'cubic-bezier(0.2,0.6,0.2,1)'});
+        anim.onfinish=function(){anim=null;};}
+    });
+  });
 })();
 // Rev 28 — Menu 2 cấp: bấm mục để mở/đóng tiểu mục (mọi thiết bị); trên màn
 // hình < 1024px danh sách hiện thành tấm phủ toàn chiều ngang ngay dưới thanh menu.
