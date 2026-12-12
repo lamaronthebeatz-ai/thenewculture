@@ -83,6 +83,7 @@ def main():
     if len(sys.argv) < 2:
         raise SystemExit(__doc__)
     existing = common.published_slugs() | {r["slug"] for r in common.rest("articles", "select=slug&deleted_at=is.null")}
+    os.environ["TNC_BATCH_SLUGS"] = ",".join(json.load(open(p, encoding="utf-8"))["slug"] for p in sys.argv[1:])
     print("\n".join(one(p, existing) for p in sys.argv[1:]))
 
 

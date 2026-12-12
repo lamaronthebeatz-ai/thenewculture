@@ -75,6 +75,8 @@ def lint(md, kind, title="", dek="", slug=""):
     if internal:
         try:
             have = {f"article-{s}.html" for s in common.published_slugs()}
+            # bài đăng cùng lượt (make_sql nhiều spec) được coi là đã có
+            have |= {f"article-{x}.html" for x in os.environ.get("TNC_BATCH_SLUGS", "").split(",") if x}
         except Exception as e:  # mạng lỗi → chỉ cảnh báo
             have = None
             warns.append(f"không kiểm được link nội bộ: {e}")
