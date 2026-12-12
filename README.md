@@ -96,7 +96,7 @@ Bước này cho phép robot tự lưu kết quả build trở lại repo.
 ### Bước 6: Đăng nhập CMS lần đầu
 
 1. Mở trình duyệt trên tablet, vào: `https://TÊN-MIỀN-CỦA-BẠN/admin/`
-   (ví dụ `https://thenewculture.pages.dev/admin/`)
+   (ví dụ `https://thenewculture.net/admin/`)
 2. Màn hình đăng nhập hiện ra → bấm **Sign in with Token**
 3. Dán chuỗi token vừa tạo ở Bước 5
 4. Xong. Bạn đã vào được giao diện quản trị.
