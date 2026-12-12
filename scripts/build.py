@@ -681,6 +681,34 @@ def load_site_settings():
 
 SITE_SETTINGS = load_site_settings()
 
+
+def _localize_favicon():
+    """Icon do Dashboard quản lý (Site Settings › favicon) nằm ở Supabase Storage.
+    Lưu một bản về /favicon.png cùng tên miền để Google/trình duyệt lấy ổn định;
+    tải lỗi thì dùng bản đã có trong public/."""
+    url = SITE_SETTINGS.get("favicon_image") or ""
+    if not url.startswith("https://"):
+        return
+    import urllib.request
+    dest = os.path.join(OUT, "favicon.png")
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "TNCBuildBot/1.0 (https://thenewculture.net)"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            data = r.read()
+        if not data.startswith(b"\x89PNG"):
+            raise ValueError("not png")
+        os.makedirs(OUT, exist_ok=True)
+        with open(dest, "wb") as f:
+            f.write(data)
+    except Exception as e:  # noqa: BLE001
+        print(f"  ! favicon: {e}")
+        if not os.path.exists(dest):
+            return
+    SITE_SETTINGS["favicon_image"] = "/favicon.png"
+
+
+_localize_favicon()
+
 def _build_menu_tree(rows):
     """Chuyển list phẳng menu_items (có parent_id) thành cây tối đa 2 cấp,
     giữ đúng thứ tự sort_order đã ORDER BY sẵn ở query."""
@@ -1750,6 +1778,8 @@ def head(title, desc=None, path="", image="", og_type="website", append_site_nam
 <link rel="canonical" href="{canonical}">
 <meta name="theme-color" content="#E11D0F">
 <link rel="manifest" href="manifest.json">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="512x512" href="{SITE_SETTINGS['favicon_image']}">
 <link rel="apple-touch-icon" href="{SITE_SETTINGS['favicon_image']}">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
