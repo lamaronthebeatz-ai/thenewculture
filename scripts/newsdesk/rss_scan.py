@@ -12,7 +12,7 @@ Feed nào lỗi/không có bài thì bỏ qua (in cảnh báo ra stderr).
 import argparse, datetime as dt, email.utils, html, re, sys, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
-UA = "Mozilla/5.0 (compatible; TNC-newsdesk/1.0; +https://thenewculture.pages.dev)"
+UA = "Mozilla/5.0 (compatible; TNC-newsdesk/1.0; +https://thenewculture.net)"
 FEEDS = {
     "vn": [
         ("VnExpress", "https://vnexpress.net/rss/giai-tri.rss"),

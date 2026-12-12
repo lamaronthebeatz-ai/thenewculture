@@ -19,7 +19,7 @@ TNC là **tạp chí về âm nhạc Việt Nam** — mọi dòng nhạc, từ u
 
 | Mục | Giá trị |
 |---|---|
-| Site | https://thenewculture.pages.dev (KHÔNG có tên miền .vn) — trang bài `article-<slug>.html` |
+| Site | https://thenewculture.net (từ 12/12/2026; thenewculture.pages.dev và www tự chuyển 301 về đây) — trang bài `article-<slug>.html` |
 | Supabase | project `fbszztwnkyvvrrstpcmr`; ghi qua MCP `execute_sql`; đọc công khai REST với publishable key (bảng `articles`) — bảng `chart_*` bị RLS chặn REST |
 | Repo | `lamaronthebeatz-ai/thenewculture`, nhánh làm việc `claude/new-culture-homepage-hhwbgh`; chỉ `gh api` REST (GraphQL/porcelain bị chặn). Luồng: commit → PR → squash merge → `git reset --hard origin/main` → `git push --force-with-lease` |
 | Build | `scripts/build.py` cần **python3.12**; dispatch `gh api -X POST repos/…/actions/workflows/main.yml/dispatches -f ref=main`; UPDATE DB không tự build |

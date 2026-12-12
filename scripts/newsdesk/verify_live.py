@@ -20,7 +20,7 @@ import urllib.error
 import urllib.request
 
 REPO = "lamaronthebeatz-ai/thenewculture"
-SITE = "https://thenewculture.pages.dev"
+SITE = "https://thenewculture.net"
 
 
 def gh(*args):

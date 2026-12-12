@@ -32,7 +32,7 @@ import argparse, json, sys, time, urllib.error, urllib.parse, urllib.request
 
 GRAPH = "https://graph.facebook.com/v21.0"
 PAGE_ID = "1069205212951720"
-SITE = "https://thenewculture.pages.dev"
+SITE = "https://thenewculture.net"
 
 
 def call(path, params=None, data=None, method=None):
