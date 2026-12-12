@@ -7,7 +7,7 @@ logic.
 ## Deploy (thao tác thủ công, một lần — cần credential thật của bạn)
 
 1. Tạo GitHub OAuth App: `github.com/settings/developers` → **New OAuth App**
-   - Homepage URL: `https://thenewculture.pages.dev`
+   - Homepage URL: `https://thenewculture.net`
    - Authorization callback URL: `https://<tên-worker>.<subdomain>.workers.dev/callback`
      (điền domain thật sau bước 2, rồi quay lại sửa URL này)
 
