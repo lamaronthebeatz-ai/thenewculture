@@ -10,7 +10,7 @@ import re
 import urllib.parse
 import urllib.request
 
-SITE = "https://thenewculture.pages.dev"
+SITE = "https://thenewculture.net"
 SB_REST = "https://fbszztwnkyvvrrstpcmr.supabase.co/rest/v1"
 # Publishable key = khóa công khai (đã nằm trong site); chỉ đọc bảng public.
 SB_KEY = "sb_publishable_bnSPAKzgE95GN5ieou1e5w_70PBxTCQ"

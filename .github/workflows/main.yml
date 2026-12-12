@@ -110,8 +110,8 @@ jobs:
           urls = [u for u in open("public/indexnow-urls.txt").read().split() if u][:100]
           key = [f for f in __import__("os").listdir("public") if len(f) == 36 and f.endswith(".txt")][0][:-4]
           if urls:
-              body = json.dumps({"host": "thenewculture.pages.dev", "key": key,
-                                 "keyLocation": f"https://thenewculture.pages.dev/{key}.txt", "urlList": urls}).encode()
+              body = json.dumps({"host": "thenewculture.net", "key": key,
+                                 "keyLocation": f"https://thenewculture.net/{key}.txt", "urlList": urls}).encode()
               req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body,
                                            headers={"Content-Type": "application/json; charset=utf-8"})
               try:

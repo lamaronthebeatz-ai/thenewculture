@@ -16,7 +16,7 @@ os.makedirs(OUT, exist_ok=True)
 # CẤU HÌNH SITE — dùng cho SEO, Open Graph, sitemap
 # Đổi SITE_URL thành domain thật khi có tên miền riêng.
 # -----------------------------------------------------------------
-SITE_URL = "https://thenewculture.pages.dev"   # không có dấu / ở cuối
+SITE_URL = "https://thenewculture.net"   # không có dấu / ở cuối
 SITE_NAME = "The New Culture"
 SITE_DESC = "Tạp chí nghiên cứu âm nhạc đương đại đầu tiên tại Việt Nam."  # fallback; nguồn chính: Dashboard › Site Settings › Mô tả site
 
@@ -519,7 +519,7 @@ def _mirror_covers(articles, limit=40):
     import hashlib, time, urllib.request, urllib.parse
     folder = os.path.join(OUT, "img", "covers")
     os.makedirs(folder, exist_ok=True)
-    ua = "TNCBuildBot/1.0 (https://thenewculture.pages.dev; cover image cache) python-urllib"
+    ua = "TNCBuildBot/1.0 (https://thenewculture.net; cover image cache) python-urllib"
     fetched = 0
     def _get(url):
         req = urllib.request.Request(url, headers={"User-Agent": ua})

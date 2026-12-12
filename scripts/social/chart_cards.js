@@ -91,7 +91,7 @@ h1 span{color:#E11D0F}
 <h1>Top 5<br><span>${esc(chart.label)}</span></h1>
 <div class="sub">${esc(weekRange(article.title))} · Spotify + YouTube</div>
 <div class="list">${rows}</div>
-<div class="foot"><span>Bảng đầy đủ: <b>thenewculture.pages.dev/${chart.file}</b></span></div>
+<div class="foot"><span>Bảng đầy đủ: <b>thenewculture.net/${chart.file}</b></span></div>
 </body></html>`;
 }
 

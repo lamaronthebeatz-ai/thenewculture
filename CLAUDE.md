@@ -10,7 +10,7 @@
   đến mainstream. Trước đây TNC chỉ dành cho hip-hop underground Việt Nam; giọng văn, chuẩn biên tập,
   thiết kế giữ nguyên, chỉ **quy mô** mở rộng. Tin quốc tế vẫn có khi có ý nghĩa với ngành/khán giả Việt.
 - Mô tả chính thức (Site Settings + Footer): **"Tạp chí nghiên cứu âm nhạc đương đại đầu tiên tại Việt Nam."**
-- Site tĩnh: https://thenewculture.pages.dev (Cloudflare Pages; **không có tên miền .vn**).
+- Site tĩnh: https://thenewculture.net (Cloudflare Pages, tên miền mua 12/12/2026; `thenewculture.pages.dev` và `www.` tự chuyển 301 qua `functions/_middleware.js`).
 - Dashboard biên tập (TNCOS): https://thenewculturedashboard.pages.dev — mã nguồn `dashboard/` (React + Vite + Supabase).
 - Facebook Page "The New Culture" (id 1069205212951720).
 - Ngôn ngữ làm việc với chủ tạp chí: **tiếng Việt**, ngắn gọn.

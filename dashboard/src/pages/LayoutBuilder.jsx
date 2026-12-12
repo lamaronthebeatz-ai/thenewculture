@@ -7,7 +7,7 @@ import DynamicBlockConfigForm from "../components/DynamicBlockConfigForm";
 // Khớp SITE_URL trong scripts/build.py — Dashboard và build.py là 2 hệ
 // thống tách biệt (không có cấu hình dùng chung), đổi domain thật thì sửa
 // cả 2 nơi.
-const SITE_URL = "https://thenewculture.pages.dev";
+const SITE_URL = "https://thenewculture.net";
 
 const VISIBILITY_LABELS = { all: "Mọi thiết bị", desktop: "Chỉ Desktop", mobile: "Chỉ Mobile", hidden: "Ẩn" };
 const CONDITION_LABELS = {
