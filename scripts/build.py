@@ -2244,7 +2244,7 @@ def footer():
         partners_html = f'<div class="footer__partners">{partner_items}</div>'
 
     return f"""
-<footer class="footer">
+<footer class="footer" data-nosnippet>
   <div class="container">
     <div class="footer__grid">
       <div class="footer__brand">
@@ -3934,7 +3934,7 @@ def render_index():
         {"@type": "Organization", "@id": SITE_URL + "/#org", "name": SITE_SETTINGS["site_name"], "url": SITE_URL + "/",
          "logo": f"{SITE_URL}{SITE_SETTINGS['favicon_image']}",
          "sameAs": [u for u in ["https://www.facebook.com/" + "1069205212951720"]]},
-        {"@type": "WebSite", "@id": SITE_URL + "/#website", "name": SITE_SETTINGS["site_name"], "url": SITE_URL + "/",
+        {"@type": "WebSite", "@id": SITE_URL + "/#website", "name": SITE_SETTINGS["site_name"], "alternateName": ["TNC", "thenewculture.net"], "url": SITE_URL + "/",
          "inLanguage": "vi-VN", "publisher": {"@id": SITE_URL + "/#org"}}]})
     html = head("The New Culture - Tạp chí âm nhạc đương đại đầu tiên tại Việt Nam", append_site_name=False, schema_json=_site_ld) + masthead()
 
