@@ -40,6 +40,12 @@ Với từng bài (đọc tít, sapo, 2 đoạn đầu, câu có số liệu —
 - **Lượt 09:30 thứ Hai**: thêm phiếu cho cả tuần (album/EP phát hành, sự kiện lớn, chuyên đề cho ban E, chủ đề kiến thức cho ban D).
 - **Cân bằng** (kiểm 7 ngày): Việt Nam ≥ 50% số bài; mọi dòng nhạc có mặt, không dồn rap/V-pop; có đủ tin, đánh giá,
   chân dung/nghệ sĩ mới, chuyên sâu. Thiếu mảng nào → giao phiếu cho mảng đó.
+- **KPI** (`docs/ops/KPI.md`): lượt 09:30 đọc `select rows from chart_snapshots where source='kpi_weekly' order by period_end desc limit 1`;
+  chỉ số chưa đạt → ít nhất 1 phiếu cho đúng ban chịu trách nhiệm (thiếu chuyên sâu → ban E/C; Google thấp → bài evergreen
+  có từ khoá người Việt hay tìm; trang/lượt thấp → yêu cầu thêm link nội bộ cho bài cũ đang có người đọc; BXH thấp → bài dẫn về bxh).
+- **Ngày 1 hằng tháng, lượt 09:30 — Đánh giá KPI tháng** gửi Chủ nhiệm (trong báo cáo lượt, ≤ 15 dòng): bảng KPI 4 tuần
+  (từ `kpi_weekly`), nguyên nhân chỗ chưa đạt, kế hoạch tháng sau, đề xuất chỉnh mục tiêu (chờ duyệt). Lưu
+  `chart_snapshots` source `kpi_monthly`, period_end = ngày cuối tháng trước.
 - Lượt 17:30: `python3 scripts/newsdesk/db.py -q "$(python3 scripts/newsdesk/assign.py list --all)"` — phiếu prio 1 chưa làm
   → giao lại hoặc ghi vào báo cáo.
 
@@ -58,7 +64,7 @@ Không đổi gì thì bỏ qua. Không đụng `hero_slots`. Có thay đổi �
 ## 4. Đính chính (sửa nhanh, công khai — không sửa lặng lẽ)
 Phát hiện sai sự thật (tự phát hiện, ban báo, hoặc rà soát tuần) → trong vòng 24 giờ:
 1. Sửa thân bài (UPDATE `body` bằng `replace`, giữ nguyên slug); tít sai thì sửa tít.
-2. `python3 scripts/newsdesk/correction.py --slug <slug> --note "<đã sửa gì: X, không phải Y>" --severity minor|major | python3 scripts/newsdesk/db.py -x`
+2. `python3 scripts/newsdesk/correction.py --slug <slug> --note "<đã sửa gì: X, không phải Y>" --severity minor|major [--late nếu đã quá 24 giờ kể từ khi phát hiện] | python3 scripts/newsdesk/db.py -x`
    (thêm dòng *Đính chính dd/mm/yyyy: …* cuối bài + ghi sổ `corrections_log`). Bổ sung diễn biến mới (không phải lỗi) → `--kind cap-nhat`.
 3. **major** (sai người, sai tin qua đời, cáo buộc sai, sai số liệu ở tít): báo Chủ nhiệm ngay trong báo cáo lượt;
    bài đã lên Facebook → đăng bình luận đính chính dưới post đó (`fb_post.py --comment`), không xoá post.
@@ -87,7 +93,7 @@ Khung giờ: **12:15**, **19:15**, **20:15**, **21:15**. Lượt 09:30 xếp 12:
 - **Tự quyết**: duyệt/sửa tít, sapo, thân bài; đổi Hero/Cover; xếp Facebook; giao đề tài; yêu cầu ban làm lại (phiếu prio 1); đính chính.
 - **Cần Chủ nhiệm duyệt**: rút bài/ẩn bài; đổi chuyên mục, menu, cấu trúc, lịch; nhận hợp tác/tài trợ; đổi chuẩn ảnh/nguồn; đổi định dạng Facebook mặc định.
 
-## 8. Chỉ số (Trưởng ban Chuẩn mực chấm mỗi Chủ nhật)
+## 8. Chỉ số (Trưởng ban Chuẩn mực chấm mỗi Chủ nhật) — KPI toàn tạp chí: `docs/ops/KPI.md`
 Bài sai chưa đính chính quá 24 giờ: **0** · Bài rủi ro cao được kiểm chứng lại: **100%** · Tít lỗi khi rà tuần: **0** ·
 Ngày có bài Việt Nam: **7/7** · Phiếu prio 1/2 được làm: **≥ 70%** · Tương tác Facebook: theo dõi xu hướng, không ép số.
 
