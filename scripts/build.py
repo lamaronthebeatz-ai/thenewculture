@@ -681,6 +681,19 @@ def load_site_settings():
 
 SITE_SETTINGS = load_site_settings()
 
+# Phiên bản CSS = hash nội dung style.css → mỗi lần đổi giao diện, URL stylesheet đổi theo,
+# trình duyệt/Service Worker/Cloudflare không thể giữ bản CSS cũ (lỗi "đã sửa mà vẫn thấy cũ").
+def _css_version():
+    import hashlib
+    try:
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "style.css"), "rb") as f:
+            return hashlib.sha1(f.read()).hexdigest()[:10]
+    except OSError:
+        return "0"
+
+
+CSS_VERSION = _css_version()
+
 
 def _localize_favicon():
     """Icon do Dashboard quản lý (Site Settings › favicon) nằm ở Supabase Storage.
@@ -1797,7 +1810,7 @@ def head(title, desc=None, path="", image="", og_type="website", append_site_nam
 <meta name="twitter:description" content="{d}">
 <meta name="twitter:image" content="{og_image}">
 {FONTS}
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v={CSS_VERSION}">
 <link rel="alternate" type="application/rss+xml" title="The New Culture" href="rss.xml">
 {schema_json}
 </head>
