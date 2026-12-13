@@ -2259,6 +2259,21 @@ img,video,iframe,table{max-width:100%;}
 }
 @media (prefers-reduced-motion:reduce){.bbx-row--top::before{transform:none;}}
 
+
+/* ----- Rev 35 (13/12/2026): thanh chuyên mục căn giữa trên máy tính ---------
+   Trước: căn trái, khoảng cách lệch (mỗi mục có tiểu mục bị bỏ đệm trái vì
+   quy tắc a:first-child). Nay: căn giữa theo logo, mọi mục cách đều. */
+@media (min-width:1024px){
+  .masthead__nav .container{justify-content:center;flex-wrap:nowrap;}
+  .masthead__nav .container > a,
+  .masthead__nav .nav-dd > .nav-dd__top{padding:13px 14px;}
+  .masthead__nav .container > a.is-active::after,
+  .masthead__nav .nav-dd > .nav-dd__top.is-active::after{left:14px;right:14px;}
+  .nav-dd:first-child .nav-dd__panel{left:0;}
+  /* tiểu mục mở thẳng dưới mục cha, lề trái khớp chữ */
+  .masthead__nav .nav-dd__panel{left:0;}
+}
+
 /* ----- ARTICLE BODY ----- */
 .article-body p{margin-bottom:1.4em;}
 .article-body h2{font-size:var(--t-lg);margin:1.6em 0 0.6em;}
