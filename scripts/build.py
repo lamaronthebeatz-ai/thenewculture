@@ -3204,6 +3204,13 @@ def share_bar(a, path):
 # -----------------------------------------------------------------
 # RENDER: INDEX
 # -----------------------------------------------------------------
+def _hero_art(a):
+    """Bài album (Rev 36) có thể khai ảnh Hero riêng (không chữ) trong album-json → "hero",
+    vì poster đã có sẵn chữ sẽ đè lên tiêu đề Hero. Ảnh bìa/og:image vẫn là poster."""
+    h = (a.get("album") or {}).get("hero")
+    return dict(a, cover=h) if h else a
+
+
 def render_hero_slideshow(slides):
     """Khối hero toàn màn hình dạng ảnh nền, tiêu đề/mô tả/nút đè lên góc dưới trái
     (bố cục tham chiếu Complex.com). Tự động chuyển giữa các bài mới nhất sau
@@ -3218,7 +3225,7 @@ def render_hero_slideshow(slides):
         s = SERIES_BY_SLUG[a["series"]]
         return f"""
   <section class="hero-full">
-    <div class="hero-full__media">{zoom(a, eager=True)}<div class="hero-full__scrim"></div></div>
+    <div class="hero-full__media">{zoom(_hero_art(a), eager=True)}<div class="hero-full__scrim"></div></div>
     <div class="hero-full__content">
       <span class="hero-full__eyebrow eyebrow{s['accent']}">{s['name']}</span>
       <h1 class="hero-full__title js-scramble"><a href="{article_url(a['slug'])}">{_esc(a['title'])}</a></h1>
