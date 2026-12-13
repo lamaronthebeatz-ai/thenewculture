@@ -97,7 +97,10 @@ def main():
         all_days.add(day)
         if is_vn(r):
             vn_days.add(day)
-        item = {"slug": r["slug"], "type": kind, "words": words, "length_ok": lo <= words <= hi * 1.1,
+        album = "```album-json" in body  # bài dạng album (Rev 36): độ dài nằm trong lời giới thiệu từng track → không chấm khung độ dài
+        if album:
+            kind = "album"
+        item = {"slug": r["slug"], "type": kind, "words": words, "length_ok": album or lo <= words <= hi * 1.1,
                 "external_links": res["info"]["external_links"], "internal_links": internal, "cover_ok": cover_ok,
                 "generic_cover": generic_cover, "errors": res["errors"], "warnings": len(res["warnings"]), "vn": is_vn(r), "date": str(day)}
         if not a.no_live:
