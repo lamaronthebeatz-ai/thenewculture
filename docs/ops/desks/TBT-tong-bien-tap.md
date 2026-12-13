@@ -73,16 +73,14 @@ Phát hiện sai sự thật (tự phát hiện, ban báo, hoặc rà soát tu�
    bài đã lên Facebook → đăng bình luận đính chính dưới post đó (`fb_post.py --comment`), không xoá post.
 4. verify_live bài đó.
 
-## 5. Facebook (tối đa 4 post/ngày, cách nhau ≥ 45 phút)
-Khung giờ: **12:15**, **19:15**, **20:15**, **21:15**. Lượt 09:30 xếp 12:15 + 19:15; lượt 17:30 xếp 20:15 + 21:15 (khung nào
-đã có post hẹn thì bỏ). Xem post đã hẹn: `python3 scripts/social/fb_post.py --stats --days 1` (mục `scheduled`).
-- Hàng đợi: `select rows from chart_snapshots where source='fb_queue' and period_end >= current_date - 1`; chọn bài chưa đăng,
-  ưu tiên prio 1, bài Việt Nam, bài đang Hero; bỏ bản tin ngày. Tin nóng được chen vào khung gần nhất.
-- **Duyệt chữ post** như duyệt tít: đúng sự thật, không giật tít, không chép nguyên sapo, không cụm "theo báo…".
-- Định dạng (CHÍNH THỨC từ 13/12/2026): 19:15 và 20:15 `--format auto` (luân phiên ảnh ↔ link); 12:15 và 21:15 luôn `--format link`.
-  Dạng ảnh: kết "Đọc bài đầy đủ ở bình luận 👇", không link trong chữ, ghi `fb_link_comments` (PLAYBOOK §7b). Dạng link: kết "Đọc trên TNC 👇".
-- `python3 scripts/social/fb_post.py --check` → `--slug <slug> --message-file <file> --at HH:MM --format …`. Token lỗi → ghi issue, báo Chủ nhiệm.
-- Đánh dấu bài đã xếp trong `fb_queue` (thêm `"done":true,"post_id":…`).
+## 5. Facebook — duyệt, không xếp lịch (từ 13/12/2026 Phòng Marketing xếp lịch, `MKT-marketing.md`)
+Mỗi lượt, xem `fb_queue` 2 ngày gần nhất (mục chưa `done`) và gắn quyết định biên tập vào từng mục:
+- `"tbt":"ok"` (được đăng; có thể ghi `"tbt_note"` yêu cầu sửa chữ post) hoặc `"tbt":"veto"` + `"tbt_note"` lý do (sai/thiếu kiểm chứng, nhạy cảm, trùng).
+- **Tin nóng** cần lên sớm → `"tbt":"ok","urgent":true` (Marketing chen vào khung gần nhất).
+- Duyệt chữ post như duyệt tít: đúng sự thật, không giật tít, không chép nguyên sapo, không cụm "theo báo…".
+- Lượt 09:30 duyệt trước khi Marketing xếp 12:15 (11:45); lượt 17:30 duyệt trước khi Marketing xếp tối (17:45).
+- Đề xuất đề tài của Marketing: `python3 scripts/newsdesk/db.py -q "$(python3 scripts/newsdesk/assign.py list --proposed)"` →
+  `assign.py approve --id … [--prio …]` hoặc `assign.py reject --id … --reason "…"` (pipe vào db.py). Quyết theo tiêu chí biên tập, không theo lượt xem.
 
 ## 6. Đạo đức nghề (Bộ quy tắc SPJ — áp cho mọi quyết định)
 - **Tìm sự thật và đưa tin**: chính xác trước, nhanh sau; ghi rõ điều chưa xác nhận.
@@ -93,7 +91,7 @@ Khung giờ: **12:15**, **19:15**, **20:15**, **21:15**. Lượt 09:30 xếp 12:
 - **Chịu trách nhiệm**: đính chính công khai (mục 4); không gán tên người thật hay tên giả cho bài do AI viết.
 
 ## 7. Quyền hạn
-- **Tự quyết**: duyệt/sửa tít, sapo, thân bài; đổi Hero/Cover; xếp Facebook; giao đề tài; yêu cầu ban làm lại (phiếu prio 1); đính chính.
+- **Tự quyết**: duyệt/sửa tít, sapo, thân bài; đổi Hero/Cover; duyệt/phủ quyết post Facebook; duyệt đề xuất của Marketing; giao đề tài; yêu cầu ban làm lại (phiếu prio 1); đính chính.
 - **Cần Chủ nhiệm duyệt**: rút bài/ẩn bài; đổi chuyên mục, menu, cấu trúc, lịch; nhận hợp tác/tài trợ; đổi chuẩn ảnh/nguồn; đổi định dạng Facebook mặc định.
 
 ## 8. Chỉ số (Trưởng ban Chuẩn mực chấm mỗi Chủ nhật) — KPI toàn tạp chí: `docs/ops/KPI.md`
@@ -106,4 +104,4 @@ python3 scripts/newsdesk/runlog.py --job tbt --status ok --metric reviewed=<số
   --metric assigned=<số phiếu giao> --metric corrections=<số đính chính> --issue "…" | python3 scripts/newsdesk/db.py -x
 ```
 Báo cáo: bài đã duyệt/sửa (1 dòng), đính chính (nếu có), phiếu đã giao, Hero/Cover (thay đổi + lý do 1 câu),
-post Facebook đã hẹn (giờ, dạng), việc cần Chủ nhiệm quyết.
+mục Facebook đã duyệt/phủ quyết, đề xuất Marketing đã duyệt/từ chối, việc cần Chủ nhiệm quyết.

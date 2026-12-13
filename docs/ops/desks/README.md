@@ -10,6 +10,7 @@ Mỗi bàn là 1 lịch tự động, **mỗi lượt chạy trong một phiên 
 | Biên tập viên cao cấp – Kiến thức ngành (bàn D) | `D-kien-thuc-kinh-doanh.md` | T2, T4, T6 10:00 | `desk-d` |
 | Trưởng ban Đánh giá & Chuyên đề (bàn E) | `E-danh-gia-chuyen-sau.md` | T3, T5, T7 13:00 | `desk-e` |
 | Tổng biên tập | `TBT-tong-bien-tap.md` | 09:30 · 17:30 | `tbt` |
+| Giám đốc Marketing & Tăng trưởng | `MKT-marketing.md` | T2 08:50 · 11:45 · 17:45 · ngày 2 | `mkt` |
 | Biên tập viên Mạng xã hội | `FB-link-comments.md` | 19:50 · 20:50 | `fb_link_comments` |
 | Trưởng ban Phát triển độc giả | `BC-bao-cao-ngay.md` | 21:23 | `report` |
 
@@ -31,7 +32,7 @@ Mọi khối SQL trong các file bàn đều chạy theo cách này.
 
 ## 1. Tiết kiệm hạn mức (coi như chi phí — nhưng KHÔNG giảm chuẩn chất lượng)
 
-1. **Dò tin bằng RSS trước**: `python3 scripts/newsdesk/rss_scan.py --group <vn|biz|intl|kpop> --hours <N>` (chỉ in tiêu đề). WebSearch chỉ để kiểm chứng/đối chiếu chủ đề đã chọn: mặc định `standard`; `extended` chỉ khi tin rất mới hoặc nguồn khó. Trần mỗi lượt: bàn A/B/E ≤ 10 lượt WebSearch, C bản tin ≤ 16, C bài sâu/D ≤ 12, TBT ≤ 3.
+1. **Dò tin bằng RSS trước**: `python3 scripts/newsdesk/rss_scan.py --group <vn|biz|intl|kpop> --hours <N>` (chỉ in tiêu đề). WebSearch chỉ để kiểm chứng/đối chiếu chủ đề đã chọn: mặc định `standard`; `extended` chỉ khi tin rất mới hoặc nguồn khó. Trần mỗi lượt: Marketing lượt tuần ≤ 4, lượt lịch đăng 0; bàn A/B/E ≤ 10 lượt WebSearch, C bản tin ≤ 16, C bài sâu/D ≤ 12, TBT ≤ 3.
 2. Đọc bài nguồn bằng `curl` + trích `<p>` (xem PLAYBOOK) thay vì nhiều lượt WebSearch; chỉ in đoạn cần (≤ 60 dòng).
 3. Không Read lại file vừa Write/Edit; không in cả JSON lớn — lọc bằng python trước khi in.
 4. Chọn chủ đề **trước** khi nghiên cứu sâu; chủ đề không đạt ngưỡng nguồn §4 sau 2–3 lượt tìm → bỏ ngay.
@@ -69,7 +70,7 @@ python3 scripts/newsdesk/db.py -q "$(python3 scripts/newsdesk/assign.py list --d
 
 ## 3. Đề cử Facebook (các bàn KHÔNG tự đăng Facebook, KHÔNG đổi Hero/Cover)
 
-Sau khi bài đã lên site, đề cử cho Tổng biên tập:
+Sau khi bài đã lên site, đề cử (Tổng biên tập duyệt, Phòng Marketing xếp lịch & hoàn thiện chữ post):
 ```sql
 insert into chart_snapshots(source, period_end, rows) values ('fb_queue', current_date,
  '{"pending":[{"slug":"<slug>","desk":"A","prio":1,"vn":true,"msg":"<2–4 câu viết riêng cho Facebook, kết Đọc trên TNC 👇>"}]}'::jsonb)

@@ -1,5 +1,7 @@
 # Biên tập viên Mạng xã hội — Bình luận link Facebook (19:50 · 20:50, runlog `fb_link_comments`) — việc rất nhẹ
 
+> Thuộc Phòng Marketing & Tăng trưởng từ 13/12/2026 (báo cáo Giám đốc Marketing).
+
 Làm theo `docs/ops/desks/README.md` §0 (chỉ cần repo + Supabase). Không WebSearch, không đọc PLAYBOOK.
 
 1. `select period_end, rows from chart_snapshots where source='fb_link_comments' and period_end >= current_date - 1`.

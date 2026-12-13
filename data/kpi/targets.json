@@ -1,5 +1,5 @@
 {
- "note": "Bộ KPI toàn tạp chí — Chủ nhiệm duyệt 13/12/2026, áp dụng từ 13/12/2026. Đổi mục tiêu cần Chủ nhiệm duyệt. Định nghĩa cách đo: docs/ops/KPI.md.",
+ "note": "Bộ KPI toàn tạp chí — Chủ nhiệm duyệt 13/12/2026, áp dụng từ 13/12/2026. Đổi mục tiêu cần Chủ nhiệm duyệt. Định nghĩa cách đo: docs/ops/KPI.md. Cập nhật 13/12/2026 (Chủ nhiệm duyệt): bài chuyên sâu/review ≥ 10 (tháng 1), ≥ 12 (quý I); chỉ số độc giả & Facebook giao Phòng Marketing.",
  "approved": "2026-12-13",
  "baseline_week": "2026-12-06/2026-12-12",
  "phases": {
@@ -38,8 +38,8 @@
    "group": "Sản lượng",
    "label": "Bài chuyên sâu/review/tuần",
    "baseline": 10,
-   "target_m1": 4,
-   "target_q1": 5,
+   "target_m1": 10,
+   "target_q1": 12,
    "dir": "min",
    "owner": "Trưởng ban Đánh giá & Chuyên đề · Trưởng ban Kinh doanh"
   },
@@ -71,7 +71,7 @@
    "target_m1": 100,
    "target_q1": 250,
    "dir": "min",
-   "owner": "Trưởng ban Phát triển độc giả"
+   "owner": "Giám đốc Marketing & Tăng trưởng"
   },
   {
    "key": "google_visits_week",
@@ -81,7 +81,7 @@
    "target_m1": 50,
    "target_q1": 300,
    "dir": "min",
-   "owner": "Trưởng ban Phát triển độc giả · Tổng biên tập"
+   "owner": "Giám đốc Marketing & Tăng trưởng · Tổng biên tập"
   },
   {
    "key": "pages_per_visit",
@@ -101,7 +101,7 @@
    "target_m1": 150,
    "target_q1": 400,
    "dir": "min",
-   "owner": "Biên tập viên Mạng xã hội"
+   "owner": "Giám đốc Marketing & Tăng trưởng"
   },
   {
    "key": "fb_views_per_post",
@@ -111,7 +111,7 @@
    "target_m1": 30,
    "target_q1": 60,
    "dir": "min",
-   "owner": "Tổng biên tập"
+   "owner": "Giám đốc Marketing & Tăng trưởng"
   },
   {
    "key": "fb_clicks_week",
@@ -121,7 +121,7 @@
    "target_m1": 20,
    "target_q1": 80,
    "dir": "min",
-   "owner": "Biên tập viên Mạng xã hội"
+   "owner": "Giám đốc Marketing & Tăng trưởng"
   },
   {
    "key": "bxh_views_week",
