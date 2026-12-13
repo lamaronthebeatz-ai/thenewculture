@@ -3242,7 +3242,7 @@ def render_hero_slideshow(slides):
         title_tag = "h1" if i == 0 else "p"
         slides_html += f"""
       <div class="hero-full-slide{active_cls}" data-slide-index="{i}">
-        <div class="hero-full__media">{zoom(a, eager=(i==0))}<div class="hero-full__scrim"></div></div>
+        <div class="hero-full__media">{zoom(_hero_art(a), eager=(i==0))}<div class="hero-full__scrim"></div></div>
         <div class="hero-full__content">
           <span class="hero-full__eyebrow eyebrow{s['accent']}">{s['name']}</span>
           <{title_tag} class="hero-full__title{scramble_cls}"><a href="{article_url(a['slug'])}">{_esc(a['title'])}</a></{title_tag}>
