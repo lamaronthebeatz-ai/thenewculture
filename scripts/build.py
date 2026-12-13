@@ -276,6 +276,23 @@ def _html_attr(s):
     return str(s).replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;").replace(">", "&gt;")
 
 
+_ALBUM_RE = re.compile(r"```album-json\s*\n(.*?)\n```", re.S)
+
+
+def _split_album(body_md):
+    body_md = body_md or ""
+    m = _ALBUM_RE.search(body_md)
+    album = None
+    if m:
+        try:
+            album = json.loads(m.group(1))
+        except Exception as e:  # noqa: BLE001
+            print(f"  ! album-json lỗi: {e}")
+        body_md = (body_md[:m.start()] + body_md[m.end():]).strip()
+    return {"body": _md_body_to_blocks(body_md), "album": album}
+
+
+
 def _md_body_to_blocks(md):
     """Chuyển markdown thành list block (kind, payload) để render.
     Hỗ trợ: h2/h3, blockquote, ảnh, video YouTube, nhúng Spotify/SoundCloud,
@@ -497,11 +514,24 @@ def load_articles():
             "order": row.get("sort_order", 999),
             "tags": tag_names,
             "ranking": row.get("ranking") or [],
-            "body": _md_body_to_blocks(body_md),
+            **_split_album(body_md),
         })
     # sắp xếp: order tăng dần (order nhỏ = ưu tiên/mới), fallback theo slug —
     # giữ lại dù ORDER BY đã làm đúng phía Supabase, để không phụ thuộc thứ
     # tự trả về của PostgREST.
+    # Xem thử cục bộ (KHÔNG dùng trong CI): TNC_PREVIEW_ARTICLE=<file.json> thêm 1 bài nháp
+    # {slug,title,dek,body_file,cover,cover_credit,category,series,tags} để chụp màn hình trước khi đăng.
+    _pv = os.environ.get("TNC_PREVIEW_ARTICLE")
+    if _pv:
+        import datetime as _pdt
+        sp = json.load(open(_pv, encoding="utf-8"))
+        md = open(os.path.join(os.path.dirname(os.path.abspath(_pv)), sp["body_file"]), encoding="utf-8").read()
+        now = _pdt.datetime.now(_pdt.timezone.utc).isoformat()
+        articles.append({"slug": sp["slug"], "series": sp.get("series", "tnc-reviews"), "category": sp.get("category", ""),
+                         "title": sp["title"], "dek": sp["dek"], "author": "TNC Editorial", "date": _format_vn_date(now),
+                         "published_iso": now, "read_time": "12 phút đọc", "cover": sp.get("cover_image_url", ""),
+                         "cover_credit": sp.get("cover_credit", ""), "poster": "", "featured": False, "hero_priority": False,
+                         "order": -1, "tags": [n for _, n in sp.get("tags", [])], "ranking": [], **_split_album(md)})
     articles.sort(key=lambda a: (a["order"], a["slug"]))
     return articles
 
@@ -4814,7 +4844,345 @@ def render_series_pager(a):
       {next_html}
     </nav>"""
 
+# -----------------------------------------------------------------
+# Rev 36 (13/12/2026) — Trang bài dạng ALBUM (TNC Best of the Year)
+# Bài có khối ```album-json … ``` trong thân bài (markdown) → trang hiển thị
+# như một album: bìa + đĩa than quay, Mặt A/Mặt B, mỗi track mở ra lời giới
+# thiệu + video chính thức (youtube-nocookie, chỉ tải khi bấm), thanh "đang phát".
+# Không dùng cột ranking (cột đó dành cho BXH, trang chủ đọc bài ranking mới nhất).
+# -----------------------------------------------------------------
+def _fmt_views(n):
+    try:
+        n = int(n)
+    except (TypeError, ValueError):
+        return ""
+    if n >= 1_000_000:
+        return f"{n/1_000_000:.1f}".replace(".", ",").replace(",0", "") + " triệu"
+    if n >= 1000:
+        return f"{n/1000:.0f} nghìn"
+    return str(n)
+
+
+def render_album_page(a):
+    s = SERIES_BY_SLUG[a["series"]]
+    alb = a["album"] or {}
+    tracks = alb.get("tracks") or []
+    body = linkify_entities(render_body_blocks(a["body"]))
+    _path = article_url(a["slug"])
+    schema = article_schema_json(a, s, _path)
+    schema += _ld({"@context": "https://schema.org", "@type": "MusicPlaylist", "name": a["title"],
+                   "numTracks": len(tracks), "url": SITE_URL + "/" + _path,
+                   "track": [{"@type": "MusicRecording", "position": t["n"], "name": t["song"],
+                              "byArtist": {"@type": "MusicGroup", "name": t["artist"]}} for t in tracks]})
+    tags = "".join(f'<a href="{tag_url(slugify(t))}" class="tag">{_esc(t)}</a>' for t in a["tags"])
+
+    def track_html(t):
+        n = int(t["n"])
+        stats = "".join(f'<li>{_esc(x)}</li>' for x in t.get("stats", []))
+        link = (f'<a class="aoty-more" href="{t["link"]}">Đọc thêm trên TNC: {_esc(t.get("link_label") or "")} →</a>'
+                if t.get("link") else "")
+        return f"""
+      <li class="aoty-track js-aoty-reveal" data-n="{n}" data-yt="{t['youtube']}" style="--d:{(n - 1) % 10}">
+        <button type="button" class="aoty-row" aria-expanded="false" aria-controls="aoty-p{n}">
+          <span class="aoty-row__num"><b>{n:02d}</b><i class="aoty-eq" aria-hidden="true"><span></span><span></span><span></span><span></span></i></span>
+          <span class="aoty-row__art"><img src="{_yt_thumb(t['youtube'], 'mqdefault')}" alt="" loading="lazy" width="96" height="54"></span>
+          <span class="aoty-row__title"><strong>{_esc(t['song'])}</strong><em>{_esc(t['artist'])}</em></span>
+          <span class="aoty-row__from">{_esc(t.get('from',''))}</span>
+          <span class="aoty-row__date">{_esc(t.get('release',''))}</span>
+          <span class="aoty-row__chev" aria-hidden="true"></span>
+        </button>
+        <div class="aoty-panel" id="aoty-p{n}" role="region">
+          <div class="aoty-panel__in">
+            <div class="aoty-player" data-yt="{t['youtube']}">
+              <button type="button" class="aoty-player__btn" aria-label="Phát {_esc(t['song'])}">
+                <img src="{_yt_thumb(t['youtube'], 'hqdefault')}" alt="" loading="lazy">
+                <span class="aoty-player__play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></span>
+              </button>
+            </div>
+            <div class="aoty-notes">
+              <span class="aoty-notes__k">Track {n:02d} · Mặt {t.get('side','A')}</span>
+              <h3>{_esc(t['song'])}</h3>
+              <p class="aoty-notes__by">{_esc(t['artist'])}</p>
+              <p class="aoty-notes__txt">{_esc(t['note'])}</p>
+              <ul class="aoty-chips">{stats}</ul>
+              <p class="aoty-credit">{_esc(t.get('credits',''))}</p>
+              {link}
+            </div>
+          </div>
+        </div>
+      </li>"""
+
+    side_a = "".join(track_html(t) for t in tracks if t.get("side", "A") == "A")
+    side_b = "".join(track_html(t) for t in tracks if t.get("side") == "B")
+    cover = a.get("cover") or ""
+    n_tracks = len(tracks)
+
+    html = head(a["title"], a["dek"], path=_path, image=cover, og_type="article", schema_json=schema) + masthead(active=a["series"])
+    html += f"""
+<style>{ALBUM_CSS}</style>
+<main class="aoty">
+  <section class="aoty-hero">
+    <div class="aoty-hero__bg" style="background-image:url('{cover}')" aria-hidden="true"></div>
+    <div class="aoty-hero__grain" aria-hidden="true"></div>
+    <div class="container aoty-hero__in">
+      <div class="aoty-sleeve" aria-hidden="true">
+        <div class="aoty-disc"><div class="aoty-disc__label"><img src="favicon.png" alt=""></div></div>
+        <div class="aoty-sleeve__art"><img src="{alb.get('sleeve') or cover}" alt="" fetchpriority="high"></div>
+      </div>
+      <div class="aoty-meta">
+        <nav class="aoty-crumb" aria-label="breadcrumb"><a href="index.html">Trang chủ</a> / <a href="{series_url(s['slug'])}">{s['name']}</a></nav>
+        <span class="aoty-kicker">{_esc(alb.get('kicker') or 'Album')}</span>
+        <h1 class="aoty-h1"><span class="aoty-h1__big">{_esc(alb.get('display') or 'Best of the Year')}</span>
+          <span class="aoty-h1__year">{_esc(alb.get('year') or '')}<svg viewBox="0 0 300 90" preserveAspectRatio="none" aria-hidden="true"><path d="M6 62 C 70 92, 230 90, 292 40 C 250 6, 90 4, 20 30"/></svg></span>
+          <span class="aoty-h1__sub">{_esc(a['title'])}</span></h1>
+        <p class="aoty-dek">{_esc(a['dek'])}</p>
+        <ul class="aoty-facts"><li>{n_tracks} bài hát</li><li>Mặt A · Mặt B</li><li>{_esc(alb.get('label') or 'TNC Editors’ Pick')}</li><li>{a['date']}</li></ul>
+        <div class="aoty-actions">
+          <button type="button" class="aoty-btn aoty-btn--play js-aoty-playall"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>Phát Track 01</button>
+          <a class="aoty-btn" href="#loi-ngo">Lời ngỏ</a>
+        </div>
+      </div>
+    </div>
+    <p class="container aoty-hero__credit">{_esc(a.get('cover_credit') or '')}</p>
+  </section>
+
+  <section class="container aoty-list" aria-label="Danh sách bài hát">
+    <div class="aoty-side js-aoty-reveal"><span>Mặt A</span><i></i><em>Track 01–10</em></div>
+    <ol class="aoty-tracks">{side_a}
+    </ol>
+    <div class="aoty-side js-aoty-reveal"><span>Mặt B</span><i></i><em>Track 11–{n_tracks:02d}</em></div>
+    <ol class="aoty-tracks">{side_b}
+    </ol>
+  </section>
+
+  <section class="container aoty-liner js-aoty-reveal" id="loi-ngo">
+    <div class="aoty-liner__k">Liner notes</div>
+    <div class="article-body aoty-liner__body">
+{body}
+    </div>
+  </section>
+
+  <section class="container aoty-back js-aoty-reveal">
+    <div class="aoty-back__grid">
+      <div><span>Tuyển chọn &amp; biên tập</span><p>Ban biên tập The New Culture</p></div>
+      <div><span>Dữ liệu</span><p>{_esc(alb.get('data_credit') or '')}</p></div>
+      <div><span>Poster</span><p>The New Culture</p></div>
+      <div><span>Phát hành</span><p>{a['date']} · thenewculture.net</p></div>
+    </div>
+    <div class="aoty-tags">{tags}</div>
+    <div class="aoty-share">{share_bar(a, _path)}</div>
+  </section>
+
+  <div class="aoty-now" hidden>
+    <span class="aoty-now__disc" aria-hidden="true"></span>
+    <span class="aoty-now__txt"><small>Đang phát</small><b class="js-aoty-now"></b></span>
+    <button type="button" class="aoty-now__b js-aoty-prev" aria-label="Bài trước"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M6 6h2v12H6zM9.5 12 18 18V6z"/></svg></button>
+    <button type="button" class="aoty-now__b js-aoty-next" aria-label="Bài tiếp"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg></button>
+    <button type="button" class="aoty-now__b js-aoty-stop" aria-label="Dừng"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M6 6h12v12H6z"/></svg></button>
+  </div>
+</main>
+<script>{ALBUM_JS}</script>
+"""
+    html += newsletter() + footer()
+    return html
+
+
+ALBUM_CSS = r"""
+.aoty{--ink:#f3ecdf;--mut:#a79d8c;--acc:#f2c230;--bg:#0b0a08;--bg2:#14110d;--ln:rgba(243,236,223,.12);
+  background:var(--bg);color:var(--ink);overflow:hidden;}
+.aoty a{color:inherit;}
+.aoty-hero{position:relative;padding:72px 0 40px;min-height:620px;isolation:isolate;}
+.aoty-hero__bg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(38px) saturate(1.2) brightness(.42);
+  transform:scale(1.1);animation:aotyKen 26s ease-in-out infinite alternate;z-index:-2;}
+.aoty-hero__grain{position:absolute;inset:0;z-index:-1;background:
+  radial-gradient(1100px 520px at 78% 40%,rgba(242,194,48,.16),transparent 60%),
+  linear-gradient(180deg,rgba(11,10,8,.2),var(--bg) 96%);}
+@keyframes aotyKen{to{transform:scale(1.22) translate(-2%,-2%);}}
+.aoty-hero__in{display:grid;grid-template-columns:minmax(0,610px) minmax(0,1fr);gap:48px;align-items:center;}
+.aoty-sleeve{position:relative;aspect-ratio:1/1;width:72%;max-width:440px;}
+.aoty-sleeve__art{position:absolute;inset:0;z-index:2;border-radius:6px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.06);
+  animation:aotyIn .9s cubic-bezier(.2,.8,.2,1) both;}
+.aoty-sleeve__art img{width:100%;height:100%;object-fit:cover;}
+.aoty-sleeve__art::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.16) 48%,transparent 62%);
+  transform:translateX(-120%);animation:aotySheen 3.2s 1.1s ease-in-out both;}
+.aoty-disc{position:absolute;top:4%;bottom:4%;left:4%;aspect-ratio:1/1;z-index:1;border-radius:50%;
+  background:repeating-radial-gradient(circle,#141210 0 2px,#0b0a09 2px 4px);
+  box-shadow:0 20px 60px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.05);
+  animation:aotyOut 1.3s .5s cubic-bezier(.2,.8,.2,1) both;}
+.aoty-disc::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 40deg,rgba(255,255,255,.08) 60deg,transparent 90deg,transparent 220deg,rgba(242,194,48,.10) 245deg,transparent 270deg);}
+.aoty-disc__label{position:absolute;inset:33%;border-radius:50%;background:var(--acc);display:grid;place-items:center;overflow:hidden;animation:aotySpin 6s linear infinite;}
+.aoty-disc__label img{width:62%;height:62%;object-fit:contain;filter:invert(1);mix-blend-mode:multiply;}
+.aoty-disc{--spin:6s;}
+.aoty-disc::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;background:#0b0a08;}
+.aoty.is-playing .aoty-disc__label{animation-duration:1.8s;}
+@keyframes aotyIn{from{opacity:0;transform:translateY(24px) scale(.97);}to{opacity:1;transform:none;}}
+@keyframes aotyOut{from{transform:translateX(0) rotate(-40deg);}to{transform:translateX(36%) rotate(0);}}
+@keyframes aotySpin{to{transform:rotate(360deg);}}
+@keyframes aotySheen{to{transform:translateX(120%);}}
+.aoty-meta{animation:aotyIn .9s .25s cubic-bezier(.2,.8,.2,1) both;}
+.aoty-crumb{font-size:12px;letter-spacing:.04em;color:var(--mut);margin-bottom:22px;}
+.aoty-crumb a:hover{color:var(--acc);}
+.aoty-kicker{display:block;font-size:13px;font-weight:600;letter-spacing:.55em;text-transform:uppercase;color:var(--ink);margin-bottom:10px;}
+.aoty-h1{margin:0;font-weight:900 !important;line-height:.92;}
+.aoty-h1__big{display:block;font-family:Inter,sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;letter-spacing:-.035em;
+  font-size:clamp(38px,5.4vw,82px);
+  background:linear-gradient(100deg,var(--ink) 0 40%,#fff7d6 48%,var(--ink) 56% 100%);background-size:250% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:aotyGlint 5.5s 1.2s ease-in-out infinite;}
+@keyframes aotyGlint{0%{background-position:100% 0;}45%,100%{background-position:-60% 0;}}
+.aoty-h1__year{position:relative;display:inline-block;font-family:Inter,sans-serif;font-style:italic;font-weight:900;font-size:clamp(32px,3.6vw,54px);
+  color:var(--acc);letter-spacing:-.02em;margin:6px 0 0 4px;padding:4px 18px;}
+.aoty-h1__year svg{position:absolute;inset:-8px -14px;width:calc(100% + 28px);height:calc(100% + 16px);fill:none;stroke:var(--acc);stroke-width:2.2;
+  stroke-dasharray:720;stroke-dashoffset:720;animation:aotyDraw 1.6s 1s ease forwards;}
+@keyframes aotyDraw{to{stroke-dashoffset:0;}}
+.aoty-h1__sub{display:block;font-family:var(--f-display);font-weight:600;font-size:clamp(20px,1.9vw,26px);line-height:1.25;letter-spacing:0;color:var(--ink);margin-top:22px;max-width:30ch;}
+.aoty-dek{color:var(--mut);font-size:16px;line-height:1.6;margin:14px 0 22px;max-width:54ch;}
+.aoty-facts{display:flex;flex-wrap:wrap;gap:8px 0;margin:0 0 26px;padding:0;list-style:none;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);}
+.aoty-facts li+li::before{content:"•";margin:0 12px;color:var(--acc);}
+.aoty-actions{display:flex;gap:12px;flex-wrap:wrap;}
+.aoty-btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--ln);
+  font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:rgba(255,255,255,.04);cursor:pointer;transition:all .25s;}
+.aoty-btn:hover{border-color:var(--acc);color:var(--acc);}
+.aoty-btn--play{background:var(--acc);border-color:var(--acc);color:#111;}
+.aoty-btn--play:hover{background:#ffd75a;color:#111;transform:translateY(-1px);box-shadow:0 10px 30px rgba(242,194,48,.35);}
+.aoty-hero__credit{font-size:11px;color:rgba(167,157,140,.7);margin-top:28px;}
+
+.aoty-list{padding-top:28px;padding-bottom:40px;max-width:1120px;}
+.aoty-side{display:flex;align-items:center;gap:18px;margin:44px 0 10px;}
+.aoty-side span{font-family:Inter,sans-serif;font-style:italic;font-weight:900;font-size:30px;text-transform:uppercase;color:var(--acc);letter-spacing:-.01em;}
+.aoty-side i{flex:1;height:1px;background:linear-gradient(90deg,var(--acc),transparent);}
+.aoty-side em{font-style:normal;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mut);}
+.aoty-tracks{list-style:none;margin:0;padding:0;}
+.aoty-track{border-bottom:1px solid var(--ln);}
+.aoty-row{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:64px 96px minmax(0,1fr) 210px 104px 28px;
+  align-items:center;gap:18px;padding:14px 12px;border-radius:8px;transition:background .25s;}
+.aoty-row:hover,.aoty-track.is-open .aoty-row{background:rgba(242,194,48,.06);}
+.aoty-row:focus-visible{outline:2px solid var(--acc);outline-offset:2px;}
+.aoty-row__num{position:relative;height:40px;display:grid;place-items:center;}
+.aoty-row__num b{font-family:Anton,Inter,sans-serif;font-weight:400 !important;font-size:30px;color:var(--mut);transition:color .25s;}
+.aoty-track:hover .aoty-row__num b,.aoty-track.is-open .aoty-row__num b{color:var(--acc);}
+.aoty-track[data-n="1"] .aoty-row__num b{color:var(--acc);}
+.aoty-eq{position:absolute;inset:0;display:none;align-items:flex-end;justify-content:center;gap:3px;padding-bottom:9px;}
+.aoty-eq span{width:4px;height:8px;background:var(--acc);border-radius:1px;animation:aotyEq .9s ease-in-out infinite;}
+.aoty-eq span:nth-child(2){animation-delay:-.3s;}.aoty-eq span:nth-child(3){animation-delay:-.6s;}.aoty-eq span:nth-child(4){animation-delay:-.15s;}
+@keyframes aotyEq{0%,100%{height:6px;}50%{height:24px;}}
+.aoty-track.is-playing .aoty-row__num b{opacity:0;}
+.aoty-track.is-playing .aoty-eq{display:flex;}
+.aoty-row__art{width:96px;height:54px;border-radius:4px;overflow:hidden;background:#000;}
+.aoty-row__art img{width:100%;height:100%;object-fit:cover;transition:transform .5s;}
+.aoty-row:hover .aoty-row__art img{transform:scale(1.08);}
+.aoty-row__title{display:flex;flex-direction:column;min-width:0;}
+.aoty-row__title strong{font-family:var(--f-display);font-weight:600 !important;font-size:21px;line-height:1.2;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.aoty-row__title em{font-style:normal;font-size:14px;color:var(--mut);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.aoty-row__from,.aoty-row__date{font-size:13px;color:var(--mut);}
+.aoty-row__date{font-variant-numeric:tabular-nums;text-align:right;}
+.aoty-row__chev{width:10px;height:10px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);transition:transform .3s;justify-self:center;}
+.aoty-track.is-open .aoty-row__chev{transform:rotate(-135deg);border-color:var(--acc);}
+.aoty-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1);}
+.aoty-track.is-open .aoty-panel{grid-template-rows:1fr;}
+.aoty-panel__in{overflow:hidden;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:36px;padding:0 12px;}
+.aoty-track.is-open .aoty-panel__in{padding:18px 12px 34px;}
+.aoty-player{position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#000;box-shadow:0 24px 60px rgba(0,0,0,.5);}
+.aoty-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+.aoty-player__btn{all:unset;cursor:pointer;position:absolute;inset:0;}
+.aoty-player__btn img{width:100%;height:100%;object-fit:cover;opacity:.85;transition:opacity .3s,transform .6s;}
+.aoty-player__btn:hover img{opacity:1;transform:scale(1.03);}
+.aoty-player__play{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px;border-radius:50%;background:var(--acc);color:#111;display:grid;place-items:center;
+  box-shadow:0 0 0 0 rgba(242,194,48,.5);animation:aotyPulse 2.2s infinite;}
+@keyframes aotyPulse{70%{box-shadow:0 0 0 18px rgba(242,194,48,0);}100%{box-shadow:0 0 0 0 rgba(242,194,48,0);}}
+.aoty-notes__k{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--acc);font-weight:700;}
+.aoty-notes h3{font-family:var(--f-display);font-weight:600 !important;font-size:30px;line-height:1.1;margin:8px 0 2px;color:var(--ink);}
+.aoty-notes__by{color:var(--mut);margin:0 0 14px;}
+.aoty-notes__txt{font-size:16px;line-height:1.75;color:#e6dfd2;margin:0 0 16px;}
+.aoty-chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 14px;padding:0;}
+.aoty-chips li{font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid rgba(242,194,48,.35);color:var(--acc);background:rgba(242,194,48,.06);}
+.aoty-credit{font-size:12px;color:var(--mut);line-height:1.6;margin:0 0 12px;}
+.aoty-more{font-size:13px;font-weight:700;color:var(--acc) !important;border-bottom:1px solid transparent;}
+.aoty-more:hover{border-color:var(--acc);}
+
+.aoty-liner{max-width:760px;padding-top:56px;padding-bottom:24px;}
+.aoty-liner__k{font-family:Inter,sans-serif;font-style:italic;font-weight:900;font-size:30px;text-transform:uppercase;color:var(--acc);margin-bottom:6px;}
+.aoty .aoty-liner__body{color:#e6dfd2;font-size:17px;line-height:1.8;}
+.aoty .aoty-liner__body h2{color:var(--ink);font-size:24px;margin-top:1.6em;}
+.aoty .aoty-liner__body a{color:var(--acc);}
+.aoty .aoty-liner__body strong{color:var(--ink);}
+.aoty-back{max-width:1120px;padding-top:30px;padding-bottom:70px;}
+.aoty-back__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);padding:26px 0;}
+.aoty-back__grid span{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);margin-bottom:6px;}
+.aoty-back__grid p{margin:0;font-size:14px;color:var(--ink);line-height:1.5;}
+.aoty-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px;}
+.aoty .tag{background:rgba(255,255,255,.06);color:var(--ink);border-color:var(--ln);}
+.aoty-share{margin-top:18px;}
+.aoty .share-bar,.aoty .share-bar *{color:var(--ink);}
+
+.aoty-now{position:fixed;left:50%;bottom:18px;z-index:90;transform:translateX(-50%);display:flex;align-items:center;gap:12px;
+  padding:10px 12px 10px 10px;border-radius:999px;background:rgba(20,17,13,.92);backdrop-filter:blur(12px);border:1px solid rgba(242,194,48,.3);
+  box-shadow:0 18px 50px rgba(0,0,0,.5);color:var(--ink);max-width:calc(100vw - 32px);animation:aotyIn .4s both;}
+.aoty-now[hidden]{display:none;}
+.aoty-now__disc{width:38px;height:38px;border-radius:50%;flex:none;background:radial-gradient(circle,var(--acc) 0 26%,#0b0a08 27% 30%,transparent 31%),repeating-radial-gradient(circle,#1b1814 0 2px,#0b0a09 2px 4px);animation:aotySpin 1.8s linear infinite;}
+.aoty-now__txt{display:flex;flex-direction:column;min-width:0;}
+.aoty-now__txt small{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);}
+.aoty-now__txt b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw;}
+.aoty-now__b{all:unset;cursor:pointer;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--ink);transition:background .2s;}
+.aoty-now__b:hover{background:rgba(242,194,48,.16);color:var(--acc);}
+
+.js-aoty-reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--d,0) * 45ms);}
+.js-aoty-reveal.is-in{opacity:1;transform:none;}
+@media (prefers-reduced-motion:reduce){.aoty *,.aoty *::before,.aoty *::after{animation:none !important;transition:none !important;}.js-aoty-reveal{opacity:1;transform:none;}
+  .aoty-disc{transform:translateX(36%);}.aoty-h1__year svg{stroke-dashoffset:0;}}
+@media (max-width:980px){
+  .aoty-hero{padding:34px 0 24px;min-height:0;}
+  .aoty-hero__in{grid-template-columns:1fr;gap:34px;}
+  .aoty-sleeve{width:70%;max-width:340px;}
+  .aoty-row{grid-template-columns:44px 72px minmax(0,1fr) 22px;gap:12px;padding:12px 4px;}
+  .aoty-row__from,.aoty-row__date{display:none;}
+  .aoty-row__art{width:72px;height:40px;}
+  .aoty-row__num b{font-size:24px;}
+  .aoty-row__title strong{font-size:17px;white-space:normal;}
+  .aoty-row__title em{font-size:13px;}
+  .aoty-panel__in{grid-template-columns:1fr;gap:18px;padding:0 4px;}
+  .aoty-track.is-open .aoty-panel__in{padding:10px 4px 26px;}
+  .aoty-notes h3{font-size:24px;}
+  .aoty-back__grid{grid-template-columns:1fr 1fr;}
+  .aoty-side span{font-size:24px;}
+}
+"""
+
+ALBUM_JS = r"""
+(function(){
+  var root=document.querySelector('.aoty'); if(!root) return;
+  var tracks=[].slice.call(root.querySelectorAll('.aoty-track'));
+  var bar=root.querySelector('.aoty-now'), nowTxt=root.querySelector('.js-aoty-now'), cur=-1;
+  var io='IntersectionObserver' in window ? new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}});},{threshold:0,rootMargin:'0px 0px -6% 0px'}) : null;
+  root.querySelectorAll('.js-aoty-reveal').forEach(function(el){io?io.observe(el):el.classList.add('is-in');});
+  function setOpen(li,open){li.classList.toggle('is-open',open);li.querySelector('.aoty-row').setAttribute('aria-expanded',open?'true':'false');}
+  function stop(){tracks.forEach(function(li){li.classList.remove('is-playing');var p=li.querySelector('.aoty-player');var f=p.querySelector('iframe');
+      if(f){f.remove();p.querySelector('.aoty-player__btn').hidden=false;}});
+    root.classList.remove('is-playing');bar.hidden=true;cur=-1;}
+  function play(i,scroll){if(i<0||i>=tracks.length)return;stop();var li=tracks[i];cur=i;setOpen(li,true);
+    var p=li.querySelector('.aoty-player'),id=p.getAttribute('data-yt');
+    var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&playsinline=1';
+    f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title=li.querySelector('strong').textContent;
+    p.querySelector('.aoty-player__btn').hidden=true;p.appendChild(f);li.classList.add('is-playing');root.classList.add('is-playing');
+    nowTxt.textContent=('0'+(i+1)).slice(-2)+' · '+li.querySelector('strong').textContent+' — '+li.querySelector('em').textContent;bar.hidden=false;
+    if(scroll){var y=li.getBoundingClientRect().top+window.pageYOffset-90;window.scrollTo({top:y,behavior:'smooth'});}}
+  tracks.forEach(function(li,i){
+    li.querySelector('.aoty-row').addEventListener('click',function(){var open=!li.classList.contains('is-open');setOpen(li,open);if(!open&&li.classList.contains('is-playing'))stop();});
+    li.querySelector('.aoty-player__btn').addEventListener('click',function(){play(i,false);});});
+  var pa=root.querySelector('.js-aoty-playall'); if(pa) pa.addEventListener('click',function(){play(0,true);});
+  root.querySelector('.js-aoty-next').addEventListener('click',function(){play(cur+1,true);});
+  root.querySelector('.js-aoty-prev').addEventListener('click',function(){play(Math.max(0,cur-1),true);});
+  root.querySelector('.js-aoty-stop').addEventListener('click',stop);
+})();
+"""
+
+
 def render_article_page(a):
+    if a.get("album"):
+        return render_album_page(a)
+    return _render_article_page_std(a)
+
+
+def _render_article_page_std(a):
     s = SERIES_BY_SLUG[a["series"]]
     # Artist Knowledge Graph V1: tự chèn internal link tới TNC Profile khi
     # tên/alias nghệ sĩ xuất hiện trong thân bài — chỉ áp dụng cho Article,
