@@ -199,6 +199,11 @@ Kỹ thuật: WebFetch bị chặn → dùng nhiều truy vấn WebSearch song s
 
 ## 10. Bài học (rà soát tuần cập nhật — mới nhất ở trên)
 
+- 2026-12-13 — Thiếu ảnh hợp lệ là lý do bỏ bài Việt Nam lặp lại nhiều nhất tuần (ví giặm Nghệ Tĩnh 3 lượt, Ivors, Giọng hát trẻ toàn quốc). Thứ tự tìm ảnh cho tin Việt Nam: kênh YouTube chính thức của chương trình/ban tổ chức/đài sản xuất (VTV, HTV…, video ngang) → fanpage/website ban tổ chức (`official_image.py --url`) → Commons; Commons trả 429 thì bỏ Commons ngay, không thử lại cả lượt.
+- 2026-12-13 — Facebook tuần 6–12/12: post dạng ảnh 22,4 lượt xem/post, 23 tương tác (10 post) so với dạng link 12,9 lượt xem/post, 1 tương tác (14 post). Chữ post viết như câu chuyện (bối cảnh + con số) kéo xem tốt hơn tin thuần.
+- 2026-12-13 — Kiểm định 15 khẳng định (Spotify cắt 400 việc làm, top 10 tour K-pop Billboard, "APT." 2,8 tỷ): 0 sai. Bài tự tính (tỷ lệ 51%, 786 ngày) đều khớp khi tính lại — giữ cách ghi "theo phép tính của TNC" kèm dữ liệu gốc.
+- 2026-12-13 — Trang kworb nghệ sĩ không cập nhật > 14 ngày (Machiot, MAYDAYs) làm S = 0 dù bài vẫn có người nghe; ghi rõ trong mục "Cách tính" khi nghệ sĩ có bài trong top bị ảnh hưởng.
+
 - 2026-12-06 — Kiểm định ngẫu nhiên: "Choosin' Texas 29 tuần số 1 trong kỳ theo dõi Year-End" sai mốc (29 tuần là tính đến bảng 28/11; kỳ Year-End kết thúc 17/10). Với bảng tổng kết năm, luôn tách *kỳ theo dõi* và *số tuần tính đến hiện tại*.
 - 2026-12-06 — Kiểm định: thứ hạng Spotify Wrapped năm trước (2025) được viết như sự thật nhưng không có nguồn. Thứ hạng/so sánh với năm trước phải có link riêng; không suy từ tiêu đề báo.
 - 2026-12-06 — `verify_live --expect` áp cho MỌI trang → báo lỗi giả. Dùng `--expect "index.html::chuỗi"` / `--expect "<slug>::chuỗi"` để gắn chuỗi vào đúng trang.
