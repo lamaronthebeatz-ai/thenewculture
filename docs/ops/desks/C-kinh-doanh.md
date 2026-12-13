@@ -1,6 +1,6 @@
-# Bàn C — Kinh doanh & công nghiệp âm nhạc
+# Trưởng ban Kinh doanh âm nhạc (bàn C) · Kinh doanh & công nghiệp âm nhạc
 
-Làm theo `docs/ops/desks/README.md` (§0–§3). Kỹ thuật: PLAYBOOK §4–§6.
+Làm theo `docs/ops/desks/README.md` (§0–§3, kể cả §2b phiếu giao việc; §5 đính chính). Kỹ thuật: PLAYBOOK §4–§6.
 
 **Phạm vi**: hãng đĩa, phát hành/phân phối số, streaming & nền tảng, AI & bản quyền, tổ chức quản lý quyền (VCPMC, RIAV, CISAC…), live & bán vé, M&A/catalog, nhân sự cấp cao, kết quả kinh doanh, chính sách & pháp lý — Việt Nam và quốc tế.
 
