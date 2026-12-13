@@ -3505,6 +3505,12 @@ def select_hero_articles(articles, count=3):
         key=lambda a: _parse_vn_date(a["date"]),
         reverse=True,
     )
+    # Ghim Hero (Chủ nhiệm duyệt): bài có hero_priority và album-json "hero_pin_until"
+    # (YYYY-MM-DD, giờ VN) còn hạn luôn đứng ô đầu tiên.
+    import datetime as _hdt
+    _today = (_hdt.datetime.utcnow() + _hdt.timedelta(hours=7)).date().isoformat()
+    pinned = [a for a in priority if ((a.get("album") or {}).get("hero_pin_until") or "") >= _today]
+    priority = pinned + [a for a in priority if a not in pinned]
     hero = priority[:count]
     if len(hero) < count:
         chosen = {a["slug"] for a in hero}
