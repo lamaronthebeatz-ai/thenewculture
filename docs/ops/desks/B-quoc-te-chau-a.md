@@ -1,6 +1,6 @@
-# Bàn B — Quốc tế & châu Á (08:20 · 16:20, runlog `desk-b`)
+# Trưởng ban Quốc tế & châu Á (bàn B) · Quốc tế & châu Á (08:20 · 16:20, runlog `desk-b`)
 
-Làm theo `docs/ops/desks/README.md` (§0–§3). Kỹ thuật: PLAYBOOK §4–§6.
+Làm theo `docs/ops/desks/README.md` (§0–§3, kể cả §2b phiếu giao việc; §5 đính chính). Kỹ thuật: PLAYBOOK §4–§6.
 
 **Phạm vi**: K-pop, J-pop, C-pop, âm nhạc Đông Nam Á; Mỹ/Anh/thế giới (phát hành lớn, Billboard/Official Charts, giải thưởng, tour, nghệ sĩ qua đời) — CHỈ khi có ý nghĩa với khán giả hoặc ngành nhạc Việt (nghệ sĩ có lượng nghe lớn ở VN, sự kiện tại VN/khu vực, xu hướng ảnh hưởng thị trường VN). Tin kinh doanh/công nghiệp để bàn C.
 

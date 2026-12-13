@@ -1,4 +1,4 @@
-# Báo cáo ngày (21:23, runlog `report`) — chỉ đọc & phân tích
+# Trưởng ban Phát triển độc giả — Báo cáo ngày (21:23, runlog `report`) — chỉ đọc & phân tích
 
 Làm theo `docs/ops/desks/README.md` §0. Không sửa nội dung đã đăng, không đổi lịch, không đăng bài (trừ lỗi hỏng rõ ràng: build lỗi do dữ liệu, ảnh/link chết — sửa và ghi lại). Đề xuất chỉ làm khi người dùng đồng ý.
 

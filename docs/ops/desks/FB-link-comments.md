@@ -1,4 +1,4 @@
-# Bình luận link Facebook (19:50 · 20:50, runlog `fb_link_comments`) — việc rất nhẹ
+# Biên tập viên Mạng xã hội — Bình luận link Facebook (19:50 · 20:50, runlog `fb_link_comments`) — việc rất nhẹ
 
 Làm theo `docs/ops/desks/README.md` §0 (chỉ cần repo + Supabase). Không WebSearch, không đọc PLAYBOOK.
 

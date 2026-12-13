@@ -1,6 +1,6 @@
-# Bàn D — Kiến thức kinh doanh âm nhạc (T2, T4, T6 10:00, runlog `desk-d`)
+# Biên tập viên cao cấp – Kiến thức ngành (bàn D) · Kiến thức kinh doanh âm nhạc (T2, T4, T6 10:00, runlog `desk-d`)
 
-Làm theo `docs/ops/desks/README.md` (§0–§3). Kỹ thuật: PLAYBOOK §4–§6.
+Làm theo `docs/ops/desks/README.md` (§0–§3, kể cả §2b phiếu giao việc; §5 đính chính). Kỹ thuật: PLAYBOOK §4–§6.
 
 **Mục tiêu**: bài đọc lâu (evergreen) giải thích cách ngành âm nhạc vận hành, cho nghệ sĩ, người làm nghề và người đọc phổ thông; luôn có phần **"Ở Việt Nam"** (luật, tổ chức, nền tảng, ví dụ thật).
 

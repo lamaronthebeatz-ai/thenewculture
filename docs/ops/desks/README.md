@@ -1,19 +1,19 @@
-# Các bàn biên tập TNC (từ 11/12/2026, người dùng duyệt 10/12/2026)
+# Các bàn biên tập TNC — sơ đồ chức danh: docs/ops/MASTHEAD.md (từ 11/12/2026, người dùng duyệt 10/12/2026)
 
 Mỗi bàn là 1 lịch tự động, **mỗi lượt chạy trong một phiên mới**. File bàn = toàn bộ hướng dẫn của lượt đó; kỹ thuật chung vẫn theo `docs/ops/PLAYBOOK.md` (§4 nguồn, §5 viết, §6 ảnh, §8 sự cố, §10 bài học — chỉ đọc mục cần).
 
-| Bàn | File | Lịch (giờ VN) | runlog job |
+| Chức danh (sơ đồ: `docs/ops/MASTHEAD.md`) | File | Lịch (giờ VN) | runlog job |
 |---|---|---|---|
-| A. Tin Việt Nam | `A-tin-viet-nam.md` | 07:40 · 14:40 hằng ngày | `desk-a` |
-| B. Quốc tế & châu Á | `B-quoc-te-chau-a.md` | 08:20 · 16:20 hằng ngày | `desk-b` |
-| C. Kinh doanh & công nghiệp | `C-kinh-doanh.md` | 06:35 (bản tin) · 11:30 (bài sâu) | `brief` · `desk-c` |
-| D. Kiến thức kinh doanh âm nhạc | `D-kien-thuc-kinh-doanh.md` | T2, T4, T6 10:00 | `desk-d` |
-| E. Đánh giá & chuyên sâu | `E-danh-gia-chuyen-sau.md` | T3, T5, T7 13:00 | `desk-e` |
+| Trưởng ban Tin tức Việt Nam (bàn A) | `A-tin-viet-nam.md` | 07:40 · 14:40 hằng ngày | `desk-a` |
+| Trưởng ban Quốc tế & châu Á (bàn B) | `B-quoc-te-chau-a.md` | 08:20 · 16:20 hằng ngày | `desk-b` |
+| Trưởng ban Kinh doanh âm nhạc (bàn C) | `C-kinh-doanh.md` | 06:35 (bản tin) · 11:30 (bài sâu) | `brief` · `desk-c` |
+| Biên tập viên cao cấp – Kiến thức ngành (bàn D) | `D-kien-thuc-kinh-doanh.md` | T2, T4, T6 10:00 | `desk-d` |
+| Trưởng ban Đánh giá & Chuyên đề (bàn E) | `E-danh-gia-chuyen-sau.md` | T3, T5, T7 13:00 | `desk-e` |
 | Tổng biên tập | `TBT-tong-bien-tap.md` | 09:30 · 17:30 | `tbt` |
-| Bình luận link Facebook | `FB-link-comments.md` | 19:50 · 20:50 | `fb_link_comments` |
-| Báo cáo ngày | `BC-bao-cao-ngay.md` | 21:23 | `report` |
+| Biên tập viên Mạng xã hội | `FB-link-comments.md` | 19:50 · 20:50 | `fb_link_comments` |
+| Trưởng ban Phát triển độc giả | `BC-bao-cao-ngay.md` | 21:23 | `report` |
 
-BXH tuần (T7 09:43), BXH tháng (ngày 1), rà soát tuần (CN 10:37) giữ lịch cũ.
+Giám đốc Bảng xếp hạng (BXH tuần T7 09:43, tháng ngày 1), Trưởng ban Chuẩn mực & Kiểm chứng (rà soát tuần CN 10:37), Thư ký tòa soạn (bảo trì 21:53) chạy theo prompt lịch riêng.
 
 ## 0. Khởi động mỗi lượt (bắt buộc, làm nhanh)
 
@@ -56,6 +56,17 @@ on conflict (source, period_end) do update set rows = jsonb_set(chart_snapshots.
 ```
 Chủ đề đã có bàn khác nhận hoặc đã có bài → bỏ (trừ khi có diễn biến mới đáng viết bài tiếp theo với góc mới). Bản tin ngành 06:35 là tóm tắt, không tính trùng.
 
+## 2b. Phiếu giao việc của Tổng biên tập (làm NGAY sau §0, trước khi dò tin)
+
+```bash
+python3 scripts/newsdesk/db.py -q "$(python3 scripts/newsdesk/assign.py list --desk <A|B|C|D|E>)"
+```
+- Phiếu **prio 1** dành cho ban → phải làm trong lượt này (tính vào số bài của lượt). Chỉ được trả phiếu khi không đạt
+  chuẩn nguồn §4 hoặc không có ảnh hợp lệ §6: `assign.py drop --id <id> --reason "…"`.
+- Phiếu prio 2–3 → làm nếu còn chỗ trong lượt; không làm thì để nguyên (Tổng biên tập xử lý).
+- Nhận phiếu: `assign.py take --id <id> --slug <slug dự kiến> | db.py -x` (vẫn claim §2 như thường); đăng xong:
+  `assign.py done --id <id> --slug <slug> | db.py -x`.
+
 ## 3. Đề cử Facebook (các bàn KHÔNG tự đăng Facebook, KHÔNG đổi Hero/Cover)
 
 Sau khi bài đã lên site, đề cử cho Tổng biên tập:
@@ -70,3 +81,10 @@ prio 1 = rất nên đăng, 2 = nên, 3 = dự phòng. Message theo PLAYBOOK §7
 ## 4. Chuẩn chung (không đổi)
 
 Nguồn §4 (1 bậc A hoặc ≥ 2 bậc B), văn phong nguồn (lint), ảnh bìa §6, độ dài theo loại, ≥ 2 link nội bộ, `lint_article.py` → `make_sql.py … | db.py -x` → `verify_live.py --dispatch` → `runlog.py … | db.py -x` (job theo bảng trên). Mỗi ngày ≥ 1 bài Việt Nam; mục tiêu ≥ 50% bài là Việt Nam.
+
+## 5. Đính chính (mọi ban)
+
+Phát hiện bài TNC (của ban mình hoặc ban khác) sai sự thật: sửa thân bài (UPDATE `body` bằng `replace`, giữ slug) rồi
+`python3 scripts/newsdesk/correction.py --slug <slug> --note "<đã sửa gì>" --severity minor|major | python3 scripts/newsdesk/db.py -x`.
+Không sửa lặng lẽ. Lỗi major (sai người, sai tin qua đời, cáo buộc sai, sai số ở tít) → ghi runlog issue "ĐÍNH CHÍNH MAJOR"
+để Tổng biên tập xử lý Facebook và báo Chủ nhiệm. Chuẩn đạo đức chung: `TBT-tong-bien-tap.md` §6.

@@ -1,0 +1,40 @@
+# Sơ đồ tòa soạn TNC (Chủ nhiệm duyệt 13/12/2026)
+
+Mỗi lượt tự động là một **vị trí trong tòa soạn**, làm việc theo mô tả công việc của vị trí đó
+(file trong `docs/ops/desks/`). Chức danh theo mô hình tạp chí âm nhạc Mỹ (Rolling Stone, Billboard,
+Pitchfork); chuẩn nghề theo Bộ quy tắc đạo đức SPJ, cách đặt tít AP, chính sách đính chính công khai.
+Các vị trí đều do AI đảm nhiệm: không gán tên người thật hay tên giả cho vị trí/bài viết.
+
+| Chức danh | Tương đương | Lịch (giờ VN) | File | runlog |
+|---|---|---|---|---|
+| **Nhà sáng lập – Chủ nhiệm** | Founder & Publisher | — (người) | — | — |
+| **Tổng biên tập** | Editor-in-Chief | 09:30 · 17:30 | `desks/TBT-tong-bien-tap.md` | `tbt` |
+| **Thư ký tòa soạn** | Managing Editor | 21:53 | (prompt lịch "Bảo trì cuối ngày") | `bao-tri` |
+| **Trưởng ban Chuẩn mực & Kiểm chứng** | Standards & Research Chief | CN 10:37 | (prompt lịch "Rà soát tuần") | `review-tuan` |
+| **Trưởng ban Tin tức Việt Nam** | News Editor | 07:40 · 14:40 | `desks/A-tin-viet-nam.md` | `desk-a` |
+| **Trưởng ban Quốc tế & châu Á** | International Editor | 08:20 · 16:20 | `desks/B-quoc-te-chau-a.md` | `desk-b` |
+| **Trưởng ban Kinh doanh âm nhạc** | Business Editor | 06:35 bản tin · 11:30 bài sâu | `desks/C-kinh-doanh.md` | `brief` · `desk-c` |
+| **Biên tập viên cao cấp – Kiến thức ngành** | Senior Editor, Music Business | T2, T4, T6 10:00 | `desks/D-kien-thuc-kinh-doanh.md` | `desk-d` |
+| **Trưởng ban Đánh giá & Chuyên đề** | Reviews & Features Editor | T3, T5, T7 13:00 | `desks/E-danh-gia-chuyen-sau.md` | `desk-e` |
+| **Giám đốc Bảng xếp hạng** | Director of Charts | T7 09:43 · ngày 1 | (prompt lịch BXH tuần/tháng) | `bxh-tuan` · `bxh-thang` |
+| **Trưởng ban Phát triển độc giả** | Audience Development Editor | 21:23 | `desks/BC-bao-cao-ngay.md` | `report` |
+| **Biên tập viên Mạng xã hội** | Social Media Producer | 19:50 · 20:50 | `desks/FB-link-comments.md` | `fb_link_comments` |
+
+## Quan hệ báo cáo
+
+- Chủ nhiệm ← Tổng biên tập (định hướng, nội dung, uy tín) · Thư ký tòa soạn (vận hành, sửa lỗi cuối ngày)
+  · Trưởng ban Phát triển độc giả (báo cáo ngày) · Trưởng ban Chuẩn mực (rà soát tuần).
+- Tổng biên tập ← các Trưởng ban A–E, Giám đốc BXH, Biên tập viên Mạng xã hội.
+- Các ban **không** tự đăng Facebook, **không** đổi Hero/Cover: chỉ đề cử (`fb_queue`). Tổng biên tập quyết.
+
+## Công cụ chung của tòa soạn
+
+| Việc | Công cụ | Dữ liệu |
+|---|---|---|
+| Giao đề tài (Tổng biên tập → ban) | `scripts/newsdesk/assign.py` | `chart_snapshots` `desk_assignments` |
+| Nhận đề tài, chống trùng | README §2 | `desk_claims` |
+| Đề cử Facebook | README §3 | `fb_queue` |
+| Đính chính / cập nhật công khai | `scripts/newsdesk/correction.py` | `corrections_log` |
+| Nhật ký lượt chạy | `scripts/newsdesk/runlog.py` | `ops_runlog` |
+
+Sổ tay quản lý cho Chủ nhiệm: bản PDF "Sổ tay biên tập TNC" (gửi riêng, không đăng lên site).

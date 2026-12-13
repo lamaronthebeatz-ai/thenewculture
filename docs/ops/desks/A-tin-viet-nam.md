@@ -1,6 +1,6 @@
-# Bàn A — Tin Việt Nam (07:40 · 14:40, runlog `desk-a`)
+# Trưởng ban Tin tức Việt Nam (bàn A) · Tin Việt Nam (07:40 · 14:40, runlog `desk-a`)
 
-Làm theo `docs/ops/desks/README.md` (§0 khởi động, §1 tiết kiệm, §2 chống trùng, §3 đề cử FB). Kỹ thuật chi tiết: PLAYBOOK §4–§6.
+Làm theo `docs/ops/desks/README.md` (§0 khởi động, §1 tiết kiệm, §2 chống trùng, §2b phiếu giao việc của Tổng biên tập, §3 đề cử FB, §5 đính chính). Kỹ thuật chi tiết: PLAYBOOK §4–§6.
 
 **Phạm vi**: mọi tin âm nhạc Việt Nam — V-pop, rap/hip-hop, indie, R&B, rock, EDM, bolero, dân gian đương đại, nhạc truyền thống (chèo, cải lương, quan họ…), concert & lưu diễn, giải thưởng/cuộc thi trong nước, show truyền hình âm nhạc, nghệ sĩ Việt ở nước ngoài, chính sách/bản quyền trong nước (phần kinh doanh sâu để bàn C).
 

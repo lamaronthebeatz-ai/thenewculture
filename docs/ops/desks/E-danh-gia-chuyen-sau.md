@@ -1,6 +1,6 @@
-# Bàn E — Đánh giá & chuyên sâu (T3, T5, T7 13:00, runlog `desk-e`)
+# Trưởng ban Đánh giá & Chuyên đề (bàn E) · Đánh giá & chuyên sâu (T3, T5, T7 13:00, runlog `desk-e`)
 
-Làm theo `docs/ops/desks/README.md` (§0–§3). Kỹ thuật: PLAYBOOK §4–§6.
+Làm theo `docs/ops/desks/README.md` (§0–§3, kể cả §2b phiếu giao việc; §5 đính chính). Kỹ thuật: PLAYBOOK §4–§6.
 
 **Mỗi lượt: 1 bài**, xoay vòng theo ưu tiên:
 1. **Review** một phát hành Việt Nam đáng chú ý trong 10 ngày qua (album/EP 900–1.300 từ `review-album`; single/MV 600–900 `review-single`; concert 800–1.200 `review-live`). Chỉ viết khi đủ thông tin kiểm chứng để đánh giá có căn cứ (tracklist/credit từ mô tả kênh chính thức, cấu trúc bài, sản xuất, đón nhận đo bằng số liệu) — không giả vờ đã nghe, không bịa cảm nhận chi tiết không kiểm được. Category danh-gia-album / danh-gia-single-mv / danh-gia-live, series `tnc-reviews`.
