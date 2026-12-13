@@ -21,6 +21,7 @@ ap.add_argument("--note", required=True)
 ap.add_argument("--severity", default="minor", choices=["minor", "major"])
 ap.add_argument("--kind", default="dinh-chinh", choices=["dinh-chinh", "cap-nhat"])
 ap.add_argument("--by", default="tbt")
+ap.add_argument("--late", action="store_true", help="đính chính sau hơn 24 giờ kể từ khi phát hiện (KPI late_corrections)")
 a = ap.parse_args()
 
 vn = dt.timezone(dt.timedelta(hours=7))
@@ -29,7 +30,7 @@ label = "Đính chính" if a.kind == "dinh-chinh" else "Cập nhật"
 line = f"*{label} {now.strftime('%d/%m/%Y')}: {a.note.strip().rstrip('.')}.*"
 slug = a.slug.replace("'", "''")
 entry = {"slug": a.slug, "at": now.strftime("%Y-%m-%dT%H:%M%z"), "kind": a.kind,
-         "severity": a.severity, "note": a.note, "by": a.by}
+         "severity": a.severity, "note": a.note, "by": a.by, "late": a.late}
 payload = json.dumps({"items": [entry]}, ensure_ascii=False).replace("$cr$", "")
 body_line = line.replace("$cr$", "")
 print(f"""update public.articles set body = rtrim(body) || E'\\n\\n' || $cr${body_line}$cr$, updated_at = now()

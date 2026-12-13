@@ -35,6 +35,7 @@ Các vị trí đều do AI đảm nhiệm: không gán tên người thật hay
 | Nhận đề tài, chống trùng | README §2 | `desk_claims` |
 | Đề cử Facebook | README §3 | `fb_queue` |
 | Đính chính / cập nhật công khai | `scripts/newsdesk/correction.py` | `corrections_log` |
+| KPI toàn tạp chí | `scripts/report/kpi.py` · `docs/ops/KPI.md` | `data/kpi/targets.json`, `kpi_weekly`, `kpi_monthly` |
 | Nhật ký lượt chạy | `scripts/newsdesk/runlog.py` | `ops_runlog` |
 
 Sổ tay quản lý cho Chủ nhiệm: bản PDF "Sổ tay biên tập TNC" (gửi riêng, không đăng lên site).

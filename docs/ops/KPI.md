@@ -1,0 +1,39 @@
+# KPI toàn tạp chí TNC (Chủ nhiệm duyệt 13/12/2026 — áp dụng ngay)
+
+Mục tiêu nằm ở `data/kpi/targets.json` (đổi mục tiêu cần Chủ nhiệm duyệt). Đo bằng:
+```bash
+python3 scripts/report/kpi.py --md          # bảng gọn
+python3 scripts/report/kpi.py --sql | python3 scripts/newsdesk/db.py -x   # lưu kpi_weekly
+```
+Giai đoạn: **tháng 1** (tới 31/01/2027) dùng `target_m1`, **quý I** (tới 31/03/2027) dùng `target_q1` — script tự chọn.
+
+| Nhóm | Chỉ số (key) | Cách đo (7 ngày gần nhất) | Mốc 13/12 | Tháng 1 | Quý I | Chịu trách nhiệm |
+|---|---|---|---|---|---|---|
+| Sản lượng | Bài/tuần (`articles_week`) | `audit_week.py --days 7` | 47 | 40–50 | 40–50 | Các trưởng ban |
+| | Tỷ lệ bài Việt Nam (`vn_share_pct`) | audit_week | 66% | ≥ 60% | ≥ 60% | Trưởng ban Tin tức VN |
+| | Bài chuyên sâu/review (`deep_week`) | loại phan-tich + chuyen-sau + review-* | 10 | ≥ 4 | ≥ 5 | Trưởng ban Đánh giá · Kinh doanh |
+| Chất lượng | Đính chính chậm > 24 giờ (`late_corrections`) | `corrections_log` có `late:true` (`correction.py --late`) | 0 | 0 | 0 | Tổng biên tập |
+| | Lượt thiếu/bỏ bài (`dropped_runs_week`) | runlog desk-*/news-*/brief status partial/skipped/failed | 8 | ≤ 4 | ≤ 2 | Các trưởng ban |
+| Độc giả web | Lượt truy cập/ngày (`visits_day_avg7`) | Cloudflare Web Analytics, visits/7 | 57 | ≥ 100 | ≥ 250 | Phát triển độc giả |
+| | Lượt từ Google (`google_visits_week`) | referer google.* | 6 | ≥ 50 | ≥ 300 | Phát triển độc giả · Tổng biên tập |
+| | Trang/lượt (`pages_per_visit`) | pageviews / visits | 1,37 | ≥ 1,6 | ≥ 1,8 | Tổng biên tập |
+| Facebook | Người theo dõi (`fb_followers`) | `fb_post.py --stats` | 86 | ≥ 150 | ≥ 400 | BTV Mạng xã hội |
+| | Lượt xem/post (`fb_views_per_post`) | trung bình post 7 ngày | 16,9 | ≥ 30 | ≥ 60 | Tổng biên tập |
+| | Lượt bấm link (`fb_clicks_week`) | tổng clicks post 7 ngày | 8 | ≥ 20 | ≥ 80 | BTV Mạng xã hội |
+| BXH | Lượt xem trang BXH (`bxh_views_week`) | đường dẫn chứa `bxh` hoặc `tnc-selects` | 68 | ≥ 80 | ≥ 200 | Giám đốc BXH |
+
+> Mốc 13/12 đo bằng script; 3 mốc ước tính lúc đề xuất lệch (chuyên sâu 10 chứ không phải ~3, bấm link 8 chứ không phải 0,
+> BXH 68 chứ không phải ~30). Mục tiêu giữ nguyên theo bản đã duyệt — Tổng biên tập đề xuất điều chỉnh ở đánh giá tháng.
+
+## Nhịp vận hành
+1. **Hằng ngày 21:23** — Trưởng ban Phát triển độc giả chạy `kpi.py --md`, đưa 1 dòng "KPI: đạt x/y, chưa đạt: …" vào mục Tóm tắt nhanh.
+2. **Tổng biên tập mỗi lượt 09:30** — đọc snapshot `kpi_weekly` gần nhất; chỉ số chưa đạt → giao phiếu đúng ban chịu trách nhiệm
+   (vd thiếu bài chuyên sâu → phiếu ban E; Google thấp → bài evergreen tìm kiếm được; trang/lượt thấp → bổ sung link nội bộ bài cũ).
+3. **Chủ nhật 10:37** — Trưởng ban Chuẩn mực chạy `kpi.py --sql | db.py -x` (lưu `kpi_weekly`), đưa bảng KPI ▲▼ vào báo cáo tuần.
+4. **Ngày 1 hằng tháng, lượt 09:30** — Tổng biên tập viết **Đánh giá KPI tháng** gửi Chủ nhiệm: bảng 4 tuần, nguyên nhân chỗ chưa đạt,
+   kế hoạch tháng sau (giao phiếu cụ thể), đề xuất chỉnh mục tiêu (chờ duyệt). Lưu `chart_snapshots` source `kpi_monthly`.
+
+## Nguyên tắc
+- KPI độc giả **không** được đặt trên chuẩn chính xác/đạo đức (Sổ tay §10): không giật tít, không chi tiền quảng cáo,
+  không mua tương tác, không spam nhóm/bình luận, không đăng ít chuẩn hơn để đủ số.
+- Thiếu dữ liệu (Cloudflare giới hạn tốc độ, token hết hạn) → ghi "chưa có dữ liệu", không đoán.

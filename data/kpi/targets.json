@@ -1,0 +1,138 @@
+{
+ "note": "Bộ KPI toàn tạp chí — Chủ nhiệm duyệt 13/12/2026, áp dụng từ 13/12/2026. Đổi mục tiêu cần Chủ nhiệm duyệt. Định nghĩa cách đo: docs/ops/KPI.md.",
+ "approved": "2026-12-13",
+ "baseline_week": "2026-12-06/2026-12-12",
+ "phases": {
+  "thang-1": "2027-01-31",
+  "quy-1": "2027-03-31"
+ },
+ "kpis": [
+  {
+   "key": "articles_week",
+   "group": "Sản lượng",
+   "label": "Bài/tuần",
+   "baseline": 47,
+   "target_m1": [
+    40,
+    50
+   ],
+   "target_q1": [
+    40,
+    50
+   ],
+   "dir": "range",
+   "owner": "Các trưởng ban"
+  },
+  {
+   "key": "vn_share_pct",
+   "group": "Sản lượng",
+   "label": "Tỷ lệ bài Việt Nam (%)",
+   "baseline": 66,
+   "target_m1": 60,
+   "target_q1": 60,
+   "dir": "min",
+   "owner": "Trưởng ban Tin tức Việt Nam"
+  },
+  {
+   "key": "deep_week",
+   "group": "Sản lượng",
+   "label": "Bài chuyên sâu/review/tuần",
+   "baseline": 10,
+   "target_m1": 4,
+   "target_q1": 5,
+   "dir": "min",
+   "owner": "Trưởng ban Đánh giá & Chuyên đề · Trưởng ban Kinh doanh"
+  },
+  {
+   "key": "late_corrections",
+   "group": "Chất lượng",
+   "label": "Bài sai chưa đính chính > 24 giờ",
+   "baseline": 0,
+   "target_m1": 0,
+   "target_q1": 0,
+   "dir": "max",
+   "owner": "Tổng biên tập"
+  },
+  {
+   "key": "dropped_runs_week",
+   "group": "Chất lượng",
+   "label": "Lượt bỏ/thiếu bài vì ảnh/nguồn (tuần)",
+   "baseline": 8,
+   "target_m1": 4,
+   "target_q1": 2,
+   "dir": "max",
+   "owner": "Các trưởng ban"
+  },
+  {
+   "key": "visits_day_avg7",
+   "group": "Độc giả web",
+   "label": "Lượt truy cập/ngày (TB 7 ngày)",
+   "baseline": 57,
+   "target_m1": 100,
+   "target_q1": 250,
+   "dir": "min",
+   "owner": "Trưởng ban Phát triển độc giả"
+  },
+  {
+   "key": "google_visits_week",
+   "group": "Độc giả web",
+   "label": "Lượt từ Google/tuần",
+   "baseline": 6,
+   "target_m1": 50,
+   "target_q1": 300,
+   "dir": "min",
+   "owner": "Trưởng ban Phát triển độc giả · Tổng biên tập"
+  },
+  {
+   "key": "pages_per_visit",
+   "group": "Độc giả web",
+   "label": "Trang/lượt truy cập",
+   "baseline": 1.37,
+   "target_m1": 1.6,
+   "target_q1": 1.8,
+   "dir": "min",
+   "owner": "Tổng biên tập"
+  },
+  {
+   "key": "fb_followers",
+   "group": "Facebook",
+   "label": "Người theo dõi Page",
+   "baseline": 86,
+   "target_m1": 150,
+   "target_q1": 400,
+   "dir": "min",
+   "owner": "Biên tập viên Mạng xã hội"
+  },
+  {
+   "key": "fb_views_per_post",
+   "group": "Facebook",
+   "label": "Lượt xem/post (TB 7 ngày)",
+   "baseline": 16.9,
+   "target_m1": 30,
+   "target_q1": 60,
+   "dir": "min",
+   "owner": "Tổng biên tập"
+  },
+  {
+   "key": "fb_clicks_week",
+   "group": "Facebook",
+   "label": "Lượt bấm link về site/tuần",
+   "baseline": 8,
+   "target_m1": 20,
+   "target_q1": 80,
+   "dir": "min",
+   "owner": "Biên tập viên Mạng xã hội"
+  },
+  {
+   "key": "bxh_views_week",
+   "group": "Bảng xếp hạng",
+   "label": "Lượt xem trang BXH/tuần",
+   "baseline": 68,
+   "target_m1": 80,
+   "target_q1": 200,
+   "dir": "min",
+   "owner": "Giám đốc Bảng xếp hạng"
+  }
+ ],
+ "baseline_note": "Mốc đo bằng scripts/report/kpi.py ngày 13/12/2026 (7 ngày). Ba mốc ước tính lúc đề xuất lệch so với đo thật: bài chuyên sâu/review 10 (ước 3), lượt bấm link FB 8 (ước 0), lượt xem BXH 68 (ước 30) — mục tiêu giữ nguyên chờ Chủ nhiệm quyết."
+}

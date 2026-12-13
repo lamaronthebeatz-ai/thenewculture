@@ -182,6 +182,7 @@ Kỹ thuật: WebFetch bị chặn → dùng nhiều truy vấn WebSearch song s
 
 ## 9. Chỉ số chất lượng (rà soát tuần chấm)
 
+> **KPI toàn tạp chí** (Chủ nhiệm duyệt 13/12/2026): `docs/ops/KPI.md` — rà soát tuần chạy `python3 scripts/report/kpi.py --sql | python3 scripts/newsdesk/db.py -x` và đưa bảng KPI (giá trị, mục tiêu, ▲▼) vào báo cáo tuần.
 > Từ 13/12/2026 chấm thêm (Trưởng ban Chuẩn mực & Kiểm chứng): sổ đính chính `corrections_log` 7 ngày (số đính chính, major, đính chính chậm > 24 giờ = 0), phiếu giao việc `desk_assignments` (tỷ lệ prio 1–2 được làm ≥ 70%), tít lỗi = 0. Sơ đồ tòa soạn: `docs/ops/MASTHEAD.md`.
 
 | Chỉ số | Mục tiêu |
