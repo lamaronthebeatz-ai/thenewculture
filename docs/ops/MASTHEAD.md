@@ -10,6 +10,7 @@ Các vị trí đều do AI đảm nhiệm: không gán tên người thật hay
 | **Nhà sáng lập – Chủ nhiệm** | Founder & Publisher | — (người) | — | — |
 | **Tổng biên tập** | Editor-in-Chief | 09:30 · 17:30 | `desks/TBT-tong-bien-tap.md` | `tbt` |
 | **Thư ký tòa soạn** | Managing Editor | 21:53 | (prompt lịch "Bảo trì cuối ngày") | `bao-tri` |
+| **Giám đốc Marketing & Tăng trưởng** | Head of Marketing & Audience Growth | T2 08:50 · hằng ngày 11:45, 17:45 · ngày 2 | `desks/MKT-marketing.md` | `mkt` |
 | **Trưởng ban Chuẩn mực & Kiểm chứng** | Standards & Research Chief | CN 10:37 | (prompt lịch "Rà soát tuần") | `review-tuan` |
 | **Trưởng ban Tin tức Việt Nam** | News Editor | 07:40 · 14:40 | `desks/A-tin-viet-nam.md` | `desk-a` |
 | **Trưởng ban Quốc tế & châu Á** | International Editor | 08:20 · 16:20 | `desks/B-quoc-te-chau-a.md` | `desk-b` |
@@ -22,10 +23,11 @@ Các vị trí đều do AI đảm nhiệm: không gán tên người thật hay
 
 ## Quan hệ báo cáo
 
-- Chủ nhiệm ← Tổng biên tập (định hướng, nội dung, uy tín) · Thư ký tòa soạn (vận hành, sửa lỗi cuối ngày)
+- Chủ nhiệm ← Tổng biên tập (định hướng, nội dung, uy tín) · Giám đốc Marketing & Tăng trưởng (độc giả, truyền thông) · Thư ký tòa soạn (vận hành, sửa lỗi cuối ngày)
   · Trưởng ban Phát triển độc giả (báo cáo ngày) · Trưởng ban Chuẩn mực (rà soát tuần).
-- Tổng biên tập ← các Trưởng ban A–E, Giám đốc BXH, Biên tập viên Mạng xã hội.
-- Các ban **không** tự đăng Facebook, **không** đổi Hero/Cover: chỉ đề cử (`fb_queue`). Tổng biên tập quyết.
+- Tổng biên tập ← các Trưởng ban A–E, Giám đốc BXH.
+- Giám đốc Marketing ← Biên tập viên Mạng xã hội. **Tường lửa biên tập**: Marketing đề xuất đề tài (`assign.py --propose`), Tổng biên tập duyệt; Marketing xếp lịch Facebook, Tổng biên tập duyệt/phủ quyết từng post.
+- Các ban **không** tự đăng Facebook, **không** đổi Hero/Cover: chỉ đề cử (`fb_queue`). Tổng biên tập duyệt, Marketing xếp lịch.
 
 ## Công cụ chung của tòa soạn
 
@@ -33,7 +35,8 @@ Các vị trí đều do AI đảm nhiệm: không gán tên người thật hay
 |---|---|---|
 | Giao đề tài (Tổng biên tập → ban) | `scripts/newsdesk/assign.py` | `chart_snapshots` `desk_assignments` |
 | Nhận đề tài, chống trùng | README §2 | `desk_claims` |
-| Đề cử Facebook | README §3 | `fb_queue` |
+| Đề cử Facebook (ban → TBT duyệt → MKT xếp lịch) | README §3 | `fb_queue` |
+| Kế hoạch truyền thông | `desks/MKT-marketing.md` | `mkt_plan`, `mkt_monthly` |
 | Đính chính / cập nhật công khai | `scripts/newsdesk/correction.py` | `corrections_log` |
 | KPI toàn tạp chí | `scripts/report/kpi.py` · `docs/ops/KPI.md` | `data/kpi/targets.json`, `kpi_weekly`, `kpi_monthly` |
 | Nhật ký lượt chạy | `scripts/newsdesk/runlog.py` | `ops_runlog` |
