@@ -31,7 +31,7 @@ Mọi khối SQL trong các file bàn đều chạy theo cách này.
 
 ## 1. Tiết kiệm hạn mức (coi như chi phí — nhưng KHÔNG giảm chuẩn chất lượng)
 
-1. **Dò tin bằng RSS trước**: `python3 scripts/newsdesk/rss_scan.py --group <vn|biz|intl|kpop> --hours <N>` (chỉ in tiêu đề). WebSearch chỉ để kiểm chứng/đối chiếu chủ đề đã chọn: mặc định `standard`; `extended` chỉ khi tin rất mới hoặc nguồn khó. Trần mỗi lượt: bàn A/B/E ≤ 10 lượt WebSearch, C bản tin ≤ 16, C bài sâu/D ≤ 12, TBT ≤ 2.
+1. **Dò tin bằng RSS trước**: `python3 scripts/newsdesk/rss_scan.py --group <vn|biz|intl|kpop> --hours <N>` (chỉ in tiêu đề). WebSearch chỉ để kiểm chứng/đối chiếu chủ đề đã chọn: mặc định `standard`; `extended` chỉ khi tin rất mới hoặc nguồn khó. Trần mỗi lượt: bàn A/B/E ≤ 10 lượt WebSearch, C bản tin ≤ 16, C bài sâu/D ≤ 12, TBT ≤ 3.
 2. Đọc bài nguồn bằng `curl` + trích `<p>` (xem PLAYBOOK) thay vì nhiều lượt WebSearch; chỉ in đoạn cần (≤ 60 dòng).
 3. Không Read lại file vừa Write/Edit; không in cả JSON lớn — lọc bằng python trước khi in.
 4. Chọn chủ đề **trước** khi nghiên cứu sâu; chủ đề không đạt ngưỡng nguồn §4 sau 2–3 lượt tìm → bỏ ngay.
