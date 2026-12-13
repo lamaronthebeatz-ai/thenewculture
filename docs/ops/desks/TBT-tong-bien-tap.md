@@ -70,9 +70,8 @@ Khung giờ: **12:15**, **19:15**, **20:15**, **21:15**. Lượt 09:30 xếp 12:
 - Hàng đợi: `select rows from chart_snapshots where source='fb_queue' and period_end >= current_date - 1`; chọn bài chưa đăng,
   ưu tiên prio 1, bài Việt Nam, bài đang Hero; bỏ bản tin ngày. Tin nóng được chen vào khung gần nhất.
 - **Duyệt chữ post** như duyệt tít: đúng sự thật, không giật tít, không chép nguyên sapo, không cụm "theo báo…".
-- Định dạng: 19:15 và 20:15 `--format auto`; 12:15 và 21:15 `--format link` (đợt thử nghiệm ảnh/link kết thúc 13/12 —
-  giữ nguyên cho tới khi Chủ nhiệm duyệt kết quả). Dạng ảnh: kết "Đọc bài đầy đủ ở bình luận 👇", không link trong chữ,
-  ghi `fb_link_comments` (PLAYBOOK §7b). Dạng link: kết "Đọc trên TNC 👇".
+- Định dạng (CHÍNH THỨC từ 13/12/2026): 19:15 và 20:15 `--format auto` (luân phiên ảnh ↔ link); 12:15 và 21:15 luôn `--format link`.
+  Dạng ảnh: kết "Đọc bài đầy đủ ở bình luận 👇", không link trong chữ, ghi `fb_link_comments` (PLAYBOOK §7b). Dạng link: kết "Đọc trên TNC 👇".
 - `python3 scripts/social/fb_post.py --check` → `--slug <slug> --message-file <file> --at HH:MM --format …`. Token lỗi → ghi issue, báo Chủ nhiệm.
 - Đánh dấu bài đã xếp trong `fb_queue` (thêm `"done":true,"post_id":…`).
 

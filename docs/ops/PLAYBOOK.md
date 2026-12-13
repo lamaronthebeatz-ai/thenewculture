@@ -140,13 +140,14 @@ Kỹ thuật: WebFetch bị chặn → dùng nhiều truy vấn WebSearch song s
 - COVER STORY = 1 bài `featured`, ưu tiên phân tích/feature dài, giữ tối đa 3–4 ngày.
 - Mọi UPDATE trang chủ → dispatch build.
 
-## 7b. Facebook Page — định dạng post (thử nghiệm 06/12 → 13/12/2026)
+## 7b. Facebook Page — định dạng post (CHÍNH THỨC từ 13/12/2026, Chủ nhiệm duyệt; thử nghiệm 06/12 → 13/12)
 
 - Mọi post bài lẻ dùng `fb_post.py --slug <slug> --message-file <f> --at <HH:MM> --format auto`: script tự đăng NGƯỢC định dạng post gần nhất (ảnh bìa ↔ link), để 2 dạng có số mẫu ngang nhau.
 - Dạng ảnh (yêu cầu chủ tạp chí 06/12): chữ post **không có link, không có credit ảnh** (tạp chí đã ghi credit trên site). Kết message bằng "Đọc bài đầy đủ ở bình luận 👇". **Link bài nằm ở bình luận đầu tiên**: post hẹn giờ → ngay sau khi tạo post, ghi `{post_id, slug, at}` vào `chart_snapshots` source `fb_link_comments`, period_end = ngày đăng (append vào `rows.pending`); lịch "TNC FB link comments" (19:50 và 20:50) đọc danh sách, với post đã lên sóng chạy `fb_post.py --comment <post_id> --slug <slug>` rồi đánh dấu done.
 - Dạng link: giữ như cũ (Facebook hiện thẻ link), kết "Đọc trên TNC 👇".
 - Album BXH thứ Bảy giữ dạng album 3 ảnh, nhưng 3 link bảng xếp hạng cũng đưa vào **bình luận đầu tiên** (ghi `fb_link_comments` với `slug` = slug bài Nhạc Việt và `extra_links` = 3 trang bxh), chữ post kết "Xem đủ 3 bảng ở bình luận 👇".
-- Đo: `fb_post.py --stats` có trường `format`; báo cáo tối so trung bình views/reach/clicks 2 dạng. 13/12 chốt dạng thắng (chênh ≥ 30% views trung bình), ghi kết quả vào §10.
+- Lịch chính thức: 12:15 và 21:15 dạng link; 19:15 và 20:15 `--format auto` (luân phiên ảnh ↔ link); album BXH thứ Bảy 19:30. Không đổi khi chưa có Chủ nhiệm duyệt.
+- Đo: `fb_post.py --stats` có trường `format`; báo cáo tối vẫn so views/reach/clicks 2 dạng để theo dõi.
 
 ## 7c. Bài sống: Theo dõi Mai Vàng 2026 (`mai-vang-2026-theo-doi-binh-chon`)
 
