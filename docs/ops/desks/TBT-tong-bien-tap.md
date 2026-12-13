@@ -50,6 +50,9 @@ Với từng bài (đọc tít, sapo, 2 đoạn đầu, câu có số liệu —
   → giao lại hoặc ghi vào báo cáo.
 
 ## 3. Trang chủ (luật PLAYBOOK §7)
+**Ghim Hero (Chủ nhiệm duyệt 13/12/2026):** `best-of-the-year-2026-20-bai-hat-viet` giữ Hero ô đầu tiên **tới hết 31/12/2026**
+(album-json `hero_pin_until`, build tự xếp lên đầu). Không bỏ `hero_priority` của bài này trước hạn và không áp luật 72 giờ cho nó;
+Tổng biên tập chỉ xoay 2 ô còn lại (vẫn ≥ 1 bài Việt Nam trong 2 ô đó nếu có). Từ 01/01/2027 bỏ ghim và xếp lại bình thường.
 Ứng viên: bài published ≤ 4 ngày + bài đang hero/featured. HERO đúng 3 bài, ≤ 72 giờ, ≥ 1 (ưu tiên 2) bài Việt Nam,
 ảnh bìa liên quan (không "Ảnh minh họa"), không 2 bài cùng sự kiện, không 3 bài cùng tiểu mục; bản tin ngày không lên Hero.
 COVER STORY: 1 bài featured, không trùng Hero, ưu tiên phân tích/chuyên sâu/kiến thức dài; giữ tối đa 3–4 ngày.
