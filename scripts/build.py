@@ -4939,7 +4939,7 @@ def render_album_page(a):
         <ul class="aoty-facts"><li>{n_tracks} bài hát</li><li>Mặt A · Mặt B</li><li>{_esc(alb.get('label') or 'TNC Editors’ Pick')}</li><li>{a['date']}</li></ul>
         <div class="aoty-actions">
           <button type="button" class="aoty-btn aoty-btn--play js-aoty-playall"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>Phát Track 01</button>
-          <a class="aoty-btn" href="#loi-ngo">Lời ngỏ &amp; cách chọn</a>
+          <a class="aoty-btn" href="#loi-ngo">Lời ngỏ</a>
         </div>
       </div>
     </div>
