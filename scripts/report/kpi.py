@@ -109,6 +109,10 @@ def main():
             v["pages_per_visit"] = round(pv / visits, 2) if visits else None
             v["google_visits_week"] = sum((r.get("sum") or {}).get("visits") or r["count"] for r in cf.get("refs", [])
                                           if "google." in (r["dimensions"]["refererHost"] or ""))
+            # Lượt bấm link về site từ Facebook = lượt truy cập có referer *facebook.com (Cloudflare) —
+            # chính xác hơn post_clicks của Graph API (luôn trả 0 với post dạng link, kiểm 14/12/2026).
+            v["fb_clicks_week"] = sum((r.get("sum") or {}).get("visits") or r["count"] for r in cf.get("refs", [])
+                                      if "facebook." in (r["dimensions"]["refererHost"] or ""))
             v["bxh_views_week"] = sum(r["count"] for r in cf.get("pages", [])
                                       if "bxh" in r["dimensions"]["requestPath"]
                                       or "tnc-selects" in r["dimensions"]["requestPath"])
@@ -121,7 +125,7 @@ def main():
             v["fb_followers"] = st.get("followers")
             if posts:
                 v["fb_views_per_post"] = round(sum(p.get("views") or 0 for p in posts) / len(posts), 1)
-                v["fb_clicks_week"] = sum(p.get("clicks") or 0 for p in posts)
+                v.setdefault("fb_clicks_week", sum(p.get("clicks") or 0 for p in posts))
         except Exception as e:  # noqa: BLE001
             notes.append(f"Facebook: {e}")
 

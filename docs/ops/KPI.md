@@ -19,7 +19,7 @@ Giai đoạn: **tháng 1** (tới 31/01/2027) dùng `target_m1`, **quý I** (t�
 | | Trang/lượt (`pages_per_visit`) | pageviews / visits | 1,37 | ≥ 1,6 | ≥ 1,8 | Tổng biên tập |
 | Facebook | Người theo dõi (`fb_followers`) | `fb_post.py --stats` | 86 | ≥ 150 | ≥ 400 | Marketing & Tăng trưởng |
 | | Lượt xem/post (`fb_views_per_post`) | trung bình post 7 ngày | 16,9 | ≥ 30 | ≥ 60 | Marketing & Tăng trưởng |
-| | Lượt bấm link (`fb_clicks_week`) | tổng clicks post 7 ngày | 8 | ≥ 20 | ≥ 80 | Marketing & Tăng trưởng |
+| | Lượt bấm link (`fb_clicks_week`) | lượt truy cập có referer facebook.com (Cloudflare) — từ 14/12/2026 thay `post_clicks` của Graph API (luôn = 0 với post dạng link) | 8 | ≥ 20 | ≥ 80 | Marketing & Tăng trưởng |
 | BXH | Lượt xem trang BXH (`bxh_views_week`) | đường dẫn chứa `bxh` hoặc `tnc-selects` | 68 | ≥ 80 | ≥ 200 | Giám đốc BXH |
 
 > 13/12/2026 Chủ nhiệm duyệt nâng mục tiêu bài chuyên sâu/review lên ≥ 10 (tháng 1), ≥ 12 (quý I) và giao các chỉ số độc giả/Facebook cho Phòng Marketing & Tăng trưởng.
