@@ -1,0 +1,12 @@
+{
+ "note": "Sổ dự đoán TNC Insights. Mỗi dự đoán: mức tin cậy cao/trung bình/thấp, mốc và cách kiểm chứng. Chấm điểm công khai (dung/sai/chua-ro) đúng mốc. Không sửa nội dung dự đoán sau khi đăng.",
+ "forecasts": [
+  {"id": "2027-01", "made": "2026-12-15", "source": "nhac-viet-2026-sau-chuyen-dong-bay-du-doan-2027", "text": "Bài trụ hạng ≥ 2 năm vẫn chiếm ≥ 30% lượt nghe bảng Spotify Việt Nam", "confidence": "cao", "check_by": "2027-12-10", "how": "Phân tích bảng ngày Spotify VN đầu tháng 12/2027 (như bài 76/200)", "result": null},
+  {"id": "2027-02", "made": "2026-12-15", "source": "nhac-viet-2026-sau-chuyen-dong-bay-du-doan-2027", "text": "Ít nhất 3 trong top 5 nghệ sĩ Việt Spotify Wrapped 2027 là rapper", "confidence": "trung-binh", "check_by": "2027-12-10", "how": "Spotify Wrapped 2027 Việt Nam", "result": null},
+  {"id": "2027-03", "made": "2026-12-15", "source": "nhac-viet-2026-sau-chuyen-dong-bay-du-doan-2027", "text": "Ít nhất 2 thương hiệu concert Việt diễn ở nước ngoài trong năm 2027", "confidence": "trung-binh", "check_by": "2027-12-31", "how": "Bài concert TNC 2027 + thông báo ban tổ chức", "result": null},
+  {"id": "2027-04", "made": "2026-12-15", "source": "nhac-viet-2026-sau-chuyen-dong-bay-du-doan-2027", "text": "Ít nhất một nền tảng nghe nhạc ở Việt Nam công bố chính sách riêng cho nhạc AI", "confidence": "trung-binh", "check_by": "2027-12-31", "how": "Thông báo chính thức của nền tảng", "result": null},
+  {"id": "2027-05", "made": "2026-12-15", "source": "nhac-viet-2026-sau-chuyen-dong-bay-du-doan-2027", "text": "Có thêm ít nhất một vụ xử lý bản quyền âm nhạc trên nền tảng số tại Việt Nam được công bố", "confidence": "trung-binh", "check_by": "2027-12-31", "how": "Thông báo cơ quan chức năng", "result": null},
+  {"id": "2027-06", "made": "2026-12-15", "source": "nhac-viet-2026-sau-chuyen-dong-bay-du-doan-2027", "text": "Ít nhất một MV dân gian đương đại phát hành năm 2027 vượt 30 triệu lượt xem YouTube", "confidence": "trung-binh", "check_by": "2027-12-31", "how": "YouTube Data API", "result": null},
+  {"id": "2027-07", "made": "2026-12-15", "source": "nhac-viet-2026-sau-chuyen-dong-bay-du-doan-2027", "text": "Một thương vụ đầu tư hoặc mua catalog có nhạc Việt được công bố", "confidence": "thap", "check_by": "2027-12-31", "how": "Thông cáo chính thức", "result": null}
+ ]
+}

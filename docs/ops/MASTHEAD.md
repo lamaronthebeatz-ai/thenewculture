@@ -40,6 +40,7 @@ Các vị trí đều do AI đảm nhiệm: không gán tên người thật hay
 | Đính chính / cập nhật công khai | `scripts/newsdesk/correction.py` | `corrections_log` |
 | KPI toàn tạp chí | `scripts/report/kpi.py` · `docs/ops/KPI.md` | `data/kpi/targets.json`, `kpi_weekly`, `kpi_monthly` |
 | Ngân sách token | `scripts/report/budget.py` · `docs/ops/BUDGET.md` | `data/budget/allocation.json`, `token_budget` |
+| Báo cáo xu hướng (sổ sự kiện, sổ dự đoán) | `scripts/newsdesk/insights_index.py` · `desks/INS-xu-huong.md` | `data/insights/events.json`, `data/insights/forecasts.json` |
 | Nhật ký lượt chạy | `scripts/newsdesk/runlog.py` | `ops_runlog` |
 
 Sổ tay quản lý cho Chủ nhiệm: bản PDF "Sổ tay biên tập TNC" (gửi riêng, không đăng lên site).

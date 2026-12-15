@@ -10,6 +10,7 @@ Mỗi bàn là 1 lịch tự động, **mỗi lượt chạy trong một phiên 
 | Biên tập viên cao cấp – Kiến thức ngành (bàn D) | `D-kien-thuc-kinh-doanh.md` | T2, T4, T6 10:00 | `desk-d` |
 | Trưởng ban Đánh giá & Chuyên đề (bàn E) | `E-danh-gia-chuyen-sau.md` | T3, T5, T7 13:00 | `desk-e` |
 | Tổng biên tập | `TBT-tong-bien-tap.md` | 09:30 · 17:30 | `tbt` |
+| TNC Insights — Nhịp thị trường (Trưởng ban Đánh giá & Chuyên đề) | `INS-xu-huong.md` | ngày 3 hằng tháng 10:37 | `insights` |
 | Giám đốc Marketing & Tăng trưởng | `MKT-marketing.md` | T2 08:50 · 11:45 · 17:45 · ngày 2 | `mkt` |
 | Biên tập viên Mạng xã hội | `FB-link-comments.md` | 19:50 · 20:50 | `fb_link_comments` |
 | Trưởng ban Phát triển độc giả | `BC-bao-cao-ngay.md` | 21:23 | `report` |
