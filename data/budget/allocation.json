@@ -1,0 +1,15 @@
+{
+ "note": "Ngân sách token hằng tuần — Chủ nhiệm duyệt 15/12/2026. 1 đơn vị = 1% hạn mức tuần (gói Pro, đặt lại 15:00 Chủ nhật giờ VN). Chi tiết: docs/ops/BUDGET.md. Đổi phân bổ cần Chủ nhiệm duyệt.",
+ "week_reset": {"weekday": 6, "hour": 15, "tz": "Asia/Ho_Chi_Minh"},
+ "thresholds": {"warn_before_friday": 70, "save_mode": 85},
+ "allocation": [
+  {"key": "desks", "label": "Các ban viết bài A–E + bản tin sáng", "units": 45, "jobs": ["desk-a", "desk-b", "desk-c", "desk-d", "desk-e", "brief", "news-sang", "news-chieu"]},
+  {"key": "editorial", "label": "Tổng biên tập, Thư ký tòa soạn, Chuẩn mực, Báo cáo ngày", "units": 12, "jobs": ["tbt", "bao-tri", "review-tuan", "report"]},
+  {"key": "marketing", "label": "Marketing (lịch đăng, kế hoạch, bình luận link)", "units": 8, "jobs": ["mkt", "fb_link_comments"]},
+  {"key": "charts", "label": "Bảng xếp hạng tuần/tháng", "units": 5, "jobs": ["bxh-tuan", "bxh-thang"]},
+  {"key": "insights", "label": "Báo cáo xu hướng", "units": 2, "jobs": ["insights"]},
+  {"key": "owner", "label": "Chủ nhiệm làm việc trực tiếp (phiên chính, dự án đặc biệt)", "units": 18, "jobs": []},
+  {"key": "reserve", "label": "Dự phòng (tin nóng, sự cố)", "units": 10, "jobs": []}
+ ],
+ "save_mode_skips": ["desk-b lượt 16:20", "tbt lượt 09:30 (gộp vào 17:30)", "mkt lượt 11:45 (chỉ xếp lịch tối)"]
+}

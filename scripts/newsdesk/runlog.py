@@ -40,6 +40,9 @@ run = {"job": a.job, "status": a.status, "at": now.strftime("%Y-%m-%dT%H:%M%z"),
        "issues": a.issue, "lessons": a.lesson}
 if a.minutes is not None:
     run["minutes"] = a.minutes
+else:
+    import sys
+    print("CẢNH BÁO: thiếu --minutes (bắt buộc cho ngân sách token, docs/ops/BUDGET.md)", file=sys.stderr)
 payload = json.dumps({"runs": [run]}, ensure_ascii=False).replace("$rl$", "")
 print(f"""insert into public.chart_snapshots(source, period_end, rows) values ('ops_runlog', '{now.date()}', $rl${payload}$rl$::jsonb)
 on conflict (source, period_end) do update set rows = jsonb_set(chart_snapshots.rows, '{{runs}}',
