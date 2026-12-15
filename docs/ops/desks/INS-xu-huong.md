@@ -18,3 +18,19 @@ Giám đốc BXH cấp dữ liệu (bảng tuần/tháng), Marketing cấp số 
 5. Ảnh bìa: theo PLAYBOOK §6; bài tổng hợp nhiều chủ thể → ảnh của chủ thể nổi bật nhất tháng (MV chính thức) hoặc ảnh TNC.
 6. lint → make_sql | db.py -x → verify_live → đề cử FB (prio 2) → commit `data/insights/*` (PR + squash merge) →
    runlog `--job insights --minutes <phút>`.
+
+## Biểu đồ hoạt ảnh (từ 15/12/2026)
+
+Bài Insights nên có 2–5 biểu đồ, mỗi biểu đồ là một đoạn riêng trong thân bài (JSON 1 dòng, không có dòng trống):
+
+```
+```chart-json
+{"type":"stats|stack|bars|donut|forecasts","kicker":"…","title":"…","note":"Dữ liệu: …", ...}
+```
+```
+
+- `stats`: `items:[{value,suffix,label,decimals}]` · `stack`: `segments:[{value,label,color}]` (tổng 100) ·
+  `bars`: `items:[{label,value,highlight}]` · `donut`: `value,label` · `forecasts`: `items:[{text,confidence:cao|trung-binh|thap,check,status:dung|sai|mot-phan}]`.
+- CHỈ dùng số đã có link nguồn trong bài; `note` ghi đơn vị công bố dữ liệu. Số bài TNC theo chủ đề phải ghi "phân loại tự động theo từ khóa".
+- Lint và đếm từ bỏ qua khối biểu đồ, nên phần chữ vẫn phải đủ 1.500 từ.
+- Mẫu: bài `nhac-viet-2026-sau-chuyen-dong-bay-du-doan-2027`.

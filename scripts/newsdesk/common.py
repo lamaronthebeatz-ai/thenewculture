@@ -45,9 +45,17 @@ LENGTH = {
 }
 
 
+CHART_RE = re.compile(r"```chart-json.*?```", re.S)
+
+
+def strip_charts(md):
+    """Bỏ khối dữ liệu biểu đồ (```chart-json```) — không tính là chữ của bài."""
+    return CHART_RE.sub("", md or "")
+
+
 def word_count(md):
     """Cách đếm thống nhất: bỏ URL trong link, bỏ ký hiệu markdown, tách khoảng trắng."""
-    t = re.sub(r"\]\([^)]*\)", "]", md)
+    t = re.sub(r"\]\([^)]*\)", "]", strip_charts(md))
     t = re.sub(r"(?m)^\|?\s*:?-{2,}.*$", "", t)  # dòng phân cách bảng
     t = re.sub(r"[#*\[\]|>_`]", " ", t)
     return len(t.split())
