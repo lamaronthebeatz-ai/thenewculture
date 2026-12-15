@@ -30,6 +30,11 @@ Supabase project `fbszztwnkyvvrrstpcmr`: phiên tự động KHÔNG có MCP — 
 - Nhật ký: `python3 scripts/newsdesk/runlog.py --job … | python3 scripts/newsdesk/db.py -x`.
 Mọi khối SQL trong các file bàn đều chạy theo cách này.
 
+**Ngân sách token** (`docs/ops/BUDGET.md`): ngay sau khi khởi động, đọc chế độ tuần
+`python3 scripts/newsdesk/db.py -q "select rows->>'mode' mode from chart_snapshots where source='token_budget' order by period_end desc limit 1"`.
+Nếu `tiet-kiem` và lượt của bạn nằm trong danh sách bỏ (bàn Quốc tế 16:20, Tổng biên tập 09:30, Marketing 11:45) → runlog
+`--status skipped --issue "chế độ tiết kiệm token"` rồi dừng.
+
 ## 1. Tiết kiệm hạn mức (coi như chi phí — nhưng KHÔNG giảm chuẩn chất lượng)
 
 1. **Dò tin bằng RSS trước**: `python3 scripts/newsdesk/rss_scan.py --group <vn|biz|intl|kpop> --hours <N>` (chỉ in tiêu đề). WebSearch chỉ để kiểm chứng/đối chiếu chủ đề đã chọn: mặc định `standard`; `extended` chỉ khi tin rất mới hoặc nguồn khó. Trần mỗi lượt: Marketing lượt tuần ≤ 4, lượt lịch đăng 0; bàn A/B/E ≤ 10 lượt WebSearch, C bản tin ≤ 16, C bài sâu/D ≤ 12, TBT ≤ 3.
@@ -40,6 +45,7 @@ Mọi khối SQL trong các file bàn đều chạy theo cách này.
 6. `verify_live.py --dispatch` 1 lần cho tất cả slug của lượt. Phiên tự động thường KHÔNG có quyền GitHub API: script tự bỏ dispatch và chờ trang (bài mới build qua webhook ~2–4 phút; đổi Hero/Cover chờ cron 15 phút) — không thử gh api lại, không chờ thủ công. Cần sửa code (build.py/script) → ghi runlog issue để phiên chính xử lý, không tự PR.
 7. Không có tin đạt chuẩn → runlog `skipped`, kết thúc ngay (không viết cho đủ).
 8. Báo cáo cuối lượt ≤ 8 dòng (người dùng đọc trên điện thoại).
+9. **Runlog luôn có `--minutes <số phút từ lúc bắt đầu lượt>`** — thước đo chi phí của ngân sách token (BUDGET.md).
 
 ## 2. Chống trùng giữa các bàn
 

@@ -51,6 +51,9 @@ Làm:
 thử nghiệm đã chạy và kết luận, kế hoạch tháng sau (chiến dịch trọng điểm theo lịch âm nhạc), đề xuất chỉnh mục tiêu (chờ Chủ nhiệm duyệt).
 Lưu `chart_snapshots` source `mkt_monthly`. Đối tác: danh sách 5 nghệ sĩ/hãng/ban tổ chức nên mời hợp tác + **thư soạn sẵn** cho Chủ nhiệm tự gửi.
 
+## 4b. Ngân sách
+Mọi đề xuất chiến dịch/kênh mới kèm ước tính chi phí đơn vị/tuần (`docs/ops/BUDGET.md`). Khoản Marketing: 8 đơn vị/tuần.
+
 ## 5. Runlog `mkt`
 `python3 scripts/newsdesk/runlog.py --job mkt --status ok --metric scheduled=<số post> --metric proposed=<số đề xuất> --issue "…" | python3 scripts/newsdesk/db.py -x`
 Báo cáo lượt hằng ngày ≤ 4 dòng (post đã hẹn: giờ, dạng, bài).
