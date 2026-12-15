@@ -303,6 +303,14 @@ def _md_body_to_blocks(md):
         if not para:
             continue
 
+        # Biểu đồ hoạt ảnh: khối ```chart-json {...}``` (JSON không có dòng trống)
+        if para.startswith("```chart-json"):
+            try:
+                blocks.append(("chart", json.loads(para[len("```chart-json"):].rstrip("`").strip())))
+            except Exception as e:  # noqa: BLE001
+                print(f"  ! chart-json lỗi: {e}")
+            continue
+
         # Nhiều ảnh liền nhau (mỗi dòng 1 ảnh, cùng 1 đoạn) -> lưới ảnh 2 cột
         _img_lines = para.split('\n')
         if len(_img_lines) > 1 and all(re.match(r'^!\[([^\]]*)\]\(([^)]+)\)\s*$', l.strip()) for l in _img_lines):
@@ -4737,10 +4745,101 @@ def render_ranking(items):
       </li>""")
     return ('\n    <ol class="ranking">' + "".join(rows) + "\n    </ol>")
 
+# -----------------------------------------------------------------
+# BIỂU ĐỒ HOẠT ẢNH TRONG BÀI (khối ```chart-json```) — SVG/CSS thuần, không thư viện.
+# Loại: stack (thanh tỉ lệ), stats (số đếm), bars (cột ngang), donut (vòng), forecasts (thẻ dự đoán).
+# Chạy khi cuộn tới (IntersectionObserver); prefers-reduced-motion -> hiện tĩnh.
+# -----------------------------------------------------------------
+def _fmt_vn_num(v, dec=0):
+    s = f"{float(v):,.{dec}f}"
+    return s.replace(",", " ").replace(".", ",")
+
+
+def _render_chart(c):
+    t = c.get("type")
+    e = lambda x: _html_attr(x)  # noqa: E731
+    title = c.get("title", "")
+    note = c.get("note", "")
+    head = (f'<p class="tc-kicker">{_inline_md(c["kicker"])}</p>' if c.get("kicker") else "") + \
+           (f'<h3 class="tc-title">{_inline_md(title)}</h3>' if title else "")
+    foot = f'<figcaption class="tc-note">{_inline_md(note)}</figcaption>' if note else ""
+    body = ""
+    if t == "stack":
+        segs = c.get("segments", [])
+        total = sum(float(x["value"]) for x in segs) or 1
+        dec = c.get("decimals", 1); unit = e(c.get("unit", "%"))
+        bar = "".join(
+            f'<span class="tc-stack__seg tc-c{x.get("color", i) % 4}" style="--w:{float(x["value"]) / total * 100:.2f}%;--d:{i * 0.25:.2f}s">'
+            + (f'<span class="tc-stack__v"><b data-count="{x["value"]}" data-dec="{dec}">{_fmt_vn_num(x["value"], dec)}</b>{unit}</span>'
+               if float(x["value"]) / total >= 0.14 else "") + '</span>'
+            for i, x in enumerate(segs))
+        legend = "".join(f'<li><i class="tc-c{x.get("color", i) % 4}"></i><span><strong>{_fmt_vn_num(x["value"], dec)}{unit}</strong> '
+                         f'{_inline_md(x["label"])}</span></li>' for i, x in enumerate(segs))
+        body = f'<div class="tc-stack" role="img" aria-label="{e(title)}">{bar}</div><ul class="tc-legend">{legend}</ul>'
+    elif t == "stats":
+        items = "".join(
+            f'<div class="tc-stat" style="--d:{i * 0.15:.2f}s"><div class="tc-stat__num">{e(x.get("prefix", ""))}'
+            f'<b data-count="{x["value"]}" data-dec="{x.get("decimals", 0)}">{_fmt_vn_num(x["value"], x.get("decimals", 0))}</b>'
+            f'<small>{e(x.get("suffix", ""))}</small></div><div class="tc-stat__lbl">{_inline_md(x["label"])}</div></div>'
+            for i, x in enumerate(c.get("items", [])))
+        body = f'<div class="tc-stats">{items}</div>'
+    elif t == "bars":
+        its = c.get("items", [])
+        mx = max([float(x["value"]) for x in its] or [1])
+        rows = "".join(
+            f'<li class="tc-bar{" tc-bar--hl" if x.get("highlight") else ""}" style="--w:{float(x["value"]) / mx * 100:.2f}%;--d:{i * 0.08:.2f}s">'
+            f'<span class="tc-bar__lbl">{_inline_md(x["label"])}</span><span class="tc-bar__track"><span class="tc-bar__fill"></span></span>'
+            f'<span class="tc-bar__val"><b data-count="{x["value"]}" data-dec="0">{_fmt_vn_num(x["value"])}</b>{e(c.get("unit", ""))}</span></li>'
+            for i, x in enumerate(its))
+        body = f'<ol class="tc-bars">{rows}</ol>'
+    elif t == "donut":
+        v = float(c.get("value", 0)); dec = c.get("decimals", 1)
+        r = 54; circ = 2 * 3.14159265 * r
+        body = (f'<div class="tc-donut"><svg viewBox="0 0 140 140" role="img" aria-label="{e(title)}">'
+                f'<circle class="tc-donut__bg" cx="70" cy="70" r="{r}"/>'
+                f'<circle class="tc-donut__fg" cx="70" cy="70" r="{r}" style="--circ:{circ:.2f};--off:{circ * (1 - v / 100):.2f}"/></svg>'
+                f'<div class="tc-donut__mid"><b data-count="{v}" data-dec="{dec}">{_fmt_vn_num(v, dec)}</b>%</div>'
+                f'<p class="tc-donut__lbl">{_inline_md(c.get("label", ""))}</p></div>')
+    elif t == "forecasts":
+        lv = {"cao": (3, "Cao"), "trung-binh": (2, "Trung bình"), "thap": (1, "Thấp")}
+        cards = ""
+        for i, x in enumerate(c.get("items", [])):
+            n, name = lv.get(x.get("confidence", "trung-binh"), (2, "Trung bình"))
+            st = x.get("status", "")
+            badge = {"dung": "Đúng", "sai": "Sai", "mot-phan": "Đúng một phần"}.get(st, "Đang theo dõi")
+            pips = "".join(f'<i class="{"on" if k < n else ""}"></i>' for k in range(3))
+            cards += (f'<li class="tc-fc tc-fc--{st or "open"}" style="--d:{i * 0.1:.2f}s">'
+                      f'<span class="tc-fc__no">{i + 1:02d}</span><p class="tc-fc__txt">{_inline_md(x["text"])}</p>'
+                      f'<div class="tc-fc__meta"><span class="tc-fc__conf">Tin cậy <span class="tc-pips tc-pips--{n}">{pips}</span> {name}</span>'
+                      f'<span class="tc-fc__badge">{badge}</span></div>'
+                      f'<p class="tc-fc__chk">Kiểm chứng: {_inline_md(x.get("check", ""))}</p></li>')
+        body = f'<ol class="tc-fcs">{cards}</ol>'
+    else:
+        return ""
+    return f'      <figure class="tc-chart tc-chart--{e(t)}">{head}{body}{foot}</figure>'
+
+
+CHART_JS = """      <script>
+(function(){var R=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function fmt(v,d){var s=v.toFixed(d).split('.');s[0]=s[0].replace(/\\B(?=(\\d{3})+(?!\\d))/g,'\\u00a0');return s.join(',');}
+function count(b){var to=parseFloat(b.dataset.count),d=+b.dataset.dec||0,t0=null,D=1400;
+ function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/D);p=1-Math.pow(1-p,3);b.textContent=fmt(to*p,d);if(p<1)requestAnimationFrame(f);}
+ requestAnimationFrame(f);}
+function go(el){el.classList.add('is-in');if(!R)el.querySelectorAll('[data-count]').forEach(count);}
+var els=document.querySelectorAll('.tc-chart');
+if(R||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('is-in','tc-static');});return;}
+els.forEach(function(e){e.classList.add('tc-anim');});
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){go(x.target);io.unobserve(x.target);}});},{threshold:.35});
+els.forEach(function(e){io.observe(e);});})();
+</script>"""
+
+
 def render_body_blocks(blocks):
     out = []
     for kind, payload in blocks:
-        if kind == "p":
+        if kind == "chart":
+            out.append(_render_chart(payload))
+        elif kind == "p":
             out.append(f"      <p>{payload}</p>")
         elif kind == "h2":
             out.append(f"      <h2>{payload}</h2>")
@@ -4797,6 +4896,8 @@ def render_body_blocks(blocks):
                 f'width="100%" height="{height}" frameborder="0" loading="lazy" '
                 f'title="SoundCloud player"></iframe></div>'
             )
+    if any(k == "chart" for k, _ in blocks):
+        out.append(CHART_JS)
     return "\n".join(out)
 
 def article_schema_json(a, s, path):
