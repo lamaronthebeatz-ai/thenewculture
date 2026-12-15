@@ -31,7 +31,7 @@ Supabase project `fbszztwnkyvvrrstpcmr`: phiên tự động KHÔNG có MCP — 
 Mọi khối SQL trong các file bàn đều chạy theo cách này.
 
 **Ngân sách token** (`docs/ops/BUDGET.md`): ngay sau khi khởi động, đọc chế độ tuần
-`python3 scripts/newsdesk/db.py -q "select rows->>'mode' mode from chart_snapshots where source='token_budget' order by period_end desc limit 1"`.
+`python3 scripts/report/budget.py --status | grep '"mode"'` (chỉ tính tuần hiện tại; tuần mới tự về `binh-thuong`).
 Nếu `tiet-kiem` và lượt của bạn nằm trong danh sách bỏ (bàn Quốc tế 16:20, Tổng biên tập 09:30, Marketing 11:45) → runlog
 `--status skipped --issue "chế độ tiết kiệm token"` rồi dừng.
 
