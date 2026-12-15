@@ -33,6 +33,7 @@ STATIC_PAGES = {"bxh.html", "bxh-nhac-viet.html", "bxh-underground.html", "bxh-i
 
 def lint(md, kind, title="", dek="", slug=""):
     errs, warns, info = [], [], {}
+    md = common.strip_charts(md)
     wc = common.word_count(md)
     info["words"] = wc
     info["read_time"] = common.read_time(md)
