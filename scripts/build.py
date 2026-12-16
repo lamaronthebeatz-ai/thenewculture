@@ -3910,6 +3910,147 @@ def _render_block_custom_markdown(block, ctx):
     {inner}
   </section>"""
 
+def _art_ts(a):
+    """Mốc thời gian để sắp xếp (ISO publish; thiếu thì dùng ngày hiển thị)."""
+    iso = a.get("published_iso") or ""
+    if iso:
+        return iso[:19]
+    d = _parse_vn_date(a.get("date", ""))
+    return d.isoformat() if d.year > 1 else "0000"
+
+
+def _cat_label(a):
+    c = CATEGORIES_BY_SLUG.get(a.get("category") or "")
+    if c:
+        return c["name"]
+    return SERIES_BY_SLUG[a["series"]]["name"]
+
+
+def _render_block_category_sections(block, ctx):
+    """Khu bài viết theo từng chuyên mục (16/12/2026): mỗi chuyên mục cấp 1 một
+    hàng — 1 bài lớn + 3 bài nhỏ mới nhất, nút "Xem tất cả". Thứ tự & danh sách
+    chuyên mục theo Dashboard › Categories (sort_order); config tùy chọn:
+    {"categories": [slug…], "per_category": 4, "min_articles": 2}. Chuyên mục
+    chưa đủ bài tự ẩn."""
+    cfg = block.get("config") or {}
+    try:
+        per = max(2, min(7, int(cfg.get("per_category") or 4)))
+    except (TypeError, ValueError):
+        per = 4
+    try:
+        min_n = max(1, int(cfg.get("min_articles") or 2))
+    except (TypeError, ValueError):
+        min_n = 2
+    wanted = cfg.get("categories") or [c["slug"] for c in TOP_CATEGORIES]
+    out = ""
+    for slug in wanted:
+        c = CATEGORIES_BY_SLUG.get(slug)
+        if not c:
+            continue
+        arts = sorted(ARTICLES_BY_CATEGORY.get(slug, []), key=_art_ts, reverse=True)
+        if len(arts) < min_n:
+            continue
+        lead, rest = arts[0], arts[1:per]
+        items = "".join(f"""
+          <a class="cat-sec__item" href="{article_url(a['slug'])}">
+            <div class="media media--3-2">{zoom(a)}</div>
+            <div><span class="eyebrow">{_esc(_cat_label(a))}</span><h4>{_esc(a['title'])}</h4><span class="byline">{a['date']}</span></div>
+          </a>""" for a in rest)
+        out += f"""
+  <section class="cat-sec js-reveal" aria-labelledby="cs-{slug}">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="cs-{slug}"><a href="{category_url(slug)}">{_esc(c['name'])}</a></h2>
+        <a class="more" href="{category_url(slug)}">Xem tất cả {len(arts)} bài →</a>
+      </div>
+      <div class="cat-sec__grid">
+        <a class="cat-sec__lead" href="{article_url(lead['slug'])}">
+          <div class="media media--16-9">{zoom(lead)}</div>
+          <span class="eyebrow">{_esc(_cat_label(lead))}</span>
+          <h3>{_esc(lead['title'])}</h3>
+          <p class="cat-sec__dek">{_esc(lead['dek'])}</p>
+          <span class="byline">{lead['author']} · {lead['date']} · {lead['read_time']}</span>
+        </a>
+        <div class="cat-sec__list">{items}
+        </div>
+      </div>
+    </div>
+  </section>"""
+    return out
+
+
+# ---------- Danh sách có Sắp xếp + phân trang 10 bài/trang (16/12/2026) ----------
+SORT_LIST_PER_PAGE = 10
+
+
+def _sortable_list(arts, empty_html=""):
+    """Danh sách bài có nút Sắp xếp (mới nhất/cũ nhất/A–Z/Z–A) và phân trang
+    10 bài/trang (?sort=&page= trên URL). Không có JS vẫn hiện đủ bài (SEO)."""
+    if not arts:
+        return f'<div class="grid" style="grid-template-columns:1fr;">{empty_html}</div>'
+    arts = sorted(arts, key=_art_ts, reverse=True)
+    rows = ""
+    for a in arts:
+        rows += f"""
+      <a class="card js-sl-item" data-ts="{_art_ts(a)}" data-title="{_html_attr(a['title'])}" href="{article_url(a['slug'])}" style="flex-direction:row;gap:var(--s-5);align-items:center;">
+        <div class="media media--3-2" style="flex:0 0 220px;">{zoom(a)}<span class="archive-code">{art_code(a)}</span></div>
+        <div>
+          <span class="eyebrow">{_esc(_cat_label(a))}</span>
+          <h3 style="font-size:var(--t-lg);margin:var(--s-2) 0;">{_esc(a['title'])}</h3>
+          <p style="color:var(--c-ink-2);font-size:var(--t-sm);margin-bottom:var(--s-2);">{_esc(a['dek'])}</p>
+          <span class="byline">{a['author']} · {a['date']} · {a['read_time']}</span>
+        </div>
+      </a>"""
+    n = len(arts)
+    return f"""
+    <div class="js-sl" data-per="{SORT_LIST_PER_PAGE}">
+      <div class="sl-bar">
+        <span class="sl-bar__count" data-sl-count>{n} bài viết</span>
+        <label class="sl-bar__sort">Sắp xếp
+          <select data-sl-sort aria-label="Sắp xếp bài viết">
+            <option value="new">Mới nhất</option>
+            <option value="old">Cũ nhất</option>
+            <option value="az">Tiêu đề A → Z</option>
+            <option value="za">Tiêu đề Z → A</option>
+          </select>
+        </label>
+      </div>
+      <div class="grid sl-list" data-sl-list style="grid-template-columns:1fr;gap:var(--s-6);">{rows}
+      </div>
+      <nav class="sl-pager" data-sl-pager aria-label="Phân trang"></nav>
+    </div>
+{SORT_LIST_JS}"""
+
+
+SORT_LIST_JS = """    <script>
+(function(){document.querySelectorAll('.js-sl').forEach(function(w){
+var list=w.querySelector('[data-sl-list]'),sel=w.querySelector('[data-sl-sort]'),pg=w.querySelector('[data-sl-pager]'),cnt=w.querySelector('[data-sl-count]');
+var items=[].slice.call(list.querySelectorAll('.js-sl-item')),per=+w.dataset.per||10;
+var q=new URLSearchParams(location.search),sort=q.get('sort')||'new',page=Math.max(1,parseInt(q.get('page')||'1',10)||1);
+if(!/^(new|old|az|za)$/.test(sort))sort='new';sel.value=sort;
+var col=window.Intl&&Intl.Collator?new Intl.Collator('vi',{sensitivity:'base',numeric:true}):null;
+function cmp(a,b){var x=a.dataset.title,y=b.dataset.title;return col?col.compare(x,y):x.localeCompare(y);}
+function order(){var s=items.slice();
+ if(sort==='new')s.sort(function(a,b){return a.dataset.ts<b.dataset.ts?1:a.dataset.ts>b.dataset.ts?-1:0;});
+ else if(sort==='old')s.sort(function(a,b){return a.dataset.ts>b.dataset.ts?1:a.dataset.ts<b.dataset.ts?-1:0;});
+ else if(sort==='az')s.sort(cmp);else s.sort(function(a,b){return cmp(b,a);});return s;}
+function url(){var u=new URLSearchParams(location.search);if(sort==='new')u.delete('sort');else u.set('sort',sort);
+ if(page===1)u.delete('page');else u.set('page',page);var s=u.toString();history.replaceState(null,'',location.pathname+(s?'?'+s:'')+location.hash);}
+function btn(lbl,p,cur,dis){return '<button type="button" class="sl-pager__b'+(cur?' is-cur':'')+'" data-p="'+p+'"'+(cur?' aria-current="page"':'')+(dis?' disabled':'')+'>'+lbl+'</button>';}
+function render(scroll){var s=order(),pages=Math.max(1,Math.ceil(s.length/per));if(page>pages)page=pages;
+ s.forEach(function(el,i){list.appendChild(el);el.style.display=(i>=(page-1)*per&&i<page*per)?'':'none';});
+ var from=(page-1)*per+1,to=Math.min(page*per,s.length);
+ cnt.textContent=s.length>per?('Bài '+from+'–'+to+' / '+s.length):(s.length+' bài viết');
+ if(pages<2){pg.innerHTML='';}else{var h=btn('← Trước',page-1,false,page===1),k,last=0;
+  for(k=1;k<=pages;k++){if(k===1||k===pages||Math.abs(k-page)<=1){if(k-last>1)h+='<span class="sl-pager__gap">…</span>';h+=btn(k,k,k===page,false);last=k;}}
+  pg.innerHTML=h+btn('Sau →',page+1,false,page===pages);}
+ url();if(scroll){var t=w.getBoundingClientRect().top+scrollY-110;window.scrollTo({top:t,behavior:'smooth'});}}
+sel.addEventListener('change',function(){sort=sel.value;page=1;render(false);});
+pg.addEventListener('click',function(e){var b=e.target.closest('button[data-p]');if(!b||b.disabled)return;page=+b.dataset.p;render(true);});
+render(false);});})();
+</script>"""
+
+
 BLOCK_RENDERERS = {
     "gif_hero": _render_block_gif_hero,
     "spotify": _render_block_spotify,
@@ -3923,6 +4064,7 @@ BLOCK_RENDERERS = {
     "series_grid": _render_block_series_grid,
     "homepage_ad": _render_block_homepage_ad,
     "latest_articles": _render_block_latest_articles,
+    "category_sections": _render_block_category_sections,
     "custom_html": _render_block_custom_html,
     "custom_markdown": _render_block_custom_markdown,
 }
@@ -3960,6 +4102,13 @@ def load_page_layout(page_key):
     except RuntimeError as e:
         print(f"  ! Không tải được layout_blocks (Rev 17) cho '{page_key}' — dùng bố cục mặc định: {e}")
         return None
+    # Xem thử cục bộ (KHÔNG dùng trong CI): TNC_PREVIEW_BLOCKS="key:sort,key2:sort2" chèn khối chưa có trong DB.
+    _pvb = os.environ.get("TNC_PREVIEW_BLOCKS")
+    if _pvb and page_key == "homepage":
+        for _it in _pvb.split(","):
+            _k, _, _so = _it.partition(":")
+            blocks.append({"block_type_key": _k.strip(), "sort_order": int(_so or 999), "priority": 0, "config": {}})
+        blocks.sort(key=lambda b: (b.get("sort_order") or 0, -(b.get("priority") or 0)))
     return blocks
 
 def _block_condition_met(block):
@@ -6055,19 +6204,7 @@ def render_tag_page(tslug, tag_name, arts):
     # Chuẩn hoá hiển thị "#tag": tag trong content đã có sẵn dấu # (quy ước
     # hiện tại của CMS) — tránh nhân đôi thành "##tag" nếu dữ liệu có/không có #.
     display_tag = "#" + tag_name.lstrip("#")
-    rows = ""
-    for a in arts:
-        s = SERIES_BY_SLUG[a["series"]]
-        rows += f"""
-      <a class="card" href="{article_url(a['slug'])}" style="flex-direction:row;gap:var(--s-5);align-items:center;">
-        <div class="media media--3-2" style="flex:0 0 220px;">{zoom(a)}<span class="archive-code">{art_code(a)}</span></div>
-        <div>
-          <span class="eyebrow eyebrow{s['accent']}">{s['name']}</span>
-          <h3 style="font-size:var(--t-lg);margin:var(--s-2) 0;">{_esc(a['title'])}</h3>
-          <p style="color:var(--c-ink-2);font-size:var(--t-sm);margin-bottom:var(--s-2);">{_esc(a['dek'])}</p>
-          <span class="byline">{a['author']} · {a['date']} · {a['read_time']}</span>
-        </div>
-      </a>"""
+    rows = _sortable_list(arts)
     inner = f"""
   <section class="container" style="padding-top:var(--s-6);">
     <nav class="byline" style="margin-bottom:var(--s-6);" aria-label="breadcrumb">
@@ -6077,9 +6214,7 @@ def render_tag_page(tslug, tag_name, arts):
       <span class="eyebrow" style="font-size:var(--t-sm);">{display_tag}</span>
       <h1 style="font-size:var(--t-3xl);margin:var(--s-3) 0;">Chủ đề: {display_tag}</h1>
       <p style="font-size:var(--t-md);color:var(--c-ink-2);">{len(arts)} bài viết được gắn thẻ "{display_tag}".</p>
-    </div>
-    <div class="grid js-reveal" style="grid-template-columns:1fr;gap:var(--s-6);">{rows}
-    </div>
+    </div>{rows}
   </section>
 """
     return page_wrap(display_tag, f'Tất cả bài viết về chủ đề "{display_tag}" trên The New Culture.', inner, path=tag_url(tslug))
@@ -6089,25 +6224,12 @@ def render_category_page(c):
     category này. Tái sử dụng nguyên khuôn card của render_tag_page(), không
     tạo component/CSS mới (Phase 2A: giữ nguyên thiết kế hiện có)."""
     arts = ARTICLES_BY_CATEGORY.get(c["slug"], [])
-    rows = ""
-    for a in arts:
-        s = SERIES_BY_SLUG[a["series"]]
-        rows += f"""
-      <a class="card" href="{article_url(a['slug'])}" style="flex-direction:row;gap:var(--s-5);align-items:center;">
-        <div class="media media--3-2" style="flex:0 0 220px;">{zoom(a)}<span class="archive-code">{art_code(a)}</span></div>
-        <div>
-          <span class="eyebrow eyebrow{s['accent']}">{s['name']}</span>
-          <h3 style="font-size:var(--t-lg);margin:var(--s-2) 0;">{_esc(a['title'])}</h3>
-          <p style="color:var(--c-ink-2);font-size:var(--t-sm);margin-bottom:var(--s-2);">{_esc(a['dek'])}</p>
-          <span class="byline">{a['author']} · {a['date']} · {a['read_time']}</span>
-        </div>
-      </a>"""
-    if not rows:
-        rows = """
+    _empty = """
       <div style="grid-column:1/-1;padding:var(--s-8);text-align:center;border:1px dashed var(--c-line);">
         <p style="font-family:var(--f-mono);font-size:var(--t-sm);color:var(--c-ink-3);text-transform:uppercase;letter-spacing:0.06em;">Chưa có bài viết nào</p>
         <p style="color:var(--c-ink-3);margin-top:var(--s-2);font-size:var(--t-sm);">Chuyên mục này đang chờ nội dung đầu tiên.</p>
       </div>"""
+    rows = _sortable_list(arts, _empty)
     desc_html = f'<p style="font-size:var(--t-md);color:var(--c-ink-2);">{_esc(c["desc"])}</p>' if c["desc"] else ""
     parent = CATEGORIES_BY_SLUG.get(c.get("parent") or "")
     crumb_parent = f' / <a href="{category_url(parent["slug"])}">{_esc(parent["name"])}</a>' if parent else ""
@@ -6132,9 +6254,7 @@ def render_category_page(c):
     </nav>
     <div style="border-bottom:2px solid var(--c-line-strong);padding-bottom:var(--s-6);margin-bottom:var(--s-7);">
       <h1 style="font-size:var(--t-3xl);margin:0;">{_esc(c['name'])}</h1>
-    </div>
-    <div class="grid js-reveal" style="grid-template-columns:1fr;gap:var(--s-6);">{rows}
-    </div>
+    </div>{rows}
   </section>
 """
     return page_wrap(c["name"], c["desc"] or f'Chuyên mục {c["name"]} trên The New Culture.', inner, path=category_url(c["slug"]))
@@ -6238,30 +6358,14 @@ def render_archive_page():
     theo series/tag/tác giả. Tái dùng nguyên khuôn card-list của trang series
     (kể cả cơ chế infinite scroll .js-infinite-item/.js-infinite-sentinel đã
     có sẵn), không tạo component hay cơ chế phân trang mới."""
-    rows = ""
-    for idx, a in enumerate(ARTICLES):
-        s = SERIES_BY_SLUG[a["series"]]
-        hidden_attr = ' style="display:none;"' if idx >= 8 else ""
-        rows += f"""
-      <a class="card js-infinite-item" data-idx="{idx}"{hidden_attr} href="{article_url(a['slug'])}" style="flex-direction:row;gap:var(--s-5);align-items:center;">
-        <div class="media media--3-2" style="flex:0 0 260px;">{zoom(a)}<span class="archive-code">{art_code(a)}</span></div>
-        <div>
-          <span class="eyebrow eyebrow{s['accent']}">{s['name']}</span>
-          <h3 style="font-size:var(--t-lg);margin:var(--s-2) 0;">{_esc(a['title'])}</h3>
-          <p style="color:var(--c-ink-2);font-size:var(--t-sm);margin-bottom:var(--s-2);">{_esc(a['dek'])}</p>
-          <span class="byline">{a['author']} · {a['date']} · {a['read_time']}</span>
-        </div>
-      </a>"""
+    rows = _sortable_list(ARTICLES)
     inner = f"""
   <section class="container">
     <div class="page-hero">
       <span class="eyebrow">Archive — TNCOS</span>
       <h1>Toàn bộ bài viết</h1>
-      <p>Danh sách đầy đủ mọi bài viết đã xuất bản trên The New Culture, không giới hạn theo series hay chủ đề — xếp theo thứ tự ưu tiên/mới nhất.</p>
-    </div>
-    <div class="grid js-infinite-list js-reveal" style="grid-template-columns:1fr;gap:var(--s-6);">{rows}
-    </div>
-    <div class="js-infinite-sentinel" style="height:1px;"></div>
+      <p>Mọi bài viết đã xuất bản trên The New Culture. Chọn cách sắp xếp, mỗi trang 10 bài.</p>
+    </div>{rows}
   </section>
 """
     return page_wrap("Toàn bộ bài viết", "Danh sách đầy đủ mọi bài viết đã xuất bản trên The New Culture.", inner, path="archive.html")
