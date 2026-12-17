@@ -8,6 +8,9 @@ Làm theo `docs/ops/desks/README.md` §0. Không sửa nội dung đã đăng, k
 - `python3 scripts/newsdesk/audit_week.py --days 1`.
 - **KPI toàn tạp chí** (`docs/ops/KPI.md`): `python3 scripts/report/kpi.py --md` (≈ 1 phút) — dòng ghi chú có **lượt truy cập Việt Nam/ngày và % nước
   ngoài**: đánh giá tăng trưởng bằng lượt Việt Nam (17/12/2026: ~75% lượt là nước ngoài, nghi máy quét).
+- **Google Search Console** (phương án 11): `python3 scripts/report/gsc.py` → lượt bấm/hiển thị/CTR/vị trí 7 ngày, top truy vấn, top trang,
+  lỗi sitemap. Đưa 1 dòng vào mục Website; truy vấn có hiển thị cao nhưng CTR thấp → đề xuất Tổng biên tập/Marketing (bài evergreen, sửa tít).
+  "chưa có dữ liệu" = Chủ nhiệm chưa đặt khóa — ghi đúng như vậy, không đoán.
 - **QA kỷ luật**: `python3 scripts/newsdesk/db.py -q "select rows->'summary' s, rows->'escalate' e from chart_snapshots where source='qa_violations' and period_end=current_date"`
   (lượt QA 21:05 đã ghi) → 1 dòng trong mục Bất cập.
 - **Bất cập các ban báo lên**: `select rows from chart_snapshots where source='raised_issues' and period_end >= current_date - 1` → liệt kê trong mục Bất cập.
