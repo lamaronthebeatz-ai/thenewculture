@@ -156,7 +156,7 @@ def main():
     else:
         raise SystemExit(__doc__)
     try:
-        used = [c for c in common.recent_covers(15) if out.get("cover_image_url") and out["cover_image_url"] in c]
+        used = [c for c in common.recent_covers(60) if out.get("cover_image_url") and out["cover_image_url"] in c]
         if used:
             out["problems"].append("ảnh đã dùng ở 15 bài gần nhất (chấp nhận nếu là bài tiếp nối cùng sự kiện)")
     except Exception:

@@ -87,3 +87,39 @@ def slugify(text):
     s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode()
     s = re.sub(r"[^a-zA-Z0-9]+", "-", s).strip("-").lower()
     return s[:80].rstrip("-")
+
+
+def recent_subjects(days=30, max_share=8):
+    """{tên chủ thể (chữ thường): slug bài mới nhất} từ tag của bài trong `days` ngày.
+    Tag dùng cho > max_share bài (viet-nam, rap, k-pop…) coi là tag chung, bỏ qua. Dùng chống trùng đề tài."""
+    import collections
+    import datetime as _dt
+    since = (_dt.datetime.utcnow() - _dt.timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%S")
+    rows = rest("articles", "select=slug,published_at,article_tags(tags(name,slug))&deleted_at=is.null"
+                f"&published_at=gte.{since}&order=published_at.desc&limit=400")
+    cnt, first = collections.Counter(), {}
+    for r in rows:
+        for at in r.get("article_tags") or []:
+            t = at.get("tags") or {}
+            name = (t.get("name") or "").strip().lower()
+            if len(name) < 3:
+                continue
+            cnt[name] += 1
+            first.setdefault(name, r["slug"])
+    return {n: s for n, s in first.items() if cnt[n] <= max_share}
+
+
+def find_dupes(text, days=30):
+    """Bài TNC trong `days` ngày trùng chủ thể với `text` (tên nghệ sĩ/sự kiện/tiêu đề tin): [(chủ thể, slug)]."""
+    low = (text or "").lower()
+    out = [(n, s) for n, s in recent_subjects(days).items() if n in low]
+    if not out and len(low) >= 4:
+        import datetime as _dt
+        since = (_dt.datetime.utcnow() - _dt.timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%S")
+        # tên riêng: cả cụm + từng từ viết hoa/có số dài ≥ 4 ký tự (vd "MEOMURU", "Y-Fest", "2026" bị bỏ)
+        words = {text.strip()} | {w.strip(",.:;!?\"'()") for w in text.split()
+                                  if len(w) >= 4 and (w[:1].isupper() or any(c.isdigit() for c in w)) and not w.isdigit()}
+        conds = ",".join("title.ilike." + urllib.parse.quote(f"*{w}*") for w in words if w)
+        rows = rest("articles", f"select=slug,title&deleted_at=is.null&published_at=gte.{since}&or=({conds})&limit=5")
+        out = [(next((w for w in words if w.lower() in r["title"].lower()), text), r["slug"]) for r in rows]
+    return out

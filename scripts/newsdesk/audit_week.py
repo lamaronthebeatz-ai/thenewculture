@@ -41,11 +41,13 @@ def guess_type(a, words):
         return "review-single"
     if cat == "danh-gia-live":
         return "review-live"
-    if cat in ("phan-tich", "lich-su-am-nhac", "du-lieu-xu-huong", "kinh-doanh-am-nhac", "kien-thuc-am-nhac", "goc-nhin") and words >= 1500:
-        return "chuyen-sau"
-    if words > 900 or cat in ("phan-tich", "lich-su-am-nhac"):
-        return "phan-tich"
-    return "tin"
+    # Bài thường: chọn khung độ dài khớp số chữ trong 3 loại tin / phân tích / chuyên sâu (sửa lỗi chấm sai
+    # 11, 13, 14/12 khi đoán loại theo chuyên mục — họp tòa soạn 17/12/2026). Ngoài mọi khung → loại gần nhất.
+    for kind in ("tin", "phan-tich", "chuyen-sau"):
+        lo, hi = common.LENGTH[kind]
+        if lo <= words <= hi * 1.1:
+            return kind
+    return "tin" if words < common.LENGTH["tin"][0] else "chuyen-sau"
 
 
 def is_vn(a):

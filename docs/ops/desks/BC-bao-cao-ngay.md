@@ -6,7 +6,11 @@ Làm theo `docs/ops/desks/README.md` §0. Không sửa nội dung đã đăng, k
 - `python3 scripts/report/daily_metrics.py --days 1 --cf-account <data/report/config.json> --cf-site <…>` và `--days 7`.
 - `python3 scripts/social/fb_post.py --stats --days 7`.
 - `python3 scripts/newsdesk/audit_week.py --days 1`.
-- **KPI toàn tạp chí** (`docs/ops/KPI.md`): `python3 scripts/report/kpi.py --md` (≈ 1 phút).
+- **KPI toàn tạp chí** (`docs/ops/KPI.md`): `python3 scripts/report/kpi.py --md` (≈ 1 phút) — dòng ghi chú có **lượt truy cập Việt Nam/ngày và % nước
+  ngoài**: đánh giá tăng trưởng bằng lượt Việt Nam (17/12/2026: ~75% lượt là nước ngoài, nghi máy quét).
+- **QA kỷ luật**: `python3 scripts/newsdesk/db.py -q "select rows->'summary' s, rows->'escalate' e from chart_snapshots where source='qa_violations' and period_end=current_date"`
+  (lượt QA 21:05 đã ghi) → 1 dòng trong mục Bất cập.
+- **Bất cập các ban báo lên**: `select rows from chart_snapshots where source='raised_issues' and period_end >= current_date - 1` → liệt kê trong mục Bất cập.
 - Supabase: `ops_runlog` hôm nay (job/status/issues), `daily_metrics` 7 ngày trước (so cùng mốc giờ cắt 14:23 UTC), `chart_artists` note "chờ duyệt", Hero/Cover hiện tại (`articles.hero_priority=true` = Hero, `featured=true` = Cover; KHÔNG dùng bảng `hero_slots` — đó là GIF của chủ tạp chí), `desk_claims`/`fb_queue` hôm nay.
 - Token: `fb_post.py --check`; Spotify (`curl -s -X POST https://accounts.spotify.com/api/token -d grant_type=client_credentials` → có access_token?); YouTube (1 videos.list); Cloudflare (`/client/v4/user/tokens/verify`). Build 24h: phiên tự động không có quyền GitHub API → bỏ mục này, không ghi thành bất cập; chỉ báo nếu trang bài mới không lên (curl 200).
 - Lưu `daily_metrics` hôm nay (on conflict update): followers, page_media_view, post views/reactions/comments/shares, pageviews, visits, top pages, referrers, quốc gia, thiết bị, số bài (VN/QT, theo bàn), số post FB, điểm audit.

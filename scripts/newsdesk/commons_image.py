@@ -6,7 +6,8 @@ Dùng:
 In JSON: {ok, file_page, author, license, license_url, width, height, cover_image_url,
           cover_credit, reused, problems}
 ok=false khi: không đọc được trang, giấy phép không phải CC/PD/CC0, thiếu tác giả,
-ảnh dọc hoặc rộng < 960px (cảnh báo nhẹ hơn: problems), hoặc đã dùng ở 15 bài gần nhất.
+ảnh dọc hoặc rộng < 960px (cảnh báo nhẹ hơn: problems), hoặc đã dùng ở 60 bài gần nhất (~14 ngày).
+Gặp 429: tự thử lại 2 lần (8s, 20s); vẫn lỗi → KHÔNG bỏ bài, chuyển openverse_image.py → cover_card.py (PLAYBOOK §6).
 
 Đọc thẳng trang File: (API Commons hay trả 429), dùng UA bot tự khai — KHÔNG giả
 UA trình duyệt. Giấy phép lấy từ khối licensetpl_* của chính file, không lấy chữ
@@ -18,6 +19,8 @@ import json
 import os
 import re
 import sys
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -31,8 +34,24 @@ def fetch(title):
     name = title.split(":", 1)[1] if title.lower().startswith("file:") else title
     name = name.replace(" ", "_")
     url = "https://commons.wikimedia.org/wiki/File:" + urllib.parse.quote(name, safe=",()'")
+    cache = os.path.join(os.path.expanduser("~/.cache/tnc_commons"), re.sub(r"[^\w.-]", "_", name)[:150] + ".html")
+    if os.path.exists(cache):
+        return name, url, open(cache, encoding="utf-8").read()
     req = urllib.request.Request(url, headers={"User-Agent": common.UA_BOT})
-    return name, url, html.unescape(urllib.request.urlopen(req, timeout=40).read().decode("utf-8", "replace"))
+    # 429 → thử lại có giãn cách (họp 17/12/2026); vẫn lỗi → chuyển sang openverse_image.py / ảnh chính chủ / cover_card.py
+    for wait in (0, 8, 20):
+        if wait:
+            print(f"Commons 429 — chờ {wait}s rồi thử lại", file=sys.stderr)
+            time.sleep(wait)
+        try:
+            t = html.unescape(urllib.request.urlopen(req, timeout=40).read().decode("utf-8", "replace"))
+            break
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or wait == 20:
+                raise
+    os.makedirs(os.path.dirname(cache), exist_ok=True)
+    open(cache, "w", encoding="utf-8").write(t)
+    return name, url, t
 
 
 def span(t, cls):
@@ -82,12 +101,12 @@ def main():
     if w and h and h > w:
         out["problems"].append("ảnh dọc (bìa cần ảnh ngang)")
     try:
-        used = [c for c in common.recent_covers(15) if fn in c or name in urllib.parse.unquote(c)]
+        used = [c for c in common.recent_covers(60) if fn in c or name in urllib.parse.unquote(c)]
     except Exception:
         used = []
     out["reused"] = bool(used)
     if used:
-        fatal.append("ảnh đã dùng ở 15 bài gần nhất")
+        fatal.append("ảnh đã dùng ở bài trong ~14 ngày qua")
     prefix = "Ảnh minh họa" if a.illustration else "Ảnh"
     ctx = f"{a.context} — " if a.context else ""
     out["cover_credit"] = f"{prefix}: {ctx}{author}, Wikimedia Commons, {lic} ({out['file_page']})"

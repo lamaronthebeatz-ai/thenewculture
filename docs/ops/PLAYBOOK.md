@@ -76,7 +76,7 @@ Chi tiết từng bàn: `docs/ops/desks/` (README = quy tắc chung: khởi đ�
 5. **Ảnh** — `python3 scripts/newsdesk/commons_image.py "File:…" [--illustration --context "…"]`; chỉ dùng khi `ok: true`.
 6. **SQL** — viết spec JSON rồi `python3 scripts/newsdesk/make_sql.py spec.json > pub.sql` (tự lint lại, kiểm slug, chặn `$tnc$`). Dán vào `execute_sql`; mỗi lần < 30KB.
 7. **Build & kiểm trang** — `python3 scripts/newsdesk/verify_live.py --dispatch [--expect "chuỗi mới"] <slug> …` (chờ build, lặp tới khi 200, bắt markdown thô/JSON-LD lỗi/thiếu ảnh). Khi SỬA bài/ảnh đã có, BẮT BUỘC `--expect` một chuỗi chỉ có trong bản mới (Cloudflare có thể trả bản cũ vài phút sau build). Lỗi → sửa ngay rồi chạy lại.
-8. **Nhật ký** — `python3 scripts/newsdesk/runlog.py --job … --status … --published … --metric … --issue … --lesson …` → dán SQL. Ghi cả lượt bị bỏ qua (`skipped`) và thất bại (`failed`).
+8. **Nhật ký** — `python3 scripts/newsdesk/runlog.py --job … --status … --minutes <phút> --tier <A,B> --image <bậc ảnh> --published … --metric … --issue … --lesson …` | db.py -x (`--minutes` bắt buộc). Ghi cả lượt bị bỏ qua (`skipped`) và thất bại (`failed`).
 9. **Báo cáo** ngắn cho người dùng (định dạng riêng của từng lịch).
 
 ## 4. Chuẩn xác minh
@@ -115,11 +115,32 @@ Kỹ thuật: WebFetch bị chặn → dùng nhiều truy vấn WebSearch song s
 4. Không cắt ghép, chỉnh sửa làm sai lệch, không thêm chữ/logo đè lên ảnh, không ghép mặt, không dùng ảnh AI giả nghệ sĩ.
 5. Chủ sở hữu yêu cầu gỡ → gỡ/thay ngay, ghi vào runlog.
 
-**Thứ tự ưu tiên nguồn ảnh**
-1. **Khung hình MV/video chính thức** trên kênh YouTube chính thức của nghệ sĩ/hãng/chương trình (ảnh maxres 1280×720): `python3 scripts/newsdesk/official_image.py --youtube <id> --expect-channel "<tên kênh>"`. Tin về bài hát/MV → dùng đúng MV đó; tin về nghệ sĩ → MV mới nhất/nổi bật nhất của họ; BXH → MV bài số 1.
-2. **Ảnh truyền thông do chính chủ công bố** (trang/fanpage chính thức của nghệ sĩ, hãng đĩa, ban tổ chức; newsroom Spotify/YouTube/…; press kit; poster/ảnh bìa album/single chính thức dùng khi viết về đúng tác phẩm đó): `official_image.py --url <ảnh> --source-page <trang đăng> --owner "<chủ thể>"`.
-3. **Wikimedia Commons ảnh đúng chủ thể** (nghệ sĩ, địa điểm, sự kiện): `commons_image.py`.
-4. Ảnh minh họa chung (sân khấu, đám đông…) — **chỉ khi bài không có chủ thể cụ thể** (vd luật vé, chính sách chung) hoặc 1–3 đều không có; ghi rõ "Ảnh minh họa".
+**KHÔNG BAO GIỜ BỎ BÀI VÌ ẢNH (Chủ nhiệm, họp 17/12/2026).** Đi hết thang dưới đây; bậc 7 luôn có. Bỏ bài/bỏ lượt vì
+ảnh là vi phạm kỷ luật (QA mã Q3). Ghi bậc ảnh đã dùng vào runlog `--image mv|chinh-chu|openverse|commons|minh-hoa|do-hoa`.
+Bắt đầu tìm ảnh NGAY sau khi chọn chủ đề (song song với kiểm chứng), không để cuối lượt.
+
+**Thang nguồn ảnh (hợp pháp theo Điều 25 Luật SHTT + Điều 28 NĐ 17/2023, hoặc giấy phép mở)**
+1. **Khung hình MV/video chính thức** trên kênh YouTube chính thức của nghệ sĩ/hãng/chương trình/ban tổ chức/đài phát
+   sóng chính thức của chương trình (ảnh maxres 1280×720): `python3 scripts/newsdesk/official_image.py --youtube <id> --expect-channel "<tên kênh>"`.
+   Tin về bài hát/MV → đúng MV đó; tin nghệ sĩ → MV mới/nổi bật nhất; sự kiện/chương trình → trailer, teaser, họp báo, tập phát sóng
+   trên kênh chính chủ (danh sách kênh đã xác minh: `data/sources/vn_youtube.json`); BXH → MV bài số 1.
+2. **Ảnh truyền thông do chính chủ công bố**: website/fanpage chính thức của nghệ sĩ, hãng, ban tổ chức, nhà tài trợ, địa điểm;
+   poster/key visual sự kiện; ảnh bìa album/single chính thức (khi viết về đúng tác phẩm); thông cáo báo chí do chính công ty phát
+   (newsroom, PR Newswire/GlobeNewswire/Business Wire — bản của chính chủ); press kit:
+   `official_image.py --url <ảnh> --source-page <trang đăng> --owner "<chủ thể>"`.
+3. **Ảnh giấy phép mở qua Openverse** (gom Commons, Flickr CC… — KHÔNG gọi API Commons nên không dính 429):
+   `python3 scripts/newsdesk/openverse_image.py "<tên chủ thể>"` → chỉ CC BY / CC BY-SA / CC0 / PDM; người viết PHẢI tự xác nhận
+   ảnh đúng chủ thể (tên trùng ≠ đúng người).
+4. **Wikimedia Commons trực tiếp**: `commons_image.py "File:…"` (tự thử lại khi 429, rồi chuyển bậc khác — không chờ lâu).
+5. **Ảnh đúng chủ thể ở bối cảnh rộng hơn** (giấy phép mở hoặc chính chủ): địa điểm diễn ra sự kiện (sân vận động, nhà hát), logo/trụ sở
+   chính thức của công ty/nền tảng/tổ chức được viết, nhạc cụ/thể loại nhạc truyền thống được viết — ghi "Ảnh: <bối cảnh>".
+6. **Ảnh minh họa chung** (giấy phép mở: Openverse/Commons; ảnh tự do giấy phép Unsplash/Pexels ghi tác giả) — khi bài không có chủ thể
+   cụ thể hoặc bậc 1–5 không có; ghi rõ "Ảnh minh họa".
+7. **Ảnh bìa đồ họa TNC** (luôn có — TNC tự thiết kế, không dùng ảnh của ai): `python3 scripts/newsdesk/cover_card.py --slug <slug>
+   --title "<tít>" --kicker "<Chuyên mục · Tiểu mục>" --subject "<chủ thể>"` → tự tải lên Storage, in cover_image_url + cover_credit.
+   Có artwork/poster CHÍNH CHỦ của đúng tác phẩm (dù khổ vuông/dọc, < 960px) → thêm `--art <url> --art-owner "<chủ sở hữu>" --art-page <trang>`:
+   artwork đặt nguyên vẹn bên phải thẻ (không cắt, không chữ đè).
+Không trùng ảnh bìa trong 14 ngày (công cụ tự kiểm 60 bài gần nhất) trừ bài tiếp nối cùng sự kiện.
 
 **Không lấy**
 - Ảnh của **báo/trang tin khác** (Tuổi Trẻ, VnExpress, Kenh14, Billboard, Rolling Stone…) — đó là sản phẩm báo chí của họ; lấy lại làm bìa ảnh hưởng khai thác bình thường, không phải trích dẫn hợp lý. `official_image.py` tự chặn.
@@ -148,7 +169,10 @@ Kỹ thuật: WebFetch bị chặn → dùng nhiều truy vấn WebSearch song s
 - Dạng ảnh (yêu cầu chủ tạp chí 06/12): chữ post **không có link, không có credit ảnh** (tạp chí đã ghi credit trên site). Kết message bằng "Đọc bài đầy đủ ở bình luận 👇". **Link bài nằm ở bình luận đầu tiên**: post hẹn giờ → ngay sau khi tạo post, ghi `{post_id, slug, at}` vào `chart_snapshots` source `fb_link_comments`, period_end = ngày đăng (append vào `rows.pending`); lịch "TNC FB link comments" (19:50 và 20:50) đọc danh sách, với post đã lên sóng chạy `fb_post.py --comment <post_id> --slug <slug>` rồi đánh dấu done.
 - Dạng link: giữ như cũ (Facebook hiện thẻ link), kết "Đọc trên TNC 👇".
 - Album BXH thứ Bảy giữ dạng album 3 ảnh, nhưng 3 link bảng xếp hạng cũng đưa vào **bình luận đầu tiên** (ghi `fb_link_comments` với `slug` = slug bài Nhạc Việt và `extra_links` = 3 trang bxh), chữ post kết "Xem đủ 3 bảng ở bình luận 👇".
-- Lịch chính thức: 12:15 và 21:15 dạng link; 19:15 và 20:15 `--format auto` (luân phiên ảnh ↔ link); album BXH thứ Bảy 19:30. Không đổi khi chưa có Chủ nhiệm duyệt.
+- Lịch chính thức (Chủ nhiệm duyệt 17/12/2026, họp tòa soạn — phương án 8, 9): **19:15** và **20:15** là khung chính;
+  **12:15 chỉ đăng tin nóng** (tin Việt Nam lớn/đang lên trong ngày) — không có thì bỏ trống; **bỏ khung 21:15**. Album BXH thứ Bảy 19:30.
+  Tỷ lệ: **≥ 50% post dạng ảnh/album** (link bài ở bình luận đầu tiên); dạng link chỉ khi bài không có ảnh đẹp đúng chủ thể.
+  Mỗi tuần 1 post "đọc lại" bài kiến thức/evergreen (bàn D, chuyên sâu) dạng ảnh.
 - Đo: `fb_post.py --stats` có trường `format`; báo cáo tối vẫn so views/reach/clicks 2 dạng để theo dõi.
 
 ## 7c. Bài sống: Theo dõi Mai Vàng 2026 (`mai-vang-2026-theo-doi-binh-chon`)
@@ -183,6 +207,10 @@ Kỹ thuật: WebFetch bị chặn → dùng nhiều truy vấn WebSearch song s
 | Bộ lọc CSS `[class*=sticky]` ẩn cả `<body>` khi chụp màn hình | chỉ ẩn `.promo-banner` |
 
 ## 9. Chỉ số chất lượng (rà soát tuần chấm)
+
+> **QA kỷ luật (từ 17/12/2026 — Ban Chuẩn mực kiêm QA)**: rà soát tuần ĐỌC `docs/ops/desks/QA-chuan-muc.md` và làm thêm phần "Rà soát tuần" trong đó:
+> bảng vi phạm tuần theo ban × mã (`qa_violations` 7 ngày), kiểm chéo 15 dữ kiện ƯU TIÊN TÍT VÀ SAPO, biện pháp cho ban vi phạm nhiều nhất.
+> Runlog `review-tuan` bắt buộc `--minutes`.
 
 > **Ngân sách token** (Chủ nhiệm duyệt 15/12/2026): `docs/ops/BUDGET.md` — báo cáo tuần có mục Ngân sách (`python3 scripts/report/budget.py --status`).
 > **KPI toàn tạp chí** (Chủ nhiệm duyệt 13/12/2026): `docs/ops/KPI.md` — rà soát tuần chạy `python3 scripts/report/kpi.py --sql | python3 scripts/newsdesk/db.py -x` và đưa bảng KPI (giá trị, mục tiêu, ▲▼) vào báo cáo tuần.

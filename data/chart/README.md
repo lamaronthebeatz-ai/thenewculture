@@ -18,3 +18,9 @@ Spotify Web API (app ở chế độ development):
 - `tracks?ids=` / `artists?ids=` trả **403**. Chỉ gọi được từng mục một.
 - Gọi dồn vài trăm lần sẽ bị **khoá khoảng 22 giờ** (429, Retry-After ~78.000 giây).
 - Chỉ dùng để tra vài ID nghệ sĩ mỗi lần chạy, tối đa 20 lượt.
+
+
+## Link nội bộ trong bài BXH tuần/tháng (họp tòa soạn 17/12/2026)
+Ngoài link sang 2 bảng còn lại và trang nghệ sĩ số 1: trong "Những chuyển động đáng chú ý", gắn link bài TNC đã viết về bài hát/nghệ sĩ được nhắc
+(`python3 scripts/newsdesk/suggest_links.py` hoặc `dupe_check.py "<nghệ sĩ>"`), **≥ 3 link nội bộ mỗi bài**, và link trang nghệ sĩ (nghe-si-<slug>.html)
+cho mỗi nghệ sĩ vào top 5. Mục tiêu: trang/lượt ≥ 1,6, trang BXH ≥ 80 lượt/tuần.

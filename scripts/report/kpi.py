@@ -45,6 +45,7 @@ def cloudflare(days=7):
       total: rumPageloadEventsAdaptiveGroups(filter:$f,limit:1){count sum{visits}}
       pages: rumPageloadEventsAdaptiveGroups(filter:$f,limit:500,orderBy:[count_DESC]){count dimensions{requestPath}}
       refs: rumPageloadEventsAdaptiveGroups(filter:$f,limit:50,orderBy:[count_DESC]){count sum{visits} dimensions{refererHost}}
+      countries: rumPageloadEventsAdaptiveGroups(filter:$f,limit:30,orderBy:[count_DESC]){count sum{visits} dimensions{countryName}}
     }}}"""
     body = json.dumps({"query": q, "variables": {"a": cfg["cloudflare_account_id"], "f": flt}}).encode()
     for attempt in range(4):
@@ -107,6 +108,14 @@ def main():
             pv = tot.get("count") or 0
             v["visits_day_avg7"] = round(visits / 7, 1)
             v["pages_per_visit"] = round(pv / visits, 2) if visits else None
+            # Tách lượt Việt Nam / nước ngoài (họp 17/12/2026: 40–55% lượt từ US/SE/IE nghi là máy quét của Meta).
+            vn_visits = sum((r.get("sum") or {}).get("visits") or r["count"] for r in cf.get("countries", [])
+                            if (r["dimensions"]["countryName"] or "") in ("VN", "Vietnam", "Viet Nam"))
+            if cf.get("countries"):
+                v["visits_vn_day_avg7"] = round(vn_visits / 7, 1)
+                v["foreign_share_pct"] = round(100 * (visits - vn_visits) / visits) if visits else None
+                notes.append(f"Lượt truy cập Việt Nam TB/ngày: {v['visits_vn_day_avg7']} · nước ngoài {v['foreign_share_pct']}% "
+                             "(đánh giá tăng trưởng thật bằng lượt Việt Nam)")
             v["google_visits_week"] = sum((r.get("sum") or {}).get("visits") or r["count"] for r in cf.get("refs", [])
                                           if "google." in (r["dimensions"]["refererHost"] or ""))
             # Lượt bấm link về site từ Facebook = lượt truy cập có referer *facebook.com (Cloudflare) —

@@ -268,7 +268,12 @@ def stats(days=7):
         })
     s = call(f"{PAGE_ID}/scheduled_posts", with_tok({"fields": "id,scheduled_publish_time,message", "limit": "25"}, tok))
     for p in s.get("data", []):
-        out["scheduled"].append({"id": p["id"], "at_vn": _vn(int(p["scheduled_publish_time"])), "text": (p.get("message") or "")[:80].replace("\n", " ")})
+        ts = int(p["scheduled_publish_time"])
+        item = {"id": p["id"], "at_vn": _vn(ts), "text": (p.get("message") or "")[:80].replace("\n", " ")}
+        if ts < time.time() - 1800:  # quá giờ hẹn > 30 phút mà chưa lên = KẸT (vd post 14/12 12:15, dọn 17/12)
+            item["stuck"] = True
+            out.setdefault("stuck", []).append(p["id"])
+        out["scheduled"].append(item)
     print(json.dumps(out, ensure_ascii=False, indent=1))
 
 

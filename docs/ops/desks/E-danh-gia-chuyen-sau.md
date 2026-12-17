@@ -7,4 +7,9 @@ Làm theo `docs/ops/desks/README.md` (§0–§3, kể cả §2b phiếu giao vi�
 2. **Phân tích dữ liệu** (1.500–2.500 từ `chuyen-sau` hoặc 900–1.400 `phan-tich`): kworb Spotify VN/khu vực, YouTube API, TNC Selects — xu hướng, so sánh, cột mốc. Mọi con số tự tính bằng script, ghi ngày của bảng. Category `du-lieu-xu-huong` / `phan-tich`, series `tnc-breakdown`.
 3. **Lịch sử nhạc Việt / chân dung** khi có dịp (kỷ niệm, nghệ sĩ trở lại): category `lich-su-am-nhac` / `chan-dung`, series `tnc-origins`.
 
+**Phiếu "Tối ưu" (Marketing đề xuất, TBT duyệt)**: gom làm trong lượt **thứ Bảy** (họp 17/12/2026, phương án 13) — sau bài chính, tối đa 3 phiếu/lượt
+(sửa tít/sapo/link nội bộ của bài cũ, không viết lại nội dung).
+**Minh bạch cách đánh giá (phương án 13)**: mọi review có đoạn in nghiêng cuối bài "*Cách TNC đánh giá: dựa trên bản phát hành chính thức trên nền tảng
+số, credit và mô tả của kênh chính chủ, số liệu đón nhận đến ngày <dd/mm>; TNC không nhận tiền để viết review.*" Muốn nghe bản đầy đủ/press kit →
+Marketing soạn thư mời nghệ sĩ/hãng gửi file (Chủ nhiệm tự gửi), ghi trong `mkt_plan`.
 Claim trước khi viết (README §2). Ảnh bìa: MV/video chính thức của tác phẩm/nghệ sĩ được viết. Đề cử FB prio 1–2. Runlog `desk-e`.

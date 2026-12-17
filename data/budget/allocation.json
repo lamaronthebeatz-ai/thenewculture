@@ -4,7 +4,7 @@
  "thresholds": {"warn_before_friday": 70, "save_mode": 85},
  "allocation": [
   {"key": "desks", "label": "Các ban viết bài A–E + bản tin sáng", "units": 45, "jobs": ["desk-a", "desk-b", "desk-c", "desk-d", "desk-e", "brief", "news-sang", "news-chieu"]},
-  {"key": "editorial", "label": "Tổng biên tập, Thư ký tòa soạn, Chuẩn mực, Báo cáo ngày", "units": 12, "jobs": ["tbt", "bao-tri", "review-tuan", "report"]},
+  {"key": "editorial", "label": "Tổng biên tập, Thư ký tòa soạn, Chuẩn mực, Báo cáo ngày", "units": 12, "jobs": ["tbt", "bao-tri", "review-tuan", "report", "qa"]},
   {"key": "marketing", "label": "Marketing (lịch đăng, kế hoạch, bình luận link)", "units": 8, "jobs": ["mkt", "fb_link_comments"]},
   {"key": "charts", "label": "Bảng xếp hạng tuần/tháng", "units": 5, "jobs": ["bxh-tuan", "bxh-thang"]},
   {"key": "insights", "label": "Báo cáo xu hướng", "units": 2, "jobs": ["insights"]},

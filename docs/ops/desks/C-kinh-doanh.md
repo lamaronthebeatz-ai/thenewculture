@@ -6,6 +6,14 @@ Làm theo `docs/ops/desks/README.md` (§0–§3, kể cả §2b phiếu giao vi�
 
 **Nguồn**: `rss_scan.py --group biz` (MBW, Music Ally, CMU, Pollstar, Billboard, Variety, THR) + `--group vn`; báo kinh tế (CafeF, VnEconomy, Reuters, Bloomberg, FT — qua WebSearch); hồ sơ chính chủ: SEC EDGAR (`https://efts.sec.gov/LATEST/search-index?q=<công ty>&forms=6-K,8-K,10-Q` với User-Agent có email liên hệ chung), newsroom Spotify/UMG/WMG/Sony/HYBE/Live Nation, IFPI/RIAA/CISAC, VCPMC.
 
+**Nguồn thay thế khi bị chặn curl (họp 17/12/2026)**: MBW/Music Ally → Music Week, Digital Music News, CMU (RSS), thông cáo chính chủ; Pollstar →
+newsroom chính chủ (Live Nation, AEG, HYBE IR), GlobeNewswire/PR Newswire/Business Wire (bản của chính công ty); Billboard Pro (402) → trang charts công khai
++ thông cáo Luminate; báo Việt chặn (danviet, tienphong, znews) → VnExpress, Tuổi Trẻ, Thanh Niên, VietnamPlus, SGGP (RSS `--group vn`); EDGAR → trang
+Investor Relations của công ty. Ghi nguồn nào bị chặn vào runlog issue để bổ sung bảng này.
+**Nguồn kinh doanh Việt Nam đọc được**: vcpmc.org (tin, thông báo phân phối), Cục Bản quyền tác giả (cov.gov.vn), thông cáo nhà tài trợ/ban tổ chức,
+hồ sơ công bố thông tin HOSE/HNX của công ty giải trí niêm yết, Bộ VHTTDL (bvhttdl.gov.vn), CafeF/VnEconomy (WebSearch). Ban A chuyển tin kinh doanh VN sang.
+**Mục tiêu (Chủ nhiệm duyệt 17/12/2026, phương án 4)**: ≥ 3/7 bài sâu mỗi tuần về Việt Nam (tuần 11–17/12: 2/7).
+
 ## Lượt 06:35 — BẢN TIN CÔNG NGHIỆP ÂM NHẠC (runlog `brief`)
 0. Đã có slug `ban-tin-cong-nghiep-am-nhac-<YYYY-MM-DD hôm nay>` → runlog skipped, dừng.
 1. Khung rà soát: 07:00 hôm qua → 06:30 hôm nay. Dò RSS `--group biz,vn --hours 24`; WebSearch ≤ 16 lượt để kiểm chứng.
