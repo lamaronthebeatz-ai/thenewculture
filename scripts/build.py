@@ -800,6 +800,13 @@ def _visible_menu(tree):
             return bool(ARTICLES_BY_CATEGORY.get(it["link_value"]))
         if it["link_kind"] == "series":
             return bool(ARTICLES_BY_SERIES.get(it["link_value"]))
+        if it["link_kind"] == "custom_path":
+            # 17/12/2026: trang BXH chưa có kỳ nào (vd bảng tháng Nhạc Việt trước 01/01/2027)
+            # không được sinh ra → ẩn mục menu để không tạo link 404 (Search Console).
+            _p = (it.get("link_value") or "").lstrip("/")
+            for _k, _l, _f, _pat in CHART_PAGES:
+                if _p in (_f, _f[:-5]):
+                    return bool(_chart_articles(_k))
         return True
     out = []
     for m in tree or []:
