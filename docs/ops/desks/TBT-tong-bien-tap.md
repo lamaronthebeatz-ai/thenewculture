@@ -105,3 +105,9 @@ python3 scripts/newsdesk/runlog.py --job tbt --status ok --metric reviewed=<số
 ```
 Báo cáo: bài đã duyệt/sửa (1 dòng), đính chính (nếu có), phiếu đã giao, Hero/Cover (thay đổi + lý do 1 câu),
 mục Facebook đã duyệt/phủ quyết, đề xuất Marketing đã duyệt/từ chối, việc cần Chủ nhiệm quyết.
+
+## Theo dõi quyết định họp tòa soạn (từ 17/12/2026)
+
+Mỗi lượt: `select rows->'decisions' from chart_snapshots where source='meeting_minutes' and period_end >= current_date - 14 order by period_end desc limit 1`.
+Quyết định nào thuộc biên tập mà chưa làm → giao phiếu (`assign.py add --by tbt`) hoặc nhắc trong báo cáo lượt.
+Không tự mở cuộc họp — chỉ Chủ nhiệm triệu tập (`docs/ops/HOP-toa-soan.md`).
