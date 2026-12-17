@@ -100,11 +100,18 @@ Ngày có bài Việt Nam: **7/7** · Phiếu prio 1/2 được làm: **≥ 70%*
 
 ## 9. Runlog `tbt` + báo cáo ≤ 6 dòng
 ```bash
-python3 scripts/newsdesk/runlog.py --job tbt --status ok --metric reviewed=<số bài đã duyệt> --metric fixed=<số bài sửa> \
+python3 scripts/newsdesk/runlog.py --job tbt --status ok --minutes <phút> --metric reviewed=<số bài đã duyệt> --metric fixed=<số bài sửa> \
   --metric assigned=<số phiếu giao> --metric corrections=<số đính chính> --issue "…" | python3 scripts/newsdesk/db.py -x
 ```
 Báo cáo: bài đã duyệt/sửa (1 dòng), đính chính (nếu có), phiếu đã giao, Hero/Cover (thay đổi + lý do 1 câu),
 mục Facebook đã duyệt/phủ quyết, đề xuất Marketing đã duyệt/từ chối, việc cần Chủ nhiệm quyết.
+
+## Quy tắc giao phiếu (Chủ nhiệm duyệt 17/12/2026)
+- **Chỉ giao phiếu khi đã có link nguồn chính chủ** (`--source`); tin chưa xác nhận (lệch ngày, mới là tin đồn) → không giao, ghi "theo dõi" trong runlog.
+- `assign.py add` tự dò trùng 30 ngày (`--subject "<chủ thể>"`); phiếu có hạn 72 giờ. **Mỗi lượt**: `db.py -q "$(assign.py list --overdue)"` → đóng
+  (`drop --reason`) hoặc giao lại; phiếu "chờ nguồn" quá hạn → đóng.
+- **Trần 45 bài/tuần** (README §0): khi gần trần, ưu tiên giao phiếu bài Việt Nam, evergreen dễ tìm qua Google (Marketing đề xuất), bài có ảnh chính chủ đẹp (cho post ảnh).
+- Thiếu ảnh không còn là lý do trả phiếu (thang ảnh PLAYBOOK §6, bậc cuối `cover_card.py`).
 
 ## Theo dõi quyết định họp tòa soạn (từ 17/12/2026)
 

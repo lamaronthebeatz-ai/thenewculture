@@ -7,10 +7,14 @@ Làm theo `docs/ops/desks/README.md` (§0 khởi động, §1 tiết kiệm, §2
 **Mỗi lượt: 2–3 bài** (tin 600–900 từ; feature 900–1.400 khi đủ tư liệu). Lượt sáng thứ Hai: cập nhật thêm bài sống Mai Vàng theo PLAYBOOK §7c (tới 7/1/2027).
 
 ## Quy trình
-1. Dò: `python3 scripts/newsdesk/rss_scan.py --group vn --hours 18` (sáng) / `--hours 10` (chiều). Thêm nguồn chính chủ: kênh YouTube chính thức (YouTube Data API search.list/videos.list), fanpage/website ban tổ chức, VCPMC, Cục Bản quyền.
+1. Dò: `python3 scripts/newsdesk/rss_scan.py --group vn,vnyt --hours 18 --dupes` (sáng) / `--hours 10` (chiều). `vnyt` = kênh YouTube CHÍNH CHỦ
+   Việt Nam (`data/sources/vn_youtube.json` — Vie Channel, YeaH1, Làn Sóng Xanh, SpaceSpeakers, 1989s, nghệ sĩ lớn…; gặp kênh chính chủ mới đáng theo dõi
+   → kiểm bằng YouTube API channels.list rồi thêm vào file qua runlog lesson). Thêm: fanpage/website ban tổ chức, VCPMC, Cục Bản quyền.
+   Tin kinh doanh/bản quyền Việt Nam → chuyển ban C (ghi `desk_claims` với desk "C" và note "chuyển C") thay vì bỏ qua.
 2. Nếu RSS mỏng: số liệu TNC tự có — `kworb.net/spotify/country/vn_daily.html` (bài mới vào bảng, tăng mạnh, ngôi đầu đổi chủ), lượt xem MV mới qua YouTube API, bảng TNC Selects. Bài dữ liệu phải ghi rõ ngày của bảng.
-3. Chọn chủ đề → claim (README §2) → kiểm chứng (≥ 1 nguồn bậc A hoặc ≥ 2 bậc B; báo Việt đọc bằng curl).
-4. Ảnh bìa theo PLAYBOOK §6 (khung hình MV/video chính thức → ảnh chính chủ → Commons; Commons hay bị 429 → ưu tiên kênh chính thức của nghệ sĩ/ban tổ chức). Không có ảnh hợp lệ → bỏ bài hoặc đổi chủ đề, không dùng ảnh báo khác.
-5. Viết → lint → make_sql (gộp các bài) | db.py -x → verify_live (1 lần) → đề cử FB (README §3) → runlog `desk-a`.
+3. Chọn chủ đề → `dupe_check.py` → **tìm ảnh NGAY (bước 4) song song** → claim (README §2) → kiểm chứng (≥ 1 nguồn bậc A hoặc ≥ 2 bậc B; báo Việt đọc bằng curl).
+4. Ảnh bìa theo thang PLAYBOOK §6 (MV/video chính chủ → ảnh chính chủ/poster → Openverse → Commons → bối cảnh → minh họa → **ảnh bìa đồ họa TNC
+   `cover_card.py`**). **Không bao giờ bỏ bài vì ảnh** (Chủ nhiệm 17/12/2026); không dùng ảnh báo khác.
+5. Ưu tiên đăng 1–2 tin Việt Nam **trước 18:00** mỗi ngày (cho khung Facebook 19:15). Viết → lint → make_sql (gộp các bài) | db.py -x → verify_live (1 lần) → đề cử FB (README §3) → runlog `desk-a`.
 
 Tiểu mục thường dùng: phat-hanh-moi, su-kien-luu-dien, giai-thuong, bang-xep-hang, nhac-phim-giai-tri, chan-dung, nghe-si-moi. Tag khu vực `viet-nam` + dòng nhạc + nghệ sĩ. Series `tnc-radar`.

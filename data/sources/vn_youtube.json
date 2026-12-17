@@ -1,0 +1,45 @@
+{
+  "_note": "Kênh YouTube CHÍNH CHỦ (nghệ sĩ/hãng/chương trình/đài) dùng cho rss_scan.py --group vnyt (RSS công khai của YouTube, không phải API không chính thức). Thêm kênh: kiểm bằng YouTube Data API channels.list (id, tên, lượt đăng ký) — tránh kênh fan/Topic. Cập nhật 17/12/2026 (họp tòa soạn, phương án 3).",
+  "channels": [
+    [
+      "Vie Channel",
+      "UCkna2OcuN1E6u5I8GVtdkOw"
+    ],
+    [
+      "YEAH1 MUSIC",
+      "UCI2OiZs5aVcyBUBVsgovzng"
+    ],
+    [
+      "Làn Sóng Xanh",
+      "UCSB7UzwmcZlUlZV6fW9ux3A"
+    ],
+    [
+      "SpaceSpeakers Label",
+      "UCOWm9GI64rpikvexym1QSTA"
+    ],
+    [
+      "1989s Entertainment",
+      "UCMfrkPs1AWGAGjy1dyps4NA"
+    ],
+    [
+      "Đen Vâu Official",
+      "UCWu91J5KWEj1bQhCBuGeJxw"
+    ],
+    [
+      "Sơn Tùng M-TP Official",
+      "UClyA28-01x4z60eWQ2kiNbA"
+    ],
+    [
+      "Mỹ Tâm",
+      "UCmgGhZ_OMFGRn5cbfd4Svrw"
+    ],
+    [
+      "Hà Anh Tuấn",
+      "UCV7qWy2FoFZ4v4p1x_R-n3Q"
+    ],
+    [
+      "HIEUTHUHAI",
+      "UCe8b9jSSD-bNabF4hkNN5PQ"
+    ]
+  ]
+}

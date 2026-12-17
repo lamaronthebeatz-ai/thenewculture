@@ -1,7 +1,9 @@
 # Họp tòa soạn TNC (Chủ nhiệm duyệt 17/12/2026)
 
 **Không có lịch cố định.** Chỉ họp khi Chủ nhiệm triệu tập (nhắn "họp", "họp tòa soạn", "họp các ban"…
-trong phiên chính). Không lượt tự động nào được tự mở cuộc họp.
+trong phiên chính). Không lượt tự động nào được tự mở cuộc họp — nhưng **mọi ban được ĐỀ XUẤT họp** và báo bất cập thẳng lên
+Chủ nhiệm (`scripts/newsdesk/raise_issue.py --meeting`, `desks/README.md` §6; Chủ nhiệm cho phép 17/12/2026). Thư ký chuyển đề xuất,
+Chủ nhiệm quyết có họp không.
 
 ## 1. Thành phần
 

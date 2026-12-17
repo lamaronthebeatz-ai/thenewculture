@@ -13,9 +13,12 @@ Chịu trách nhiệm các KPI: lượt truy cập/ngày, lượt từ Google, n
   (chỉ **soạn sẵn** để Chủ nhiệm tự gửi), cào dữ liệu trái điều khoản (TikTok, Instagram), dùng API không chính thức.
 
 ## 1. Lượt LỊCH ĐĂNG (hằng ngày 11:45 · 17:45) — thay phần Facebook trước đây của Tổng biên tập
-Khung đăng chính thức (PLAYBOOK §7b): **12:15** và **21:15** dạng link · **19:15** và **20:15** `--format auto` (luân phiên ảnh ↔ link) ·
-album BXH thứ Bảy 19:30 do Giám đốc BXH đăng. Tối đa 4 post/ngày, cách nhau ≥ 45 phút. Lượt 11:45 xếp **12:15**; lượt 17:45 xếp **19:15, 20:15, 21:15**
-(khung nào đã có post hẹn thì bỏ — `python3 scripts/social/fb_post.py --stats --days 1`, mục `scheduled`).
+Khung đăng chính thức (PLAYBOOK §7b, Chủ nhiệm duyệt 17/12/2026): **19:15** và **20:15** là khung chính · **12:15 chỉ tin nóng** (không có thì bỏ trống) ·
+**bỏ 21:15** · album BXH thứ Bảy 19:30 do Giám đốc BXH đăng. **≥ 50% post dạng ảnh/album** (`--format photo`, link ở bình luận đầu); dạng link chỉ khi bài
+không có ảnh đẹp đúng chủ thể. Mỗi tuần 1 post "đọc lại" bài kiến thức/evergreen (bàn D/chuyên sâu) dạng ảnh. Đo: lượt xem/post TB 7 ngày ≥ 22 (mốc 21/12).
+Lượt 11:45 xếp **12:15** (chỉ khi có tin nóng); lượt 17:45 xếp **19:15, 20:15**
+(khung nào đã có post hẹn thì bỏ — `python3 scripts/social/fb_post.py --stats --days 1`, mục `scheduled`; mục `stuck` = post quá giờ chưa lên → xoá
+và xếp lại, ghi runlog issue).
 1. Hàng đợi: `select rows from chart_snapshots where source='fb_queue' and period_end >= current_date - 1`. Chỉ chọn mục **không** có `"tbt":"veto"`
    và chưa `done`. Ưu tiên: mục Tổng biên tập đánh `"tbt":"ok"` → prio 1 → bài Việt Nam → bài đang Hero → bài cũ còn giá trị (evergreen, mục 3).
    Bản tin ngày không đăng. Mỗi ngày ≥ 2 post Việt Nam nếu có bài.
@@ -55,5 +58,5 @@ Lưu `chart_snapshots` source `mkt_monthly`. Đối tác: danh sách 5 nghệ s�
 Mọi đề xuất chiến dịch/kênh mới kèm ước tính chi phí đơn vị/tuần (`docs/ops/BUDGET.md`). Khoản Marketing: 8 đơn vị/tuần.
 
 ## 5. Runlog `mkt`
-`python3 scripts/newsdesk/runlog.py --job mkt --status ok --metric scheduled=<số post> --metric proposed=<số đề xuất> --issue "…" | python3 scripts/newsdesk/db.py -x`
+`python3 scripts/newsdesk/runlog.py --job mkt --status ok --minutes <phút> --metric scheduled=<số post> --metric proposed=<số đề xuất> --issue "…" | python3 scripts/newsdesk/db.py -x`
 Báo cáo lượt hằng ngày ≤ 4 dòng (post đã hẹn: giờ, dạng, bài).

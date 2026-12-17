@@ -7,6 +7,8 @@ Làm theo `docs/ops/desks/README.md` (§0–§3, kể cả §2b phiếu giao vi�
 **Mỗi lượt: 1 bài** 1.500–2.500 từ, type `chuyen-sau`, category `kinh-doanh-am-nhac` (Chuyên sâu › Kinh doanh âm nhạc), series `tnc-music-101`, tags `kinh-doanh-am-nhac` + 2–4 chủ đề.
 
 ## Chọn chủ đề
+Dò trùng TOÀN SITE (không chỉ tiểu mục — bài "kinh tế concert" từng trùng với bài bàn khác): `python3 scripts/newsdesk/dupe_check.py "<chủ đề>"` và
+`select slug, title from articles where deleted_at is null and (title ilike '%<từ khoá>%' or slug ilike '%<từ-khoá>%')`.
 Xem các bài đã có trong tiểu mục (`select title,slug from articles a join categories c on c.id=a.category_id where c.slug='kinh-doanh-am-nhac' and a.deleted_at is null`) — không lặp. Ưu tiên chủ đề gắn với tin tuần này (vd tuần có tin Spotify cắt giảm → "Tiền streaming chảy về đâu"). Danh sách gợi ý (theo thứ tự nếu không có chủ đề thời sự):
 1. Tiền streaming: từ lượt nghe tới tài khoản nghệ sĩ (pro-rata, user-centric, artist-centric).
 2. Hai loại quyền của một bài hát: quyền tác giả và quyền liên quan (VCPMC, RIAV, Luật SHTT).
@@ -20,6 +22,11 @@ Xem các bài đã có trong tiểu mục (`select title,slug from articles a jo
 10. AI và bản quyền âm nhạc: luật hiện hành ở Việt Nam và thế giới.
 11. Quản lý nghệ sĩ, công ty giải trí và các mô hình chia doanh thu.
 12. Thuế và thu nhập của nghệ sĩ tự do tại Việt Nam.
+
+## Mẹo nguồn (họp 17/12/2026)
+- Văn bản luật: thuvienphapluat.vn và vanban.chinhphu.vn đọc được bằng curl; Wikipedia hay chặn curl → dùng API chính thức `https://vi.wikipedia.org/api/rest_v1/page/summary/<tên>` (UA bot tự khai).
+- Nền tảng: Spotify Loud & Clear, YouTube Help, IFPI GMR tóm tắt công khai; Commons 429 → `openverse_image.py` rồi `cover_card.py` (không chờ).
+- Ghi nguồn bị chặn và cách vòng vào runlog lesson.
 
 ## Chuẩn riêng
 - Nguồn bậc A cho cơ chế/luật/số liệu: văn bản luật (thuvienphapluat, Cổng TTĐT Chính phủ), trang chính thức nền tảng (Spotify Loud & Clear, YouTube Help, IFPI), báo cáo ngành. Số liệu ước tính phải ghi là ước tính và nêu nguồn.

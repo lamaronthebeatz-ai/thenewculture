@@ -5,11 +5,13 @@ Dùng:
   python3 scripts/newsdesk/rss_scan.py --group vn --hours 20
   python3 scripts/newsdesk/rss_scan.py --group biz,intl --hours 26
   python3 scripts/newsdesk/rss_scan.py --group kpop --hours 30 --grep "NewJeans|BTS"
-Nhóm: vn (báo Việt, lọc từ khoá âm nhạc), biz (báo ngành quốc tế), intl (báo âm nhạc quốc tế), kpop.
+Nhóm: vn (báo Việt, lọc từ khoá âm nhạc), vnyt (kênh YouTube CHÍNH CHỦ Việt Nam — data/sources/vn_youtube.json,
+không lọc từ khoá), biz (báo ngành quốc tế), intl (báo âm nhạc quốc tế), kpop.
+--dupes: đánh dấu [ĐÃ CÓ BÀI: slug] khi tiêu đề chứa tên chủ thể của bài TNC trong 30 ngày (chống trùng đề tài).
 In: "dd/mm HH:MM | nguồn | tiêu đề | link" (giờ VN), mới nhất trước. Chỉ tiêu đề — muốn chi tiết thì curl bài đó.
 Feed nào lỗi/không có bài thì bỏ qua (in cảnh báo ra stderr).
 """
-import argparse, datetime as dt, email.utils, html, re, sys, urllib.request
+import argparse, datetime as dt, email.utils, html, json, os, re, sys, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 UA = "Mozilla/5.0 (compatible; TNC-newsdesk/1.0; +https://thenewculture.net)"
@@ -47,6 +49,11 @@ FEEDS = {
         ("Soompi", "https://www.soompi.com/feed"),
     ],
 }
+try:
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data", "sources", "vn_youtube.json")) as _f:
+        FEEDS["vnyt"] = [(n, "https://www.youtube.com/feeds/videos.xml?channel_id=" + cid) for n, cid in json.load(_f)["channels"]]
+except Exception:  # noqa: BLE001
+    FEEDS["vnyt"] = []
 VN_MUSIC = re.compile(r"(?i)nhạc|ca sĩ|ca khúc|bài hát|concert|liveshow|MV\b|album|\bEP\b|rapper|\brap\b|hát|ban nhạc|nhạc sĩ|"
                       r"đêm diễn|lưu diễn|tour|giải thưởng âm|Mai Vàng|Làn Sóng Xanh|Spotify|bản quyền|VCPMC|"
                       r"K-?pop|idol|showcase|Anh trai|Em xinh|Rap Việt|chèo|quan họ|cải lương|bolero|dân ca|DJ|festival|lễ hội âm")
@@ -60,6 +67,15 @@ def fetch(name, url):
         print(f"[bỏ qua] {name}: {e}", file=sys.stderr)
         return []
     out = []
+    for it in re.findall(r"<entry>(.*?)</entry>", raw, flags=re.S):  # Atom (YouTube)
+        t = re.search(r"<title>(.*?)</title>", it, flags=re.S)
+        l = re.search(r'<link rel="alternate" href="([^"]+)"', it)
+        p = re.search(r"<published>(.*?)</published>", it)
+        try:
+            when = dt.datetime.fromisoformat(p.group(1)) if p else None
+        except ValueError:
+            when = None
+        out.append((when, name, re.sub(r"\s+", " ", html.unescape(t.group(1) if t else "")), l.group(1) if l else ""))
     for it in re.findall(r"<item[ >](.*?)</item>", raw, flags=re.S):
         def tag(t):
             m = re.search(rf"<{t}[^>]*>(.*?)</{t}>", it, flags=re.S)
@@ -83,6 +99,7 @@ def main():
     ap.add_argument("--hours", type=float, default=24)
     ap.add_argument("--grep", default="", help="regex lọc thêm theo tiêu đề")
     ap.add_argument("--all", action="store_true", help="vn: không lọc từ khoá âm nhạc")
+    ap.add_argument("--dupes", action="store_true", help="đánh dấu tin trùng chủ thể bài TNC 30 ngày")
     a = ap.parse_args()
     feeds = [(g, n, u) for g in a.group.split(",") for n, u in FEEDS.get(g.strip(), [])]
     with ThreadPoolExecutor(12) as ex:
@@ -96,6 +113,8 @@ def main():
                 continue
             if g == "vn" and not a.all and not VN_MUSIC.search(title):
                 continue
+            if "/shorts/" in link:
+                continue
             if a.grep and not re.search(a.grep, title, flags=re.I):
                 continue
             key = title.lower()[:60]
@@ -104,8 +123,21 @@ def main():
             seen.add(key)
             rows.append((when or now, name, title, link))
     rows.sort(key=lambda r: r[0], reverse=True)
+    subjects = {}
+    if a.dupes:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import common  # noqa: E402
+        try:
+            subjects = common.recent_subjects(30)
+        except Exception as e:  # noqa: BLE001
+            print(f"[dupes] không đọc được bài gần đây: {e}", file=sys.stderr)
     for when, name, title, link in rows:
-        print(f"{when.astimezone(vn_tz):%d/%m %H:%M} | {name} | {title[:140]} | {link}")
+        mark = ""
+        if subjects:
+            low = title.lower()
+            hit = next((slug for subj, slug in subjects.items() if subj in low), None)
+            mark = f" [ĐÃ CÓ BÀI: {hit}]" if hit else ""
+        print(f"{when.astimezone(vn_tz):%d/%m %H:%M} | {name} | {title[:140]} | {link}{mark}")
     print(f"# {len(rows)} mục", file=sys.stderr)
 
 
