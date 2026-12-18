@@ -14,7 +14,7 @@ const SCALE = [
 const scoreLabel = (s) => (SCALE.find(([lo]) => s >= lo) || SCALE[SCALE.length - 1])[1];
 const EMPTY = {
   release_title: "", artist_name: "", artwork_url: "", genres: [], release_date: "", release_info: "",
-  score: "", essential: false, featured: false, related: "", spotify: "", artwork_credit: "",
+  score: "", essential: false, featured: false, related: "", spotify: "", artwork_credit: "", label: "",
 };
 
 export default function ReviewsManager() {
@@ -71,7 +71,7 @@ export default function ReviewsManager() {
         release_title: rv.release_title, artist_name: rv.artist_name, artwork_url: rv.artwork_url || "",
         genres: rv.genres || [], release_date: rv.release_date || "", release_info: rv.release_info || "",
         score: rv.score ?? "", essential: rv.essential, featured: rv.featured,
-        related: (rv.related_artists || []).join(", "), spotify: rv.extra?.spotify || "", artwork_credit: rv.extra?.artwork_credit || "",
+        related: (rv.related_artists || []).join(", "), spotify: rv.extra?.spotify || "", artwork_credit: rv.extra?.artwork_credit || "", label: rv.extra?.label || "",
       } : { ...EMPTY },
     });
   }
@@ -93,7 +93,7 @@ export default function ReviewsManager() {
       artwork_url: f.artwork_url.trim() || null, genres: f.genres, release_date: f.release_date || null,
       release_info: f.release_info.trim() || null, score, essential: f.essential, featured: f.featured,
       related_artists: f.related.split(",").map((s) => s.trim()).filter(Boolean),
-      extra: { ...(old?.extra || {}), spotify: f.spotify.trim() || undefined, artwork_credit: f.artwork_credit.trim() || undefined },
+      extra: { ...(old?.extra || {}), spotify: f.spotify.trim() || undefined, artwork_credit: f.artwork_credit.trim() || undefined, label: f.label.trim() || undefined },
     };
     setSaving(true);
     if (f.featured) {
@@ -182,6 +182,8 @@ export default function ReviewsManager() {
               <input value={f.artwork_url} onChange={(e) => set("artwork_url", e.target.value)} placeholder="https://i.scdn.co/image/…" /></label>
             <label>Ghi nguồn ảnh bìa vuông
               <input value={f.artwork_credit} onChange={(e) => set("artwork_credit", e.target.value)} placeholder="Ảnh bìa chính thức: <nghệ sĩ/hãng> (Spotify)" /></label>
+            <label>Hãng đĩa / phát hành (Label)
+              <input value={f.label} onChange={(e) => set("label", e.target.value)} placeholder="vd: M Music Records" /></label>
             <label>Link nghe (Spotify)
               <input value={f.spotify} onChange={(e) => set("spotify", e.target.value)} placeholder="https://open.spotify.com/album/…" /></label>
           </div>
