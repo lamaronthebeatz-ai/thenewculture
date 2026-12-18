@@ -47,7 +47,58 @@
   },
   "festival": {
    "label": "Lễ hội âm nhạc",
-   "images": []
+   "images": [
+    {
+     "file": "File:Musicians perform at an outdoor music festival, captivating the crowd with energetic guitar riffs and dynamic stage presence.jpg",
+     "file_page": "https://commons.wikimedia.org/wiki/File:Musicians_perform_at_an_outdoor_music_festival,_captivating_the_crowd_with_energetic_guitar_riffs_and_dynamic_stage_presence.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Musicians_perform_at_an_outdoor_music_festival%2C_captivating_the_crowd_with_energetic_guitar_riffs_and_dynamic_stage_presence.jpg/1280px-Musicians_perform_at_an_outdoor_music_festival%2C_captivating_the_crowd_with_energetic_guitar_riffs_and_dynamic_stage_presence.jpg",
+     "width": 2300,
+     "height": 1530,
+     "author": "Shixart1985",
+     "license": "CC BY 2.0",
+     "desc": "Two guitarists passionately engage in a performance at a lively outdoor music festival. The vibrant lights and enthusiastic crowd create an electrifying atmosphere that enhances the experience."
+    },
+    {
+     "file": "File:Detroit Electronic Music Festival 2002 main stage and crowd after dark.jpg",
+     "file_page": "https://commons.wikimedia.org/wiki/File:Detroit_Electronic_Music_Festival_2002_main_stage_and_crowd_after_dark.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Detroit_Electronic_Music_Festival_2002_main_stage_and_crowd_after_dark.jpg/1280px-Detroit_Electronic_Music_Festival_2002_main_stage_and_crowd_after_dark.jpg",
+     "width": 1600,
+     "height": 1200,
+     "author": "Myself248",
+     "license": "CC BY-SA 4.0",
+     "desc": "The main stage of Detroit Electronic Music Festival 2002. Taken from the amphitheater rim, shows some of the crowd"
+    },
+    {
+     "file": "File:Live music performance at a summer festival with energetic crowd and talented musicians on stage.jpg",
+     "file_page": "https://commons.wikimedia.org/wiki/File:Live_music_performance_at_a_summer_festival_with_energetic_crowd_and_talented_musicians_on_stage.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Live_music_performance_at_a_summer_festival_with_energetic_crowd_and_talented_musicians_on_stage.jpg/1280px-Live_music_performance_at_a_summer_festival_with_energetic_crowd_and_talented_musicians_on_stage.jpg",
+     "width": 6048,
+     "height": 4024,
+     "author": "Shixart1985",
+     "license": "CC BY 2.0",
+     "desc": "Musicians perform on stage during a lively summer festival at night, featuring vibrant lights and an enthusiastic audience enjoying the entertainment."
+    },
+    {
+     "file": "File:Defqon.1 2016 RED stage crowd panorama - 2016-06-25.jpg",
+     "file_page": "https://commons.wikimedia.org/wiki/File:Defqon.1_2016_RED_stage_crowd_panorama_-_2016-06-25.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Defqon.1_2016_RED_stage_crowd_panorama_-_2016-06-25.jpg/1280px-Defqon.1_2016_RED_stage_crowd_panorama_-_2016-06-25.jpg",
+     "width": 6754,
+     "height": 2369,
+     "author": "Wvdp",
+     "license": "CC0",
+     "desc": "Panorama of the RED Stage and crowd during Defqon.1 Festival 2016 at Walibi Holland in Biddinghuizen, the Netherlands. The evening scene shows a large audience facing the main stage during a light sho"
+    },
+    {
+     "file": "File:Band performs live on stage with bright lights at music festival in summer.jpg",
+     "file_page": "https://commons.wikimedia.org/wiki/File:Band_performs_live_on_stage_with_bright_lights_at_music_festival_in_summer.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Band_performs_live_on_stage_with_bright_lights_at_music_festival_in_summer.jpg/1280px-Band_performs_live_on_stage_with_bright_lights_at_music_festival_in_summer.jpg",
+     "width": 2300,
+     "height": 1530,
+     "author": "Shixart1985",
+     "license": "CC BY 2.0",
+     "desc": "Musicians showcase their talent during a live performance at a summer music festival, with vibrant lights illuminating the stage and an enthusiastic crowd in the background."
+    }
+   ]
   },
   "studio": {
    "label": "Phòng thu âm",
