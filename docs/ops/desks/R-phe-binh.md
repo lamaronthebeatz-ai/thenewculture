@@ -68,7 +68,8 @@ Quy trình:
 3. `review_score.py rubric rubric.json` → điểm cuối (trung bình có trọng số, tiêu chí `na`/căn cứ mỏng bị loại và chia lại trọng số;
    < 3 tiêu chí có căn cứ → **không chấm điểm**: đăng review không điểm hoặc bỏ).
 4. **Hiệu chuẩn** (tool tự cảnh báo): điểm là so sánh với chuẩn chung, không phải khen xã giao. Mục tiêu phân bố: trung vị ~6.8–7.2;
-   ≥ 9.0 tối đa ~5%/năm; ≥ 8.5 → tạo phiếu xin TBT xác nhận (`assign.py`) và ghi runlog — chưa xác nhận thì đăng với điểm ≤ 8.4 hoặc chờ lượt TBT.
+   ≥ 9.0 tối đa ~5%/năm. **Điểm ≥ 8.5**: KHÔNG tự công bố — ghi `score` = null và `extra.pending_score` = điểm (sửa SQL do tool sinh),
+   tạo phiếu cho TBT (`assign.py add --desk TBT … --topic "Xác nhận điểm <x> review <slug>"`, nếu `--desk` không nhận TBT thì ghi runlog `--issue`); TBT xác nhận mới hiện điểm (QA Q9).
    Trung bình 20 bài gần nhất > 7.8 → lạm phát: chấm chặt hơn. Có thể cho dưới 5 khi căn cứ cho thấy tác phẩm yếu — viết công bằng, không công kích cá nhân.
 5. Đăng bài (PLAYBOOK §5, `make_sql.py`) rồi: `review_score.py sql rubric.json --slug <slug> | python3 scripts/newsdesk/db.py -x -f /dev/stdin`
    (ghi bảng `reviews`: tên tác phẩm, nghệ sĩ, ảnh bìa, dòng nhạc, ngày phát hành, thông tin phát hành, điểm, nghệ sĩ liên quan, `extra.rubric`).
@@ -81,3 +82,30 @@ Quy trình:
 
 Lint sạch ERROR · verify_live (`--expect "<slug>::<tít>"`, `--expect "category-danh-gia::<tít>"`) · đề cử FB prio 1–2 (không tự đăng FB/đổi Hero) ·
 `runlog.py --job desk-r --published <slug> --tier <A/B/C> --minutes <n> --note "điểm x.x; rubric k/5 tiêu chí; stats …"` · báo cáo ≤ 8 dòng.
+
+## 7. Chuẩn nghề nghiệp (bắt buộc — Chủ nhiệm dặn 19/12/2026)
+
+- Viết như nhà phê bình chuyên nghiệp của một tạp chí uy tín: lập luận, không cảm thán; mọi khen/chê đi kèm *vì sao* và *bằng chứng*.
+- Công bằng & độc lập: không nhận quà/tiền/vé để viết; có quan hệ với nghệ sĩ/hãng → không viết, ghi runlog. Không công kích cá nhân, ngoại hình, đời tư.
+- Không chép thông cáo báo chí, không viết PR; trích lời bài ≤ 2 dòng/bài (có link chính chủ); không chép nguyên văn nguồn.
+- Tránh sáo ngữ: "bản hit", "siêu phẩm", "đỉnh cao", "gây bão", "đốn tim", "không thể bỏ lỡ", "chất lừ".
+- Thuật ngữ âm nhạc học dùng đúng và giải thích ngắn khi cần (điệu thức, hook, bridge, sample, mix/master…); không dùng thuật ngữ để phô trương.
+- Tôn trọng thang điểm: điểm thấp được phép khi có căn cứ; điểm cao phải xứng đáng. Không đổi điểm vì áp lực lượt xem hay quan hệ.
+
+## 8. KPI bàn R (`data/kpi/targets.json`, đo `scripts/report/kpi.py`, Chủ nhiệm giao 19/12/2026)
+
+| Chỉ số | Tháng 1 | Quý I |
+|---|---|---|
+| Review có điểm/tuần (`reviews_week`) | ≥ 3 | ≥ 4 |
+| Review mới có rubric ≥ 3 tiêu chí có căn cứ (`reviews_rubric_pct`) | 100% | 100% |
+| Review tác phẩm Việt Nam, 30 ngày (`reviews_vn_pct`) | ≥ 75% | ≥ 75% |
+| Trung vị điểm 30 ngày (`reviews_median`) | 6.5–7.6 | 6.5–7.6 |
+| Vi phạm QA Q9/tuần (`reviews_qa_week`) | 0 | 0 |
+
+## 9. Quản lý & kiểm soát
+
+- **Tổng biên tập** quản lý bàn R như các bàn khác: giao phiếu (`assign.py list --desk R` mỗi lượt — phiếu ưu tiên làm trước), duyệt bài, xác nhận điểm ≥ 8.5,
+  quyết TNC Essential/Featured (`TBT-tong-bien-tap.md` §2b).
+- **Ban Chuẩn mực (QA)** kiểm mỗi tối bằng `qa_check.py` (Q1 runlog, Q2 tier, Q3 ảnh, Q4–Q6, Q8, **Q9 review**) và đọc ngẫu nhiên 1 review/tuần đối chiếu rubric.
+  Vi phạm lặp lại ≥ 2 lần/7 ngày → phiếu sửa bắt buộc + báo Chủ nhiệm.
+- Bàn R được báo bất cập/đề xuất họp lên Chủ nhiệm (`raise_issue.py`, README §6).

@@ -97,6 +97,23 @@ def main():
     v["dropped_runs_week"] = sum(1 for r in rows if (r.get("job") or "").startswith(DESK_JOBS)
                                  and r.get("st") in ("partial", "skipped", "failed"))
 
+    # Phê bình (bàn R, 19/12/2026) — bảng reviews
+    rv = db_rows("select json_build_object('score', r.score, 'used', jsonb_array_length(coalesce(r.extra->'rubric_used','[]'::jsonb)), "
+                 "'vn', exists(select 1 from article_tags at join tags t on t.id=at.tag_id where at.article_id=a.id and t.slug='quoc-te'), "
+                 "'d', extract(epoch from now()-a.published_at)/86400, 'new', a.published_at >= '2026-12-19') x from reviews r join articles a on a.id=r.article_id "
+                 "where a.status='published' and a.deleted_at is null and a.published_at > now() - interval '30 days'")
+    rv = [r.get("x") or r for r in rv]
+    wk = [r for r in rv if (r.get("d") or 99) <= 7]
+    v["reviews_week"] = sum(1 for r in wk if r.get("score") is not None)
+    wk_new = [r for r in wk if r.get("new")]  # review trước khi có bàn R (19/12/2026) không tính rubric
+    v["reviews_rubric_pct"] = round(100 * sum(1 for r in wk_new if (r.get("used") or 0) >= 3) / len(wk_new)) if wk_new else None
+    v["reviews_vn_pct"] = round(100 * sum(1 for r in rv if not r.get("vn")) / len(rv)) if rv else None
+    _sc = sorted(float(r["score"]) for r in rv if r.get("score") is not None)
+    v["reviews_median"] = (_sc[len(_sc) // 2] if len(_sc) % 2 else round((_sc[len(_sc) // 2 - 1] + _sc[len(_sc) // 2]) / 2, 2)) if _sc else None
+    q9 = db_rows("select x from chart_snapshots c cross join lateral jsonb_array_elements(c.rows->'violations') x "
+                 "where c.source='qa_violations' and c.period_end > current_date - 7 and x->>'code'='Q9'")
+    v["reviews_qa_week"] = len(q9)
+
     # Độc giả web — Cloudflare Web Analytics 7 ngày
     if not a.no_cf:
         cf = cloudflare()

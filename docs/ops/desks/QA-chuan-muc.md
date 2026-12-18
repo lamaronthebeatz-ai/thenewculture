@@ -8,24 +8,28 @@ rõ ràng và đính chính công khai (`correction.py`).
 | Mã | Quy tắc | Ban chịu |
 |---|---|---|
 | Q1 | Mỗi lượt theo lịch có runlog (kể cả skipped) | ban của lượt |
-| Q2 | Bàn viết bài ghi `--tier` (bậc nguồn) mỗi lượt có bài | A B C D E |
-| Q3 | Không bỏ bài/bỏ lượt vì ảnh — đi hết thang ảnh PLAYBOOK §6 | A B C D E |
+| Q2 | Bàn viết bài ghi `--tier` (bậc nguồn) mỗi lượt có bài | A B C D E R |
+| Q3 | Không bỏ bài/bỏ lượt vì ảnh — đi hết thang ảnh PLAYBOOK §6 | A B C D E R |
 | Q4 | Bài có `cover_credit` (tác giả + nguồn) | ban đăng |
 | Q5 | Ảnh bìa không trùng bài khác trong 14 ngày | ban đăng |
 | Q6 | Bài tin/phân tích/review ≥ 2 link nội bộ | ban đăng |
 | Q7 | Phiếu giao việc không quá hạn 72 giờ | Tổng biên tập |
-| Q8 | Bàn viết bài không tự đổi Hero/Cover, không tự đăng Facebook | A–E |
+| Q8 | Bàn viết bài không tự đổi Hero/Cover, không tự đăng Facebook | A–E, R |
+| Q9 | Review (từ 19/12/2026): có dòng bảng `reviews`; có điểm thì rubric ≥ 3 tiêu chí có căn cứ; điểm ≥ 8.5 có TBT xác nhận (`extra.tbt_ok`); có đoạn "Cách TNC đánh giá…"; không ghi "Đánh giá: x/10" trong thân bài | R |
 Ngoài ra kiểm bằng mắt khi rà soát tuần: lint, cụm cấm, độ dài (`audit_week.py`), trần 45 bài/tuần, `--minutes`, khung giờ Facebook
 (19:15/20:15; 12:15 chỉ tin nóng; không 21:15; ≥ 50% ảnh), WebSearch vượt trần (README §1), đề tài trùng (`dupe_check.py`).
 
 ## Lượt QA hằng ngày (21:05, runlog `qa`) — nhẹ, ≤ 8 phút, không WebSearch
 1. `python3 scripts/newsdesk/qa_check.py --md` rồi `python3 scripts/newsdesk/qa_check.py --sql | python3 scripts/newsdesk/db.py -x`.
 2. Với vi phạm `escalate` (lặp lại ≥ 2 lần/7 ngày, ban xác định):
-   - giao phiếu sửa: `python3 scripts/newsdesk/assign.py add --desk <A–E> --by qa --prio 1 --force --topic "QA <mã>: <việc phải sửa>" --why "<bằng chứng>" | python3 scripts/newsdesk/db.py -x`
+   - giao phiếu sửa: `python3 scripts/newsdesk/assign.py add --desk <A–E|R> --by qa --prio 1 --force --topic "QA <mã>: <việc phải sửa>" --why "<bằng chứng>" | python3 scripts/newsdesk/db.py -x`
      (ban không phải A–E → ghi vào báo cáo cho Tổng biên tập/Thư ký);
    - nếu nguyên nhân là quy tắc/công cụ chứ không phải ban lười → `raise_issue.py --desk QA --issue … --proposal …` (README §6).
 3. Lỗi sự thật phát hiện được → sửa + `correction.py` (README §5).
 4. Runlog `qa --minutes …`. Không có vi phạm → không nhắn gì thêm (Báo cáo 21:23 đã có dòng QA).
+
+**Rà soát review (bàn R, mỗi Chủ nhật trong rà soát tuần):** đọc ngẫu nhiên 1 review tuần qua đối chiếu rubric (`reviews.extra.rubric`) — mỗi nhận định âm nhạc
+trong bài có căn cứ trong rubric/link không; câu "cảm nhận nghe" không nguồn = lỗi sự thật (sửa + `correction.py`); `review_score.py stats` kiểm lạm phát điểm.
 
 ## Rà soát tuần (Chủ nhật 10:37, runlog `review-tuan`)
 Theo prompt lịch "Rà soát tuần", bổ sung: kiểm chéo **15 dữ kiện ưu tiên tít và sapo** (họp 17/12, phương án 14); bảng QA tuần (số vi phạm theo
