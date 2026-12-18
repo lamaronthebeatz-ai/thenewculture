@@ -2549,3 +2549,4 @@ a:hover .rv-art .rv-art__bg{transform:scale(1.2);}
 .rv-page .article-body p,.rv-page .article-body li,.rv-page .article-body blockquote{font-family:var(--rv-serif);}
 .rv-page .article-body h2,.rv-page .article-body h3,.rv-page .article-body figcaption{font-family:var(--rv-sans);}
 @media (max-width:640px){.rv-page .article-body{font-size:1.15rem !important;}}
+.rv-head__title + .rv-subnav{margin-top:var(--s-5);}
