@@ -11,7 +11,12 @@ Giai đoạn: **tháng 1** (tới 31/01/2027) dùng `target_m1`, **quý I** (t�
 |---|---|---|---|---|---|---|
 | Sản lượng | Bài/tuần (`articles_week`) | `audit_week.py --days 7` | 47 | 40–50 | 40–50 | Các trưởng ban |
 | | Tỷ lệ bài Việt Nam (`vn_share_pct`) | audit_week | 66% | ≥ 60% | ≥ 60% | Trưởng ban Tin tức VN |
-| | Bài chuyên sâu/review (`deep_week`) | loại phan-tich + chuyen-sau + review-* | 10 | ≥ 10 | ≥ 12 | Trưởng ban Đánh giá · Kinh doanh |
+| | Bài chuyên sâu/review (`deep_week`) | loại phan-tich + chuyen-sau + review-* | 10 | ≥ 10 | ≥ 12 | Trưởng ban Đánh giá · Kinh doanh · Phê bình |
+| Phê bình (bàn R, từ 19/12/2026) | Review có điểm/tuần (`reviews_week`) | bảng `reviews` có `score`, bài đăng 7 ngày | 0 | ≥ 3 | ≥ 4 | Trưởng ban Phê bình |
+| | Rubric đủ căn cứ (`reviews_rubric_pct`) | % review mới có `extra.rubric_used` ≥ 3 tiêu chí | — | 100% | 100% | Trưởng ban Phê bình |
+| | Review tác phẩm Việt Nam (`reviews_vn_pct`) | % review 30 ngày không gắn tag `quoc-te` | 100% | ≥ 75% | ≥ 75% | Trưởng ban Phê bình |
+| | Trung vị điểm (`reviews_median`) | trung vị điểm 30 ngày — chống lạm phát/khắt khe quá mức | 7.4 | 6.5–7.6 | 6.5–7.6 | Trưởng ban Phê bình · TBT |
+| | Vi phạm QA review (`reviews_qa_week`) | số vi phạm Q9 7 ngày (`qa_check.py`) | 0 | 0 | 0 | Trưởng ban Phê bình |
 | Chất lượng | Đính chính chậm > 24 giờ (`late_corrections`) | `corrections_log` có `late:true` (`correction.py --late`) | 0 | 0 | 0 | Tổng biên tập |
 | | Lượt thiếu/bỏ bài (`dropped_runs_week`) | runlog desk-*/news-*/brief status partial/skipped/failed | 8 | ≤ 4 | ≤ 2 | Các trưởng ban |
 | Độc giả web | Lượt truy cập/ngày (`visits_day_avg7`) | Cloudflare Web Analytics, visits/7 | 57 | ≥ 100 | ≥ 250 | Marketing & Tăng trưởng |

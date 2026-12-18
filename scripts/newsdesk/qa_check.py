@@ -90,6 +90,28 @@ def main():
             internal = len(re.findall(r"\]\((/?article-|https://thenewculture\.net/article-|/?nghe-si-|/?bxh)", x.get("body") or ""))
             if internal < 2:
                 v("Q6", "?", f"{s}: {internal} link nội bộ (< 2)")
+    # Q9 Review (bàn R, từ 19/12/2026): có dòng reviews, rubric ≥ 3 tiêu chí có căn cứ, đoạn minh bạch, không ghi điểm trong thân bài,
+    # điểm ≥ 8.5 phải có Tổng biên tập xác nhận (extra.tbt_ok)
+    if day >= dt.date(2026, 12, 19):
+        rvs = {r["slug"]: r for r in db("select a.slug, r.score, r.extra from articles a left join reviews r on r.article_id=a.id "
+                                          f"where a.published_at >= '{start}' and a.published_at < '{end}' and a.deleted_at is null")}
+        for x in arts:
+            cat = (x.get("categories") or {}).get("slug", "")
+            if not cat.startswith("danh-gia") or cat == "danh-gia-dac-biet":
+                continue
+            s, r = x["slug"], rvs.get(x["slug"]) or {}
+            ex = r.get("extra") or {}
+            if r.get("score") is None and not ex:
+                v("Q9", "R", f"{s}: review chưa có dòng bảng reviews (tác phẩm/nghệ sĩ/điểm/ảnh bìa)"); continue
+            if r.get("score") is not None and len(ex.get("rubric_used") or []) < 3:
+                v("Q9", "R", f"{s}: có điểm nhưng rubric < 3 tiêu chí có căn cứ (review_score.py)")
+            if r.get("score") is not None and float(r["score"]) >= 8.5 and not ex.get("tbt_ok"):
+                v("Q9", "R", f"{s}: điểm {r['score']} ≥ 8.5 chưa có Tổng biên tập xác nhận (extra.tbt_ok)")
+            body = x.get("body") or ""
+            if "Cách TNC đánh giá" not in body:
+                v("Q9", "R", f"{s}: thiếu đoạn minh bạch 'Cách TNC đánh giá…'")
+            if re.search(r"Đánh giá:?\s*\**\s*\d+([.,]\d)?\s*/\s*10", body):
+                v("Q9", "R", f"{s}: ghi điểm trong thân bài (điểm chỉ nằm ở bảng reviews)")
     # Q7 phiếu quá hạn
     for r in db("select e->>'id' id, e->>'desk' desk, e->>'status' st, e->>'due' due, e->>'topic' topic "
                 "from chart_snapshots c cross join lateral jsonb_array_elements(c.rows->'items') e "

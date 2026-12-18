@@ -49,6 +49,14 @@ Với từng bài (đọc tít, sapo, 2 đoạn đầu, câu có số liệu —
 - Lượt 17:30: `python3 scripts/newsdesk/db.py -q "$(python3 scripts/newsdesk/assign.py list --all)"` — phiếu prio 1 chưa làm
   → giao lại hoặc ghi vào báo cáo.
 
+## 2b. Quản lý Ban Phê bình (bàn R, từ 19/12/2026)
+- **Giao đề tài review** như các bàn khác: `assign.py add --desk R --topic "<album/EP/single – nghệ sĩ>" --angle … --why …` (ưu tiên phát hành Việt Nam đáng chú ý ≤ 21 ngày; bàn A/E phát hiện tác phẩm cũng đề xuất qua phiếu).
+- **Xác nhận điểm cao**: review có điểm đề xuất ≥ 8.5 bàn R đăng với `score` để trống và `extra.pending_score`, kèm phiếu cho TBT. TBT đọc bài + rubric
+  (`db.py -q "select a.slug, r.extra->'pending_score', r.extra->'rubric' from reviews r join articles a on a.id=r.article_id where r.extra ? 'pending_score'"`):
+  đồng ý → `update reviews set score=<điểm>, extra = extra - 'pending_score' || '{"tbt_ok":true}' where article_id=…`; không đồng ý → ghi lý do, trả bàn R chấm lại.
+- **TNC Essential / Featured Review** do TBT quyết (Dashboard › Reviews hoặc SQL `reviews.essential/featured`, chỉ 1 Featured); ghi `activity_log`.
+- Duyệt review mới trong mục 1 như mọi bài; review vi phạm Q9 → phiếu sửa cho bàn R.
+
 ## 3. Trang chủ (luật PLAYBOOK §7)
 **Ghim Hero (Chủ nhiệm duyệt 13/12/2026):** `best-of-the-year-2026-20-bai-hat-viet` giữ Hero ô đầu tiên **tới hết 31/12/2026**
 (album-json `hero_pin_until`, build tự xếp lên đầu). Không bỏ `hero_priority` của bài này trước hạn và không áp luật 72 giờ cho nó;

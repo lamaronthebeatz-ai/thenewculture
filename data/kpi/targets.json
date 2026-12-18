@@ -1,5 +1,5 @@
 {
- "note": "Bộ KPI toàn tạp chí — Chủ nhiệm duyệt 13/12/2026, áp dụng từ 13/12/2026. Đổi mục tiêu cần Chủ nhiệm duyệt. Định nghĩa cách đo: docs/ops/KPI.md. Cập nhật 13/12/2026 (Chủ nhiệm duyệt): bài chuyên sâu/review ≥ 10 (tháng 1), ≥ 12 (quý I); chỉ số độc giả & Facebook giao Phòng Marketing. 14/12/2026: lượt bấm link Facebook đo bằng referer Cloudflare, mốc 310, mục tiêu ≥ 500 (tháng 1), ≥ 1.000 (quý I) — Chủ nhiệm duyệt.",
+ "note": "Bộ KPI toàn tạp chí — Chủ nhiệm duyệt 13/12/2026, áp dụng từ 13/12/2026. Đổi mục tiêu cần Chủ nhiệm duyệt. Định nghĩa cách đo: docs/ops/KPI.md. Cập nhật 13/12/2026 (Chủ nhiệm duyệt): bài chuyên sâu/review ≥ 10 (tháng 1), ≥ 12 (quý I); chỉ số độc giả & Facebook giao Phòng Marketing. 14/12/2026: lượt bấm link Facebook đo bằng referer Cloudflare, mốc 310, mục tiêu ≥ 500 (tháng 1), ≥ 1.000 (quý I) — Chủ nhiệm duyệt. 19/12/2026: thêm nhóm KPI Phê bình (bàn R) — Chủ nhiệm giao.",
  "approved": "2026-12-13",
  "baseline_week": "2026-12-06/2026-12-12",
  "phases": {
@@ -132,6 +132,62 @@
    "target_q1": 200,
    "dir": "min",
    "owner": "Giám đốc Bảng xếp hạng"
+  },
+  {
+   "key": "reviews_week",
+   "group": "Phê bình (bàn R)",
+   "label": "Review có điểm/tuần",
+   "baseline": 0,
+   "target_m1": 3,
+   "target_q1": 4,
+   "dir": "min",
+   "owner": "Trưởng ban Phê bình (bàn R)"
+  },
+  {
+   "key": "reviews_rubric_pct",
+   "group": "Phê bình (bàn R)",
+   "label": "Review có rubric ≥ 3 tiêu chí có căn cứ (%)",
+   "baseline": null,
+   "target_m1": 100,
+   "target_q1": 100,
+   "dir": "min",
+   "owner": "Trưởng ban Phê bình (bàn R)"
+  },
+  {
+   "key": "reviews_vn_pct",
+   "group": "Phê bình (bàn R)",
+   "label": "Review tác phẩm Việt Nam, 30 ngày (%)",
+   "baseline": 100,
+   "target_m1": 75,
+   "target_q1": 75,
+   "dir": "min",
+   "owner": "Trưởng ban Phê bình (bàn R)"
+  },
+  {
+   "key": "reviews_median",
+   "group": "Phê bình (bàn R)",
+   "label": "Trung vị điểm 30 ngày (chống lạm phát)",
+   "baseline": 7.4,
+   "target_m1": [
+    6.5,
+    7.6
+   ],
+   "target_q1": [
+    6.5,
+    7.6
+   ],
+   "dir": "range",
+   "owner": "Trưởng ban Phê bình (bàn R)"
+  },
+  {
+   "key": "reviews_qa_week",
+   "group": "Phê bình (bàn R)",
+   "label": "Vi phạm QA Q9 (review)/tuần",
+   "baseline": 0,
+   "target_m1": 0,
+   "target_q1": 0,
+   "dir": "max",
+   "owner": "Trưởng ban Phê bình (bàn R)"
   }
  ],
  "baseline_note": "Mốc đo bằng scripts/report/kpi.py ngày 13/12/2026 (7 ngày). Ba mốc ước tính lúc đề xuất lệch so với đo thật: bài chuyên sâu/review 10 (ước 3), lượt bấm link FB 8 (ước 0), lượt xem BXH 68 (ước 30) — mục tiêu giữ nguyên chờ Chủ nhiệm quyết."
