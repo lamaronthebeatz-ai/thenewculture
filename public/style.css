@@ -2593,7 +2593,7 @@ a:hover .rv-art .rv-art__bg{transform:scale(1.2);}
 .article-body blockquote{border-left:3px solid var(--c-red);padding-left:var(--s-5);margin:1.6em 0;font-size:var(--t-lg);font-style:italic;color:var(--c-ink);line-height:1.4;}
 .article-body strong{font-weight:800;}
 .article-body em{font-style:italic;}
-.article-body a{color:var(--c-red);text-decoration:underline;text-underline-offset:2px;}
+.article-body a{color:var(--c-ink);font-weight:700;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;}
 .article-body code{font-family:var(--f-mono);font-size:0.85em;background:var(--c-bg-subtle);padding:2px 6px;border-radius:3px;}
 .article-body .body-list{margin:0 0 1.4em 1.2em;padding:0;}
 .article-body .body-list li{margin-bottom:0.5em;padding-left:0.3em;list-style:disc;}
