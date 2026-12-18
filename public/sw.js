@@ -1,4 +1,4 @@
-const CACHE='tnc-fcad2cb227be';
+const CACHE='tnc-a723349c2207';
 self.addEventListener('install',e=>self.skipWaiting());
 self.addEventListener('activate',e=>{
   e.waitUntil(

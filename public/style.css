@@ -2551,6 +2551,41 @@ a:hover .rv-art .rv-art__bg{transform:scale(1.2);}
 @media (max-width:640px){.rv-page .article-body{font-size:1.15rem !important;}}
 .rv-head__title + .rv-subnav{margin-top:var(--s-5);}
 
+/* Khối Reviews trang chủ (19/12/2026) — cùng thiết kế/font trang bài review */
+.rvh{padding:var(--s-8) 0;border-top:2px solid var(--c-line-strong);border-bottom:1px solid var(--c-line);}
+.rvh__head{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s-4);}
+.rvh__head h2{font-family:var(--rv-disp);font-style:italic;font-weight:800;font-size:clamp(2rem,4vw,3rem);margin:0;letter-spacing:-0.01em;}
+.rvh__head h2 a{color:inherit;text-decoration:none;}
+.rvh__head .more{font-family:var(--rv-sans);font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--c-ink);}
+.rvh__feat{display:block;color:inherit;text-decoration:none;padding-bottom:var(--s-6);}
+.rvh__feat .rv-p__album{font-size:clamp(2.2rem,5vw,3.6rem);}
+.rvh__feat .rv-p__artist u{text-underline-offset:0.14em;text-decoration-thickness:2px;}
+.rvh__feat .rv-p__stage{max-width:720px;margin-left:auto;margin-right:auto;}
+.rvh__feat .rv-p__dek{font-family:var(--rv-sans);margin-top:var(--s-6);}
+.rvh__cta{display:inline-block;margin-top:var(--s-5);font-family:var(--rv-sans);font-size:13px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;border-bottom:1px solid var(--c-ink);}
+.rvh__feat:hover .rv-p__album{text-decoration:underline;text-decoration-thickness:2px;}
+.rvh__row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s-6);border-top:1px solid var(--c-line);padding-top:var(--s-7);}
+.rvh__item{display:block;text-align:center;color:inherit;text-decoration:none;}
+.rvh__art{position:relative;}
+.rvh__mini{position:absolute;right:-10px;bottom:-14px;}
+.rvh__mini .rv-p__ring{width:62px;border-width:4px;background:var(--c-bg);}
+.rvh__mini .rv-p__ring b{font-size:1.35rem;}
+.rvh__kind{display:block;margin-top:var(--s-5);font-family:var(--rv-sans);font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--c-ink-2);}
+.rvh__album{font-family:var(--rv-disp);font-style:italic;font-weight:800;font-size:1.45rem;line-height:1.1;margin:var(--s-2) 0 0;}
+.rvh__artist{font-family:var(--rv-sans);font-size:15px;margin-top:4px;}
+.rvh__item:hover .rvh__album{text-decoration:underline;}
+@media (max-width:760px){
+  .rvh{padding:var(--s-7) 0;}
+  .rvh__row{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-7) var(--s-4);}
+  .rvh__mini .rv-p__ring{width:52px;}
+  .rvh__mini .rv-p__ring b{font-size:1.1rem;}
+  .rvh__album{font-size:1.2rem;}
+}
+/* chữ số thẳng hàng (Playfair mặc định số kiểu cổ: "131KM" bị lệch) */
+.rv-page .rv-p__album,.rvh__album,.rvh__head h2{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;}
+.rvh__album{font-weight:700;}
+.rvh__mini{right:-6px;}
+
 /* ----- ARTICLE BODY ----- */
 .article-body p{margin-bottom:1.4em;}
 .article-body h2{font-size:var(--t-lg);margin:1.6em 0 0.6em;}
