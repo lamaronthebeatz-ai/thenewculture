@@ -2494,6 +2494,42 @@ a:hover .rv-art .rv-art__bg{transform:scale(1.2);}
 .rv-listen{display:inline-block;margin-top:var(--s-5);font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--c-ink);border-bottom:1px solid var(--c-ink);text-decoration:none;}
 .rv-card__foot .rv-card__by{flex-basis:100%;}
 
+/* Trang review kiểu Pitchfork (Chủ nhiệm yêu cầu 18/12/2026): khối giữa trang, bìa + vòng điểm cạnh nhau */
+.rv-p{text-align:center;max-width:860px;margin:0 auto;padding:var(--s-6) 0 var(--s-7);}
+.rv-p__kind{display:inline-block;font-family:var(--f-body);font-size:13px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--c-ink);text-decoration:none;}
+.rv-p__album{font-family:var(--f-display);font-style:italic;font-weight:700;font-size:clamp(2.4rem,6vw,4.25rem);line-height:1.02;letter-spacing:-0.02em;margin:var(--s-4) 0 0;}
+.rv-p__artist{font-family:var(--f-body);font-size:clamp(1.5rem,3.4vw,2.25rem);margin-top:var(--s-3);line-height:1.2;}
+.rv-p__artist a{color:inherit;text-decoration:underline;text-underline-offset:0.14em;text-decoration-thickness:2px;}
+.rv-p__year{font-size:var(--t-sm);margin-top:var(--s-5);color:var(--c-ink-2);}
+.rv-p__stage{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:var(--s-6);align-items:center;margin-top:var(--s-6);}
+.rv-p__stage--noscore{grid-template-columns:minmax(0,1fr);max-width:480px;margin-left:auto;margin-right:auto;}
+.rv-p__art{margin:0;}
+.rv-p__score{display:flex;flex-direction:column;align-items:center;gap:var(--s-3);}
+.rv-p__ring{display:inline-flex;align-items:center;justify-content:center;width:clamp(120px,18vw,184px);aspect-ratio:1;border:clamp(6px,0.9vw,10px) solid var(--c-ink);border-radius:50%;}
+.rv-p__ring b{font-family:var(--f-body);font-weight:700;font-size:clamp(2.6rem,5.4vw,4.1rem);letter-spacing:-0.03em;line-height:1;}
+.rv-p__score--ess .rv-p__ring{border-color:var(--c-red);color:var(--c-red);}
+.rv-p__label{font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--c-ink-2);}
+.rv-p__rule{width:40%;margin:var(--s-7) auto var(--s-6);border:0;border-top:1px solid var(--c-line);}
+.rv-p__facts{margin:0;display:flex;flex-direction:column;gap:10px;}
+.rv-p__facts div{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;}
+.rv-p__facts dt{font-size:13px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;}
+.rv-p__facts dd{margin:0;font-size:15px;font-weight:600;}
+.rv-p__by{margin-top:var(--s-6);font-size:15px;}
+.rv-p__by a{color:inherit;}
+.rv-p__date{margin-top:var(--s-2);font-size:14px;color:var(--c-ink-2);}
+.rv-p__headline{font-family:var(--f-display);font-weight:600;font-size:clamp(1.5rem,2.6vw,2rem);line-height:1.2;max-width:720px;margin:var(--s-7) auto 0;}
+.rv-p__dek{font-size:clamp(1.15rem,2vw,1.35rem);line-height:1.5;color:var(--c-ink);max-width:720px;margin:var(--s-4) auto 0;}
+.rv-p .rv-listen{margin-top:var(--s-5);display:inline-block;}
+.rv-p__credit{font-size:11px;color:var(--c-ink-3-accessible);margin-top:var(--s-5);}
+@media (max-width:640px){
+  .rv-p{padding-top:var(--s-5);}
+  .rv-p__stage{gap:var(--s-4);}
+  .rv-p__ring{width:112px;border-width:6px;}
+  .rv-p__ring b{font-size:2.3rem;}
+  .rv-p__label{font-size:10px;}
+  .rv-p__rule{width:60%;}
+}
+
 /* ----- ARTICLE BODY ----- */
 .article-body p{margin-bottom:1.4em;}
 .article-body h2{font-size:var(--t-lg);margin:1.6em 0 0.6em;}
