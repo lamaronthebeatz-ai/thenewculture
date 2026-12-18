@@ -6,8 +6,8 @@ Máy kiểm các QUY TẮC CỨNG của mọi ban trong 1 ngày (giờ VN); vi p
 --sql in câu lưu chart_snapshots source 'qa_violations' (pipe vào db.py -x). --md bảng gọn cho báo cáo.
 Quy tắc kiểm (mã):
   Q1 thiếu runlog của lượt theo lịch (đã qua giờ chạy)      Q2 runlog bàn viết bài thiếu --tier (bậc nguồn)
-  Q3 bỏ bài/bỏ lượt vì ảnh (CẤM từ 17/12 — phải dùng thang ảnh đến cover_card.py)
-  Q4 bài thiếu cover_credit                                  Q5 ảnh bìa trùng bài khác trong 14 ngày
+  Q3 bỏ bài/bỏ lượt vì ảnh (CẤM từ 17/12 — phải dùng thang ảnh đến library_image.py)
+  Q4 thiếu cover_credit / thẻ chữ                                Q5 ảnh bìa trùng bài khác trong 14 ngày
   Q6 bài tin/phân tích/review < 2 link nội bộ                 Q7 phiếu giao việc quá hạn 72 giờ chưa xử lý
   Q8 bàn tự đổi Hero/Cover hoặc tự đăng Facebook (activity/fb_queue by ≠ tbt/mkt)
 """
@@ -79,6 +79,8 @@ def main():
         s = x["slug"]
         if not (x.get("cover_credit") or "").strip():
             v("Q4", "?", f"{s}: thiếu cover_credit")
+        if "tnc-covers/" in (x.get("cover_image_url") or ""):
+            v("Q4", "?", f"{s}: ảnh bìa thẻ chữ nền đen (CẤM từ 18/12) — thay bằng ảnh thật (library_image.py)")
         cu = (x.get("cover_image_url") or "").split("?")[0]
         dup = [r["slug"] for r in recent if r["slug"] != s and cu and (r.get("cover_image_url") or "").split("?")[0] == cu]
         if dup:

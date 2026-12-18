@@ -136,10 +136,10 @@ Bắt đầu tìm ảnh NGAY sau khi chọn chủ đề (song song với kiểm 
    chính thức của công ty/nền tảng/tổ chức được viết, nhạc cụ/thể loại nhạc truyền thống được viết — ghi "Ảnh: <bối cảnh>".
 6. **Ảnh minh họa chung** (giấy phép mở: Openverse/Commons; ảnh tự do giấy phép Unsplash/Pexels ghi tác giả) — khi bài không có chủ thể
    cụ thể hoặc bậc 1–5 không có; ghi rõ "Ảnh minh họa".
-7. **Ảnh bìa đồ họa TNC** (luôn có — TNC tự thiết kế, không dùng ảnh của ai): `python3 scripts/newsdesk/cover_card.py --slug <slug>
-   --title "<tít>" --kicker "<Chuyên mục · Tiểu mục>" --subject "<chủ thể>"` → tự tải lên Storage, in cover_image_url + cover_credit.
-   Có artwork/poster CHÍNH CHỦ của đúng tác phẩm (dù khổ vuông/dọc, < 960px) → thêm `--art <url> --art-owner "<chủ sở hữu>" --art-page <trang>`:
-   artwork đặt nguyên vẹn bên phải thẻ (không cắt, không chữ đè).
+7. **Thư viện ảnh bối cảnh TNC** (luôn có — ẢNH THẬT giấy phép mở, dựng sẵn, không gọi API nên không dính 429):
+   `python3 scripts/newsdesk/library_image.py <chủ đề> [--context "<mô tả>"]` (`--list` xem chủ đề: concert, studio, vinyl, headphones,
+   cai-luong, nhac-cu-dan-toc, business…) → in cover_image_url + cover_credit "Ảnh minh họa…". Bổ sung thư viện: `build_cover_library.py`.
+   **CẤM thẻ chữ nền đen** (`cover_card.py` đã khóa — Chủ nhiệm 18/12/2026: "tao muốn có hình ảnh, không phải nền đen"). QA bắt lỗi Q4.
 Không trùng ảnh bìa trong 14 ngày (công cụ tự kiểm 60 bài gần nhất) trừ bài tiếp nối cùng sự kiện.
 
 **Không lấy**

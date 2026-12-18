@@ -7,7 +7,7 @@ In JSON: {ok, file_page, author, license, license_url, width, height, cover_imag
           cover_credit, reused, problems}
 ok=false khi: không đọc được trang, giấy phép không phải CC/PD/CC0, thiếu tác giả,
 ảnh dọc hoặc rộng < 960px (cảnh báo nhẹ hơn: problems), hoặc đã dùng ở 60 bài gần nhất (~14 ngày).
-Gặp 429: tự thử lại 2 lần (8s, 20s); vẫn lỗi → KHÔNG bỏ bài, chuyển openverse_image.py → cover_card.py (PLAYBOOK §6).
+Gặp 429: tự thử lại 2 lần (8s, 20s); vẫn lỗi → KHÔNG bỏ bài, chuyển openverse_image.py → library_image.py (PLAYBOOK §6).
 
 Đọc thẳng trang File: (API Commons hay trả 429), dùng UA bot tự khai — KHÔNG giả
 UA trình duyệt. Giấy phép lấy từ khối licensetpl_* của chính file, không lấy chữ
@@ -38,7 +38,7 @@ def fetch(title):
     if os.path.exists(cache):
         return name, url, open(cache, encoding="utf-8").read()
     req = urllib.request.Request(url, headers={"User-Agent": common.UA_BOT})
-    # 429 → thử lại có giãn cách (họp 17/12/2026); vẫn lỗi → chuyển sang openverse_image.py / ảnh chính chủ / cover_card.py
+    # 429 → thử lại có giãn cách (họp 17/12/2026); vẫn lỗi → chuyển sang openverse_image.py / ảnh chính chủ / library_image.py
     for wait in (0, 8, 20):
         if wait:
             print(f"Commons 429 — chờ {wait}s rồi thử lại", file=sys.stderr)

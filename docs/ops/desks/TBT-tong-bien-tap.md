@@ -111,7 +111,7 @@ mục Facebook đã duyệt/phủ quyết, đề xuất Marketing đã duyệt/t
 - `assign.py add` tự dò trùng 30 ngày (`--subject "<chủ thể>"`); phiếu có hạn 72 giờ. **Mỗi lượt**: `db.py -q "$(assign.py list --overdue)"` → đóng
   (`drop --reason`) hoặc giao lại; phiếu "chờ nguồn" quá hạn → đóng.
 - **Trần 45 bài/tuần** (README §0): khi gần trần, ưu tiên giao phiếu bài Việt Nam, evergreen dễ tìm qua Google (Marketing đề xuất), bài có ảnh chính chủ đẹp (cho post ảnh).
-- Thiếu ảnh không còn là lý do trả phiếu (thang ảnh PLAYBOOK §6, bậc cuối `cover_card.py`).
+- Thiếu ảnh không còn là lý do trả phiếu (thang ảnh PLAYBOOK §6, bậc cuối `library_image.py`; bài nào còn bìa thẻ chữ nền đen → thay ngay).
 
 ## Theo dõi quyết định họp tòa soạn (từ 17/12/2026)
 
