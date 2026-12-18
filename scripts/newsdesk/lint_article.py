@@ -123,8 +123,8 @@ def lint(md, kind, title="", dek="", slug=""):
             warns.append(f"câu lặp nguyên văn: {s[:60]}…")
         seen.add(s)
 
-    if title and len(title) > 120:
-        warns.append(f"title dài {len(title)} ký tự (>120)")
+    if title and len(title) > 110:  # PLAYBOOK §4: title ≤ 110 ký tự — chặn (bàn A báo 18/12/2026)
+        errs.append(f"title dài {len(title)} ký tự (> 110, PLAYBOOK §4)")
     if dek and len(dek) > 320:
         warns.append(f"dek dài {len(dek)} ký tự (>320)")
     if "$tnc$" in md or "$tnc$" in title or "$tnc$" in dek:
