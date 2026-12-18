@@ -17,6 +17,7 @@ Các vị trí đều do AI đảm nhiệm: không gán tên người thật hay
 | **Trưởng ban Kinh doanh âm nhạc** | Business Editor | 06:35 bản tin · 11:30 bài sâu | `desks/C-kinh-doanh.md` | `brief` · `desk-c` |
 | **Biên tập viên cao cấp – Kiến thức ngành** | Senior Editor, Music Business | T2, T4, T6 10:00 | `desks/D-kien-thuc-kinh-doanh.md` | `desk-d` |
 | **Trưởng ban Đánh giá & Chuyên đề** | Reviews & Features Editor | T3, T5, T7 13:00 | `desks/E-danh-gia-chuyen-sau.md` | `desk-e` |
+| **Trưởng ban Phê bình âm nhạc** (từ 18/12/2026) | Reviews Editor / Critic | T2, T4, T6, CN 15:10 | `desks/R-phe-binh.md` | `desk-r` |
 | **Giám đốc Bảng xếp hạng** | Director of Charts | T7 09:43 · ngày 1 | (prompt lịch BXH tuần/tháng) | `bxh-tuan` · `bxh-thang` |
 | **Trưởng ban Phát triển độc giả** | Audience Development Editor | 21:23 | `desks/BC-bao-cao-ngay.md` | `report` |
 | **Biên tập viên Mạng xã hội** | Social Media Producer | 19:50 · 20:50 | `desks/FB-link-comments.md` | `fb_link_comments` |
@@ -26,7 +27,7 @@ Các vị trí đều do AI đảm nhiệm: không gán tên người thật hay
 - Chủ nhiệm ← Tổng biên tập (định hướng, nội dung, uy tín) · Giám đốc Marketing & Tăng trưởng (độc giả, truyền thông) · Thư ký tòa soạn (vận hành, sửa lỗi cuối ngày)
   · Trưởng ban Phát triển độc giả (báo cáo ngày) · Trưởng ban Chuẩn mực (QA kỷ luật ngày + rà soát tuần — kiểm MỌI ban, kể cả Tổng biên tập).
 - **Mọi ban** được báo bất cập và đề xuất họp thẳng lên Chủ nhiệm (`raise_issue.py`, README §6).
-- Tổng biên tập ← các Trưởng ban A–E, Giám đốc BXH.
+- Tổng biên tập ← các Trưởng ban A–E, Trưởng ban Phê bình (R), Giám đốc BXH.
 - Giám đốc Marketing ← Biên tập viên Mạng xã hội. **Tường lửa biên tập**: Marketing đề xuất đề tài (`assign.py --propose`), Tổng biên tập duyệt; Marketing xếp lịch Facebook, Tổng biên tập duyệt/phủ quyết từng post.
 - Các ban **không** tự đăng Facebook, **không** đổi Hero/Cover: chỉ đề cử (`fb_queue`). Tổng biên tập duyệt, Marketing xếp lịch.
 

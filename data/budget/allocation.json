@@ -4,12 +4,13 @@
  "thresholds": {"warn_before_friday": 70, "save_mode": 85},
  "allocation": [
   {"key": "desks", "label": "Các ban viết bài A–E + bản tin sáng", "units": 45, "jobs": ["desk-a", "desk-b", "desk-c", "desk-d", "desk-e", "brief", "news-sang", "news-chieu"]},
+  {"key": "reviews", "label": "Ban Phê bình — Reviews (4 lượt/tuần)", "units": 4, "jobs": ["desk-r"]},
   {"key": "editorial", "label": "Tổng biên tập, Thư ký tòa soạn, Chuẩn mực, Báo cáo ngày", "units": 12, "jobs": ["tbt", "bao-tri", "review-tuan", "report", "qa"]},
   {"key": "marketing", "label": "Marketing (lịch đăng, kế hoạch, bình luận link)", "units": 8, "jobs": ["mkt", "fb_link_comments"]},
   {"key": "charts", "label": "Bảng xếp hạng tuần/tháng", "units": 5, "jobs": ["bxh-tuan", "bxh-thang"]},
   {"key": "insights", "label": "Báo cáo xu hướng", "units": 2, "jobs": ["insights"]},
   {"key": "owner", "label": "Chủ nhiệm làm việc trực tiếp (phiên chính, dự án đặc biệt)", "units": 18, "jobs": []},
-  {"key": "reserve", "label": "Dự phòng (tin nóng, sự cố)", "units": 10, "jobs": []}
+  {"key": "reserve", "label": "Dự phòng (tin nóng, sự cố)", "units": 6, "jobs": []}
  ],
  "save_mode_skips": ["desk-b lượt 16:20", "tbt lượt 09:30 (gộp vào 17:30)", "mkt lượt 11:45 (chỉ xếp lịch tối)"]
 }

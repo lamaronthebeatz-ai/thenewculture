@@ -47,7 +47,7 @@ if a.tier:
     run["tier"] = a.tier
 if a.image:
     run["image"] = a.image
-WRITING = ("desk-a", "desk-b", "desk-c", "desk-d", "desk-e", "brief", "insights")
+WRITING = ("desk-a", "desk-b", "desk-c", "desk-d", "desk-e", "desk-r", "brief", "insights")
 if a.job in WRITING and run["published"] and not a.tier:
     import sys
     print("CẢNH BÁO QA: bàn viết bài phải ghi --tier (bậc nguồn A/B/C) — Ban Chuẩn mực sẽ ghi vi phạm", file=sys.stderr)
