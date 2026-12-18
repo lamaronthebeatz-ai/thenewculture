@@ -3968,10 +3968,21 @@ def _render_block_category_sections(block, ctx):
     except (TypeError, ValueError):
         min_n = 2
     wanted = cfg.get("categories") or [c["slug"] for c in TOP_CATEGORIES]
-    out = ""
+    # Khối xen kẽ (19/12/2026): khối khác có config.between_categories = N hiện ngay sau chuyên mục thứ N
+    inter = {}
+    for _b in ctx.get("_interleave", []):
+        inter.setdefault(_b["_after"], []).append(_b)
+    out, shown = "", 0
+
+    def _inter(n):
+        h = ""
+        for _b in inter.pop(n, []):
+            h += _wrap_block_visibility(BLOCK_RENDERERS[_b["block_type_key"]](_b, ctx), _b.get("visibility") or "all", _b["block_type_key"])
+        return h
+    has_rv_block = any(_b["block_type_key"] == "reviews_home" for _b in ctx.get("_interleave", []))
     for slug in wanted:
         c = CATEGORIES_BY_SLUG.get(slug)
-        if not c:
+        if not c or (slug == REVIEW_ROOT and has_rv_block):  # Reviews đã có khối riêng
             continue
         arts = sorted(ARTICLES_BY_CATEGORY.get(slug, []), key=_art_ts, reverse=True)
         if len(arts) < min_n:
@@ -4002,6 +4013,10 @@ def _render_block_category_sections(block, ctx):
       </div>
     </div>
   </section>"""
+        shown += 1
+        out += _inter(shown)
+    for n in sorted(inter):  # ít chuyên mục hơn N → đặt cuối khu chuyên mục
+        out += _inter(n)
     return out
 
 
@@ -4091,6 +4106,7 @@ BLOCK_RENDERERS = {
     "homepage_ad": _render_block_homepage_ad,
     "latest_articles": _render_block_latest_articles,
     "category_sections": _render_block_category_sections,
+    "reviews_home": lambda block, ctx: render_reviews_home_block(block),
     "custom_html": _render_block_custom_html,
     "custom_markdown": _render_block_custom_markdown,
 }
@@ -4133,7 +4149,17 @@ def load_page_layout(page_key):
     if _pvb and page_key == "homepage":
         for _it in _pvb.split(","):
             _k, _, _so = _it.partition(":")
-            blocks.append({"block_type_key": _k.strip(), "sort_order": int(_so or 999), "priority": 0, "config": {}})
+            _so, _, _n = _so.partition("@")
+            blocks.append({"block_type_key": _k.strip(), "sort_order": int(_so or 999), "priority": 0,
+                           "config": {"between_categories": int(_n)} if _n else {}})
+    # TNC_PREVIEW_BLOCKCFG='{"key": {config…} | null}' — null = tắt khối (chỉ xem thử cục bộ)
+    _pvc = os.environ.get("TNC_PREVIEW_BLOCKCFG")
+    if _pvc and page_key == "homepage":
+        _m = json.loads(_pvc)
+        blocks = [b for b in blocks if not (b["block_type_key"] in _m and _m[b["block_type_key"]] is None)]
+        for b in blocks:
+            if _m.get(b["block_type_key"]):
+                b["config"] = {**(b.get("config") or {}), **_m[b["block_type_key"]]}
         blocks.sort(key=lambda b: (b.get("sort_order") or 0, -(b.get("priority") or 0)))
     return blocks
 
@@ -4182,8 +4208,21 @@ def render_homepage_blocks(ctx):
     if blocks is None:
         return None
     parts = []
+    has_cats = any(b.get("block_type_key") == "category_sections" for b in blocks)
+    ctx["_interleave"] = []
+    if has_cats:
+        for b in blocks:
+            try:
+                n = int((b.get("config") or {}).get("between_categories") or 0)
+            except (TypeError, ValueError):
+                n = 0
+            if n > 0 and b.get("block_type_key") in BLOCK_RENDERERS and b.get("block_type_key") != "category_sections" and _block_condition_met(b):
+                b["_after"] = n
+                ctx["_interleave"].append(b)
     for block in blocks:
         key = block.get("block_type_key")
+        if block.get("_after"):
+            continue  # đã chèn vào giữa khu chuyên mục
         renderer = BLOCK_RENDERERS.get(key)
         if not renderer:
             # block_type_key có trong registry (Dashboard) nhưng chưa có hàm
@@ -4205,7 +4244,7 @@ def render_index():
          "sameAs": [u for u in ["https://www.facebook.com/" + "1069205212951720"]]},
         {"@type": "WebSite", "@id": SITE_URL + "/#website", "name": SITE_SETTINGS["site_name"], "alternateName": ["TNC", "thenewculture.net"], "url": SITE_URL + "/",
          "inLanguage": "vi-VN", "publisher": {"@id": SITE_URL + "/#org"}}]})
-    html = head("The New Culture - Tạp chí âm nhạc đương đại đầu tiên tại Việt Nam", append_site_name=False, schema_json=_site_ld) + masthead()
+    html = head("The New Culture - Tạp chí âm nhạc đương đại đầu tiên tại Việt Nam", append_site_name=False, schema_json=_site_ld).replace(FONTS, FONTS + REVIEW_FONTS, 1) + masthead()
 
     body = render_homepage_blocks(ctx)
     if body is None:
@@ -6638,6 +6677,62 @@ def render_review_page(a):
 """
     html += newsletter() + footer()
     return html
+
+
+def render_reviews_home_block(block=None):
+    """Khối Reviews trang chủ (19/12/2026) — cùng thiết kế & font với trang bài review (kiểu Pitchfork):
+    1 review nổi bật (bìa + vòng điểm) + hàng review mới. Config: {"limit": 4} số review ở hàng dưới."""
+    if not REVIEWS:
+        return ""
+    cfg = (block or {}).get("config") or {}
+    try:
+        lim = max(2, min(8, int(cfg.get("limit") or 4)))
+    except (TypeError, ValueError):
+        lim = 4
+    scored = [a for a in REVIEWS if a["review"]["score"] is not None] or REVIEWS
+    feat = next((a for a in scored if a["review"]["featured"]), scored[0])
+    rv = feat["review"]
+    sc = rv["score"]
+    def ring(a, cls=""):
+        x = a["review"]["score"]
+        if x is None:
+            return ""
+        ess = " rv-p__score--ess" if a["review"]["essential"] else ""
+        return f'<span class="rv-p__score{ess} {cls}"><span class="rv-p__ring" title="{score_label(x)}"><b>{x:.1f}</b></span></span>'
+    year = (rv["release_date"] or "")[:4]
+    kind = _rv_type_name(_rv_type(feat), short=True) or "Review"
+    items = ""
+    for a in [x for x in REVIEWS if x is not feat][:lim]:
+        r = a["review"]
+        items += f"""
+        <a class="rvh__item" href="{article_url(a['slug'])}">
+          <div class="rvh__art"><div class="rv-art">{_rv_art(a)}</div>{ring(a, 'rvh__mini')}</div>
+          <span class="rvh__kind">{_esc(' / '.join(_rv_genres(a)))}</span>
+          <h3 class="rvh__album">{_esc(r['title'])}</h3>
+          <div class="rvh__artist">{_esc(r['artist'])}</div>
+        </a>"""
+    return f"""
+  <section class="rvh rv-page js-reveal" aria-labelledby="rvh-title">
+    <div class="container">
+      <div class="rvh__head">
+        <h2 id="rvh-title"><a href="{category_url(REVIEW_ROOT)}">Reviews</a></h2>
+        <a class="more" href="{category_url(REVIEW_ROOT)}">Tất cả Reviews →</a>
+      </div>
+      <a class="rv-p rvh__feat" href="{article_url(feat['slug'])}">
+        <span class="rv-p__kind">{_esc(kind)}</span>
+        <h3 class="rv-p__album">{_esc(rv['title'])}</h3>
+        <div class="rv-p__artist"><u>{_esc(rv['artist'])}</u></div>
+        {f'<div class="rv-p__year">{year}</div>' if year else ''}
+        <div class="rv-p__stage{' rv-p__stage--noscore' if sc is None else ''}">
+          <div class="rv-p__art"><div class="rv-art">{_rv_art(feat)}</div></div>
+          {f'<div class="rv-p__score{" rv-p__score--ess" if rv["essential"] else ""}"><span class="rv-p__ring"><b>{sc:.1f}</b></span><span class="rv-p__label">{score_label(sc)}</span>{_rv_essential_html() if rv["essential"] else ""}</div>' if sc is not None else ''}
+        </div>
+        <p class="rv-p__dek">{_esc(feat['dek'])}</p>
+        <span class="rvh__cta">Đọc bài phê bình →</span>
+      </a>
+      {f'<div class="rvh__row">{items}</div>' if items else ''}
+    </div>
+  </section>"""
 
 
 def render_category_page(c):
