@@ -9,7 +9,7 @@ Mỗi bàn là 1 lịch tự động, **mỗi lượt chạy trong một phiên 
 | Trưởng ban Kinh doanh âm nhạc (bàn C) | `C-kinh-doanh.md` | 06:35 (bản tin) · 11:30 (bài sâu) | `brief` · `desk-c` |
 | Biên tập viên cao cấp – Kiến thức ngành (bàn D) | `D-kien-thuc-kinh-doanh.md` | T2, T4, T6 10:00 | `desk-d` |
 | Trưởng ban Đánh giá & Chuyên đề (bàn E) | `E-danh-gia-chuyen-sau.md` | T3, T5, T7 13:00 | `desk-e` |
-| Trưởng ban Phê bình âm nhạc — Reviews (bàn R) | `R-phe-binh.md` | T2, T4, T6, CN 15:10 | `desk-r` |
+| Trưởng ban Phê bình âm nhạc — Reviews (bàn R) | `R-phe-binh.md` | hằng ngày 15:10 | `desk-r` |
 | Tổng biên tập | `TBT-tong-bien-tap.md` | 09:30 · 17:30 | `tbt` |
 | TNC Insights — Nhịp thị trường (Trưởng ban Đánh giá & Chuyên đề) | `INS-xu-huong.md` | ngày 3 hằng tháng 10:37 | `insights` |
 | Giám đốc Marketing & Tăng trưởng | `MKT-marketing.md` | T2 08:50 · 11:45 · 17:45 · ngày 2 | `mkt` |

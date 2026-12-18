@@ -12,7 +12,8 @@ Giai đoạn: **tháng 1** (tới 31/01/2027) dùng `target_m1`, **quý I** (t�
 | Sản lượng | Bài/tuần (`articles_week`) | `audit_week.py --days 7` | 47 | 40–50 | 40–50 | Các trưởng ban |
 | | Tỷ lệ bài Việt Nam (`vn_share_pct`) | audit_week | 66% | ≥ 60% | ≥ 60% | Trưởng ban Tin tức VN |
 | | Bài chuyên sâu/review (`deep_week`) | loại phan-tich + chuyen-sau + review-* | 10 | ≥ 10 | ≥ 12 | Trưởng ban Đánh giá · Kinh doanh · Phê bình |
-| Phê bình (bàn R, từ 19/12/2026) | Review có điểm/tuần (`reviews_week`) | bảng `reviews` có `score`, bài đăng 7 ngày | 0 | ≥ 3 | ≥ 4 | Trưởng ban Phê bình |
+| Phê bình (bàn R, từ 19/12/2026) | Bài Reviews/tuần (`reviews_week`) | dòng bảng `reviews`, bài đăng 7 ngày, mọi định dạng | 0 | 7 | 7 | Trưởng ban Phê bình |
+| | Định dạng dùng trong 30 ngày (`reviews_formats_30d`) | số tiểu mục Reviews có bài (/8) | 2 | ≥ 6 | ≥ 7 | Trưởng ban Phê bình |
 | | Rubric đủ căn cứ (`reviews_rubric_pct`) | % review mới có `extra.rubric_used` ≥ 3 tiêu chí | — | 100% | 100% | Trưởng ban Phê bình |
 | | Review tác phẩm Việt Nam (`reviews_vn_pct`) | % review 30 ngày không gắn tag `quoc-te` | 100% | ≥ 75% | ≥ 75% | Trưởng ban Phê bình |
 | | Trung vị điểm (`reviews_median`) | trung vị điểm 30 ngày — chống lạm phát/khắt khe quá mức | 7.4 | 6.5–7.6 | 6.5–7.6 | Trưởng ban Phê bình · TBT |

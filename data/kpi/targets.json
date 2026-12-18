@@ -1,5 +1,5 @@
 {
- "note": "Bộ KPI toàn tạp chí — Chủ nhiệm duyệt 13/12/2026, áp dụng từ 13/12/2026. Đổi mục tiêu cần Chủ nhiệm duyệt. Định nghĩa cách đo: docs/ops/KPI.md. Cập nhật 13/12/2026 (Chủ nhiệm duyệt): bài chuyên sâu/review ≥ 10 (tháng 1), ≥ 12 (quý I); chỉ số độc giả & Facebook giao Phòng Marketing. 14/12/2026: lượt bấm link Facebook đo bằng referer Cloudflare, mốc 310, mục tiêu ≥ 500 (tháng 1), ≥ 1.000 (quý I) — Chủ nhiệm duyệt. 19/12/2026: thêm nhóm KPI Phê bình (bàn R) — Chủ nhiệm giao.",
+ "note": "Bộ KPI toàn tạp chí — Chủ nhiệm duyệt 13/12/2026, áp dụng từ 13/12/2026. Đổi mục tiêu cần Chủ nhiệm duyệt. Định nghĩa cách đo: docs/ops/KPI.md. Cập nhật 13/12/2026 (Chủ nhiệm duyệt): bài chuyên sâu/review ≥ 10 (tháng 1), ≥ 12 (quý I); chỉ số độc giả & Facebook giao Phòng Marketing. 14/12/2026: lượt bấm link Facebook đo bằng referer Cloudflare, mốc 310, mục tiêu ≥ 500 (tháng 1), ≥ 1.000 (quý I) — Chủ nhiệm duyệt. 19/12/2026: thêm nhóm KPI Phê bình (bàn R) — Chủ nhiệm giao. 19/12/2026 (2): bàn R 7 bài/tuần, 8 định dạng phê bình.",
  "approved": "2026-12-13",
  "baseline_week": "2026-12-06/2026-12-12",
  "phases": {
@@ -136,10 +136,10 @@
   {
    "key": "reviews_week",
    "group": "Phê bình (bàn R)",
-   "label": "Review có điểm/tuần",
+   "label": "Bài Reviews/tuần (mọi định dạng)",
    "baseline": 0,
-   "target_m1": 3,
-   "target_q1": 4,
+   "target_m1": 7,
+   "target_q1": 7,
    "dir": "min",
    "owner": "Trưởng ban Phê bình (bàn R)"
   },
@@ -187,6 +187,16 @@
    "target_m1": 0,
    "target_q1": 0,
    "dir": "max",
+   "owner": "Trưởng ban Phê bình (bàn R)"
+  },
+  {
+   "key": "reviews_formats_30d",
+   "group": "Phê bình (bàn R)",
+   "label": "Số định dạng review dùng trong 30 ngày (/8)",
+   "baseline": 2,
+   "target_m1": 6,
+   "target_q1": 7,
+   "dir": "min",
    "owner": "Trưởng ban Phê bình (bàn R)"
   }
  ],

@@ -21,7 +21,7 @@ SCHEDULE = [("brief", "06:35", None, "C"), ("desk-a", "07:40", None, "A"), ("des
             ("tbt", "09:30", None, "TBT"), ("desk-c", "11:30", None, "C"), ("mkt", "11:45", None, "MKT"),
             ("desk-a", "14:40", None, "A"), ("desk-b", "16:20", None, "B"), ("tbt", "17:30", None, "TBT"),
             ("mkt", "17:45", None, "MKT"), ("report", "21:23", None, "BC"), ("bao-tri", "21:53", None, "TK"),
-            ("desk-d", "10:00", {0, 2, 4}, "D"), ("desk-e", "13:00", {1, 3, 5}, "E"), ("desk-r", "15:10", {0, 2, 4, 6}, "R"),
+            ("desk-d", "10:00", {0, 2, 4}, "D"), ("desk-e", "13:00", {1, 3, 5}, "E"), ("desk-r", "15:10", None, "R"),
             ("bxh-tuan", "09:43", {5}, "BXH"), ("review-tuan", "10:37", {6}, "QA"), ("qa", "21:05", None, "QA")]
 WRITING = {"desk-a": "A", "desk-b": "B", "desk-c": "C", "desk-d": "D", "desk-e": "E", "desk-r": "R", "brief": "C", "insights": "E"}
 GRACE_MIN = 90  # lượt chạy + ghi runlog trong 90 phút sau giờ hẹn

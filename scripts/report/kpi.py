@@ -100,12 +100,14 @@ def main():
     # Phê bình (bàn R, 19/12/2026) — bảng reviews
     rv = db_rows("select json_build_object('score', r.score, 'used', jsonb_array_length(coalesce(r.extra->'rubric_used','[]'::jsonb)), "
                  "'vn', exists(select 1 from article_tags at join tags t on t.id=at.tag_id where at.article_id=a.id and t.slug='quoc-te'), "
-                 "'d', extract(epoch from now()-a.published_at)/86400, 'new', a.published_at >= '2026-12-19') x from reviews r join articles a on a.id=r.article_id "
+                 "'d', extract(epoch from now()-a.published_at)/86400, 'new', a.published_at >= '2026-12-18 17:00+00', 'cat', (select slug from categories where id=a.category_id)) x from reviews r join articles a on a.id=r.article_id "
                  "where a.status='published' and a.deleted_at is null and a.published_at > now() - interval '30 days'")
     rv = [r.get("x") or r for r in rv]
     wk = [r for r in rv if (r.get("d") or 99) <= 7]
-    v["reviews_week"] = sum(1 for r in wk if r.get("score") is not None)
+    v["reviews_week"] = len(wk)
+    v["reviews_formats_30d"] = len({r.get("cat") for r in rv if (r.get("cat") or "").startswith("danh-gia-") and r.get("cat") != "danh-gia-dac-biet"})
     wk_new = [r for r in wk if r.get("new")]  # review trước khi có bàn R (19/12/2026) không tính rubric
+    wk_new = [r for r in wk_new if r.get("score") is not None or (r.get("used") or 0) > 0]  # định dạng không chấm điểm không tính
     v["reviews_rubric_pct"] = round(100 * sum(1 for r in wk_new if (r.get("used") or 0) >= 3) / len(wk_new)) if wk_new else None
     v["reviews_vn_pct"] = round(100 * sum(1 for r in rv if not r.get("vn")) / len(rv)) if rv else None
     _sc = sorted(float(r["score"]) for r in rv if r.get("score") is not None)
