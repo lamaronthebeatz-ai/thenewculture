@@ -42,7 +42,7 @@ def main():
     except Exception:  # noqa: BLE001
         used = set()
     for key in [a.topic] + NEAR.get(a.topic, []) + [k for k in lib if k != a.topic]:
-        pool = [i for i in lib.get(key, {}).get("images", []) if i["url"].split("?")[0] not in used and not any(x in i["file"] for x in EXCLUDE)]
+        pool = [i for i in lib.get(key, {}).get("images", []) if i["url"].split("?")[0] not in used and not i.get("pending") and not any(x in i["file"] for x in EXCLUDE)]
         if pool:
             img = random.choice(pool)
             ctx = a.context or lib[key]["label"]
