@@ -1815,6 +1815,12 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
          'family=Inter:wght@400..900&family=Anton&display=swap" rel="stylesheet">'
          '<meta name="view-transition" content="same-origin">')
 
+# Font riêng trang review (tinh thần Pitchfork, bản thay thế miễn phí có dấu tiếng Việt — Chủ nhiệm yêu cầu 19/12/2026)
+REVIEW_FONTS = ('<link href="https://fonts.googleapis.com/css2?'
+                'family=Playfair+Display:ital,wght@1,700;1,800&'
+                'family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&'
+                'family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">')
+
 def head(title, desc=None, path="", image="", og_type="website", append_site_name=True, schema_json=""):
     """Sinh <head> đầy đủ SEO + Open Graph.
     path: đường dẫn tương đối của trang (vd 'article-abc.html') để tạo canonical/og:url.
@@ -6380,14 +6386,14 @@ def _rv_masthead(title, lead, current):
     return f"""
   <section class="container rv-head">
     <h1 class="rv-head__title">{_esc(title)}</h1>
-    <p class="rv-head__lead">{_esc(lead)}</p>
+    {f'<p class="rv-head__lead">{_esc(lead)}</p>' if lead else ''}
     {_rv_subnav(current)}
   </section>"""
 
 
 def render_reviews_home():
     feat = next((a for a in REVIEWS if a["review"]["featured"]), None) or (REVIEWS[0] if REVIEWS else None)
-    inner = _rv_masthead("Reviews", "Phê bình độc lập về album, EP, single, buổi diễn và bản tái phát hành — chấm điểm theo thang 0.0–10.0 của TNC.", "home")
+    inner = _rv_masthead("Reviews", "", "home")  # Chủ nhiệm bỏ câu giới thiệu 19/12/2026
     if feat:
         rv = feat["review"]
         info = " · ".join(x for x in [_rv_type_name(_rv_type(feat), short=True), rv["release_info"], _rv_release_date(feat)] if x)
@@ -6579,7 +6585,7 @@ def render_review_page(a):
     _ed = EDITORS.get(a["author"])
     author_html = f'<a href="{author_url(a["author"])}">{_esc(a["author"])}</a>' if _ed else _esc(a["author"])
     _credit = (rv['artwork_credit'] if rv['artwork'] else '') or a.get('cover_credit') or ''
-    html = head(a["title"], a["dek"], path=_path, image=a.get("cover", ""), og_type="article", schema_json=schema) + masthead(active=a["series"])
+    html = head(a["title"], a["dek"], path=_path, image=a.get("cover", ""), og_type="article", schema_json=schema).replace(FONTS, FONTS + REVIEW_FONTS, 1) + masthead(active=a["series"])
     html += f"""
 <main>
   
