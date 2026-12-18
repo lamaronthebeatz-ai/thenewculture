@@ -138,7 +138,7 @@ Bắt đầu tìm ảnh NGAY sau khi chọn chủ đề (song song với kiểm 
    cụ thể hoặc bậc 1–5 không có; ghi rõ "Ảnh minh họa".
 7. **Thư viện ảnh bối cảnh TNC** (luôn có — ẢNH THẬT giấy phép mở, dựng sẵn, không gọi API nên không dính 429):
    `python3 scripts/newsdesk/library_image.py <chủ đề> [--context "<mô tả>"]` (`--list` xem chủ đề: concert, studio, vinyl, headphones,
-   cai-luong, nhac-cu-dan-toc, business…) → in cover_image_url + cover_credit "Ảnh minh họa…". Bổ sung thư viện: `build_cover_library.py`.
+   cai-luong, nhac-cu-dan-toc, business…) → in cover_image_url + cover_credit "Ảnh minh họa…". Bổ sung thư viện: lượt Bảo trì 21:53 mỗi tối `build_cover_library.py --auto 2` → ảnh vào hàng chờ, duyệt bằng `--sheet`/`--approve`/`--reject` rồi mới dùng (Chủ nhiệm duyệt 18/12/2026, ~0,3 đơn vị/tuần trong phần Thư ký tòa soạn).
    **CẤM thẻ chữ nền đen** (`cover_card.py` đã khóa — Chủ nhiệm 18/12/2026: "tao muốn có hình ảnh, không phải nền đen"). QA bắt lỗi Q4.
 Không trùng ảnh bìa trong 14 ngày (công cụ tự kiểm 60 bài gần nhất) trừ bài tiếp nối cùng sự kiện.
 
