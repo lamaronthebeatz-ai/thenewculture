@@ -162,12 +162,22 @@ SERIES_BY_SLUG = {s["slug"]: s for s in SERIES}
 # breadcrumb trỏ về chuyên mục cha). Trang chuyên mục cha gộp luôn bài của
 # các tiểu mục. Tiểu mục có cha đã bị xoá mềm được coi như chuyên mục gốc.
 # ---------------------------------------------------------------
+# Xem thử cục bộ (KHÔNG dùng trong CI): TNC_PREVIEW_STRUCT=<file.json> đổi tên/thêm chuyên mục, đổi chuyên mục bài,
+# đổi nhãn menu — để chụp màn hình thay đổi cấu trúc trước khi Chủ nhiệm duyệt (không ghi gì vào DB).
+_PREVIEW_STRUCT = json.load(open(os.environ["TNC_PREVIEW_STRUCT"], encoding="utf-8")) if os.environ.get("TNC_PREVIEW_STRUCT") else {}
+
 def load_categories():
     rows = _supabase_get(
         "categories",
         "select=id,parent_id,slug,name,description,sort_order"
         "&deleted_at=is.null&order=sort_order.asc"
     )
+    _pv = _PREVIEW_STRUCT
+    for row in rows:
+        row["name"] = _pv.get("rename", {}).get(row["slug"], row["name"])
+    for i, add in enumerate(_pv.get("add", [])):
+        par = next((r["id"] for r in rows if r["slug"] == add.get("parent")), None)
+        rows.append({"id": f"pv{i}", "parent_id": par, "slug": add["slug"], "name": add["name"], "description": ""})
     slug_by_id = {row["id"]: row["slug"] for row in rows if row.get("id")}
     cats = [{
         "slug": row["slug"],
@@ -524,6 +534,7 @@ def load_articles():
             "ranking": row.get("ranking") or [],
             **_split_album(body_md),
         })
+        articles[-1]["category"] = _PREVIEW_STRUCT.get("article_category", {}).get(row["slug"], articles[-1]["category"])
     # sắp xếp: order tăng dần (order nhỏ = ưu tiên/mới), fallback theo slug —
     # giữ lại dù ORDER BY đã làm đúng phía Supabase, để không phụ thuộc thứ
     # tự trả về của PostgREST.
@@ -835,6 +846,8 @@ def load_menu(key):
         return None
     if not rows:
         return None
+    for r in rows:
+        r["label"] = _PREVIEW_STRUCT.get("menu_labels", {}).get(r.get("link_value") or "", r["label"])
     return _build_menu_tree(rows)
 
 # Bug fix (production audit): masthead()/footer() gọi lại load_menu() ở MỌI
@@ -5449,6 +5462,8 @@ ALBUM_JS = r"""
 def render_article_page(a):
     if a.get("album"):
         return render_album_page(a)
+    if a.get("review"):
+        return render_review_page(a)
     return _render_article_page_std(a)
 
 
@@ -6225,6 +6240,382 @@ def render_tag_page(tslug, tag_name, arts):
   </section>
 """
     return page_wrap(display_tag, f'Tất cả bài viết về chủ đề "{display_tag}" trên The New Culture.', inner, path=tag_url(tslug))
+
+# =================================================================
+# REVIEWS (Chủ nhiệm duyệt định hướng 18/12/2026) — chuyên mục phê bình riêng:
+# trang chủ Reviews (category-danh-gia.html), kho lưu trữ có lọc/tìm/sắp xếp
+# (reviews-archive.html + mỗi loại phát hành category-danh-gia-<loại>.html),
+# trang bài phê bình riêng, thang điểm 0.0–10.0, nhãn TNC ESSENTIAL (chọn tay).
+# Dữ liệu: bảng reviews (1–1 với articles) + review_genres — Dashboard › Reviews.
+# Loại phát hành = tiểu mục của bài dưới chuyên mục `danh-gia` (mở rộng ở Categories).
+# =================================================================
+REVIEW_ROOT = "danh-gia"
+REVIEW_ARCHIVE = "reviews-archive.html"
+REVIEW_SCALE_PAGE = "reviews-thang-diem.html"
+REVIEW_PER_STEP = 12
+SCORE_SCALE = [(9.0, "Xuất sắc đặc biệt"), (8.0, "Rất xuất sắc"), (7.0, "Tốt"), (6.0, "Khá"), (5.0, "Trung bình"),
+               (4.0, "Dưới trung bình"), (3.0, "Yếu"), (2.0, "Kém"), (0.0, "Rất kém")]
+
+
+def score_label(sc):
+    return next((lbl for lo, lbl in SCORE_SCALE if sc >= lo), SCORE_SCALE[-1][1])
+
+
+def _load_reviews():
+    try:
+        rows = _supabase_get("reviews", "select=*,articles(slug)")
+        genres = _supabase_get("review_genres", "select=slug,name,sort_order&deleted_at=is.null&order=sort_order.asc")
+    except RuntimeError as e:  # bảng chưa có → site vẫn build như cũ
+        print(f"  ! reviews: {e}")
+        return {}, []
+    by_slug = {}
+    for r in rows:
+        slug = (r.get("articles") or {}).get("slug")
+        if not slug:
+            continue
+        sc = r.get("score")
+        by_slug[slug] = {
+            "title": r["release_title"], "artist": r["artist_name"], "artwork": r.get("artwork_url") or "",
+            "genres": r.get("genres") or [], "release_date": r.get("release_date") or "",
+            "release_info": (r.get("release_info") or "").strip(), "score": float(sc) if sc is not None else None,
+            "essential": bool(r.get("essential")), "featured": bool(r.get("featured")),
+            "related": r.get("related_artists") or [],
+            "artwork_credit": ((r.get("extra") or {}).get("artwork_credit") or "").strip(),
+            "spotify": ((r.get("extra") or {}).get("spotify") or "").strip(),
+        }
+    return by_slug, genres
+
+
+_REVIEW_ROWS, REVIEW_GENRES = _load_reviews()
+REVIEW_GENRE_NAME = {g["slug"]: g["name"] for g in REVIEW_GENRES}
+_rv_root = CATEGORIES_BY_SLUG.get(REVIEW_ROOT) or {"children": []}
+REVIEW_TYPES = [CATEGORIES_BY_SLUG[k] for k in _rv_root.get("children", []) if k in CATEGORIES_BY_SLUG]
+REVIEW_TYPE_SLUGS = {c["slug"] for c in REVIEW_TYPES}
+for _a in ARTICLES:
+    if _a["slug"] in _REVIEW_ROWS and not _a.get("album"):
+        _a["review"] = _REVIEW_ROWS[_a["slug"]]
+REVIEWS = sorted([a for a in ARTICLES if a.get("review")], key=lambda a: _art_ts(a), reverse=True)
+
+
+def _rv_type(a):
+    return a.get("category") if a.get("category") in REVIEW_TYPE_SLUGS else ""
+
+
+def _rv_type_name(slug, short=False):
+    n = CATEGORIES_BY_SLUG.get(slug, {}).get("name", "")
+    return n.replace(" Reviews", "") if short else n
+
+
+def _rv_genres(a):
+    return [REVIEW_GENRE_NAME.get(g, g) for g in a["review"]["genres"]]
+
+
+def _rv_art(a, eager=False, sizes=""):
+    src = a["review"]["artwork"] or a.get("cover") or ""
+    if not src:
+        return '<div class="rv-art__ph"></div>'
+    load = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    alt = f'{_html_attr(a["review"]["title"])} — {_html_attr(a["review"]["artist"])}'
+    if a["review"]["artwork"]:
+        return f'<img src="{_html_attr(src)}" alt="{alt}" {load}>'
+    # chưa có bìa vuông chính thức: giữ NGUYÊN ảnh bìa ngang (không cắt mất chữ), nền là chính ảnh đó làm mờ
+    return (f'<img class="rv-art__bg" src="{_html_attr(src)}" alt="" aria-hidden="true" {load}>'
+            f'<img class="rv-art__fit" src="{_html_attr(src)}" alt="{alt}" {load}>')
+
+
+def _rv_score_html(a, size=""):
+    sc = a["review"]["score"]
+    if sc is None:
+        return ""
+    cls = f"rv-score rv-score--{size}" if size else "rv-score"
+    return (f'<span class="{cls}" title="{score_label(sc)}"><b>{sc:.1f}</b>'
+            + (f'<i>{score_label(sc)}</i>' if size == "lg" else "") + '</span>')
+
+
+def _rv_essential_html():
+    return '<span class="rv-essential">TNC Essential</span>'
+
+
+def _rv_release_date(a):
+    d = a["review"]["release_date"]
+    if not d:
+        return ""
+    y, m, dd = d.split("-")
+    return f"{int(dd)}/{int(m)}/{y}"
+
+
+def render_review_card(a, big=False):
+    rv = a["review"]
+    genres = " / ".join(_rv_genres(a))
+    kind = _rv_type_name(_rv_type(a), short=True)
+    ess = _rv_essential_html() if rv["essential"] else ""
+    q = " ".join([rv["title"], rv["artist"], a["title"]]).lower()
+    return f"""
+      <a class="rv-card js-rv" href="{article_url(a['slug'])}" data-ts="{_art_ts(a)}" data-score="{rv['score'] if rv['score'] is not None else -1}"
+         data-type="{_rv_type(a)}" data-genres="{' '.join(rv['genres'])}" data-q="{_html_attr(q)}">
+        <div class="rv-art">{_rv_art(a)}</div>
+        <div class="rv-card__kick">{_esc(genres)}{f'<span>{_esc(kind)}</span>' if kind else ''}</div>
+        <h3 class="rv-card__title">{_esc(rv['title'])}</h3>
+        <div class="rv-card__artist">{_esc(rv['artist'])}</div>
+        <p class="rv-card__dek">{_esc(a['dek'])}</p>
+        <div class="rv-card__foot">{_rv_score_html(a)}{ess}<span class="rv-card__by">{_esc(a['author'])} · {a['date']}</span></div>
+      </a>"""
+
+
+def _rv_subnav(current=""):
+    items = [("", "Tất cả", REVIEW_ARCHIVE if current else category_url(REVIEW_ROOT))]
+    pills = f'<a class="rv-pill{" is-cur" if current == "home" else ""}" href="{category_url(REVIEW_ROOT)}">Reviews</a>'
+    for t in REVIEW_TYPES:
+        n = sum(1 for a in REVIEWS if _rv_type(a) == t["slug"])
+        if not n:
+            continue
+        pills += f'<a class="rv-pill{" is-cur" if current == t["slug"] else ""}" href="{category_url(t["slug"])}">{_esc(t["name"])}</a>'
+    pills += f'<a class="rv-pill{" is-cur" if current == "archive" else ""}" href="{REVIEW_ARCHIVE}">Archive</a>'
+    pills += f'<a class="rv-pill rv-pill--ghost{" is-cur" if current == "scale" else ""}" href="{REVIEW_SCALE_PAGE}">Thang điểm</a>'
+    return f'<nav class="rv-subnav" aria-label="Reviews">{pills}</nav>'
+
+
+def _rv_masthead(title, lead, current):
+    return f"""
+  <section class="container rv-head">
+    <h1 class="rv-head__title">{_esc(title)}</h1>
+    <p class="rv-head__lead">{_esc(lead)}</p>
+    {_rv_subnav(current)}
+  </section>"""
+
+
+def render_reviews_home():
+    feat = next((a for a in REVIEWS if a["review"]["featured"]), None) or (REVIEWS[0] if REVIEWS else None)
+    inner = _rv_masthead("Reviews", "Phê bình độc lập về album, EP, single, buổi diễn và bản tái phát hành — chấm điểm theo thang 0.0–10.0 của TNC.", "home")
+    if feat:
+        rv = feat["review"]
+        info = " · ".join(x for x in [_rv_type_name(_rv_type(feat), short=True), rv["release_info"], _rv_release_date(feat)] if x)
+        inner += f"""
+  <section class="container rv-feature">
+    <a class="rv-feature__art rv-art" href="{article_url(feat['slug'])}">{_rv_art(feat, eager=True)}</a>
+    <div class="rv-feature__body">
+      <span class="rv-label">Featured Review</span>
+      <div class="rv-card__kick">{_esc(' / '.join(_rv_genres(feat)))}</div>
+      <h2 class="rv-feature__album">{_esc(rv['title'])}</h2>
+      <div class="rv-feature__artist">{_esc(rv['artist'])}</div>
+      {f'<div class="rv-feature__info">{_esc(info)}</div>' if info else ''}
+      <div class="rv-feature__score">{_rv_score_html(feat, 'lg')}{_rv_essential_html() if rv['essential'] else ''}</div>
+      <h3 class="rv-feature__head"><a href="{article_url(feat['slug'])}">{_esc(feat['title'])}</a></h3>
+      <p class="rv-feature__dek">{_esc(feat['dek'])}</p>
+      <div class="rv-card__by">{_esc(feat['author'])} · {feat['date']}</div>
+      <a class="rv-btn" href="{article_url(feat['slug'])}">Đọc bài phê bình →</a>
+    </div>
+  </section>"""
+    latest = [a for a in REVIEWS if a is not feat][:8]
+    if latest:
+        inner += f"""
+  <section class="container rv-section">
+    <div class="rv-section__head"><h2>Latest Reviews</h2><a href="{REVIEW_ARCHIVE}">Xem tất cả →</a></div>
+    <div class="rv-grid">{''.join(render_review_card(a) for a in latest)}
+    </div>
+  </section>"""
+    ess = [a for a in REVIEWS if a["review"]["essential"]]
+    ess_cards = "".join(render_review_card(a) for a in ess[:8]) or '<p class="rv-empty">Ban biên tập chưa trao danh hiệu nào.</p>'
+    inner += f"""
+  <section class="rv-essential-band">
+    <div class="container">
+      <div class="rv-section__head"><h2>TNC Essential</h2><a href="{REVIEW_ARCHIVE}?essential=1">Xem tất cả →</a></div>
+      <p class="rv-essential-band__lead">Những tác phẩm ban biên tập TNC xem là đặc biệt quan trọng hoặc xuất sắc — danh hiệu do biên tập viên chọn, không tự động theo điểm số.</p>
+      <div class="rv-grid">{ess_cards}
+      </div>
+    </div>
+  </section>"""
+    tiles = ""
+    for g in REVIEW_GENRES:
+        n = sum(1 for a in REVIEWS if g["slug"] in a["review"]["genres"])
+        tiles += (f'<a class="rv-genre{" is-empty" if not n else ""}" href="{REVIEW_ARCHIVE}?genre={g["slug"]}">'
+                  f'<b>{_esc(g["name"])}</b><span>{n} bài</span></a>')
+    inner += f"""
+  <section class="container rv-section">
+    <div class="rv-section__head"><h2>Browse by Genre</h2></div>
+    <div class="rv-genres">{tiles}</div>
+  </section>
+  <section class="container rv-section rv-archive-cta">
+    <div class="rv-section__head"><h2>Reviews Archive</h2></div>
+    <p>Toàn bộ {len(REVIEWS)} bài phê bình của TNC — lọc theo thể loại, loại phát hành, tìm theo nghệ sĩ hoặc album, sắp xếp theo thời gian hoặc điểm.</p>
+    <a class="rv-btn" href="{REVIEW_ARCHIVE}">Mở kho lưu trữ →</a>
+  </section>"""
+    return page_wrap("Reviews", "Reviews — phê bình âm nhạc độc lập của The New Culture: album, EP, single, live, reissue, thang điểm 0.0–10.0 và TNC Essential.",
+                     inner, path=category_url(REVIEW_ROOT), image=(feat or {}).get("cover", ""))
+
+
+def render_reviews_archive(type_slug=""):
+    tname = _rv_type_name(type_slug) if type_slug else "Reviews Archive"
+    types_opt = '<option value="">Mọi loại phát hành</option>' + "".join(
+        f'<option value="{t["slug"]}"{" selected" if t["slug"] == type_slug else ""}>{_esc(t["name"])}</option>' for t in REVIEW_TYPES)
+    genre_opt = '<option value="">Mọi thể loại</option>' + "".join(
+        f'<option value="{g["slug"]}">{_esc(g["name"])}</option>' for g in REVIEW_GENRES)
+    cards = "".join(render_review_card(a) for a in REVIEWS)
+    inner = _rv_masthead(tname, "Lọc theo thể loại và loại phát hành, tìm theo nghệ sĩ hoặc album, sắp xếp theo thời gian hoặc điểm đánh giá.",
+                         type_slug or "archive")
+    inner += f"""
+  <section class="container rv-section js-rv-archive" data-step="{REVIEW_PER_STEP}" data-fixed-type="{type_slug}">
+    <form class="rv-filters" onsubmit="return false" role="search">
+      <input type="search" data-rv-q placeholder="Tìm nghệ sĩ hoặc album…" aria-label="Tìm nghệ sĩ hoặc album">
+      <select data-rv-type aria-label="Loại phát hành">{types_opt}</select>
+      <select data-rv-genre aria-label="Thể loại">{genre_opt}</select>
+      <select data-rv-sort aria-label="Sắp xếp">
+        <option value="new">Mới nhất</option><option value="old">Cũ nhất</option>
+        <option value="high">Điểm cao → thấp</option><option value="low">Điểm thấp → cao</option>
+      </select>
+      <label class="rv-filters__ess"><input type="checkbox" data-rv-ess> TNC Essential</label>
+    </form>
+    <p class="rv-count" data-rv-count>{len(REVIEWS)} bài phê bình</p>
+    <div class="rv-grid" data-rv-list>{cards}
+    </div>
+    <p class="rv-empty" data-rv-empty hidden>Không có bài phê bình nào khớp bộ lọc.</p>
+    <div class="rv-more"><button type="button" class="rv-btn" data-rv-more>Tải thêm</button></div>
+  </section>
+{REVIEW_ARCHIVE_JS}"""
+    path = category_url(type_slug) if type_slug else REVIEW_ARCHIVE
+    return page_wrap(tname, f"{tname} — kho phê bình âm nhạc của The New Culture.", inner, path=path)
+
+
+REVIEW_ARCHIVE_JS = """    <script>
+(function(){var w=document.querySelector('.js-rv-archive');if(!w)return;
+var list=w.querySelector('[data-rv-list]'),items=[].slice.call(list.querySelectorAll('.js-rv')),step=+w.dataset.step||12,shown=step;
+var q=w.querySelector('[data-rv-q]'),ty=w.querySelector('[data-rv-type]'),ge=w.querySelector('[data-rv-genre]'),so=w.querySelector('[data-rv-sort]'),es=w.querySelector('[data-rv-ess]');
+var more=w.querySelector('[data-rv-more]'),cnt=w.querySelector('[data-rv-count]'),empty=w.querySelector('[data-rv-empty]');
+var p=new URLSearchParams(location.search);
+if(p.get('q'))q.value=p.get('q');if(p.get('type'))ty.value=p.get('type');if(p.get('genre'))ge.value=p.get('genre');
+if(/^(new|old|high|low)$/.test(p.get('sort')||''))so.value=p.get('sort');if(p.get('essential')==='1')es.checked=true;
+function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/đ/g,'d');}
+function apply(reset){if(reset)shown=step;var k=norm(q.value.trim()),t=ty.value,g=ge.value,s=so.value;
+ var m=items.filter(function(el){return (!k||norm(el.dataset.q).indexOf(k)>-1)&&(!t||el.dataset.type===t)&&(!g||(' '+el.dataset.genres+' ').indexOf(' '+g+' ')>-1)&&(!es.checked||el.querySelector('.rv-essential'));});
+ m.sort(function(a,b){if(s==='high'||s==='low'){var d=(+b.dataset.score)-(+a.dataset.score);if(d)return s==='high'?d:-d;}
+  return s==='old'?(a.dataset.ts>b.dataset.ts?1:-1):(a.dataset.ts<b.dataset.ts?1:-1);});
+ items.forEach(function(el){el.style.display='none';});m.forEach(function(el,i){list.appendChild(el);el.style.display=i<shown?'':'none';});
+ cnt.textContent=m.length+' bài phê bình';empty.hidden=m.length>0;more.hidden=m.length<=shown;
+ var u=new URLSearchParams();if(k)u.set('q',q.value.trim());if(t&&t!==w.dataset.fixedType)u.set('type',t);if(g)u.set('genre',g);if(s!=='new')u.set('sort',s);if(es.checked)u.set('essential','1');
+ var qs=u.toString();history.replaceState(null,'',location.pathname+(qs?'?'+qs:''));}
+[ty,ge,so,es].forEach(function(el){el.addEventListener('change',function(){apply(true);});});
+q.addEventListener('input',function(){apply(true);});more.addEventListener('click',function(){shown+=step;apply(false);});
+apply(true);})();
+</script>"""
+
+
+def render_reviews_scale():
+    rows = "".join(f'<tr><td><b>{lo:.1f}–{(hi - 0.1 if hi < 10 else 10):.1f}</b></td><td>{lbl}</td></tr>'
+                   for (lo, lbl), hi in zip(SCORE_SCALE, [10.0] + [x for x, _ in SCORE_SCALE[:-1]]))
+    inner = _rv_masthead("Thang điểm TNC", "Cách The New Culture chấm điểm và trao danh hiệu TNC Essential.", "scale") + f"""
+  <section class="container rv-section rv-scale">
+    <p>Mỗi bài phê bình được chấm trên thang <b>0.0 đến 10.0</b>, chính xác đến một chữ số thập phân. Người viết đề xuất điểm sau khi nghe trọn tác phẩm; ban biên tập rà lại trước khi đăng.</p>
+    <table class="rv-scale__table"><thead><tr><th>Điểm</th><th>Mức đánh giá</th></tr></thead><tbody>{rows}</tbody></table>
+    <h2>TNC Essential</h2>
+    <p>Danh hiệu dành cho những tác phẩm được ban biên tập TNC đánh giá là đặc biệt quan trọng hoặc xuất sắc. Danh hiệu do biên tập viên chọn thủ công — không tự động trao theo điểm số.</p>
+    <h2>Độc lập</h2>
+    <p>Điểm số chỉ phản ánh tác phẩm. TNC không chấm điểm nội dung được tài trợ; người viết công khai nếu có quan hệ với nghệ sĩ hoặc đơn vị phát hành.</p>
+  </section>"""
+    return page_wrap("Thang điểm TNC", "Thang điểm 0.0–10.0 và danh hiệu TNC Essential trong mục Reviews của The New Culture.", inner, path=REVIEW_SCALE_PAGE)
+
+
+def render_review_page(a):
+    rv = a["review"]
+    s = SERIES_BY_SLUG[a["series"]]
+    # điểm đã nằm ở đầu trang → bỏ dòng "Đánh giá: 8.5/10" cũ trong thân bài (không đổi dữ liệu bài)
+    _blocks = [b for b in a["body"] if not (b[0] == "p" and re.search(r"Đánh giá:?\s*(</strong>)?\s*\d+([.,]\d)?\s*/\s*10", str(b[1])))]
+    body = linkify_entities(render_body_blocks(_blocks))
+    _path = article_url(a["slug"])
+    tslug = _rv_type(a)
+    sc = rv["score"]
+    schema = article_schema_json(a, s, _path)
+    item = {"@type": "MusicRecording" if tslug == "danh-gia-single-mv" else "MusicAlbum", "name": rv["title"],
+            "byArtist": {"@type": "MusicGroup", "name": rv["artist"]}}
+    ld = {"@context": "https://schema.org", "@type": "Review", "itemReviewed": item, "name": a["title"],
+          "author": {"@type": "Person", "name": a["author"]}, "datePublished": (a.get("published_iso") or "")[:10],
+          "publisher": {"@type": "Organization", "name": "The New Culture"}, "url": SITE_URL + "/" + _path}
+    if sc is not None:
+        ld["reviewRating"] = {"@type": "Rating", "ratingValue": sc, "bestRating": 10, "worstRating": 0}
+    schema += _ld(ld)
+    crumbs = [("Trang chủ", ""), ("Reviews", category_url(REVIEW_ROOT))] + ([(_rv_type_name(tslug), category_url(tslug))] if tslug else []) + [(a["title"], None)]
+    schema += _ld(_breadcrumb_ld(crumbs))
+    crumb_html = " / ".join(f'<a href="{u or "index.html"}">{_esc(n)}</a>' for n, u in crumbs[:-1])
+    info = " · ".join(x for x in [_rv_type_name(tslug, short=True), rv["release_info"],
+                                  ("Phát hành " + _rv_release_date(a)) if rv["release_date"] else ""] if x)
+    # bài phê bình liên quan: cùng thể loại / cùng loại phát hành
+    def _rel(x):
+        return (len(set(x["review"]["genres"]) & set(rv["genres"])), _rv_type(x) == tslug, _art_ts(x))
+    related = sorted([x for x in REVIEWS if x is not a], key=_rel, reverse=True)[:4]
+    rel_html = "".join(render_review_card(x) for x in related)
+    # bài khác về cùng nghệ sĩ (tag hoặc tiêu đề nhắc tên)
+    names = [n for n in ([rv["artist"]] + rv["related"]) if n and n != "Nhiều nghệ sĩ"]
+    keys = {slugify(n) for n in names}
+    def _about(x):
+        tags = {slugify(t) for t in x.get("tags", [])}
+        return bool(tags & keys) or any(n.lower() in x["title"].lower() for n in names)
+    about = [x for x in ARTICLES if x is not a and not x.get("review") and _about(x)]
+    about = sorted(about, key=_art_ts, reverse=True)[:3]
+    about_html = ""
+    for r in about:
+        about_html += f"""
+      <a class="card" href="{article_url(r['slug'])}">
+        <div class="media media--3-2">{zoom(r)}</div>
+        <span class="eyebrow">{_esc(_cat_label(r))}</span>
+        <h3>{_esc(r['title'])}</h3>
+        <span class="byline">{r['date']}</span>
+      </a>"""
+    tags = "".join(f'<a href="{tag_url(slugify(t))}" class="tag">{_esc(t)}</a>' for t in a["tags"])
+    html = head(a["title"], a["dek"], path=_path, image=a.get("cover", ""), og_type="article", schema_json=schema) + masthead(active=a["series"])
+    html += f"""
+<main>
+  
+  <article class="rv-page">
+    <div class="container rv-page__top">
+      <nav class="byline rv-page__crumb" aria-label="breadcrumb">{crumb_html}
+        <button class="reader-mode-toggle" type="button" aria-label="Chế độ đọc" title="Chế độ đọc">Chế độ đọc</button>
+      </nav>
+      <header class="rv-hero">
+        <figure class="rv-hero__art"><div class="rv-art">{_rv_art(a, eager=True)}</div>
+          <figcaption>{_esc((rv['artwork_credit'] if rv['artwork'] else '') or a.get('cover_credit') or '')}</figcaption></figure>
+        <div class="rv-hero__meta">
+          <div class="rv-card__kick">{_esc(' / '.join(_rv_genres(a)))}</div>
+          <h2 class="rv-hero__album">{_esc(rv['title'])}</h2>
+          <div class="rv-hero__artist">{_esc(rv['artist'])}</div>
+          {f'<div class="rv-hero__info">{_esc(info)}</div>' if info else ''}
+          <div class="rv-hero__score">{_rv_score_html(a, 'lg')}{_rv_essential_html() if rv['essential'] else ''}</div>
+          {f'<a class="rv-listen" href="{_html_attr(rv["spotify"])}" target="_blank" rel="noopener">Nghe trên Spotify ↗</a>' if rv['spotify'] else ''}
+        </div>
+      </header>
+    </div>
+    <div class="container rv-page__head">
+      <h1>{_esc(a['title'])}</h1>
+      <p class="rv-page__dek">{_esc(a['dek'])}</p>
+      {author_byline_html(a['author'])}
+          <div class="byline">{a['date']} · {a['read_time']}</div>
+        </div>
+      </div>
+    </div>
+    <div class="container article-body" style="max-width:680px;font-size:var(--t-md);line-height:1.8;">
+{body}
+    </div>
+    <div class="container" style="max-width:680px;margin-top:var(--s-6);display:flex;gap:var(--s-2);flex-wrap:wrap;">
+      {tags}
+    </div>
+    <div class="container" style="max-width:680px;">{share_bar(a, _path)}
+    </div>
+{author_bio_box_html(a['author'])}
+{render_inline_ad_mobile()}
+  </article>
+  {f'''<section class="section container rv-section">
+    <div class="rv-section__head"><h2>Reviews liên quan</h2><a href="{category_url(REVIEW_ROOT)}">Tất cả Reviews →</a></div>
+    <div class="rv-grid">{rel_html}
+    </div>
+  </section>''' if rel_html else ''}
+  {f'''<section class="section container">
+    <div class="section-head"><h2>Bài khác về {_esc(rv['artist'])}</h2></div>
+    <div class="grid grid-3">{about_html}
+    </div>
+  </section>''' if about_html else ''}
+</main>
+"""
+    html += newsletter() + footer()
+    return html
+
 
 def render_category_page(c):
     """Trang lọc theo chuyên mục (category) — liệt kê mọi bài viết được gán
@@ -7840,7 +8231,17 @@ self.addEventListener('fetch',e=>{
     # Phase 2A: trang chuyên mục (Category) — lần đầu category có trang công khai
     for c in CATEGORIES:
         with open(os.path.join(OUT, category_url(c["slug"])),"w",encoding="utf-8") as f:
-            f.write(render_category_page(c))
+            if c["slug"] == REVIEW_ROOT:
+                f.write(render_reviews_home())
+            elif c["slug"] in REVIEW_TYPE_SLUGS:
+                f.write(render_reviews_archive(c["slug"]))
+            else:
+                f.write(render_category_page(c))
+    # Reviews: kho lưu trữ đầy đủ + trang thang điểm (18/12/2026)
+    with open(os.path.join(OUT, REVIEW_ARCHIVE), "w", encoding="utf-8") as f:
+        f.write(render_reviews_archive())
+    with open(os.path.join(OUT, REVIEW_SCALE_PAGE), "w", encoding="utf-8") as f:
+        f.write(render_reviews_scale())
 
     # Trang chi tiết hồ sơ nhân vật/đơn vị (TNC Profiles)
     for p in PROFILES:
