@@ -47,6 +47,6 @@ Các vị trí đều do AI đảm nhiệm: không gán tên người thật hay
 | QA kỷ luật (Q1–Q8) | `scripts/newsdesk/qa_check.py` · `desks/QA-chuan-muc.md` | `qa_violations` |
 | Báo bất cập / đề xuất họp lên Chủ nhiệm | `scripts/newsdesk/raise_issue.py` · trigger `trig_01BVrh6Y62a2fSnxdtaiAWkM` | `raised_issues` |
 | Dò trùng đề tài 30 ngày | `scripts/newsdesk/dupe_check.py` · `rss_scan.py --dupes` · `assign.py add` | — |
-| Thang ảnh bìa (không bỏ bài vì ảnh) | `official_image.py` · `openverse_image.py` · `commons_image.py` · `cover_card.py` (PLAYBOOK §6) | Storage `media/tnc-covers/` |
+| Thang ảnh bìa (không bỏ bài vì ảnh) | `official_image.py` · `openverse_image.py` · `commons_image.py` · `library_image.py` (PLAYBOOK §6) | `data/sources/cover_library.json` |
 
 Sổ tay quản lý cho Chủ nhiệm: bản PDF "Sổ tay biên tập TNC" (gửi riêng, không đăng lên site).

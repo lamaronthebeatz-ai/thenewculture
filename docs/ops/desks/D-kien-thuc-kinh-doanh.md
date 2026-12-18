@@ -25,7 +25,7 @@ Xem các bài đã có trong tiểu mục (`select title,slug from articles a jo
 
 ## Mẹo nguồn (họp 17/12/2026)
 - Văn bản luật: thuvienphapluat.vn và vanban.chinhphu.vn đọc được bằng curl; Wikipedia hay chặn curl → dùng API chính thức `https://vi.wikipedia.org/api/rest_v1/page/summary/<tên>` (UA bot tự khai).
-- Nền tảng: Spotify Loud & Clear, YouTube Help, IFPI GMR tóm tắt công khai; Commons 429 → `openverse_image.py` rồi `cover_card.py` (không chờ).
+- Nền tảng: Spotify Loud & Clear, YouTube Help, IFPI GMR tóm tắt công khai; Commons 429 → `openverse_image.py` rồi `library_image.py business` (không chờ).
 - Ghi nguồn bị chặn và cách vòng vào runlog lesson.
 
 ## Chuẩn riêng

@@ -13,8 +13,8 @@ Làm theo `docs/ops/desks/README.md` (§0 khởi động, §1 tiết kiệm, §2
    Tin kinh doanh/bản quyền Việt Nam → chuyển ban C (ghi `desk_claims` với desk "C" và note "chuyển C") thay vì bỏ qua.
 2. Nếu RSS mỏng: số liệu TNC tự có — `kworb.net/spotify/country/vn_daily.html` (bài mới vào bảng, tăng mạnh, ngôi đầu đổi chủ), lượt xem MV mới qua YouTube API, bảng TNC Selects. Bài dữ liệu phải ghi rõ ngày của bảng.
 3. Chọn chủ đề → `dupe_check.py` → **tìm ảnh NGAY (bước 4) song song** → claim (README §2) → kiểm chứng (≥ 1 nguồn bậc A hoặc ≥ 2 bậc B; báo Việt đọc bằng curl).
-4. Ảnh bìa theo thang PLAYBOOK §6 (MV/video chính chủ → ảnh chính chủ/poster → Openverse → Commons → bối cảnh → minh họa → **ảnh bìa đồ họa TNC
-   `cover_card.py`**). **Không bao giờ bỏ bài vì ảnh** (Chủ nhiệm 17/12/2026); không dùng ảnh báo khác.
+4. Ảnh bìa theo thang PLAYBOOK §6 (MV/video chính chủ → ảnh chính chủ/poster → Openverse → Commons → bối cảnh → minh họa → **thư viện ảnh bối cảnh
+   `library_image.py`**; CẤM thẻ chữ nền đen). **Không bao giờ bỏ bài vì ảnh** (Chủ nhiệm 17/12/2026); không dùng ảnh báo khác.
 5. Ưu tiên đăng 1–2 tin Việt Nam **trước 18:00** mỗi ngày (cho khung Facebook 19:15). Viết → lint → make_sql (gộp các bài) | db.py -x → verify_live (1 lần) → đề cử FB (README §3) → runlog `desk-a`.
 
 Tiểu mục thường dùng: phat-hanh-moi, su-kien-luu-dien, giai-thuong, bang-xep-hang, nhac-phim-giai-tri, chan-dung, nghe-si-moi. Tag khu vực `viet-nam` + dòng nhạc + nghệ sĩ. Series `tnc-radar`.

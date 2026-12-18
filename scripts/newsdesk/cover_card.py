@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Ảnh bìa ĐỒ HỌA TNC — bậc cuối của thang ảnh (PLAYBOOK §6): luôn có, TNC tự thiết kế (chữ + nhận diện TNC),
+"""[ĐÃ KHÓA 18/12/2026 — thay bằng library_image.py] Ảnh bìa ĐỒ HỌA TNC — từng là bậc cuối thang ảnh (PLAYBOOK §6): luôn có, TNC tự thiết kế (chữ + nhận diện TNC),
 không dùng ảnh của ai → không bao giờ phải bỏ bài vì thiếu ảnh. Tải lên Supabase Storage (bucket media, khóa do proxy gắn).
 
   python3 scripts/newsdesk/cover_card.py --slug <slug> --title "<tít>" --kicker "Tin tức · Concert & Sự kiện" \
@@ -22,6 +22,10 @@ ap.add_argument("--art-owner", default="")
 ap.add_argument("--art-page", default="")
 ap.add_argument("--out", default="")
 a = ap.parse_args()
+# Chủ nhiệm 18/12/2026: "tao muốn có hình ảnh, không phải nền đen" — CẤM dùng thẻ chữ làm ảnh bìa bài viết.
+if os.environ.get("TNC_ALLOW_TEXT_CARD") != "1":
+    sys.exit("cover_card.py ĐÃ KHÓA (18/12/2026): không dùng thẻ chữ nền đen làm ảnh bìa. "
+             "Dùng thang ảnh PLAYBOOK §6; bậc cuối: python3 scripts/newsdesk/library_image.py <chủ đề>")
 if a.art and not (a.art_owner and a.art_page):
     sys.exit("--art cần --art-owner và --art-page (ghi nguồn bắt buộc)")
 vn = dt.datetime.now(dt.timezone(dt.timedelta(hours=7)))
