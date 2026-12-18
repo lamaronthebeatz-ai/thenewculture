@@ -2486,8 +2486,12 @@ a:hover .rv-art img,a.rv-art:hover img{transform:scale(1.03);}
   .rv-card__dek{display:none;}
   .rv-score{width:38px;height:38px;}
   .rv-score b{font-size:13px;}
+  .rv-score--lg{width:auto;height:auto;}
   .rv-score--lg b{width:68px;height:68px;font-size:24px;}
 }
+/* sửa 19/12/2026: vòng điểm lớn không bị co méo trên điện thoại */
+.rv-score--lg b{flex:0 0 auto;aspect-ratio:1;}
+.rv-score--lg i{white-space:nowrap;}
 .rv-art .rv-art__bg{filter:blur(18px) brightness(.7);transform:scale(1.2);}
 .rv-art .rv-art__fit{object-fit:contain;}
 a:hover .rv-art .rv-art__bg{transform:scale(1.2);}
