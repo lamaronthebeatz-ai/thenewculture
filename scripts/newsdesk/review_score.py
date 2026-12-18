@@ -10,7 +10,7 @@ của 5 tiêu chí; MỖI tiêu chí phải có căn cứ kiểm chứng đượ
   python3 scripts/newsdesk/review_score.py sql <file.json> --slug <slug> # SQL upsert bảng reviews (pipe vào db.py -x)
   python3 scripts/newsdesk/review_score.py stats                       # phân bố điểm đã đăng
 
-file.json: {"release_title","artist","genres":[slug…],"release_date":"YYYY-MM-DD","release_info","related":[…],
+file.json: {"release_title","artist","genres":[slug…],"release_date":"YYYY-MM-DD","release_info","label":"<hãng đĩa từ spotify>","related":[…],
             "spotify":"https://open.spotify.com/album/…","artwork_url":"https://i.scdn.co/…",
             "criteria":{"concept":{"score":7.5,"evidence":"…"}, "writing":{…}, "production":{…},
                         "performance":{…} | "na", "impact":{…}}}
@@ -139,7 +139,7 @@ def cmd_sql(a):
     rub = json.load(open(a.file, encoding="utf-8"))
     score, problems, used = compute(rub)
     extra = {"rubric": {k: rub["criteria"].get(k) for k in CRITERIA}, "rubric_used": list(used),
-             "spotify": rub.get("spotify") or None,
+             "spotify": rub.get("spotify") or None, "label": rub.get("label") or None,
              "artwork_credit": rub.get("artwork_credit") or (f"Ảnh bìa chính thức: {rub['artist']} (Spotify)" if rub.get("artwork_url") else None)}
     arr = lambda xs: "array[" + ",".join(q(x) for x in xs) + "]::text[]" if xs else "'{}'::text[]"
     print(f"""insert into reviews (article_id, release_title, artist_name, artwork_url, genres, release_date, release_info, score, related_artists, extra)

@@ -6282,6 +6282,7 @@ def _load_reviews():
             "related": r.get("related_artists") or [],
             "artwork_credit": ((r.get("extra") or {}).get("artwork_credit") or "").strip(),
             "spotify": ((r.get("extra") or {}).get("spotify") or "").strip(),
+            "label": ((r.get("extra") or {}).get("label") or "").strip(),
         }
     return by_slug, genres
 
@@ -6560,6 +6561,24 @@ def render_review_page(a):
         <span class="byline">{r['date']}</span>
       </a>"""
     tags = "".join(f'<a href="{tag_url(slugify(t))}" class="tag">{_esc(t)}</a>' for t in a["tags"])
+    # khối đầu trang kiểu Pitchfork: loại → tên tác phẩm → nghệ sĩ → năm → bìa + điểm → thông tin → tác giả → sapo
+    _aslug = slugify(rv["artist"])
+    artist_html = (f'<a href="{tag_url(_aslug)}">{_esc(rv["artist"])}</a>' if _aslug in TAGS_BY_SLUG else _esc(rv["artist"]))
+    year = (rv["release_date"] or "")[:4]
+    if sc is not None:
+        score_html = (f'<div class="rv-p__score{" rv-p__score--ess" if rv["essential"] else ""}">'
+                      f'<span class="rv-p__ring" title="{score_label(sc)}"><b>{sc:.1f}</b></span>'
+                      f'<span class="rv-p__label">{score_label(sc)}</span>'
+                      + (_rv_essential_html() if rv["essential"] else "") + '</div>')
+    else:
+        score_html = ""
+    _facts = [("Dòng nhạc", " / ".join(_rv_genres(a))), ("Hãng đĩa", rv.get("label") or ""),
+              ("Phát hành", _rv_release_date(a)),
+              ("Thông tin", rv["release_info"] if rv["release_info"].lower() != (rv.get("label") or "").lower() else "")]
+    facts = "".join(f'<div><dt>{k}:</dt><dd>{_esc(v)}</dd></div>' for k, v in _facts if v)
+    _ed = EDITORS.get(a["author"])
+    author_html = f'<a href="{author_url(a["author"])}">{_esc(a["author"])}</a>' if _ed else _esc(a["author"])
+    _credit = (rv['artwork_credit'] if rv['artwork'] else '') or a.get('cover_credit') or ''
     html = head(a["title"], a["dek"], path=_path, image=a.get("cover", ""), og_type="article", schema_json=schema) + masthead(active=a["series"])
     html += f"""
 <main>
@@ -6569,26 +6588,24 @@ def render_review_page(a):
       <nav class="byline rv-page__crumb" aria-label="breadcrumb">{crumb_html}
         <button class="reader-mode-toggle" type="button" aria-label="Chế độ đọc" title="Chế độ đọc">Chế độ đọc</button>
       </nav>
-      <header class="rv-hero">
-        <figure class="rv-hero__art"><div class="rv-art">{_rv_art(a, eager=True)}</div>
-          <figcaption>{_esc((rv['artwork_credit'] if rv['artwork'] else '') or a.get('cover_credit') or '')}</figcaption></figure>
-        <div class="rv-hero__meta">
-          <div class="rv-card__kick">{_esc(' / '.join(_rv_genres(a)))}</div>
-          <h2 class="rv-hero__album">{_esc(rv['title'])}</h2>
-          <div class="rv-hero__artist">{_esc(rv['artist'])}</div>
-          {f'<div class="rv-hero__info">{_esc(info)}</div>' if info else ''}
-          <div class="rv-hero__score">{_rv_score_html(a, 'lg')}{_rv_essential_html() if rv['essential'] else ''}</div>
-          {f'<a class="rv-listen" href="{_html_attr(rv["spotify"])}" target="_blank" rel="noopener">Nghe trên Spotify ↗</a>' if rv['spotify'] else ''}
+      <header class="rv-p">
+        <a class="rv-p__kind" href="{category_url(tslug) if tslug else category_url(REVIEW_ROOT)}">{_esc(_rv_type_name(tslug, short=True) or 'Review')}</a>
+        <h1 class="rv-p__album">{_esc(rv['title'])}</h1>
+        <div class="rv-p__artist">{artist_html}</div>
+        {f'<div class="rv-p__year">{year}</div>' if year else ''}
+        <div class="rv-p__stage{' rv-p__stage--noscore' if sc is None else ''}">
+          <figure class="rv-p__art"><div class="rv-art">{_rv_art(a, eager=True)}</div></figure>
+          {score_html}
         </div>
+        <hr class="rv-p__rule">
+        <dl class="rv-p__facts">{facts}</dl>
+        <div class="rv-p__by">Bởi {author_html}</div>
+        <div class="rv-p__date">Đánh giá ngày {a['date']} · {a['read_time']}</div>
+        <h2 class="rv-p__headline">{_esc(a['title'])}</h2>
+        <p class="rv-p__dek">{_esc(a['dek'])}</p>
+        {f'<a class="rv-listen" href="{_html_attr(rv["spotify"])}" target="_blank" rel="noopener">Nghe trên Spotify ↗</a>' if rv['spotify'] else ''}
+        {f'<p class="rv-p__credit">{_esc(_credit)}</p>' if _credit else ''}
       </header>
-    </div>
-    <div class="container rv-page__head">
-      <h1>{_esc(a['title'])}</h1>
-      <p class="rv-page__dek">{_esc(a['dek'])}</p>
-      {author_byline_html(a['author'])}
-          <div class="byline">{a['date']} · {a['read_time']}</div>
-        </div>
-      </div>
     </div>
     <div class="container article-body" style="max-width:680px;font-size:var(--t-md);line-height:1.8;">
 {body}
