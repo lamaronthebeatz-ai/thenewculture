@@ -6386,14 +6386,14 @@ def _rv_masthead(title, lead, current):
     return f"""
   <section class="container rv-head">
     <h1 class="rv-head__title">{_esc(title)}</h1>
-    <p class="rv-head__lead">{_esc(lead)}</p>
+    {f'<p class="rv-head__lead">{_esc(lead)}</p>' if lead else ''}
     {_rv_subnav(current)}
   </section>"""
 
 
 def render_reviews_home():
     feat = next((a for a in REVIEWS if a["review"]["featured"]), None) or (REVIEWS[0] if REVIEWS else None)
-    inner = _rv_masthead("Reviews", "Phê bình độc lập về album, EP, single, buổi diễn và bản tái phát hành — chấm điểm theo thang 0.0–10.0 của TNC.", "home")
+    inner = _rv_masthead("Reviews", "", "home")  # Chủ nhiệm bỏ câu giới thiệu 19/12/2026
     if feat:
         rv = feat["review"]
         info = " · ".join(x for x in [_rv_type_name(_rv_type(feat), short=True), rv["release_info"], _rv_release_date(feat)] if x)
