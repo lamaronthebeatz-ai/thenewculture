@@ -3,7 +3,7 @@
 
 Dùng:
   python3 scripts/newsdesk/lint_article.py <body.md> --type tin|phan-tich|review-album|
-        review-single|review-live|chuyen-sau|ban-tin|bxh-viet|bxh-ug|bxh-thang-viet|bxh-thang-ug
+        review-single|review-live|review-retro|review-tbt|review-producer|chuyen-sau|ban-tin|bxh-viet|bxh-ug|bxh-thang-viet|bxh-thang-ug
         [--title "..."] [--dek "..."] [--slug ...] [--json]
 Thoát mã 1 nếu có ERROR.
 

@@ -17,7 +17,7 @@ Các vị trí đều do AI đảm nhiệm: không gán tên người thật hay
 | **Trưởng ban Kinh doanh âm nhạc** | Business Editor | 06:35 bản tin · 11:30 bài sâu | `desks/C-kinh-doanh.md` | `brief` · `desk-c` |
 | **Biên tập viên cao cấp – Kiến thức ngành** | Senior Editor, Music Business | T2, T4, T6 10:00 | `desks/D-kien-thuc-kinh-doanh.md` | `desk-d` |
 | **Trưởng ban Đánh giá & Chuyên đề** | Reviews & Features Editor | T3, T5, T7 13:00 | `desks/E-danh-gia-chuyen-sau.md` | `desk-e` |
-| **Trưởng ban Phê bình âm nhạc** (từ 18/12/2026) | Reviews Editor / Critic | T2, T4, T6, CN 15:10 | `desks/R-phe-binh.md` | `desk-r` |
+| **Trưởng ban Phê bình âm nhạc** (từ 18/12/2026) | Reviews Editor / Critic | hằng ngày 15:10 | `desks/R-phe-binh.md` | `desk-r` |
 | **Giám đốc Bảng xếp hạng** | Director of Charts | T7 09:43 · ngày 1 | (prompt lịch BXH tuần/tháng) | `bxh-tuan` · `bxh-thang` |
 | **Trưởng ban Phát triển độc giả** | Audience Development Editor | 21:23 | `desks/BC-bao-cao-ngay.md` | `report` |
 | **Biên tập viên Mạng xã hội** | Social Media Producer | 19:50 · 20:50 | `desks/FB-link-comments.md` | `fb_link_comments` |

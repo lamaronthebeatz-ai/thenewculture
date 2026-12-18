@@ -12,6 +12,7 @@ của 5 tiêu chí; MỖI tiêu chí phải có căn cứ kiểm chứng đượ
 
 file.json: {"release_title","artist","genres":[slug…],"release_date":"YYYY-MM-DD","release_info","label":"<hãng đĩa từ spotify>","related":[…],
             "spotify":"https://open.spotify.com/album/…","artwork_url":"https://i.scdn.co/…",
+            "no_score": false,   # true cho Track-by-track / Producer Reviews
             "criteria":{"concept":{"score":7.5,"evidence":"…"}, "writing":{…}, "production":{…},
                         "performance":{…} | "na", "impact":{…}}}
 """
@@ -47,6 +48,8 @@ def published_scores():
 
 
 def compute(rub):
+    if rub.get("no_score"):  # Track-by-track / Producer Reviews: phân tích không chấm điểm tổng (R-phe-binh.md §3)
+        return None, ["no_score: định dạng phân tích không chấm điểm"], {}
     crit, used, problems = rub.get("criteria") or {}, {}, []
     for k, (w, name, _) in CRITERIA.items():
         c = crit.get(k)

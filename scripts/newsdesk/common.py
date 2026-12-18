@@ -36,6 +36,9 @@ LENGTH = {
     "review-album": (900, 1300),
     "review-single": (600, 900),
     "review-live": (800, 1200),
+    "review-retro": (1200, 1800),      # Retrospective Reviews (19/12/2026)
+    "review-tbt": (1500, 2500),        # Track-by-track Analysis
+    "review-producer": (1200, 1800),   # Producer Reviews
     "chuyen-sau": (1500, 2500),
     "ban-tin": (1800, 3000),
     "bxh-viet": (600, 900),

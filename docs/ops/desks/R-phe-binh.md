@@ -1,4 +1,4 @@
-# Trưởng ban Phê bình âm nhạc (bàn R) · Reviews (T2, T4, T6, CN 15:10, runlog `desk-r`)
+# Trưởng ban Phê bình âm nhạc (bàn R) · Reviews (hằng ngày 15:10, runlog `desk-r`)
 
 Chủ nhiệm lập bàn ngày 18/12/2026: **một bàn riêng chỉ viết phê bình** cho chuyên mục **Reviews** (`danh-gia`) và giữ cơ chế chấm điểm.
 Làm theo `docs/ops/desks/README.md` (§0–§3, §2b phiếu giao việc, §5 đính chính). Kỹ thuật chung: PLAYBOOK §4–§6. Bàn E thôi viết review.
@@ -22,30 +22,38 @@ Agent **không nghe được âm thanh** (Spotify audio-features bị chặn; c�
 - Đoạn minh bạch cuối bài (in nghiêng, bắt buộc): "*Cách TNC đánh giá: dựa trên bản phát hành chính thức trên nền tảng số, lời bài, credit và
   mô tả của kênh chính chủ, số liệu đón nhận đến ngày <dd/mm>; điểm số theo thang 10 của TNC ([thang điểm](reviews-thang-diem.html)). TNC không nhận tiền để viết review.*"
 
-## 3. Chọn tác phẩm (mỗi lượt 1 review)
+## 3. Hệ thống phê bình 8 định dạng (Chủ nhiệm giao 19/12/2026 — chuẩn tạp chí Mỹ, KPI 7 bài/tuần)
 
-Ưu tiên: phiếu giao việc của TBT → phát hành Việt Nam đáng chú ý trong **21 ngày** (album/EP trước, rồi single/MV, live, tái bản) →
-tác phẩm quốc tế có ý nghĩa với khán giả Việt (≤ 1/4 số review/tháng). Dò trùng 30 ngày (`select … from reviews r join articles a …`).
-Không review lại tác phẩm đã có review. Chưa đủ căn cứ cho ≥ 3 tiêu chí → chọn tác phẩm khác; không đủ tác phẩm nào → viết 1 bài
-**Reissue/Special Projects** (tái bản, tuyển tập, nhìn lại album kinh điển nhân dịp kỷ niệm) hoặc ghi runlog `skip` có lý do.
+Mỗi lượt 1 bài. Lịch định dạng theo thứ (phiếu TBT giao luôn được làm trước; ngày không có tác phẩm đủ căn cứ cho định dạng đó →
+lấy định dạng kế tiếp trong bảng, KHÔNG bỏ lượt):
 
-| Loại | Tiểu mục (category) | Lint `--type` | Độ dài |
-|---|---|---|---|
-| Album | `danh-gia-album` (Album Reviews) | `review-album` | 900–1.300 |
-| EP | `danh-gia-ep` (EP Reviews) | `review-album` | 800–1.100 |
-| Single / MV | `danh-gia-single-mv` (Single Reviews) | `review-single` | 600–900 |
-| Live / concert | `danh-gia-live` (Live Reviews) | `review-live` | 800–1.200 |
-| Tái bản / kinh điển | `danh-gia-reissue` (Reissue Reviews) | `review-album` | 900–1.300 |
+| Thứ | Định dạng (mô hình Mỹ) | Category | Lint `--type` | Độ dài | Điểm |
+|---|---|---|---|---|---|
+| T2 | **Album Reviews** — phê bình album có hệ thống, chuyên sâu | `danh-gia-album` | `review-album` | 900–1.300 | có |
+| T3 | **Track Reviews** — 1 ca khúc/MV như tác phẩm độc lập | `danh-gia-single-mv` | `review-single` | 600–900 | có |
+| T4 | **EP Reviews** — định dạng chưa có hệ thống đánh giá riêng ở VN | `danh-gia-ep` | `review-album` | 800–1.100 | có |
+| T5 | **Producer Reviews** — vai trò nhà sản xuất trong 1 phát hành/1 giai đoạn: âm thanh, phối khí, dấu ấn | `danh-gia-producer` | `review-producer` | 1.200–1.800 | không (`no_score`) |
+| T6 | **Live Reviews** khi có đêm diễn/festival đáng kể trong 10 ngày (căn cứ: setlist, video chính thức, mô tả BTC, phóng sự ảnh); không có → **Album Reviews** | `danh-gia-live` | `review-live` | 800–1.200 | có |
+| T7 | **Track-by-track Analysis** — album quan trọng (đã/chưa review): từng bài, cấu trúc, ý tưởng xuyên suốt | `danh-gia-track-by-track` | `review-tbt` | 1.500–2.500 | không (`no_score`) |
+| CN | **Retrospective Reviews** — tái thẩm định album Việt kinh điển (≥ 10 năm, nhân dịp kỷ niệm/tái bản) — hoặc **Reissue Reviews** khi có remaster/deluxe/archival | `danh-gia-retrospective` · `danh-gia-reissue` | `review-retro` · `review-album` | 1.200–1.800 · 900–1.300 | có |
 
-Series nội bộ `tnc-reviews` (tái bản/kinh điển: `tnc-origins`). Kiểm slug tiểu mục bằng `select slug,name from categories where parent_id=(select id from categories where slug='danh-gia')`.
+Chọn tác phẩm: phát hành Việt Nam ≤ 21 ngày cho Album/Track/EP; quốc tế có ý nghĩa với khán giả Việt ≤ 25% số bài/tháng.
+Dò trùng 30 ngày; không review lại tác phẩm đã có review cùng định dạng. Series nội bộ `tnc-reviews` (Retrospective/Reissue: `tnc-origins`).
+Track-by-track/Producer vẫn ghi bảng `reviews` (tác phẩm, nghệ sĩ, ảnh bìa, dòng nhạc) với `"no_score": true` trong rubric.json.
+Trần 45 bài/tuần toàn tạp chí vẫn áp dụng — bàn R có ưu tiên 7 suất; nếu tuần đã chạm trần, báo TBT trong runlog.
 
-## 4. Cấu trúc bài
+## 4. Giọng văn & cấu trúc — chuyên nghiệp, uy tín
 
-Tít (≤ 110 ký tự, nêu nhận định, không chỉ tên album) · sapo 1–2 câu chứa phán đoán chính · thân bài:
-bối cảnh (vị trí trong sự nghiệp, dòng nhạc) → ý tưởng & cấu trúc tác phẩm → sáng tác & ca từ (trích ≤ 2 dòng lời/bài, có link) →
-sản xuất & phối khí (credit cụ thể) → trình diễn & bản sắc → điểm sáng / điểm yếu → kết luận nối với điểm số.
-≥ 2 link nội bộ (`suggest_links.py`). KHÔNG ghi "Đánh giá: x/10" trong thân bài — điểm hiển thị tự động từ bảng `reviews`.
-Ảnh bìa bài: **ảnh bìa chính thức** (Spotify `artwork_url`) hoặc MV chính thức; ghi credit "Ảnh bìa chính thức: <nghệ sĩ> (Spotify)".
+Chuẩn tham chiếu: phê bình của các tạp chí âm nhạc Mỹ (Pitchfork, Rolling Stone, The Guardian, The Wire) — viết bằng tiếng Việt chuẩn mực, không dịch giọng.
+- **Mở bài bằng luận điểm**, không bằng tiểu sử hay thông cáo: câu đầu nói tác phẩm này *là gì* và *đáng giá ra sao*. Sapo = phán đoán cô đọng.
+- **Lập luận, không liệt kê**: mỗi đoạn một ý, mở bằng nhận định, chứng minh bằng chi tiết cụ thể (lời bài ≤ 2 dòng có link, credit, cấu trúc, thời lượng, so sánh tiền lệ).
+- **So sánh có hệ quy chiếu**: đặt tác phẩm cạnh sự nghiệp nghệ sĩ, cạnh dòng nhạc, cạnh scene Việt; tên tác phẩm so sánh phải có thật và có link khi có bài TNC.
+- **Dứt khoát nhưng công bằng**: khen/chê rõ ràng, có lý do; nêu điểm mạnh của tác phẩm yếu và điểm yếu của tác phẩm mạnh. Không nước đôi, không "tùy gu".
+- **Không**: câu cảm thán, câu hỏi tu từ hàng loạt, sáo ngữ ("bản hit", "siêu phẩm", "gây bão", "đỉnh cao", "đốn tim", "chất lừ", "không thể bỏ lỡ"),
+  ngôn ngữ PR, tường thuật số view như thước đo nghệ thuật (số liệu chỉ để nói về đón nhận).
+- Kết bài nối thẳng với điểm số (hoặc kết luận phân tích) — người đọc phải hiểu vì sao là con số đó.
+- Tít ≤ 110 ký tự nêu nhận định; không ghi "Đánh giá: x/10" trong thân bài; ≥ 2 link nội bộ; đoạn minh bạch cuối bài (§2).
+- Ảnh bìa bài: ảnh bìa chính thức (Spotify `artwork_url`) hoặc MV chính thức; Producer Reviews có thể dùng ảnh bìa phát hành tiêu biểu; credit đầy đủ.
 
 ## 5. Cơ chế chấm điểm — `scripts/newsdesk/review_score.py`
 
@@ -96,7 +104,8 @@ Lint sạch ERROR · verify_live (`--expect "<slug>::<tít>"`, `--expect "catego
 
 | Chỉ số | Tháng 1 | Quý I |
 |---|---|---|
-| Review có điểm/tuần (`reviews_week`) | ≥ 3 | ≥ 4 |
+| Bài Reviews/tuần, mọi định dạng (`reviews_week`) | 7 | 7 |
+| Số định dạng dùng trong 30 ngày (`reviews_formats_30d`) | ≥ 6/8 | ≥ 7/8 |
 | Review mới có rubric ≥ 3 tiêu chí có căn cứ (`reviews_rubric_pct`) | 100% | 100% |
 | Review tác phẩm Việt Nam, 30 ngày (`reviews_vn_pct`) | ≥ 75% | ≥ 75% |
 | Trung vị điểm 30 ngày (`reviews_median`) | 6.5–7.6 | 6.5–7.6 |
