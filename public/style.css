@@ -2534,6 +2534,23 @@ a:hover .rv-art .rv-art__bg{transform:scale(1.2);}
   .rv-p__rule{width:60%;}
 }
 
+/* Font trang review (19/12/2026): Playfair Display nghiêng (tên tác phẩm) · Be Vietnam Pro (nhãn, nghệ sĩ, sapo) · Source Serif 4 (thân bài) */
+.rv-page{--rv-disp:'Playfair Display',var(--f-display);--rv-sans:'Be Vietnam Pro',var(--f-body);--rv-serif:'Source Serif 4',var(--f-display);}
+.rv-page .rv-p__album{font-family:var(--rv-disp);font-style:italic;font-weight:800;letter-spacing:-0.01em;}
+.rv-page .rv-p__kind,.rv-page .rv-p__artist,.rv-page .rv-p__year,.rv-page .rv-p__facts,.rv-page .rv-p__by,.rv-page .rv-p__date,
+.rv-page .rv-p__dek,.rv-page .rv-p__label,.rv-page .rv-p__ring b,.rv-page .rv-listen,.rv-page .rv-essential,.rv-page .rv-p__credit,.rv-page .rv-page__crumb{font-family:var(--rv-sans);}
+.rv-page .rv-p__artist{font-weight:400;}
+.rv-page .rv-p__ring{border-color:#2b2b2b;}
+.rv-page .rv-p__score--ess .rv-p__ring{border-color:var(--c-red);}
+.rv-page .rv-p__ring b{font-weight:600;letter-spacing:-0.04em;}
+.rv-page .rv-p__headline{font-family:var(--rv-serif);font-weight:600;}
+.rv-page .rv-p__dek{font-weight:400;}
+.rv-page .article-body{font-family:var(--rv-serif);font-size:1.2rem !important;line-height:1.7 !important;}
+.rv-page .article-body p,.rv-page .article-body li,.rv-page .article-body blockquote{font-family:var(--rv-serif);}
+.rv-page .article-body h2,.rv-page .article-body h3,.rv-page .article-body figcaption{font-family:var(--rv-sans);}
+@media (max-width:640px){.rv-page .article-body{font-size:1.15rem !important;}}
+.rv-head__title + .rv-subnav{margin-top:var(--s-5);}
+
 /* ----- ARTICLE BODY ----- */
 .article-body p{margin-bottom:1.4em;}
 .article-body h2{font-size:var(--t-lg);margin:1.6em 0 0.6em;}
