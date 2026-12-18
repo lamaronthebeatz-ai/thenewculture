@@ -8233,7 +8233,8 @@ self.addEventListener('fetch',e=>{
         with open(os.path.join(OUT, category_url(c["slug"])),"w",encoding="utf-8") as f:
             if c["slug"] == REVIEW_ROOT:
                 f.write(render_reviews_home())
-            elif c["slug"] in REVIEW_TYPE_SLUGS:
+            elif c["slug"] in REVIEW_TYPE_SLUGS and (any(_rv_type(a) == c["slug"] for a in REVIEWS)
+                                                      or not ARTICLES_BY_CATEGORY.get(c["slug"])):
                 f.write(render_reviews_archive(c["slug"]))
             else:
                 f.write(render_category_page(c))
