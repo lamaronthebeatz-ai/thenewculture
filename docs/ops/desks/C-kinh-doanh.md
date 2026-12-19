@@ -14,6 +14,8 @@ Investor Relations của công ty. Ghi nguồn nào bị chặn vào runlog issu
 hồ sơ công bố thông tin HOSE/HNX của công ty giải trí niêm yết, Bộ VHTTDL (bvhttdl.gov.vn), CafeF/VnEconomy (WebSearch). Ban A chuyển tin kinh doanh VN sang.
 **Mục tiêu (Chủ nhiệm duyệt 17/12/2026, phương án 4)**: ≥ 3/7 bài sâu mỗi tuần về Việt Nam (tuần 11–17/12: 2/7).
 
+**Scene underground & indie (Chủ nhiệm giao 19/12/2026, BẮT BUỘC):** nguồn khai thác và hạn mức tuần của bàn này ở `docs/ops/desks/SCENE-underground-indie.md` §1 — 1 bài sâu/tuần về kinh tế scene (hãng độc lập, sân khấu nhỏ, vé, tài trợ, phát hành DIY), category `cong-nghiep-am-nhac`. Runlog thêm `--metric scene=<số bài>`.
+
 ## Lượt 06:35 — BẢN TIN CÔNG NGHIỆP ÂM NHẠC (runlog `brief`)
 0. Đã có slug `ban-tin-cong-nghiep-am-nhac-<YYYY-MM-DD hôm nay>` → runlog skipped, dừng.
 1. Khung rà soát: 07:00 hôm qua → 06:30 hôm nay. Dò RSS `--group biz,vn --hours 24`; WebSearch ≤ 16 lượt để kiểm chứng.

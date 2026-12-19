@@ -125,3 +125,6 @@ chung chung; không tự đổi quy tắc thay vì báo.
 
 Ban Chuẩn mực kiểm mọi ban theo quy tắc cứng (`docs/ops/desks/QA-chuan-muc.md`, mã Q1–Q8). Vi phạm ghi `qa_violations`; lặp lại ≥ 2 lần/7 ngày
 → báo Chủ nhiệm và giao phiếu sửa (`--by qa`). Phiếu của QA là phiếu bắt buộc như phiếu Tổng biên tập.
+
+## 8. Scene underground & indie (Chủ nhiệm giao 19/12/2026)
+Mọi bàn A, B, C, D, E, R mở rộng đề tài sang underground miền Nam/miền Bắc, crew/hãng độc lập, ban nhạc indie/punk/rock và thị trường bên trong. Nguồn khai thác + hạn mức tuần + chuyên mục: `docs/ops/desks/SCENE-underground-indie.md`. Dữ kiện trong file là điểm xuất phát — vẫn phải xác minh nguồn chính chủ trước khi viết. Bàn nào xác minh được crew/ban/hãng mới → thêm vào file (PR) kèm nguồn.
