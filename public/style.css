@@ -2585,6 +2585,10 @@ a:hover .rv-art .rv-art__bg{transform:scale(1.2);}
 .rv-page .rv-p__album,.rvh__album,.rvh__head h2{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;}
 .rvh__album{font-weight:700;}
 .rvh__mini{right:-6px;}
+/* Trình phát Spotify trên trang review (19/12/2026) */
+.rv-player{max-width:640px;margin:var(--s-6) auto 0;text-align:center;}
+.rv-player iframe{display:block;background:var(--c-bg-subtle);}
+.rv-player .rv-listen{margin-top:var(--s-3);}
 
 /* ----- ARTICLE BODY ----- */
 .article-body p{margin-bottom:1.4em;}
