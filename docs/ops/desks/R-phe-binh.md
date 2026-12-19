@@ -40,7 +40,7 @@ lấy định dạng kế tiếp trong bảng, KHÔNG bỏ lượt):
 Chọn tác phẩm: phát hành Việt Nam ≤ 21 ngày cho Album/Track/EP; quốc tế có ý nghĩa với khán giả Việt ≤ 25% số bài/tháng.
 Dò trùng 30 ngày; không review lại tác phẩm đã có review cùng định dạng. Series nội bộ `tnc-reviews` (Retrospective/Reissue: `tnc-origins`).
 Track-by-track/Producer vẫn ghi bảng `reviews` (tác phẩm, nghệ sĩ, ảnh bìa, dòng nhạc) với `"no_score": true` trong rubric.json.
-Trần 45 bài/tuần toàn tạp chí vẫn áp dụng — bàn R có ưu tiên 7 suất; nếu tuần đã chạm trần, báo TBT trong runlog.
+**Bàn R miễn trần 45 bài/tuần** (Chủ nhiệm duyệt 19/12/2026): bài Reviews không bị trần và không tính vào trần của các bàn khác — KHÔNG bỏ lượt vì trần.
 
 ## 4. Giọng văn & cấu trúc — chuyên nghiệp, uy tín
 
