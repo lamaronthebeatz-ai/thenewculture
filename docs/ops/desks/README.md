@@ -36,9 +36,9 @@ Mọi khối SQL trong các file bàn đều chạy theo cách này.
 **Kỷ luật & trần sản lượng (họp tòa soạn 17/12/2026 — bắt buộc, Ban Chuẩn mực kiểm hằng ngày bằng `qa_check.py`)**:
 - Xem vi phạm QA của ban mình hôm qua và SỬA trong lượt này (nếu còn sửa được):
   `python3 scripts/newsdesk/db.py -q "select rows->'violations' v from chart_snapshots where source='qa_violations' and period_end >= current_date - 1"`
-- **Trần 45 bài/tuần**: `python3 scripts/newsdesk/db.py -q "select count(*) n from articles where deleted_at is null and status='published' and published_at > now() - interval '7 days'"`
+- **Trần 45 bài/tuần**: `python3 scripts/newsdesk/db.py -q "select count(*) n from articles a left join categories c on c.id=a.category_id where a.deleted_at is null and a.status='published' and a.published_at > now() - interval '7 days' and coalesce(c.slug,'') not like 'danh-gia%'"` (bài Reviews không tính vào trần)
   → n ≥ 45: lượt này CHỈ làm phiếu của Tổng biên tập (§2b) + tối đa 1 bài Việt Nam nếu hôm nay chưa có bài Việt Nam nào; không có phiếu
-  → runlog `skipped --issue "đạt trần 45 bài/tuần"`. (Bàn D, E, bản tin 06:35, BXH, Insights không bị trần.)
+  → runlog `skipped --issue "đạt trần 45 bài/tuần"`. (Bàn D, E, **R — Reviews (miễn trần, Chủ nhiệm duyệt 19/12/2026)**, bản tin 06:35, BXH, Insights không bị trần.)
 
 **Ngân sách token** (`docs/ops/BUDGET.md`): ngay sau khi khởi động, đọc chế độ tuần
 `python3 scripts/report/budget.py --status | grep '"mode"'` (chỉ tính tuần hiện tại; tuần mới tự về `binh-thuong`).
