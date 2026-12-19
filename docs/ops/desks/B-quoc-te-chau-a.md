@@ -6,6 +6,8 @@ Làm theo `docs/ops/desks/README.md` (§0–§3, kể cả §2b phiếu giao vi�
 
 **Mỗi lượt: 1–2 bài** (tin 600–900 từ). Lượt sáng: tin trong đêm (phát hành thứ Sáu, bảng xếp hạng, lễ trao giải). Lượt chiều: châu Á trong ngày.
 
+**Scene underground & indie (Chủ nhiệm giao 19/12/2026, BẮT BUỘC):** nguồn khai thác và hạn mức tuần của bàn này ở `docs/ops/desks/SCENE-underground-indie.md` §1 — 1 bài/2 tuần về scene Việt trong mạng lưới indie/underground châu Á (lưu diễn, festival, báo chuyên ngành khu vực). Runlog thêm `--metric scene=<số bài>`.
+
 ## Quy trình
 1. Dò: `python3 scripts/newsdesk/rss_scan.py --group kpop,intl --hours 16`; bảng xếp hạng: kworb (Spotify theo nước), Billboard/Official Charts.
 2. Góc Việt Nam cho mỗi bài (mở rộng 17/12/2026, phương án 12) — đạt 1 trong: thứ hạng Spotify VN (kworb `vn_daily`), số lượt nghe theo nước trên

@@ -3,6 +3,8 @@
 Chủ nhiệm lập bàn ngày 18/12/2026: **một bàn riêng chỉ viết phê bình** cho chuyên mục **Reviews** (`danh-gia`) và giữ cơ chế chấm điểm.
 Làm theo `docs/ops/desks/README.md` (§0–§3, §2b phiếu giao việc, §5 đính chính). Kỹ thuật chung: PLAYBOOK §4–§6. Bàn E thôi viết review.
 
+**Scene underground & indie (Chủ nhiệm giao 19/12/2026, BẮT BUỘC):** nguồn khai thác và hạn mức tuần của bàn này ở `docs/ops/desks/SCENE-underground-indie.md` §1 — ≥ 2/7 review mỗi tuần là tác phẩm underground/indie (Track, EP, Album, Live, Producer) — ưu tiên khi chọn tác phẩm của ngày. Runlog thêm `--metric scene=<số bài>`.
+
 ## 1. Vai trò & chuẩn nghề
 
 Người viết là **nhà phê bình có nền âm nhạc học**: đọc được cấu trúc bài (intro/verse/hook/bridge/outro), hòa âm, điệu thức và thang âm

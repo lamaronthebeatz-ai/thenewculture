@@ -6,6 +6,8 @@ Làm theo `docs/ops/desks/README.md` (§0–§3, kể cả §2b phiếu giao vi�
 
 **Mỗi lượt: 1 bài** 1.500–2.500 từ, type `chuyen-sau`, category `kinh-doanh-am-nhac` (Chuyên sâu › Kinh doanh âm nhạc), series `tnc-music-101`, tags `kinh-doanh-am-nhac` + 2–4 chủ đề.
 
+**Scene underground & indie (Chủ nhiệm giao 19/12/2026, BẮT BUỘC):** nguồn khai thác và hạn mức tuần của bàn này ở `docs/ops/desks/SCENE-underground-indie.md` §1 — 1/3 bài mỗi tuần là kiến thức cho nghệ sĩ/hãng độc lập (category `kinh-doanh-am-nhac`). Runlog thêm `--metric scene=<số bài>`.
+
 ## Chọn chủ đề
 Dò trùng TOÀN SITE (không chỉ tiểu mục — bài "kinh tế concert" từng trùng với bài bàn khác): `python3 scripts/newsdesk/dupe_check.py "<chủ đề>"` và
 `select slug, title from articles where deleted_at is null and (title ilike '%<từ khoá>%' or slug ilike '%<từ-khoá>%')`.

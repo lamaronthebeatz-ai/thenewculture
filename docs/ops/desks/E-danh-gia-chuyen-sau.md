@@ -2,6 +2,8 @@
 
 Làm theo `docs/ops/desks/README.md` (§0–§3, kể cả §2b phiếu giao việc; §5 đính chính). Kỹ thuật: PLAYBOOK §4–§6.
 
+**Scene underground & indie (Chủ nhiệm giao 19/12/2026, BẮT BUỘC):** nguồn khai thác và hạn mức tuần của bàn này ở `docs/ops/desks/SCENE-underground-indie.md` §1 — 1/3 bài mỗi tuần phân tích/lịch sử scene underground/indie (`phan-tich` / `lich-su-am-nhac` / `du-lieu-xu-huong`). Runlog thêm `--metric scene=<số bài>`.
+
 **Mỗi lượt: 1 bài**, xoay vòng theo ưu tiên:
 1. **Phân tích dữ liệu** (1.500–2.500 từ `chuyen-sau` hoặc 900–1.400 `phan-tich`): kworb Spotify VN/khu vực, YouTube API, TNC Selects — xu hướng, so sánh, cột mốc. Mọi con số tự tính bằng script, ghi ngày của bảng. Category `du-lieu-xu-huong` / `phan-tich`, series `tnc-breakdown`.
 2. **Lịch sử nhạc Việt / chân dung** khi có dịp (kỷ niệm, nghệ sĩ trở lại): category `lich-su-am-nhac` / `chan-dung`, series `tnc-origins`.

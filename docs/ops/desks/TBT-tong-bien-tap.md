@@ -49,6 +49,8 @@ Với từng bài (đọc tít, sapo, 2 đoạn đầu, câu có số liệu —
 - Lượt 17:30: `python3 scripts/newsdesk/db.py -q "$(python3 scripts/newsdesk/assign.py list --all)"` — phiếu prio 1 chưa làm
   → giao lại hoặc ghi vào báo cáo.
 
+**Hạn mức scene underground & indie** (Chủ nhiệm giao 19/12/2026): lượt 17:30 thứ Bảy đếm bài theo `SCENE-underground-indie.md` §1 (runlog `metric scene`, tag `hip-hop-rap`/`indie-alternative`/`rock-metal`/`dien-tu-edm`); bàn thiếu → giao phiếu prio 1 tuần sau từ nguồn §2–§7, ghi vào báo cáo.
+
 ## 2b. Quản lý Ban Phê bình (bàn R, từ 19/12/2026)
 - **Giao đề tài review** như các bàn khác: `assign.py add --desk R --topic "<album/EP/single – nghệ sĩ>" --angle … --why …` (ưu tiên phát hành Việt Nam đáng chú ý ≤ 21 ngày; bàn A/E phát hiện tác phẩm cũng đề xuất qua phiếu).
 - **Xác nhận điểm cao**: review có điểm đề xuất ≥ 8.5 bàn R đăng với `score` để trống và `extra.pending_score`, kèm phiếu cho TBT. TBT đọc bài + rubric
