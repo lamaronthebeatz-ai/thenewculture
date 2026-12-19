@@ -6648,7 +6648,7 @@ def render_review_page(a):
         <div class="rv-p__date">Đánh giá ngày {a['date']} · {a['read_time']}</div>
         <h2 class="rv-p__headline">{_esc(a['title'])}</h2>
         <p class="rv-p__dek">{_esc(a['dek'])}</p>
-        {f'<a class="rv-listen" href="{_html_attr(rv["spotify"])}" target="_blank" rel="noopener">Nghe trên Spotify ↗</a>' if rv['spotify'] else ''}
+        {_rv_player(rv, tslug)}
         {f'<p class="rv-p__credit">{_esc(_credit)}</p>' if _credit else ''}
       </header>
     </div>
@@ -6677,6 +6677,21 @@ def render_review_page(a):
 """
     html += newsletter() + footer()
     return html
+
+
+def _rv_player(rv, tslug):
+    """Trình phát Spotify nhúng chính thức (19/12/2026): album/EP hiện cả tracklist, Track hiện gọn 1 dòng.
+    Người đã đăng nhập Spotify nghe trọn bài; chưa đăng nhập nghe thử ~30 giây. Không có link → không hiện."""
+    m = re.search(r"open\.spotify\.com/(?:intl-[a-z]+/)?(album|track|playlist)/([A-Za-z0-9]+)", rv.get("spotify") or "")
+    if not m:
+        return ""
+    kind, sid = m.groups()
+    compact = tslug == "danh-gia-single-mv" or kind == "track"
+    h = 152 if compact else 352
+    return (f'<div class="rv-player"><iframe title="Nghe {_html_attr(rv["title"])} trên Spotify" '
+            f'src="https://open.spotify.com/embed/{kind}/{sid}?utm_source=generator" height="{h}" loading="lazy" '
+            'allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" style="border:0;border-radius:12px;width:100%;"></iframe>'
+            f'<a class="rv-listen" href="{_html_attr(rv["spotify"])}" target="_blank" rel="noopener">Mở trên Spotify ↗</a></div>')
 
 
 def render_reviews_home_block(block=None):
