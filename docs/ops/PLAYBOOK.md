@@ -124,7 +124,7 @@ Bắt đầu tìm ảnh NGAY sau khi chọn chủ đề (song song với kiểm 
 1. **Khung hình MV/video chính thức** trên kênh YouTube chính thức của nghệ sĩ/hãng/chương trình/ban tổ chức/đài phát
    sóng chính thức của chương trình (ảnh maxres 1280×720): `python3 scripts/newsdesk/official_image.py --youtube <id> --expect-channel "<tên kênh>"`.
    Tin về bài hát/MV → đúng MV đó; tin nghệ sĩ → MV mới/nổi bật nhất; sự kiện/chương trình → trailer, teaser, họp báo, tập phát sóng
-   trên kênh chính chủ (danh sách kênh đã xác minh: `data/sources/vn_youtube.json`); BXH → MV bài số 1.
+   trên kênh chính chủ (danh sách kênh đã xác minh: `data/sources/vn_youtube.json`); BXH → MV bài số 1; nếu MV đó đã làm bìa trong 14 ngày (bảng tuần trước cùng số 1) hoặc bảng khác cùng tuần đã dùng → MV bài số 2, rồi số 3 (QA Q5, 19/12/2026).
 2. **Ảnh truyền thông do chính chủ công bố**: website/fanpage chính thức của nghệ sĩ, hãng, ban tổ chức, nhà tài trợ, địa điểm;
    poster/key visual sự kiện; ảnh bìa album/single chính thức (khi viết về đúng tác phẩm); thông cáo báo chí do chính công ty phát
    (newsroom, PR Newswire/GlobeNewswire/Business Wire — bản của chính chủ); press kit:
