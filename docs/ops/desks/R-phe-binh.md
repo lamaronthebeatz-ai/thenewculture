@@ -53,6 +53,7 @@ Chuẩn tham chiếu: phê bình của các tạp chí âm nhạc Mỹ (Pitchfor
   ngôn ngữ PR, tường thuật số view như thước đo nghệ thuật (số liệu chỉ để nói về đón nhận).
 - Kết bài nối thẳng với điểm số (hoặc kết luận phân tích) — người đọc phải hiểu vì sao là con số đó.
 - Tít ≤ 110 ký tự nêu nhận định; không ghi "Đánh giá: x/10" trong thân bài; ≥ 2 link nội bộ; đoạn minh bạch cuối bài (§2).
+- **Nghe trực tiếp (bắt buộc, Chủ nhiệm duyệt 19/12/2026):** mọi review phải có link Spotify chính thức của tác phẩm trong rubric.json (`"spotify"`) — trang tự hiện trình phát Spotify (album/EP: cả tracklist; track: gọn). Tác phẩm không có trên Spotify → nhúng MV/video chính thức YouTube trong thân bài. QA Q9 kiểm.
 - Ảnh bìa bài: ảnh bìa chính thức (Spotify `artwork_url`) hoặc MV chính thức; Producer Reviews có thể dùng ảnh bìa phát hành tiêu biểu; credit đầy đủ.
 
 ## 5. Cơ chế chấm điểm — `scripts/newsdesk/review_score.py`
