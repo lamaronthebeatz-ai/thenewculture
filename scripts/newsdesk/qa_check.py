@@ -23,6 +23,17 @@ SCHEDULE = [("brief", "06:35", None, "C"), ("desk-a", "07:40", None, "A"), ("des
             ("mkt", "17:45", None, "MKT"), ("report", "21:23", None, "BC"), ("bao-tri", "21:53", None, "TK"),
             ("desk-d", "10:00", {0, 2, 4}, "D"), ("desk-e", "13:00", {1, 3, 5}, "E"), ("desk-r", "15:10", None, "R"),
             ("bxh-tuan", "09:43", {5}, "BXH"), ("review-tuan", "10:37", {6}, "QA"), ("qa", "21:05", None, "QA")]
+def desk_of(slug):
+    """Gán ban theo tiền tố slug khi không có runlog (Q4–Q6) — để escalate/giao phiếu được."""
+    if slug.startswith(("tnc-selects-", "bxh-")):
+        return "BXH"
+    if slug.startswith("ban-tin-"):
+        return "C"
+    if slug.startswith("danh-gia-"):
+        return "R"
+    return "?"
+
+
 WRITING = {"desk-a": "A", "desk-b": "B", "desk-c": "C", "desk-d": "D", "desk-e": "E", "desk-r": "R", "brief": "C", "insights": "E"}
 GRACE_MIN = 90  # lượt chạy + ghi runlog trong 90 phút sau giờ hẹn
 
@@ -78,18 +89,18 @@ def main():
     for x in arts:
         s = x["slug"]
         if not (x.get("cover_credit") or "").strip():
-            v("Q4", "?", f"{s}: thiếu cover_credit")
+            v("Q4", desk_of(s), f"{s}: thiếu cover_credit")
         if "tnc-covers/" in (x.get("cover_image_url") or ""):
-            v("Q4", "?", f"{s}: ảnh bìa thẻ chữ nền đen (CẤM từ 18/12) — thay bằng ảnh thật (library_image.py)")
+            v("Q4", desk_of(s), f"{s}: ảnh bìa thẻ chữ nền đen (CẤM từ 18/12) — thay bằng ảnh thật (library_image.py)")
         cu = (x.get("cover_image_url") or "").split("?")[0]
         dup = [r["slug"] for r in recent if r["slug"] != s and cu and (r.get("cover_image_url") or "").split("?")[0] == cu]
         if dup:
-            v("Q5", "?", f"{s}: ảnh bìa trùng {dup[0]}")
+            v("Q5", desk_of(s), f"{s}: ảnh bìa trùng {dup[0]}")
         cat = (x.get("categories") or {}).get("slug", "")
         if not s.startswith(("ban-tin-", "tnc-selects-")) and cat not in ("kinh-doanh-am-nhac",):
             internal = len(re.findall(r"\]\((/?article-|https://thenewculture\.net/article-|/?nghe-si-|/?bxh)", x.get("body") or ""))
             if internal < 2:
-                v("Q6", "?", f"{s}: {internal} link nội bộ (< 2)")
+                v("Q6", desk_of(s), f"{s}: {internal} link nội bộ (< 2)")
     # Q9 Review (bàn R, từ 19/12/2026): có dòng reviews, rubric ≥ 3 tiêu chí có căn cứ, đoạn minh bạch, không ghi điểm trong thân bài,
     # điểm ≥ 8.5 phải có Tổng biên tập xác nhận (extra.tbt_ok)
     if day >= dt.date(2026, 12, 19):
