@@ -107,6 +107,8 @@ def main():
                 v("Q9", "R", f"{s}: có điểm nhưng rubric < 3 tiêu chí có căn cứ (review_score.py)")
             if r.get("score") is not None and float(r["score"]) >= 8.5 and not ex.get("tbt_ok"):
                 v("Q9", "R", f"{s}: điểm {r['score']} ≥ 8.5 chưa có Tổng biên tập xác nhận (extra.tbt_ok)")
+            if not (ex.get("spotify") or "").strip() and "youtube.com/watch" not in (x.get("body") or ""):
+                v("Q9", "R", f"{s}: thiếu link Spotify (extra.spotify) — trang review phải có trình phát nghe trực tiếp")
             body = x.get("body") or ""
             if "Cách TNC đánh giá" not in body:
                 v("Q9", "R", f"{s}: thiếu đoạn minh bạch 'Cách TNC đánh giá…'")

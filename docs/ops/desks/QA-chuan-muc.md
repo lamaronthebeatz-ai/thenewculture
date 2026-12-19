@@ -15,7 +15,7 @@ rõ ràng và đính chính công khai (`correction.py`).
 | Q6 | Bài tin/phân tích/review ≥ 2 link nội bộ | ban đăng |
 | Q7 | Phiếu giao việc không quá hạn 72 giờ | Tổng biên tập |
 | Q8 | Bàn viết bài không tự đổi Hero/Cover, không tự đăng Facebook | A–E, R |
-| Q9 | Review (từ 19/12/2026): có dòng bảng `reviews`; có điểm thì rubric ≥ 3 tiêu chí có căn cứ; điểm ≥ 8.5 có TBT xác nhận (`extra.tbt_ok`); có đoạn "Cách TNC đánh giá…"; không ghi "Đánh giá: x/10" trong thân bài | R |
+| Q9 | Review (từ 19/12/2026): có dòng bảng `reviews`; có điểm thì rubric ≥ 3 tiêu chí có căn cứ; điểm ≥ 8.5 có TBT xác nhận (`extra.tbt_ok`); có đoạn "Cách TNC đánh giá…"; không ghi "Đánh giá: x/10" trong thân bài; có link Spotify (`extra.spotify`) để trang có trình phát nghe trực tiếp — tác phẩm không có trên Spotify thì phải có MV/video chính thức YouTube nhúng | R |
 Ngoài ra kiểm bằng mắt khi rà soát tuần: lint, cụm cấm, độ dài (`audit_week.py`), trần 45 bài/tuần, `--minutes`, khung giờ Facebook
 (19:15/20:15; 12:15 chỉ tin nóng; không 21:15; ≥ 50% ảnh), WebSearch vượt trần (README §1), đề tài trùng (`dupe_check.py`).
 
