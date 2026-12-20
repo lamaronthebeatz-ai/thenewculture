@@ -38,7 +38,7 @@ Mọi khối SQL trong các file bàn đều chạy theo cách này.
   `python3 scripts/newsdesk/db.py -q "select rows->'violations' v from chart_snapshots where source='qa_violations' and period_end >= current_date - 1"`
 - **Trần 45 bài/tuần**: `python3 scripts/newsdesk/cap.py --desk <A|B|C…>` — MỘT cách đếm cho mọi bàn (rà soát tuần 20/12/2026: các bàn tự đếm lệch 45–54), in luôn quyết định; ghi `n` của cap.py vào runlog (bài Reviews không tính vào trần)
   → n ≥ 45: lượt này CHỈ làm phiếu của Tổng biên tập (§2b) + tối đa 1 bài Việt Nam nếu hôm nay chưa có bài Việt Nam nào; không có phiếu
-  → runlog `skipped --issue "đạt trần 45 bài/tuần"`. (Bàn D, E, **R — Reviews (miễn trần, Chủ nhiệm duyệt 19/12/2026)**, bản tin 06:35, BXH, Insights không bị trần.)
+  → runlog `skipped --issue "đạt trần 45 bài/tuần"`. (Bàn D, E, **R — Reviews (miễn trần, Chủ nhiệm duyệt 19/12/2026)**, tối đa 5 bài scene/tuần gắn tag `underground`/`indie` (Chủ nhiệm duyệt 20/12/2026, `cap.py` tự trừ), bản tin 06:35, BXH, Insights không bị trần.)
 
 **Ngân sách token** (`docs/ops/BUDGET.md`): ngay sau khi khởi động, đọc chế độ tuần
 `python3 scripts/report/budget.py --status | grep '"mode"'` (chỉ tính tuần hiện tại; tuần mới tự về `binh-thuong`).

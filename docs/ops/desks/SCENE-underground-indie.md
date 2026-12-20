@@ -18,6 +18,8 @@ Ký hiệu: ✅ đã có nguồn rõ · ⚠️ nguồn cũ/chưa chắc còn ho�
 | B — Quốc tế & châu Á | 1 bài/2 tuần: scene Việt trong mạng lưới indie/underground châu Á (lưu diễn, festival, báo chuyên ngành khu vực) | `su-kien-luu-dien` / `cong-nghiep-am-nhac`, tag `quoc-te` |
 | Cộng đồng (bất kỳ bàn nào có đề tài) | — | `scene-dia-phuong` cho bài về một cộng đồng/thành phố/crew |
 
+**Miễn trần (Chủ nhiệm duyệt 20/12/2026):** bài scene gắn thêm tag `underground` (rap/hip-hop underground, điện tử underground) hoặc `indie` (indie/punk/rock độc lập) được trừ khỏi trần 45 bài/tuần, tối đa 5 bài/7 ngày — `cap.py` tự trừ. Chỉ gắn tag cho bài thật sự về scene; Ban Chuẩn mực kiểm.
+
 Tag dòng nhạc bắt buộc: `hip-hop-rap`, `indie-alternative`, `rock-metal`, `dien-tu-edm`, `rnb-soul` (đúng bài). Runlog ghi
 `--metric scene=1` cho bài tính hạn mức. Tổng biên tập kiểm hạn mức mỗi thứ Bảy; thiếu → giao phiếu tuần sau.
 
