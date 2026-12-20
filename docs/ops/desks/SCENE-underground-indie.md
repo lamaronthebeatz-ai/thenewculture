@@ -73,14 +73,15 @@ LOẠI: kênh nghi nhạc AI/sản xuất hàng loạt (VibeHipHopViet, AIDAS 2,
 - Sân khấu nhỏ Hà Nội: vé 50–250 nghìn đồng, chia tiền vé quán–nghệ sĩ (https://cuoituan.tuoitre.vn/nhac-indie-trong-cac-san-khau-nho-ha-noi-100260701142030581.htm).
 - Show bán vé vẫn phụ thuộc tài trợ; concert bán hết vé vẫn có thể lỗ (https://thanhnien.vn/concert-viet-ban-sach-ve-van-co-the-chiu-lo-vi-sao-185261101005541387.htm).
 - Nghe chủ yếu qua streaming, đĩa phải nhập; ban quốc tế hiếm lưu diễn (https://underground-england.com/global-subculture-journey-the-alternative-scene-in-ho-chi-minh-city/).
-- Địa điểm: Hanoi Rock City, Polygon Musik (26/12: show unplugged tưởng nhớ Nirvana — https://oazis.app/en/whats-on/hanoi/december-2026), Cama ATK, VAIB Studio (HCM).
+- Địa điểm: Polygon Musik (26/12: show unplugged tưởng nhớ Nirvana — https://oazis.app/en/whats-on/hanoi/december-2026), Cama ATK, VAIB Studio (HCM).
+- ⚠️ **Hanoi Rock City**: đã thông báo dừng hoạt động năm 2025, hết hợp đồng thuê 15 năm (https://vietcetera.com/en/the-quiet-collapse-of-hanoi-rock-city-and-what-it-means-for-vietnams-music-scene); bàn C (20/12) dẫn thêm TTCT 10/7/2026. Songkick còn treo lịch 19/12/2026 nhưng chưa xác minh. KHÔNG viết như địa điểm đang hoạt động khi chưa có nguồn chính chủ; dùng làm đề tài lịch sử/kinh tế sân khấu nhỏ.
 - Festival: Những Thành Phố Mơ Màng (> 20.000 khách/đêm), MUSICALAND (26/9/2026), Airtime Asia (Đà Nẵng–Hội An 13–16/8/2026 — https://mixmag.asia/read/airtime-asia-2026-vietnam-independent-radio-festival-da-nang-hoi-an-events).
 - Điện tử: Haustek Agency, SONA Recordings (https://six12naarm.substack.com/p/vietnams-electronic-music-labels).
 - Chưa có số liệu doanh thu ngành indie — KHÔNG ước đoán; bài kinh tế dùng số liệu có nguồn hoặc phỏng vấn/khảo sát công khai.
 
 ## 7. Nguồn dò định kỳ
 
-Danh mục phát hành các hãng (Undersouthern, Tup Tac, M Music Records, Fillinus, Wonder Music) · lịch Hanoi Rock City, Polygon,
+Danh mục phát hành các hãng (Undersouthern, Tup Tac, M Music Records, Fillinus, Wonder Music) · lịch Polygon,
 VAIB Studio, Songkick Hà Nội/HCM, Oazis · kênh The New Gene, WAVH · báo scene khu vực (Unite Asia, Mixmag Asia, Huck) ·
 YouTube Data API: video Việt mới, kênh < 30k sub có view ≥ 10× số sub (bỏ tổng hợp/cover/AI). Phát hiện crew/ban/hãng mới đã
 xác minh → thêm vào file này (PR) kèm nguồn.
