@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+"""Trần 45 bài/tuần — MỘT cách đếm cho mọi bàn (rà soát tuần 20/12/2026: các bàn tự đếm lệch 45–54).
+
+  python3 scripts/newsdesk/cap.py            # in JSON: n, trần, đạt trần?, hôm nay đã có bài Việt Nam?, việc được làm
+  python3 scripts/newsdesk/cap.py --desk A   # thêm dòng quyết định cho bàn (D, E, R, BXH, brief, insights: miễn trần)
+
+Đếm: bài published, chưa xoá, published_at trong 7 ngày (cửa sổ trượt), KHÔNG tính chuyên mục Reviews (`danh-gia%`).
+"""
+import argparse, json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from db import run  # noqa: E402
+
+CAP = 45
+EXEMPT = {"D", "E", "R", "BXH", "BRIEF", "INSIGHTS"}
+ap = argparse.ArgumentParser()
+ap.add_argument("--desk", default="")
+a = ap.parse_args()
+q = """select json_build_object(
+ 'n', (select count(*) from articles a left join categories c on c.id=a.category_id
+       where a.deleted_at is null and a.status='published' and a.published_at > now() - interval '7 days'
+       and coalesce(c.slug,'') not like 'danh-gia%'),
+ 'vn_today', (select count(*) from articles a join article_tags at on at.article_id=a.id join tags t on t.id=at.tag_id
+       where t.slug='viet-nam' and a.deleted_at is null and a.status='published'
+       and (a.published_at at time zone 'Asia/Ho_Chi_Minh')::date = (now() at time zone 'Asia/Ho_Chi_Minh')::date)) x"""
+r = run(q, True)
+row = r[0] if isinstance(r, list) else r
+row = row.get("x", row) if isinstance(row, dict) else row
+n, vn = int(row["n"]), int(row["vn_today"])
+out = {"n": n, "cap": CAP, "at_cap": n >= CAP, "vn_today": vn}
+d = a.desk.upper()
+if d:
+    if d in EXEMPT:
+        out["decision"] = "miễn trần — làm bình thường"
+    elif n < CAP:
+        out["decision"] = f"dưới trần ({n}/{CAP}) — làm bình thường"
+    else:
+        out["decision"] = ("đạt trần — CHỈ làm phiếu Tổng biên tập (§2b)"
+                           + ("" if vn else " + tối đa 1 bài Việt Nam (hôm nay chưa có)")
+                           + f'; không có phiếu → runlog skipped --issue "đạt trần 45 bài/tuần (n={n}, cap.py)"')
+print(json.dumps(out, ensure_ascii=False))
