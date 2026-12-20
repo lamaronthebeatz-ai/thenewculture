@@ -171,7 +171,78 @@
   },
   "vinyl": {
    "label": "Đĩa than",
-   "images": []
+   "images": [
+    {
+     "file": "File:Groove and needle in close embrace from beginning to end.jpg",
+     "file_page": "https://commons.wikimedia.org/wiki/File:Groove_and_needle_in_close_embrace_from_beginning_to_end.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Groove_and_needle_in_close_embrace_from_beginning_to_end.jpg/1280px-Groove_and_needle_in_close_embrace_from_beginning_to_end.jpg",
+     "width": 7952,
+     "height": 3181,
+     "author": "Franz van Duns",
+     "license": "CC BY-SA 4.0",
+     "desc": "Technics SL-1200 with SME model 3009 series II improved pick-up arm and Shure V-15 type III Stereo Dynetic Phonograph Cartridge. This image displays both the initial and final positions of the pick-up"
+    },
+    {
+     "file": "File:Das Vinyl dreht sich.jpg",
+     "file_page": "https://commons.wikimedia.org/wiki/File:Das_Vinyl_dreht_sich.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Das_Vinyl_dreht_sich.jpg/1280px-Das_Vinyl_dreht_sich.jpg",
+     "width": 5472,
+     "height": 3648,
+     "author": "Sulamith Sallmann",
+     "license": "CC BY-SA 4.0",
+     "desc": "Schallplattenarm fährt über schwarze Vinylschallplatte"
+    },
+    {
+     "file": "File:Kazantip, Popovka, Crimea, Technics turntable, Vinyl turntable.jpg",
+     "file_page": "https://commons.wikimedia.org/wiki/File:Kazantip,_Popovka,_Crimea,_Technics_turntable,_Vinyl_turntable.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Kazantip%2C_Popovka%2C_Crimea%2C_Technics_turntable%2C_Vinyl_turntable.jpg/1280px-Kazantip%2C_Popovka%2C_Crimea%2C_Technics_turntable%2C_Vinyl_turntable.jpg",
+     "width": 4000,
+     "height": 3000,
+     "author": "Vyacheslav Argenberg",
+     "license": "CC BY 4.0",
+     "desc": "Kazantip Festival in Crimea in the 2000s: sun, sea, sandy beaches, parties, partygoers, celebrations, days, nights, DJs, serotonin, dopamine, trance, house and techno music."
+    },
+    {
+     "file": "File:Audio-Technica turntable playing coloured vinyl.jpg",
+     "file_page": "https://commons.wikimedia.org/wiki/File:Audio-Technica_turntable_playing_coloured_vinyl.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Audio-Technica_turntable_playing_coloured_vinyl.jpg/1280px-Audio-Technica_turntable_playing_coloured_vinyl.jpg",
+     "width": 4896,
+     "height": 3264,
+     "author": "M. Johnson",
+     "license": "CC BY 2.0",
+     "desc": "Audio-Technica turntable (identified by logo on the headshell) playing coloured vinyl Feel free to use this image but please give credit with a link to www.songsimian.com"
+    },
+    {
+     "file": "File:White Rega P3 turntable and Pro-Ject TubeBox II preamp, playing coloured vinyl.jpg",
+     "file_page": "https://commons.wikimedia.org/wiki/File:White_Rega_P3_turntable_and_Pro-Ject_TubeBox_II_preamp,_playing_coloured_vinyl.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/White_Rega_P3_turntable_and_Pro-Ject_TubeBox_II_preamp%2C_playing_coloured_vinyl.jpg/1280px-White_Rega_P3_turntable_and_Pro-Ject_TubeBox_II_preamp%2C_playing_coloured_vinyl.jpg",
+     "width": 3648,
+     "height": 2048,
+     "author": "kenji ross",
+     "license": "CC BY 2.0",
+     "desc": "White Rega P3 turntable and Pro-Ject TubeBox II preamp, playing coloured vinyl. Pacific ocean blue got the inaugural spin, followed by (pictured) the 40th anniversary pet sounds. holy moly it sounds s"
+    },
+    {
+     "file": "File:Vinyl record close up.jpg",
+     "file_page": "https://commons.wikimedia.org/wiki/File:Vinyl_record_close_up.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Vinyl_record_close_up.jpg/1280px-Vinyl_record_close_up.jpg",
+     "width": 2896,
+     "height": 1944,
+     "author": "ProtoplasmaKid",
+     "license": "CC BY-SA 3.0",
+     "desc": "A close up on a vinyl record of the Spanish artist Mari Trini."
+    },
+    {
+     "file": "File:Technics SL-1200MK5 Direct Drive Turntable System with Ortofon cartridge (2017-01-21 22.33.27 piqsels.com en).jpg",
+     "file_page": "https://commons.wikimedia.org/wiki/File:Technics_SL-1200MK5_Direct_Drive_Turntable_System_with_Ortofon_cartridge_(2017-01-21_22.33.27_piqsels.com_en).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Technics_SL-1200MK5_Direct_Drive_Turntable_System_with_Ortofon_cartridge_%282017-01-21_22.33.27_piqsels.com_en%29.jpg/1280px-Technics_SL-1200MK5_Direct_Drive_Turntable_System_with_Ortofon_cartridge_%282017-01-21_22.33.27_piqsels.com_en%29.jpg",
+     "width": 3000,
+     "height": 2308,
+     "author": "Unknown authorUnknown author",
+     "license": "CC0",
+     "desc": "Technics SL-1200MK5 Direct Drive Turntable System with Ortofon cartridge (2017-01-21 22:33:27 piqsels.com en) Photo keywords piqsels Tags: japan shibuya-ku retro classic vinyl jazz groove record dj tu"
+    }
+   ]
   },
   "headphones": {
    "label": "Nghe nhạc trực tuyến",
