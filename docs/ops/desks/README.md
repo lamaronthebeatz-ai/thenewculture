@@ -36,7 +36,7 @@ Mọi khối SQL trong các file bàn đều chạy theo cách này.
 **Kỷ luật & trần sản lượng (họp tòa soạn 17/12/2026 — bắt buộc, Ban Chuẩn mực kiểm hằng ngày bằng `qa_check.py`)**:
 - Xem vi phạm QA của ban mình hôm qua và SỬA trong lượt này (nếu còn sửa được):
   `python3 scripts/newsdesk/db.py -q "select rows->'violations' v from chart_snapshots where source='qa_violations' and period_end >= current_date - 1"`
-- **Trần 45 bài/tuần**: `python3 scripts/newsdesk/db.py -q "select count(*) n from articles a left join categories c on c.id=a.category_id where a.deleted_at is null and a.status='published' and a.published_at > now() - interval '7 days' and coalesce(c.slug,'') not like 'danh-gia%'"` (bài Reviews không tính vào trần)
+- **Trần 45 bài/tuần**: `python3 scripts/newsdesk/cap.py --desk <A|B|C…>` — MỘT cách đếm cho mọi bàn (rà soát tuần 20/12/2026: các bàn tự đếm lệch 45–54), in luôn quyết định; ghi `n` của cap.py vào runlog (bài Reviews không tính vào trần)
   → n ≥ 45: lượt này CHỈ làm phiếu của Tổng biên tập (§2b) + tối đa 1 bài Việt Nam nếu hôm nay chưa có bài Việt Nam nào; không có phiếu
   → runlog `skipped --issue "đạt trần 45 bài/tuần"`. (Bàn D, E, **R — Reviews (miễn trần, Chủ nhiệm duyệt 19/12/2026)**, bản tin 06:35, BXH, Insights không bị trần.)
 

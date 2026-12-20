@@ -207,6 +207,8 @@ Không trùng ảnh bìa trong 14 ngày (công cụ tự kiểm 60 bài gần nh
 | Kết quả tìm YouTube trùng tên nghệ sĩ khác (SOOBIN vs Soobin TXT) | `--expect-channel` + đọc tên kênh |
 | Bộ lọc CSS `[class*=sticky]` ẩn cả `<body>` khi chụp màn hình | chỉ ẩn `.promo-banner` |
 
+- **Đếm trần lệch giữa các bàn** (20/12/2026): bàn tự viết SQL đếm (có/không tính Reviews, giờ khác nhau) → dùng `cap.py`; thấy runlog ghi n khác cap.py → Thư ký tòa soạn sửa hướng dẫn bàn đó.
+
 ## 9. Chỉ số chất lượng (rà soát tuần chấm)
 
 > **QA kỷ luật (từ 17/12/2026 — Ban Chuẩn mực kiêm QA)**: rà soát tuần ĐỌC `docs/ops/desks/QA-chuan-muc.md` và làm thêm phần "Rà soát tuần" trong đó:
@@ -231,6 +233,12 @@ Không trùng ảnh bìa trong 14 ngày (công cụ tự kiểm 60 bài gần nh
 | Đính chính sau đăng | ghi lại 100% |
 
 ## 10. Bài học (rà soát tuần cập nhật — mới nhất ở trên)
+
+- **20/12/2026** Trần 45 bài/tuần: chỉ đếm bằng `scripts/newsdesk/cap.py` — tuần 13–19/12 các bàn tự viết câu đếm, ra 45 đến 54, có lượt bỏ sai.
+- **20/12/2026** Tít ≤ 110 ký tự: 6 bài tuần này vượt (bản tin, tin số liệu Spotify). Viết tít 1 ý chính, đưa vế phụ xuống sapo.
+- **20/12/2026** Lượt bỏ/thiếu bài vì ảnh hoặc nguồn = 16 (KPI ≤ 4): ảnh không còn là lý do bỏ (thang §6 tới `library_image.py`); thiếu nguồn B thứ hai → tìm nguồn chính chủ (Ticketbox/Vticket JSON-LD, kênh YouTube chính thức) trước khi bỏ.
+- **20/12/2026** Scene underground/indie: kiểm hiện trạng ban/crew trước khi viết (vd Ngọt ngừng 2024); kênh YouTube "nhào nặn"/AI và kênh tổng hợp không tính là nghệ sĩ (`desks/SCENE-underground-indie.md`).
+- **20/12/2026** Post Facebook dạng link 15 bài: 0 lượt bấm, 1 tương tác; dạng ảnh 11 bài: 14 tương tác, 6 lượt bấm — giữ ≥ 50% ảnh, ưu tiên ảnh cho bài muốn kéo truy cập.
 
 - 2026-12-13 — Thiếu ảnh hợp lệ là lý do bỏ bài Việt Nam lặp lại nhiều nhất tuần (ví giặm Nghệ Tĩnh 3 lượt, Ivors, Giọng hát trẻ toàn quốc). Thứ tự tìm ảnh cho tin Việt Nam: kênh YouTube chính thức của chương trình/ban tổ chức/đài sản xuất (VTV, HTV…, video ngang) → fanpage/website ban tổ chức (`official_image.py --url`) → Commons; Commons trả 429 thì bỏ Commons ngay, không thử lại cả lượt.
 - 2026-12-13 — Facebook tuần 6–12/12: post dạng ảnh 22,4 lượt xem/post, 23 tương tác (10 post) so với dạng link 12,9 lượt xem/post, 1 tương tác (14 post). Chữ post viết như câu chuyện (bối cảnh + con số) kéo xem tốt hơn tin thuần.
