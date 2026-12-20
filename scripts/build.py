@@ -5512,6 +5512,62 @@ def render_article_page(a):
     return _render_article_page_std(a)
 
 
+_TAG_FREQ = {}
+
+
+def _read_next_pick(a, n_next=3, n_rel=3):
+    """Chọn bài cho khối Đọc tiếp + Bài viết liên quan (không trùng nhau, không trùng bài đang đọc)."""
+    import datetime as _dt
+    def _d(x):
+        try:
+            return _dt.datetime.fromisoformat((x.get("published_iso") or "")[:19])
+        except ValueError:
+            return _dt.datetime(2000, 1, 1)
+    me_cat = a.get("category") or SERIES_BY_SLUG.get(a["series"], {}).get("category", "")
+    me_parent = CATEGORIES_BY_SLUG.get(me_cat, {}).get("parent") or me_cat
+    global _TAG_FREQ
+    if not _TAG_FREQ:
+        for x in ARTICLES:
+            for tg in {t.lower() for t in x["tags"]}:
+                _TAG_FREQ[tg] = _TAG_FREQ.get(tg, 0) + 1
+    _gen = max(8, len(ARTICLES) // 8)  # tag gắn cho > 1/8 số bài (#VietNam, Quốc tế…) = quá chung, không tính
+    me_tags = {t.lower() for t in a["tags"] if _TAG_FREQ.get(t.lower(), 0) <= _gen}
+    me_d = _d(a)
+    def _score(x):
+        cat = x.get("category") or SERIES_BY_SLUG.get(x["series"], {}).get("category", "")
+        parent = CATEGORIES_BY_SLUG.get(cat, {}).get("parent") or cat
+        s = 2 * len(me_tags & {t.lower() for t in x["tags"]})
+        s += 2 if cat and cat == me_cat else (1 if parent and parent == me_parent else 0)
+        s += 1 if abs((_d(x) - me_d).days) <= 30 else 0
+        return (s, _d(x))
+    pool = [x for x in ARTICLES if x["slug"] != a["slug"]]
+    # bảng xếp hạng cũ (> 10 ngày so với bài đang đọc) không gợi ý — người đọc cần bảng mới, không phải bảng tuần trước
+    pool = [x for x in pool if not (x["slug"].startswith("tnc-selects") and (me_d - _d(x)).days > 10)]
+    ranked = sorted(pool, key=_score, reverse=True)
+    if a["slug"].startswith("tnc-selects"):  # bảng cùng kỳ (Nhạc Việt/Underground/Indie) lên đầu
+        sib = [x for x in ranked if x["slug"].startswith("tnc-selects") and x["slug"][-10:] == a["slug"][-10:]]
+        ranked = sib + [x for x in ranked if x not in sib and not x["slug"].startswith("tnc-selects")]
+    return ranked[:n_next], ranked[n_next:n_next + n_rel]
+
+
+def render_read_next(items):
+    if not items:
+        return ""
+    rows = ""
+    for r in items:
+        rs = SERIES_BY_SLUG[r["series"]]
+        img = f'<img src="{r["cover"]}" alt="" loading="lazy">' if r.get("cover") else ""
+        rows += f"""
+      <a class="read-next__item" href="{article_url(r['slug'])}">
+        <span class="read-next__media">{img}</span>
+        <span class="read-next__text"><span class="eyebrow">{_esc(rs['name'])}</span><span class="read-next__title">{r['title']}</span></span>
+      </a>"""
+    return f"""
+    <aside class="container read-next" aria-label="Đọc tiếp">
+      <h2 class="read-next__head">Đọc tiếp</h2>{rows}
+    </aside>"""
+
+
 def _render_article_page_std(a):
     s = SERIES_BY_SLUG[a["series"]]
     # Artist Knowledge Graph V1: tự chèn internal link tới TNC Profile khi
@@ -5519,13 +5575,10 @@ def _render_article_page_std(a):
     # không áp dụng cho bio của chính Profile (tránh tự link tới chính nó).
     body = linkify_entities(render_body_blocks(a["body"]))
 
-    # related — chấm điểm theo số tag trùng, ưu tiên cùng series khi hòa điểm
-    def _score(x):
-        shared = len(set(x["tags"]) & set(a["tags"]))
-        same_series = 1 if x["series"] == a["series"] else 0
-        return (shared, same_series)
-    candidates = [x for x in ARTICLES if x["slug"] != a["slug"]]
-    related = sorted(candidates, key=_score, reverse=True)[:3]
+    # Đọc tiếp (Chủ nhiệm duyệt 20/12/2026, rà soát tuần: trang/lượt 1,26 → mục tiêu 1,5):
+    # chấm điểm tag trùng ×2 + cùng chuyên mục 2 / cùng mục cha 1 + mới (≤ 30 ngày) 1, hòa → bài mới hơn.
+    # 3 bài đầu = khối "Đọc tiếp" ngay sau thân bài; 3 bài kế = "Bài viết liên quan" cuối trang.
+    read_next, related = _read_next_pick(a)
     rel = ""
     for r in related:
         rs = SERIES_BY_SLUG[r["series"]]
@@ -5536,6 +5589,7 @@ def _render_article_page_std(a):
         <h3>{r['title']}</h3>
         <span class="byline">{rs['name']} · {r['date']}</span>
       </a>"""
+    read_next_html = render_read_next(read_next)
 
     tags = "".join(f'<a href="{tag_url(slugify(t))}" class="tag">{_esc(t)}</a>' for t in a["tags"])
 
@@ -5586,6 +5640,7 @@ def _render_article_page_std(a):
     <div class="container" style="max-width:680px;margin-top:var(--s-6);display:flex;gap:var(--s-2);flex-wrap:wrap;">
       {tags}
     </div>
+{read_next_html}
 {render_article_magazine_notice(a)}
     <div class="container" style="max-width:680px;">{share_bar(a, _path)}
     </div>
