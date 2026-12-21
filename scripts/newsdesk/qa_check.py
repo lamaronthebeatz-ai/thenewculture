@@ -23,8 +23,13 @@ SCHEDULE = [("brief", "06:35", None, "C"), ("desk-a", "07:40", None, "A"), ("des
             ("mkt", "17:45", None, "MKT"), ("report", "21:23", None, "BC"), ("bao-tri", "21:53", None, "TK"),
             ("desk-d", "10:00", {0, 2, 4}, "D"), ("desk-e", "13:00", {1, 3, 5}, "E"), ("desk-r", "15:10", None, "R"),
             ("bxh-tuan", "09:43", {5}, "BXH"), ("review-tuan", "10:37", {6}, "QA"), ("qa", "21:05", None, "QA")]
+PUBLISHED_BY = {}  # slug → ban, lấy từ ops_runlog.runs[].published (bảo trì 21/12/2026, QA raise_issue 1221-R-7420)
+
+
 def desk_of(slug):
-    """Gán ban theo tiền tố slug khi không có runlog (Q4–Q6) — để escalate/giao phiếu được."""
+    """Gán ban cho Q4–Q6: ưu tiên runlog (bài do lượt nào đăng), rồi mới đoán theo tiền tố slug."""
+    if slug in PUBLISHED_BY:
+        return PUBLISHED_BY[slug]
     if slug.startswith(("tnc-selects-", "bxh-")):
         return "BXH"
     if slug.startswith("ban-tin-"):
@@ -61,6 +66,9 @@ def main():
     runs = []
     for r in db(f"select rows from chart_snapshots where source='ops_runlog' and period_end='{day}'"):
         runs += (r.get("rows") or {}).get("runs") or []
+    for r in runs:
+        for p in r.get("published") or []:
+            PUBLISHED_BY[str(p).split(" ")[0]] = WRITING.get(r.get("job", ""), r.get("job", ""))
     # Q1 thiếu runlog
     have = collections.Counter(r.get("job") for r in runs)
     need = collections.Counter()
@@ -77,7 +85,7 @@ def main():
         txt = " ".join(r.get("issues") or []) + " " + " ".join(r.get("lessons") or [])
         if job in WRITING and r.get("published") and not r.get("tier") and day >= dt.date(2026, 12, 18):
             v("Q2", desk, f"{job} {r.get('at','')[11:16]}: đăng {len(r['published'])} bài, không ghi --tier")
-        if (re.search(r"(?i)(bỏ|drop|không đăng|skip).{0,80}(ảnh|image|commons|bìa)|(ảnh|image|commons|bìa).{0,80}(bỏ bài|bỏ lượt|drop)", txt)
+        if job in WRITING and (re.search(r"(?i)(bỏ|drop|không đăng|skip).{0,80}(ảnh|image|commons|bìa)|(ảnh|image|commons|bìa).{0,80}(bỏ bài|bỏ lượt|drop)", txt)
                 and day >= dt.date(2026, 12, 18)):
             v("Q3", desk, f"{job} {r.get('at','')[11:16]}: {txt[:200]}")
     # Q4–Q6 bài đăng trong ngày
