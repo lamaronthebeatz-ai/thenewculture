@@ -123,6 +123,10 @@ def find_dupes(text, days=30):
         words = {text.strip()} | {w.strip(",.:;!?\"'()") for w in text.split()
                                   if len(w) >= 4 and (w[:1].isupper() or any(c.isdigit() for c in w)) and not w.isdigit()}
         conds = ",".join("title.ilike." + urllib.parse.quote(f"*{w}*") for w in words if w)
+        # thêm dò theo slug (bàn C 21/12/2026: "V Concert" lọt vì chỉ dò tag/tít)
+        sl = {slugify(w) for w in words if w and len(slugify(w)) >= 4}
+        if sl:
+            conds += "," + ",".join("slug.ilike." + urllib.parse.quote(f"*{s}*") for s in sl)
         rows = rest("articles", f"select=slug,title&deleted_at=is.null&published_at=gte.{since}&or=({conds})&limit=5")
         out = [(next((w for w in words if w.lower() in r["title"].lower()), text), r["slug"]) for r in rows]
     return out

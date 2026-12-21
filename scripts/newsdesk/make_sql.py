@@ -4,7 +4,7 @@
 Dùng:
   python3 scripts/newsdesk/make_sql.py spec.json [spec2.json ...] > pub.sql
 spec.json:
-  {"slug": "...", "title": "...", "dek": "...", "body_file": "bai.md",
+  {"slug": "...", "title": "...", "dek": "...", "body_file": "bai.md",  # "allow_dup_cover": true khi cố ý dùng lại ảnh bìa (mặc định chặn trùng 14 ngày)
    "type": "tin",                       # khung độ dài cho lint (common.LENGTH)
    "cover_image_url": "...", "cover_credit": "...",
    "category": "phat-hanh-moi", "series": "tnc-radar",
@@ -52,6 +52,18 @@ def one(spec_path, existing):
         raise SystemExit(f"[{slug}] lint lỗi — không sinh SQL")
     if not sp.get("cover_image_url") or not sp.get("cover_credit"):
         print(f"[{slug}]   WARN  thiếu ảnh bìa/credit", file=sys.stderr)
+    else:  # QA Q5 (bảo trì 21/12/2026): chặn trùng ảnh bìa với bài 14 ngày gần nhất ngay khi đăng
+        import datetime as _dt
+        cu = sp["cover_image_url"].split("?")[0]
+        since = (_dt.datetime.utcnow() - _dt.timedelta(days=14)).strftime("%Y-%m-%dT%H:%M:%S")
+        try:
+            dup = [r["slug"] for r in common.rest("articles", "select=slug,cover_image_url&deleted_at=is.null"
+                   f"&published_at=gte.{since}&limit=300") if (r.get("cover_image_url") or "").split("?")[0] == cu]
+        except Exception:  # noqa: BLE001
+            dup = []
+        if dup and not sp.get("allow_dup_cover"):
+            raise SystemExit(f"[{slug}] ảnh bìa trùng {dup[0]} (14 ngày, QA Q5) — đổi ảnh (MV số 2/3, ảnh khác) "
+                             "hoặc thêm \"allow_dup_cover\": true nếu có lý do biên tập")
     tags = sp.get("tags", [])
     if not 3 <= len(tags) <= 6:
         print(f"[{slug}]   WARN  {len(tags)} tag (chuẩn 3–6)", file=sys.stderr)
