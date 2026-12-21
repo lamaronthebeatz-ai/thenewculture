@@ -291,7 +291,98 @@
   },
   "dj": {
    "label": "DJ, nhạc điện tử",
-   "images": []
+   "images": [
+    {
+     "file": "File:DJ booth with DJ-Mixer, two turntables and two CDJ-players in former Bob Beaman nightclub in Munich.jpg",
+     "file_page": "https://commons.wikimedia.org/wiki/File:DJ_booth_with_DJ-Mixer,_two_turntables_and_two_CDJ-players_in_former_Bob_Beaman_nightclub_in_Munich.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/DJ_booth_with_DJ-Mixer%2C_two_turntables_and_two_CDJ-players_in_former_Bob_Beaman_nightclub_in_Munich.jpg/1280px-DJ_booth_with_DJ-Mixer%2C_two_turntables_and_two_CDJ-players_in_former_Bob_Beaman_nightclub_in_Munich.jpg",
+     "width": 2347,
+     "height": 1121,
+     "author": "Arnold Jaeger Werner",
+     "license": "CC BY 2.0",
+     "desc": "Techno club Bob Beaman in Munich."
+    },
+    {
+     "file": "File:Pioneer DJM900 Nexus DJ Mixer tweaked (2015-04-25 by Aurélien) pixabay.jpg",
+     "file_page": "https://commons.wikimedia.org/wiki/File:Pioneer_DJM900_Nexus_DJ_Mixer_tweaked_(2015-04-25_by_Aur%C3%A9lien)_pixabay.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Pioneer_DJM900_Nexus_DJ_Mixer_tweaked_%282015-04-25_by_Aur%C3%A9lien%29_pixabay.jpg/1280px-Pioneer_DJM900_Nexus_DJ_Mixer_tweaked_%282015-04-25_by_Aur%C3%A9lien%29_pixabay.jpg",
+     "width": 6000,
+     "height": 4000,
+     "author": "Aurélien (Designatic) from Évreux, France",
+     "license": "CC0",
+     "desc": "Pioneer DJM-900 Nexus DJ Mixer tweaked (see http://www.pioneerdj.com/en/product/mixer/djm-900nxs/black/overview/) — old name and description were wrong: it is not a DJM-2000 Nexus (see http://www.pion"
+    },
+    {
+     "file": "File:DJ booth with NI Traktor Kontrol S4 (2015-03-13 17.33.34 by nikkolodeon @pixabay 688549).jpg",
+     "file_page": "https://commons.wikimedia.org/wiki/File:DJ_booth_with_NI_Traktor_Kontrol_S4_(2015-03-13_17.33.34_by_nikkolodeon_@pixabay_688549).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/DJ_booth_with_NI_Traktor_Kontrol_S4_%282015-03-13_17.33.34_by_nikkolodeon_%40pixabay_688549%29.jpg/1280px-DJ_booth_with_NI_Traktor_Kontrol_S4_%282015-03-13_17.33.34_by_nikkolodeon_%40pixabay_688549%29.jpg",
+     "width": 1920,
+     "height": 1280,
+     "author": "Nikkole Lulu (nikkolodeon) from Hamilton, New Zealand",
+     "license": "CC0",
+     "desc": "Native Instruments Traktor Kontrol S4"
+    },
+    {
+     "file": "File:NI Traktor Kontrol S4 - angled (2015-03-13 17.33.47 by nikkolodeon @pixabay 688550).jpg",
+     "file_page": "https://commons.wikimedia.org/wiki/File:NI_Traktor_Kontrol_S4_-_angled_(2015-03-13_17.33.47_by_nikkolodeon_@pixabay_688550).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/NI_Traktor_Kontrol_S4_-_angled_%282015-03-13_17.33.47_by_nikkolodeon_%40pixabay_688550%29.jpg/1280px-NI_Traktor_Kontrol_S4_-_angled_%282015-03-13_17.33.47_by_nikkolodeon_%40pixabay_688550%29.jpg",
+     "width": 1920,
+     "height": 1280,
+     "author": "Nikkole Lulu (nikkolodeon) from Hamilton, New Zealand",
+     "license": "CC0",
+     "desc": "NI Traktor Kontrol S4 - angled"
+    },
+    {
+     "file": "File:Livid OhmRGB (2011-06-17 10.44.13 by Livid Instruments).jpg",
+     "file_page": "https://commons.wikimedia.org/wiki/File:Livid_OhmRGB_(2011-06-17_10.44.13_by_Livid_Instruments).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Livid_OhmRGB_%282011-06-17_10.44.13_by_Livid_Instruments%29.jpg/1280px-Livid_OhmRGB_%282011-06-17_10.44.13_by_Livid_Instruments%29.jpg",
+     "width": 3318,
+     "height": 2250,
+     "author": "Livid Instruments from Austin, United States",
+     "license": "CC BY-SA 2.0",
+     "desc": "OhmRGB The OhmRGB is a totally customizable, interactive MIDI instrument, designed to give you hands-on control for your performance. High-quality sliders, knobs buttons, expansion jacks, and multicol"
+    },
+    {
+     "file": "File:DFC 5183 Hands-on mixing a DJ tweaks levels and cues glowing controls on a Pioneer DJ mixer under red club lights.jpg",
+     "file_page": "https://commons.wikimedia.org/wiki/File:DFC_5183_Hands-on_mixing_a_DJ_tweaks_levels_and_cues_glowing_controls_on_a_Pioneer_DJ_mixer_under_red_club_lights.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/DFC_5183_Hands-on_mixing_a_DJ_tweaks_levels_and_cues_glowing_controls_on_a_Pioneer_DJ_mixer_under_red_club_lights.jpg/1280px-DFC_5183_Hands-on_mixing_a_DJ_tweaks_levels_and_cues_glowing_controls_on_a_Pioneer_DJ_mixer_under_red_club_lights.jpg",
+     "width": 5568,
+     "height": 3712,
+     "author": "PattayaPatrol",
+     "license": "CC BY-SA 4.0",
+     "desc": "This photo shows a DJ performing at what appears to be a nightclub or entertainment venue, likely in Pattaya, Thailand based on the location information. The photo captures hands working on a professi"
+    },
+    {
+     "file": "File:Nilicule's studio time!.jpg",
+     "file_page": "https://commons.wikimedia.org/wiki/File:Nilicule%27s_studio_time!.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Nilicule%27s_studio_time%21.jpg/1280px-Nilicule%27s_studio_time%21.jpg",
+     "width": 2560,
+     "height": 1920,
+     "author": "Remco Brink",
+     "license": "CC BY-SA 2.0",
+     "desc": "Native Instruments Audio8 DJ professional audio interface for DJs Korg Electribe R (ER-1) Korg Electribe A (EA-1) Pioneer HDJ2000 professional DJ headphone Vestax PMC 270A DJ Mixer Native Instruments "
+    },
+    {
+     "file": "File:Livid CNTRL-R (2011-11-17 17.24.52 by Livid Instruments).jpg",
+     "file_page": "https://commons.wikimedia.org/wiki/File:Livid_CNTRL-R_(2011-11-17_17.24.52_by_Livid_Instruments).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Livid_CNTRL-R_%282011-11-17_17.24.52_by_Livid_Instruments%29.jpg/1280px-Livid_CNTRL-R_%282011-11-17_17.24.52_by_Livid_Instruments%29.jpg",
+     "width": 3708,
+     "height": 2604,
+     "author": "Livid Instruments from Austin, United States",
+     "license": "CC BY-SA 2.0",
+     "desc": "CNTRL:R is a contemporary MIDI performance instrument for creative music production. Housed in a lightweight aluminum body, this controller is ideal for live performance and studio production. Flickr "
+    },
+    {
+     "file": "File:Setups @ One Step Beyond at Museum of Natural History 2010-09-09.jpg",
+     "file_page": "https://commons.wikimedia.org/wiki/File:Setups_@_One_Step_Beyond_at_Museum_of_Natural_History_2010-09-09.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Setups_%40_One_Step_Beyond_at_Museum_of_Natural_History_2010-09-09.jpg/1280px-Setups_%40_One_Step_Beyond_at_Museum_of_Natural_History_2010-09-09.jpg",
+     "width": 3264,
+     "height": 2448,
+     "author": "ghostdad",
+     "license": "CC BY-SA 2.0",
+     "desc": "Using this fake Korg MS-20 I stole form Alex as a controller (the knobs are real nice!) Running my video switcher jitter patch (dadeo) into Rutt Etra simulator jitter patch by Robin Price. registering"
+    }
+   ]
   },
   "guitar": {
    "label": "Ban nhạc biểu diễn",
