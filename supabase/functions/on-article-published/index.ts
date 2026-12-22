@@ -59,8 +59,8 @@ Deno.serve(async (req) => {
   let payload: {
     type?: string;
     table?: string;
-    record?: { id?: string; slug?: string; status?: string; deleted_at?: string | null };
-    old_record?: { status?: string; deleted_at?: string | null } | null;
+    record?: Record<string, unknown> & { id?: string; slug?: string; status?: string; deleted_at?: string | null };
+    old_record?: (Record<string, unknown> & { status?: string; deleted_at?: string | null }) | null;
   };
   try {
     payload = await req.json();
@@ -88,15 +88,27 @@ Deno.serve(async (req) => {
   //   - Unpublish (published -> draft/review/scheduled)
   //   - Xoá mềm một bài published (deleted_at: null -> có giá trị)
   //   - Khôi phục một bài published đã xoá (deleted_at: có giá trị -> null)
-  // KHÔNG trigger khi bài published sửa nội dung khác (title/body/...) mà
-  // vẫn giữ nguyên live=true trước và sau — tránh build lại vô ích mỗi lần
-  // sửa nhỏ; những thay đổi đó vẫn lên site qua cron hằng ngày hoặc lần
-  // publish/xoá bài KHÁC cuốn theo, đúng phạm vi yêu cầu Phase 2A.
+  // Từ 22/12/2026: cũng trigger khi bài ĐANG live sửa phần người đọc thấy
+  // (CONTENT_FIELDS). Lý do: cron 15 phút của GitHub thực tế chỉ chạy vài
+  // lần/ngày, nên bài sửa (đính chính, phiếu Tối ưu của các bàn) kẹt hàng giờ
+  // không lên site (sự cố bàn E 22/12). Không so view_count/updated_at để
+  // tránh build vô ích; nhiều lần sửa liên tiếp được concurrency của
+  // main.yml gộp lại (hủy run cũ).
+  const CONTENT_FIELDS = [
+    "title", "dek", "body", "slug", "cover_image_url", "cover_credit",
+    "category_id", "series_id", "published_at", "featured", "author_id",
+    "poster_image_url", "hero_priority", "sort_order",
+  ];
   const wasLive = oldStatus === "published" && !oldDeletedAt;
   const isLive = newStatus === "published" && !newDeletedAt;
   const visibilityChanged = wasLive !== isLive;
+  const contentChanged =
+    wasLive && isLive && !!payload.old_record &&
+    CONTENT_FIELDS.some(
+      (f) => JSON.stringify(payload.record?.[f] ?? null) !== JSON.stringify(payload.old_record?.[f] ?? null),
+    );
 
-  if (!visibilityChanged) {
+  if (!visibilityChanged && !contentChanged) {
     return json({
       ok: true,
       triggered: false,
@@ -122,6 +134,7 @@ Deno.serve(async (req) => {
       body: JSON.stringify({
         event_type: "article-published",
         client_payload: {
+          reason: visibilityChanged ? "visibility" : "content",
           article_id: payload.record?.id ?? null,
           slug: payload.record?.slug ?? null,
         },

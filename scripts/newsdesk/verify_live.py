@@ -126,9 +126,9 @@ def main():
             time.sleep(10)
             out["build"] = wait_build(t_end, since)
         else:
-            # Phiên tự động không có quyền GitHub API (403): bài mới đã tự build qua
-            # webhook article-published, phần còn lại do cron 15 phút — chỉ chờ trang.
-            out["dispatch"] = "bỏ qua (không có quyền gh api) — chờ webhook/cron 15 phút"
+            # Phiên tự động không có quyền GitHub API (403): bài mới đăng VÀ bài đang live
+            # sửa nội dung (từ 22/12/2026) đều tự build qua webhook article-published — chỉ chờ trang.
+            out["dispatch"] = "bỏ qua (không có quyền gh api) — webhook tự build khi đăng/sửa bài"
     pages = [p if p.endswith(".html") else f"article-{p}.html" for p in a.pages]
     out["pages"] = [check(p, t_end, a.expect) for p in pages]
     print(json.dumps(out, ensure_ascii=False, indent=1))
