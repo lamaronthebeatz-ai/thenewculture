@@ -208,6 +208,7 @@ Không trùng ảnh bìa trong 14 ngày (công cụ tự kiểm 60 bài gần nh
 | Bộ lọc CSS `[class*=sticky]` ẩn cả `<body>` khi chụp màn hình | chỉ ẩn `.promo-banner` |
 
 - **Đếm trần lệch giữa các bàn** (20/12/2026): bàn tự viết SQL đếm (có/không tính Reviews, giờ khác nhau) → dùng `cap.py`; thấy runlog ghi n khác cap.py → Thư ký tòa soạn sửa hướng dẫn bàn đó.
+- **Bài SỬA không lên web** (22/12/2026): webhook `on-article-published` chỉ build khi bài mới đăng/gỡ; sửa bài đã đăng phải chờ cron 15 phút, mà GitHub thực tế chỉ chạy cron vài lần/ngày → bàn E sửa 3 bài 12:56 kẹt tới 14:17. Đã sửa (edge function bản 6): bài đang live đổi title/dek/body/ảnh bìa/chuyên mục/featured/hero_priority… là tự build. Bàn chỉ cần sửa DB rồi chờ `verify_live.py` (≈ 2–3 phút). Đổi `hero_slots` (GIF hero) vẫn theo cron — cần gấp thì báo `raise_issue.py`.
 
 ## 9. Chỉ số chất lượng (rà soát tuần chấm)
 
