@@ -14,6 +14,7 @@ Dùng:
         # thì dời sang ngày mai). Facebook yêu cầu giờ hẹn cách hiện tại 10 phút – 30 ngày.
   python3 scripts/social/fb_post.py --slug <slug> --message-file msg.txt --at 19:30 \
         --images a.png b.png c.png
+        # post ảnh một bài: tạo THẺ TIN bằng node scripts/social/news_card.js --slug <slug> --out card.png (mẫu A, 23/12/2026)
         # post nhiều ảnh (album, tối đa 10) thay cho post link: Facebook ưu tiên
         # hiển thị ảnh hơn link. Link bài KHÔNG tự thêm — đặt link trong message.
   python3 scripts/social/fb_post.py --slug <slug> --message-file msg.txt --at 19:15 --format auto
