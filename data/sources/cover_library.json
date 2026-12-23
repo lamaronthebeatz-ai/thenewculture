@@ -167,7 +167,28 @@
   },
   "microphone": {
    "label": "Micro trên sân khấu",
-   "images": []
+   "images": [
+    {
+     "file": "File:Stage Box (16 XRLs for microphones, 4 Phones for returns) with tangled microphone cables - 2014-11-02 (by David Mulder).jpg",
+     "file_page": "https://commons.wikimedia.org/wiki/File:Stage_Box_(16_XRLs_for_microphones,_4_Phones_for_returns)_with_tangled_microphone_cables_-_2014-11-02_(by_David_Mulder).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Stage_Box_%2816_XRLs_for_microphones%2C_4_Phones_for_returns%29_with_tangled_microphone_cables_-_2014-11-02_%28by_David_Mulder%29.jpg/1280px-Stage_Box_%2816_XRLs_for_microphones%2C_4_Phones_for_returns%29_with_tangled_microphone_cables_-_2014-11-02_%28by_David_Mulder%29.jpg",
+     "width": 3264,
+     "height": 2448,
+     "author": "David Mulder",
+     "license": "CC BY-SA 2.0",
+     "desc": "A tangle of mic cords as we begin packing up the gym after worship this morning."
+    },
+    {
+     "file": "File:Gooseneck microphone on podium with stage bokeh lights 01.jpg",
+     "file_page": "https://commons.wikimedia.org/wiki/File:Gooseneck_microphone_on_podium_with_stage_bokeh_lights_01.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Gooseneck_microphone_on_podium_with_stage_bokeh_lights_01.jpg/1280px-Gooseneck_microphone_on_podium_with_stage_bokeh_lights_01.jpg",
+     "width": 6000,
+     "height": 4000,
+     "author": "A S M Jobaer",
+     "license": "CC BY-SA 4.0",
+     "desc": "Close-up shot of a gooseneck microphone positioned on a podium or stage, featuring shallow depth of field with prominent circular bokeh background lighting."
+    }
+   ]
   },
   "vinyl": {
    "label": "Đĩa than",
