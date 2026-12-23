@@ -24,7 +24,11 @@ và xếp lại, ghi runlog issue).
    Bản tin ngày không đăng. Mỗi ngày ≥ 2 post Việt Nam nếu có bài.
 2. Viết lại chữ post nếu cần (2–4 câu, mở bằng chi tiết cụ thể/con số có trong bài, 1 câu hỏi mở khi hợp; ≤ 2 hashtag; không cụm "theo báo…").
    Dạng ảnh: không link, không credit, kết "Đọc bài đầy đủ ở bình luận 👇" và ghi `fb_link_comments` (PLAYBOOK §7b). Dạng link: kết "Đọc trên TNC 👇".
-3. `python3 scripts/social/fb_post.py --check` → `python3 scripts/social/fb_post.py --slug <slug> --message-file <f> --at HH:MM --format …`.
+3. `python3 scripts/social/fb_post.py --check`. **Post ảnh = THẺ TIN TNC** (mẫu A, Chủ nhiệm duyệt 23/12/2026; thay ảnh bìa trơn):
+   `node scripts/social/news_card.js --slug <slug> --out <scratchpad>/card-<slug>.png` → XEM ảnh bằng Read trước khi đăng (logo không che mặt/chủ thể,
+   cụm đỏ đúng ý, không tràn chữ; JSON `overflow:true` → chạy lại với `--title "<tiêu đề rút gọn, đúng nghĩa, không giật tít>"`; cụm đỏ chưa hay →
+   `--hl "<cụm có trong tiêu đề>"`) → `python3 scripts/social/fb_post.py --slug <slug> --message-file <f> --at HH:MM --images <file png>`,
+   ghi `"format":"card"`. Thoát mã 3 (bài chưa có ảnh bìa riêng) → `--format link`. Post link: `--format link` như cũ.
    Token lỗi → runlog failed + báo Chủ nhiệm (cập nhật Page token trong Network secrets).
 4. Đánh dấu mục trong `fb_queue`: `"done":true,"post_id":…,"by":"mkt","format":…`.
 5. Thử nghiệm đang chạy (mục 2) → gắn nhãn `"exp":"<mã>"` vào mục fb_queue để đo.

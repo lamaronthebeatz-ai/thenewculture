@@ -164,6 +164,8 @@ Không trùng ảnh bìa trong 14 ngày (công cụ tự kiểm 60 bài gần nh
 
 ## 7b. Facebook Page — định dạng post (CHÍNH THỨC từ 13/12/2026, Chủ nhiệm duyệt; thử nghiệm 06/12 → 13/12)
 
+> **Thẻ tin TNC (23/12/2026, Chủ nhiệm duyệt mẫu A):** post ảnh một bài dùng `scripts/social/news_card.js` (ảnh bìa đã mirror + logo `scripts/social/assets/tnc-logo.png` + chuyên mục + tiêu đề IN HOA, cụm tô đỏ + credit ảnh nhỏ trên thẻ). Tiêu đề lấy từ bài, chỉ rút gọn khi tràn — không giật tít, không viết kiểu né kiểm duyệt ("GI.À"). Không dùng ảnh báo khác. Album BXH vẫn dùng `chart_cards.js`.
+
 > Từ 13/12/2026: **Phòng Marketing & Tăng trưởng** xếp lịch và viết chữ post (`docs/ops/desks/MKT-marketing.md`); Tổng biên tập duyệt/phủ quyết từng mục `fb_queue`.
 
 - Mọi post bài lẻ dùng `fb_post.py --slug <slug> --message-file <f> --at <HH:MM> --format auto`: script tự đăng NGƯỢC định dạng post gần nhất (ảnh bìa ↔ link), để 2 dạng có số mẫu ngang nhau.
