@@ -90,8 +90,9 @@ function shortCredit(c) {
 body{width:1080px;height:1350px;background:#fff;font-family:Inter,Arial,sans-serif;color:#0B0B0B;position:relative;overflow:hidden}
 .ph{height:760px;position:relative;background:#000}
 .ph img.c{width:100%;height:100%;object-fit:cover;display:block}
-.logo{position:absolute;top:30px;right:30px;background:#000;border-radius:14px;padding:14px 18px;box-shadow:0 4px 18px rgba(0,0,0,.35)}
-.logo img{display:block;width:250px;height:auto}
+.scrim{position:absolute;top:0;right:0;width:620px;height:300px;background:radial-gradient(ellipse at 85% 18%,rgba(0,0,0,.55),rgba(0,0,0,.25) 45%,rgba(0,0,0,0) 72%)}
+.logo{position:absolute;top:34px;right:40px}
+.logo img{display:block;width:290px;height:auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.7)) drop-shadow(0 0 2px rgba(0,0,0,.6))}
 .bar{height:10px;background:#E11D0F}
 .txt{position:absolute;top:770px;left:0;right:0;bottom:90px;padding:40px 60px 0;display:flex;flex-direction:column}
 .eb{font:800 22px/1 Inter,Arial;letter-spacing:3px;color:#E11D0F;text-transform:uppercase;margin-bottom:22px}
@@ -100,7 +101,7 @@ h1 em{font-style:normal;color:#E11D0F}
 .ft{position:absolute;left:60px;right:60px;bottom:34px;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;font:500 18px/1.3 Inter,Arial;color:#6b6b6b}
 .ft b{color:#0B0B0B;font-weight:800;letter-spacing:1px;white-space:nowrap}
 </style></head><body>
-<div class="ph"><img class="c" src="${imgUri}"><div class="logo"><img src="data:image/png;base64,${logo}"></div></div>
+<div class="ph"><img class="c" src="${imgUri}"><div class="scrim"></div><div class="logo"><img src="data:image/png;base64,${logo}"></div></div>
 <div class="bar"></div>
 <div class="txt">${eyebrow ? `<div class="eb">${esc(eyebrow)}</div>` : ''}<h1 id="h">${esc(p1)}<em>${esc(p2)}</em>${esc(p3)}</h1></div>
 <div class="ft"><span>${esc(credit)}</span><b>THENEWCULTURE.NET</b></div>
