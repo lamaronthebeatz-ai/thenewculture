@@ -6,6 +6,8 @@
  *
  * Dùng:
  *   node scripts/social/news_card.js --slug <slug> [--out <file.png>] [--hl "cụm tô đỏ"]
+ *        [--focus "50% 30%"|left|right|top|bottom]  dời khung cắt ảnh (CSS object-position, mặc định center)
+ *        [--logo left|right]  góc đặt logo (mặc định right) — dùng khi ảnh gốc có logo/chữ ở góc phải (Marketing 24/12/2026)
  *        [--title "tiêu đề rút gọn cho thẻ"] [--eyebrow "Concert & Sự kiện · Hà Nội"]
  *   In ra JSON {slug, file, title, highlight, credit}. Sau đó:
  *   python3 scripts/social/fb_post.py --slug <slug> --message-file m.txt --at 19:15 --images <file>
@@ -82,6 +84,8 @@ function shortCredit(c) {
   let n = 0;
   const title = arg('title', a.title).replace(/"/g, () => (n++ % 2 ? '”' : '“'));
   const [p1, p2, p3] = splitHighlight(title, arg('hl'));
+  const FOCUS = (arg('focus', 'center') || 'center').replace(/[^\w% .-]/g, '');
+  const LSIDE = arg('logo', 'right') === 'left' ? 'left' : 'right';
   const credit = shortCredit(a.cover_credit);
   const page = `<!doctype html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;800;900&display=swap" rel="stylesheet">
@@ -89,9 +93,9 @@ function shortCredit(c) {
 *{margin:0;box-sizing:border-box}
 body{width:1080px;height:1350px;background:#fff;font-family:Inter,Arial,sans-serif;color:#0B0B0B;position:relative;overflow:hidden}
 .ph{height:760px;position:relative;background:#000}
-.ph img.c{width:100%;height:100%;object-fit:cover;display:block}
-.scrim{position:absolute;top:0;right:0;width:620px;height:300px;background:radial-gradient(ellipse at 85% 18%,rgba(0,0,0,.55),rgba(0,0,0,.25) 45%,rgba(0,0,0,0) 72%)}
-.logo{position:absolute;top:34px;right:40px}
+.ph img.c{width:100%;height:100%;object-fit:cover;object-position:${FOCUS};display:block}
+.scrim{position:absolute;top:0;${LSIDE}:0;width:620px;height:300px;background:radial-gradient(ellipse at ${LSIDE === 'left' ? '15%' : '85%'} 18%,rgba(0,0,0,.55),rgba(0,0,0,.25) 45%,rgba(0,0,0,0) 72%)}
+.logo{position:absolute;top:34px;${LSIDE}:40px}
 .logo img{display:block;width:290px;height:auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.7)) drop-shadow(0 0 2px rgba(0,0,0,.6))}
 .bar{height:10px;background:#E11D0F}
 .txt{position:absolute;top:770px;left:0;right:0;bottom:90px;padding:40px 60px 0;display:flex;flex-direction:column}

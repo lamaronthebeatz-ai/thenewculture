@@ -9,7 +9,7 @@ Quy tắc kiểm (mã):
   Q3 bỏ bài/bỏ lượt vì ảnh (CẤM từ 17/12 — phải dùng thang ảnh đến library_image.py)
   Q4 thiếu cover_credit / thẻ chữ                                Q5 ảnh bìa trùng bài khác trong 14 ngày
   Q6 bài tin/phân tích/review < 2 link nội bộ                 Q7 phiếu giao việc quá hạn 72 giờ chưa xử lý
-  Q8 bàn tự đổi Hero/Cover hoặc tự đăng Facebook (activity/fb_queue by ≠ tbt/mkt)
+  Q8 bàn tự đổi Hero/Cover (activity_log do trigger ghi, actor ≠ tbt) hoặc tự đăng Facebook (fb_queue by ≠ mkt)
 """
 import argparse, collections, datetime as dt, json, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -140,12 +140,25 @@ def main():
                 "and coalesce(e->>'due', to_char(c.period_end + 3, 'YYYY-MM-DD')||' 23:59') < "
                 "to_char(now() at time zone 'Asia/Ho_Chi_Minh', 'YYYY-MM-DD HH24:MI')"):
         v("Q7", "TBT", f"phiếu {r['id']} ({r['desk']}, {r['st']}, hạn {r['due'] or '—'}): {r['topic'][:80]}")
-    # Q8 Hero/Cover/Facebook do bàn viết bài tự làm
-    for r in db(f"select actor_email, action, target_type, metadata::text m from activity_log where created_at >= '{start}' "
+    # Q8 Hero/Cover/Facebook do bàn viết bài tự làm.
+    # Từ 24/12/2026 trigger trg_articles_hero_cover_log ghi activity_log MỖI lần hero_priority/featured đổi,
+    # actor = set_config('tnc.actor', …) của câu lệnh (TBT ghi 'tbt'), hoặc email Dashboard, hoặc 'unknown'.
+    OK_ACTORS = {"tbt", "claude-newsroom"}
+    for r in db(f"select actor_email, action, metadata::text m from activity_log where created_at >= '{start}' "
                 f"and created_at < '{end}' and (action ilike '%hero%' or action ilike '%cover%' or action ilike '%featured%')"):
-        m = r.get("m") or ""
-        if re.search(r'"(by|desk|job)"\s*:\s*"(desk-[a-e]|brief|[A-E])"', m):
+        m, who = r.get("m") or "", (r.get("actor_email") or "").strip()
+        slug = (re.search(r'"slug"\s*:\s*"([^"]+)"', m) or [None, "?"])[1]
+        if re.search(r'"(by|desk|job)"\s*:\s*"(desk-[a-er]|brief|[A-ER])"', m, re.I):
             v("Q8", "?", f"{r['action']}: {m[:120]}")
+        elif '"auto": true' in m and who not in OK_ACTORS and "@" not in who:
+            # đổi Hero/Cover mà không khai tnc.actor = không phải lượt Tổng biên tập (Dashboard có email)
+            v("Q8", who if who != "unknown" else "?", f"{r['action']} {slug} — người đổi: {who}")
+    for r in db(f"select e::text m from chart_snapshots c cross join lateral jsonb_array_elements(c.rows->'pending') e "
+                f"where c.source='fb_queue' and c.period_end = '{day}' and (e->>'done')='true' "
+                f"and coalesce(e->>'by','') not in ('mkt','bxh','tbt')"):
+        m = r.get("m") or ""
+        slug = (re.search(r'"slug"\s*:\s*"([^"]+)"', m) or [None, "?"])[1]
+        v("Q8", desk_of(slug), f"post Facebook {slug} không do Marketing xếp (by ≠ mkt)")
 
     # Lặp lại ≥ 2 lần trong 7 ngày (kể cả hôm nay) → nâng lên Chủ nhiệm
     hist = collections.Counter()

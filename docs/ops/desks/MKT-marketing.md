@@ -27,7 +27,7 @@ và xếp lại, ghi runlog issue).
 3. `python3 scripts/social/fb_post.py --check`. **Post ảnh = THẺ TIN TNC** (mẫu A, Chủ nhiệm duyệt 23/12/2026; thay ảnh bìa trơn):
    `node scripts/social/news_card.js --slug <slug> --out <scratchpad>/card-<slug>.png` → XEM ảnh bằng Read trước khi đăng (logo không che mặt/chủ thể,
    cụm đỏ đúng ý, không tràn chữ; JSON `overflow:true` → chạy lại với `--title "<tiêu đề rút gọn, đúng nghĩa, không giật tít>"`; cụm đỏ chưa hay →
-   `--hl "<cụm có trong tiêu đề>"`) → `python3 scripts/social/fb_post.py --slug <slug> --message-file <f> --at HH:MM --images <file png>`,
+   `--hl "<cụm có trong tiêu đề>"`; logo TNC chồng logo/chữ có sẵn ở góc phải ảnh → `--logo left`; chủ thể bị cắt → `--focus "<x% y%>"`, vd `--focus "30% 50%"`, không sửa ảnh bằng bản sao tạm) → `python3 scripts/social/fb_post.py --slug <slug> --message-file <f> --at HH:MM --images <file png>`,
    ghi `"format":"card"`. Thoát mã 3 (bài chưa có ảnh bìa riêng) → `--format link`. Post link: `--format link` như cũ.
    Token lỗi → runlog failed + báo Chủ nhiệm (cập nhật Page token trong Network secrets).
 4. Đánh dấu mục trong `fb_queue`: `"done":true,"post_id":…,"by":"mkt","format":…`.
