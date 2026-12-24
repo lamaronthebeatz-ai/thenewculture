@@ -516,7 +516,28 @@
   },
   "orchestra": {
    "label": "Dàn nhạc giao hưởng",
-   "images": []
+   "images": [
+    {
+     "file": "File:Great Amber Concert Hall, Liepāja Symphony Orchestra, Duo Amal, Matthias Manasi.jpg",
+     "file_page": "https://commons.wikimedia.org/wiki/File:Great_Amber_Concert_Hall,_Liep%C4%81ja_Symphony_Orchestra,_Duo_Amal,_Matthias_Manasi.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Great_Amber_Concert_Hall%2C_Liep%C4%81ja_Symphony_Orchestra%2C_Duo_Amal%2C_Matthias_Manasi.jpg/1280px-Great_Amber_Concert_Hall%2C_Liep%C4%81ja_Symphony_Orchestra%2C_Duo_Amal%2C_Matthias_Manasi.jpg",
+     "width": 2720,
+     "height": 1512,
+     "author": "SintaBerzins",
+     "license": "CC0",
+     "desc": "Wolfgang Amadeus Mozart: Piano Concerto No. 10 in E-flat major, K. 365, for two pianos / “Amal” Duet: Bishara Haroni, Yaron Kohlberg, pianos / Matthias Manasi, conductor / Liepāja Symphony Orchestra"
+    },
+    {
+     "file": "File:Great Amber Concert Hall Liepāja, Liepāja Symphony Orchestra, Matthias Manasi during Beethoven's Piano Concerto No. 0 in E-flat major, WoO 4.jpg",
+     "file_page": "https://commons.wikimedia.org/wiki/File:Great_Amber_Concert_Hall_Liep%C4%81ja,_Liep%C4%81ja_Symphony_Orchestra,_Matthias_Manasi_during_Beethoven%27s_Piano_Concerto_No._0_in_E-flat_major,_WoO_4.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Great_Amber_Concert_Hall_Liep%C4%81ja%2C_Liep%C4%81ja_Symphony_Orchestra%2C_Matthias_Manasi_during_Beethoven%27s_Piano_Concerto_No._0_in_E-flat_major%2C_WoO_4.jpg/1280px-Great_Amber_Concert_Hall_Liep%C4%81ja%2C_Liep%C4%81ja_Symphony_Orchestra%2C_Matthias_Manasi_during_Beethoven%27s_Piano_Concerto_No._0_in_E-flat_major%2C_WoO_4.jpg",
+     "width": 2000,
+     "height": 1200,
+     "author": "SintaBerzins",
+     "license": "CC0",
+     "desc": "Great Amber Concert Hall Liepāja, Liepāja Symphony Orchestra, Matthias Manasi during Beethoven's Piano Concerto No. 0 in E-flat major, WoO 4"
+    }
+   ]
   },
   "cai-luong": {
    "label": "Sân khấu cải lương",
