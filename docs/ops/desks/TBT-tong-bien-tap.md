@@ -69,10 +69,11 @@ COVER STORY: 1 bài featured, không trùng Hero, ưu tiên phân tích/chuyên 
 **Tin nóng thật sự** (nghệ sĩ lớn qua đời, giải thưởng lớn công bố) được lên Hero ngay ở lượt gần nhất.
 Không chọn bài chỉ vì dễ có lượt xem mà kém chuẩn.
 ```sql
+select set_config('tnc.actor','tbt',true);  -- BẮT BUỘC cùng lệnh (24/12/2026): trigger ghi activity_log người đổi Hero/Cover, QA Q8 đọc
 update articles set hero_priority=(slug in ('s1','s2','s3')), featured=(slug='cover'), updated_at=now()
 where deleted_at is null and (hero_priority or featured or slug in ('s1','s2','s3','cover')) returning slug, hero_priority, featured;
 ```
-Không đổi gì thì bỏ qua. Không đụng `hero_slots`. Có thay đổi → `verify_live.py --dispatch --expect "index.html::<slug mới>" index.html`.
+Chạy cả 2 dòng trong MỘT lệnh `db.py -x` (thiếu dòng set_config → QA ghi Q8 "người đổi: unknown"). Không đổi gì thì bỏ qua. Không đụng `hero_slots`. Có thay đổi → `verify_live.py --dispatch --expect "index.html::<slug mới>" index.html`.
 
 ## 4. Đính chính (sửa nhanh, công khai — không sửa lặng lẽ)
 Phát hiện sai sự thật (tự phát hiện, ban báo, hoặc rà soát tuần) → trong vòng 24 giờ:
