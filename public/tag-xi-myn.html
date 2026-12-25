@@ -28,7 +28,7 @@
 <meta name="twitter:description" content="Tất cả bài viết về chủ đề &quot;#Xi Myn&quot; trên The New Culture.">
 <meta name="twitter:image" content="https://thenewculture.net/og-default.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..800;1,6..72,400..700&family=Inter:wght@400..900&family=Anton&display=swap" rel="stylesheet"><meta name="view-transition" content="same-origin">
-<link rel="stylesheet" href="style.css?v=17d89229f3">
+<link rel="stylesheet" href="style.css?v=3a06851299">
 <link rel="alternate" type="application/rss+xml" title="The New Culture" href="rss.xml">
 
 </head>
@@ -37,23 +37,24 @@
 <header class="masthead">
   <div class="masthead__main">
     <div class="container">
-      <button class="icon-btn masthead__burger" id="menuToggle" aria-label="Mở menu" aria-expanded="false" aria-controls="siteMenu">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 6.5h18M3 12h18M3 17.5h18"/></svg>
+      <button class="icon-btn masthead__burger burger" id="menuToggle" aria-label="Mở menu" aria-expanded="false" aria-controls="siteMenu">
+        <span class="burger__l"></span><span class="burger__l"></span><span class="burger__l"></span>
       </button>
       <a href="index.html" class="wordmark wordmark--img wordmark--lead" aria-label="The New Culture — trang chủ"><img src="https://fbszztwnkyvvrrstpcmr.supabase.co/storage/v1/object/public/media/media/0164c58d-751a-46ee-b3e3-82dfb542f4dd.png" alt="The New Culture"></a>
       <div class="masthead__actions">
-        <a href="search.html" class="icon-btn" aria-label="Tìm kiếm">
+        <a href="search.html" class="icon-btn" id="searchToggle" aria-label="Tìm kiếm" aria-expanded="false" aria-controls="mastSearch">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
         </a>
         <a href="https://www.facebook.com/share/1Ax4Jzy3kM/?mibextid=wwXIfr" target="_blank" rel="noopener" class="btn btn--solid">Theo dõi</a>
       </div>
+      <form class="msearch" id="mastSearch" action="search.html" method="get" role="search" aria-hidden="true">
+        <input class="msearch__input" type="search" name="q" placeholder="Tìm bài, nghệ sĩ, album…" aria-label="Tìm kiếm trên TNC" autocomplete="off" tabindex="-1">
+        <button class="msearch__go" type="submit" aria-label="Tìm" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg></button>
+        <button class="msearch__close" type="button" id="searchClose" aria-label="Đóng tìm kiếm" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </form>
     </div>
   </div>
-  <nav class="masthead__nav" aria-label="Chuyên mục">
-    <div class="container">
-      <div class="nav-dd"><a href="category-tin-tuc.html" class="nav-dd__top" role="button" aria-haspopup="true" aria-expanded="false">Tin tức</a><div class="nav-dd__panel"><a class="nav-dd__all" href="category-tin-tuc.html">Tất cả Tin tức →</a><a href="category-phat-hanh-moi.html">Phát hành mới</a><a href="category-su-kien-luu-dien.html">Concert &amp; Sự kiện</a><a href="category-giai-thuong.html">Giải thưởng</a><a href="category-bang-xep-hang.html">Bảng xếp hạng</a><a href="category-cong-nghiep-am-nhac.html">Công nghiệp âm nhạc</a></div></div><div class="nav-dd"><a href="category-danh-gia.html" class="nav-dd__top" role="button" aria-haspopup="true" aria-expanded="false">Reviews</a><div class="nav-dd__panel"><a class="nav-dd__all" href="category-danh-gia.html">Tất cả Reviews →</a><a href="category-danh-gia-album.html">Album Reviews</a><a href="category-danh-gia-ep.html">EP Reviews</a><a href="category-danh-gia-single-mv.html">Track Reviews</a><a href="category-danh-gia-live.html">Live Reviews</a><a href="reviews-archive.html">Reviews Archive</a><a href="category-danh-gia-producer.html">Producer Reviews</a><a href="reviews-thang-diem.html">Thang điểm TNC</a><a href="category-danh-gia-dac-biet.html">Special Projects</a></div></div><div class="nav-dd"><a href="category-phong-van.html" class="nav-dd__top" role="button" aria-haspopup="true" aria-expanded="false">Nghệ sĩ</a><div class="nav-dd__panel"><a class="nav-dd__all" href="category-phong-van.html">Tất cả Nghệ sĩ →</a><a href="category-chan-dung.html">Chân dung</a><a href="category-nghe-si-moi.html">Nghệ sĩ mới</a><a href="category-phong-van-hau-truong.html">Người làm nghề</a><a href="nghe-si.html">Hồ sơ nghệ sĩ BXH</a></div></div><div class="nav-dd"><a href="category-am-nhac.html" class="nav-dd__top" role="button" aria-haspopup="true" aria-expanded="false">Dòng nhạc</a><div class="nav-dd__panel"><a class="nav-dd__all" href="category-am-nhac.html">Tất cả Dòng nhạc →</a><a href="category-hip-hop-rap.html">Rap / Hip-hop</a><a href="category-v-pop.html">V-pop</a><a href="category-indie-alternative.html">Indie</a><a href="category-rnb-soul.html">R&amp;B / Soul</a><a href="category-rock-metal.html">Rock / Metal</a><a href="category-dan-gian-duong-dai.html">Dân gian đương đại</a><a href="category-bolero-tru-tinh.html">Bolero &amp; Trữ tình</a><a href="category-k-pop-chau-a.html">K-pop &amp; Châu Á</a></div></div><div class="nav-dd"><a href="category-nghien-cuu.html" class="nav-dd__top" role="button" aria-haspopup="true" aria-expanded="false">Chuyên sâu</a><div class="nav-dd__panel"><a class="nav-dd__all" href="category-nghien-cuu.html">Tất cả Chuyên sâu →</a><a href="category-phan-tich.html">Phân tích</a><a href="category-lich-su-am-nhac.html">Lịch sử nhạc Việt</a><a href="category-du-lieu-xu-huong.html">Dữ liệu &amp; Xu hướng</a><a href="category-kien-thuc-am-nhac.html">Kiến thức âm nhạc</a><a href="category-goc-nhin.html">Góc nhìn</a><a href="category-kinh-doanh-am-nhac.html">Kinh doanh âm nhạc</a></div></div><div class="nav-dd"><a href="category-van-hoa.html" class="nav-dd__top" role="button" aria-haspopup="true" aria-expanded="false">Văn hóa</a><div class="nav-dd__panel"><a class="nav-dd__all" href="category-van-hoa.html">Tất cả Văn hóa →</a><a href="category-nhac-phim-giai-tri.html">Nhạc phim &amp; Truyền hình</a><a href="category-mang-xa-hoi-trend.html">Mạng xã hội &amp; Trend</a></div></div><div class="nav-dd"><a href="category-cong-dong.html" class="nav-dd__top" role="button" aria-haspopup="true" aria-expanded="false">Cộng đồng</a><div class="nav-dd__panel"><a class="nav-dd__all" href="category-cong-dong.html">Tất cả Cộng đồng →</a><a href="category-scene-dia-phuong.html">Scene địa phương</a><a href="category-su-kien-tnc.html">Sự kiện TNC</a></div></div><div class="nav-dd"><a href="bxh.html" class="nav-dd__top" role="button" aria-haspopup="true" aria-expanded="false">BXH</a><div class="nav-dd__panel"><a class="nav-dd__all" href="bxh.html">Tất cả BXH →</a><a href="bxh-nhac-viet.html">TNC Selects Nhạc Việt</a><a href="bxh-underground.html">TNC Selects Hip-hop Underground</a><a href="bxh-indie.html">TNC Selects Indie</a></div></div><a href="tag-quoc-te.html">Quốc tế</a>
-    </div>
-  </nav>
+  <!-- 25/12/2026: bỏ hàng menu ngang dưới header (Chủ nhiệm duyệt) — điều hướng qua menu ba gạch (#siteMenu). -->
 </header>
 
 <div class="menu-overlay" id="siteMenu" role="dialog" aria-modal="true" aria-label="Menu điều hướng" hidden>
@@ -207,12 +208,28 @@ render(false);});})();
   var close=document.getElementById('menuClose');
   var menu=document.getElementById('siteMenu');
   if(!open||!menu)return;
-  function show(){menu.hidden=false;document.body.style.overflow='hidden';open.setAttribute('aria-expanded','true');requestAnimationFrame(function(){menu.classList.add('is-open');});}
-  function hide(){menu.classList.remove('is-open');document.body.style.overflow='';open.setAttribute('aria-expanded','false');setTimeout(function(){if(!menu.classList.contains('is-open'))menu.hidden=true;},400);}
-  open.addEventListener('click',show);
+  // 25/12/2026: ba gạch biến thành ✕ trên thanh đầu trang; menu mở NGAY DƯỚI thanh đầu trang (thanh vẫn hiện).
+  var mh=document.querySelector('.masthead');
+  function place(){if(mh)menu.style.setProperty('--menu-top',Math.max(0,mh.getBoundingClientRect().bottom)+'px');}
+  function show(){place();menu.hidden=false;document.body.style.overflow='hidden';open.setAttribute('aria-expanded','true');open.setAttribute('aria-label','Đóng menu');document.documentElement.classList.add('menu-open');requestAnimationFrame(function(){menu.classList.add('is-open');});}
+  function hide(){menu.classList.remove('is-open');document.body.style.overflow='';open.setAttribute('aria-expanded','false');open.setAttribute('aria-label','Mở menu');document.documentElement.classList.remove('menu-open');setTimeout(function(){if(!menu.classList.contains('is-open'))menu.hidden=true;},400);}
+  open.addEventListener('click',function(){if(menu.classList.contains('is-open'))hide();else show();});
+  window.addEventListener('resize',function(){if(!menu.hidden)place();});
   if(close)close.addEventListener('click',hide);
   menu.addEventListener('click',function(e){if(e.target===menu)hide();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hidden)hide();});
+})();
+// 25/12/2026 — ô tìm kiếm trượt ra trên thanh đầu trang (thế chỗ logo), nút ✕ đóng.
+(function(){
+  var t=document.getElementById('searchToggle'),f=document.getElementById('mastSearch');
+  if(!t||!f)return;var mh=document.querySelector('.masthead'),i=f.querySelector('input'),c=document.getElementById('searchClose');
+  var els=f.querySelectorAll('input,button');
+  function on(){mh.classList.add('is-searching');f.setAttribute('aria-hidden','false');t.setAttribute('aria-expanded','true');els.forEach(function(e){e.tabIndex=0;});i.focus({preventScroll:true});}
+  function off(){mh.classList.remove('is-searching');f.setAttribute('aria-hidden','true');t.setAttribute('aria-expanded','false');els.forEach(function(e){e.tabIndex=-1;});i.blur();}
+  t.addEventListener('click',function(e){e.preventDefault();if(mh.classList.contains('is-searching'))off();else on();});
+  if(c)c.addEventListener('click',off);
+  f.addEventListener('submit',function(e){if(!i.value.trim()){e.preventDefault();i.focus();}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mh.classList.contains('is-searching'))off();});
 })();
 // Rev 29 — mục "Chuyên mục" trong menu tổng (<details>) mở/đóng có chuyển động chiều cao.
 (function(){
