@@ -21,6 +21,7 @@ Ngoài ra kiểm bằng mắt khi rà soát tuần: lint, cụm cấm, độ dà
 
 ## Lượt QA hằng ngày (21:05, runlog `qa`) — nhẹ, ≤ 8 phút, không WebSearch
 1. `python3 scripts/newsdesk/qa_check.py --md` rồi `python3 scripts/newsdesk/qa_check.py --sql | python3 scripts/newsdesk/db.py -x`.
+   Script in "qa_check DỪNG: truy vấn lỗi" (thoát mã ≠ 0, từ 25/12/2026) → KHÔNG ghi qa_violations, runlog `--status failed --issue "<lỗi>"`, chạy lại 1 lần sau 2 phút; vẫn lỗi thì `raise_issue.py`.
 2. Với vi phạm `escalate` (lặp lại ≥ 2 lần/7 ngày, ban xác định):
    - giao phiếu sửa: `python3 scripts/newsdesk/assign.py add --desk <A–E|R> --by qa --prio 1 --force --topic "QA <mã>: <việc phải sửa>" --why "<bằng chứng>" | python3 scripts/newsdesk/db.py -x`
      (ban không phải A–E → ghi vào báo cáo cho Tổng biên tập/Thư ký);

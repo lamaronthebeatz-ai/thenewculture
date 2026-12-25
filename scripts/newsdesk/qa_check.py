@@ -46,6 +46,9 @@ GRACE_MIN = 90  # lượt chạy + ghi runlog trong 90 phút sau giờ hẹn
 def db(sql):
     r = subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), "db.py"), "-q", sql, "--max", "2000"],
                        capture_output=True, text=True, timeout=120)
+    # 25/12/2026 (QA 1225-R-fc29): SQL lỗi/mất kết nối phải DỪNG, không trả [] → tránh báo "0 vi phạm" giả
+    if r.returncode != 0 or "LỖI" in (r.stderr or "") or "LỖI" in (r.stdout or "")[:200]:
+        sys.exit(f"qa_check DỪNG: truy vấn lỗi — không ghi qa_violations.\nSQL: {sql[:200]}\n{(r.stderr or r.stdout)[:600]}")
     return [json.loads(l) for l in r.stdout.splitlines() if l.startswith("{")]
 
 
