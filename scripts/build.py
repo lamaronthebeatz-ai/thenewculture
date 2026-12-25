@@ -2149,11 +2149,7 @@ def masthead(active=None):
       </form>
     </div>
   </div>
-  <nav class="masthead__nav" aria-label="Chuyên mục">
-    <div class="container">
-      {nav_links}
-    </div>
-  </nav>
+  <!-- 25/12/2026: bỏ hàng menu ngang dưới header (Chủ nhiệm duyệt) — điều hướng qua menu ba gạch (#siteMenu). -->
 </header>
 
 <div class="menu-overlay" id="siteMenu" role="dialog" aria-modal="true" aria-label="Menu điều hướng" hidden>

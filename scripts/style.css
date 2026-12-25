@@ -2628,8 +2628,9 @@ a:hover .rv-art .rv-art__bg{transform:scale(1.2);}
 .masthead.is-searching .masthead__main .container>.masthead__burger,
 .masthead.is-searching .masthead__actions{opacity:0;pointer-events:none;}
 .masthead__burger,.masthead__actions{transition:opacity .2s ease;}
-@media (min-width:900px){.msearch{left:auto;width:min(560px,60%);}
+@media (min-width:900px){.msearch{left:auto;width:min(460px,calc(50% - 180px));}
   .masthead.is-searching .masthead__main .container>.wordmark,.masthead.is-searching .masthead__main .container>.masthead__burger{opacity:1;pointer-events:auto;}}
 @media (prefers-reduced-motion:reduce){.burger__l,.msearch,.menu-overlay .menu-overlay__body{transition:none!important;}}
 html.menu-open .promo-banner,html.menu-open .sticky-banner{opacity:0;pointer-events:none;transition:opacity .2s ease;}
 .burger:hover{background:transparent;}
+.burger:focus:not(:focus-visible),.msearch__input:focus{outline:none;box-shadow:none;}
