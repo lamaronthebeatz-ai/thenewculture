@@ -2132,16 +2132,21 @@ def masthead(active=None):
 <header class="masthead">
   <div class="masthead__main{' masthead__main--has-bg' if SITE_SETTINGS.get('header_bg_image') else ''}"{f' style="background-image:url(\'{SITE_SETTINGS["header_bg_image"]}\')"' if SITE_SETTINGS.get('header_bg_image') else ''}>
     <div class="container">
-      <button class="icon-btn masthead__burger" id="menuToggle" aria-label="Mở menu" aria-expanded="false" aria-controls="siteMenu">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 6.5h18M3 12h18M3 17.5h18"/></svg>
+      <button class="icon-btn masthead__burger burger" id="menuToggle" aria-label="Mở menu" aria-expanded="false" aria-controls="siteMenu">
+        <span class="burger__l"></span><span class="burger__l"></span><span class="burger__l"></span>
       </button>
       {wordmark_html('lead')}
       <div class="masthead__actions">
-        <a href="search.html" class="icon-btn" aria-label="Tìm kiếm">
+        <a href="search.html" class="icon-btn" id="searchToggle" aria-label="Tìm kiếm" aria-expanded="false" aria-controls="mastSearch">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
         </a>
         <a href="{follow_button_url()}"{' target="_blank" rel="noopener"' if SITE_SETTINGS['social_facebook'] else ''} class="btn btn--solid">Theo dõi</a>
       </div>
+      <form class="msearch" id="mastSearch" action="search.html" method="get" role="search" aria-hidden="true">
+        <input class="msearch__input" type="search" name="q" placeholder="Tìm bài, nghệ sĩ, album…" aria-label="Tìm kiếm trên TNC" autocomplete="off" tabindex="-1">
+        <button class="msearch__go" type="submit" aria-label="Tìm" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg></button>
+        <button class="msearch__close" type="button" id="searchClose" aria-label="Đóng tìm kiếm" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </form>
     </div>
   </div>
   <nav class="masthead__nav" aria-label="Chuyên mục">
@@ -2377,12 +2382,28 @@ def footer():
   var close=document.getElementById('menuClose');
   var menu=document.getElementById('siteMenu');
   if(!open||!menu)return;
-  function show(){menu.hidden=false;document.body.style.overflow='hidden';open.setAttribute('aria-expanded','true');requestAnimationFrame(function(){menu.classList.add('is-open');});}
-  function hide(){menu.classList.remove('is-open');document.body.style.overflow='';open.setAttribute('aria-expanded','false');setTimeout(function(){if(!menu.classList.contains('is-open'))menu.hidden=true;},400);}
-  open.addEventListener('click',show);
+  // 25/12/2026: ba gạch biến thành ✕ trên thanh đầu trang; menu mở NGAY DƯỚI thanh đầu trang (thanh vẫn hiện).
+  var mh=document.querySelector('.masthead');
+  function place(){if(mh)menu.style.setProperty('--menu-top',Math.max(0,mh.getBoundingClientRect().bottom)+'px');}
+  function show(){place();menu.hidden=false;document.body.style.overflow='hidden';open.setAttribute('aria-expanded','true');open.setAttribute('aria-label','Đóng menu');document.documentElement.classList.add('menu-open');requestAnimationFrame(function(){menu.classList.add('is-open');});}
+  function hide(){menu.classList.remove('is-open');document.body.style.overflow='';open.setAttribute('aria-expanded','false');open.setAttribute('aria-label','Mở menu');document.documentElement.classList.remove('menu-open');setTimeout(function(){if(!menu.classList.contains('is-open'))menu.hidden=true;},400);}
+  open.addEventListener('click',function(){if(menu.classList.contains('is-open'))hide();else show();});
+  window.addEventListener('resize',function(){if(!menu.hidden)place();});
   if(close)close.addEventListener('click',hide);
   menu.addEventListener('click',function(e){if(e.target===menu)hide();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hidden)hide();});
+})();
+// 25/12/2026 — ô tìm kiếm trượt ra trên thanh đầu trang (thế chỗ logo), nút ✕ đóng.
+(function(){
+  var t=document.getElementById('searchToggle'),f=document.getElementById('mastSearch');
+  if(!t||!f)return;var mh=document.querySelector('.masthead'),i=f.querySelector('input'),c=document.getElementById('searchClose');
+  var els=f.querySelectorAll('input,button');
+  function on(){mh.classList.add('is-searching');f.setAttribute('aria-hidden','false');t.setAttribute('aria-expanded','true');els.forEach(function(e){e.tabIndex=0;});i.focus({preventScroll:true});}
+  function off(){mh.classList.remove('is-searching');f.setAttribute('aria-hidden','true');t.setAttribute('aria-expanded','false');els.forEach(function(e){e.tabIndex=-1;});i.blur();}
+  t.addEventListener('click',function(e){e.preventDefault();if(mh.classList.contains('is-searching'))off();else on();});
+  if(c)c.addEventListener('click',off);
+  f.addEventListener('submit',function(e){if(!i.value.trim()){e.preventDefault();i.focus();}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mh.classList.contains('is-searching'))off();});
 })();
 // Rev 29 — mục "Chuyên mục" trong menu tổng (<details>) mở/đóng có chuyển động chiều cao.
 (function(){
