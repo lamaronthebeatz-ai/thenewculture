@@ -260,8 +260,8 @@
   // 25/12/2026: ba gạch biến thành ✕ trên thanh đầu trang; menu mở NGAY DƯỚI thanh đầu trang (thanh vẫn hiện).
   var mh=document.querySelector('.masthead');
   function place(){if(mh)menu.style.setProperty('--menu-top',Math.max(0,mh.getBoundingClientRect().bottom)+'px');}
-  function show(){place();menu.hidden=false;document.body.style.overflow='hidden';open.setAttribute('aria-expanded','true');open.setAttribute('aria-label','Đóng menu');document.documentElement.classList.add('menu-open');requestAnimationFrame(function(){menu.classList.add('is-open');});}
-  function hide(){menu.classList.remove('is-open');document.body.style.overflow='';open.setAttribute('aria-expanded','false');open.setAttribute('aria-label','Mở menu');document.documentElement.classList.remove('menu-open');setTimeout(function(){if(!menu.classList.contains('is-open'))menu.hidden=true;},400);}
+  function show(){place();menu.hidden=false;document.documentElement.style.overflow='hidden';/* 26/12: khóa cuộn trên <html> — khóa trên <body> làm masthead mất sticky khi đang ở giữa trang */open.setAttribute('aria-expanded','true');open.setAttribute('aria-label','Đóng menu');document.documentElement.classList.add('menu-open');requestAnimationFrame(function(){menu.classList.add('is-open');});}
+  function hide(){menu.classList.remove('is-open');document.documentElement.style.overflow='';open.setAttribute('aria-expanded','false');open.setAttribute('aria-label','Mở menu');document.documentElement.classList.remove('menu-open');setTimeout(function(){if(!menu.classList.contains('is-open'))menu.hidden=true;},400);}
   open.addEventListener('click',function(){if(menu.classList.contains('is-open'))hide();else show();});
   window.addEventListener('resize',function(){if(!menu.hidden)place();});
   if(close)close.addEventListener('click',hide);
