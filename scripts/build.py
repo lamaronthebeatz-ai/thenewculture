@@ -245,14 +245,21 @@ def _inline_md(text):
     # an toàn (chữ thường, số, gạch ngang; tùy chọn #neo), mở cùng tab
     text = re.sub(r'\[([^\]]+)\]\(([a-z0-9][a-z0-9-]*\.html(?:#[\w-]+)?)\)',
                   r'<a href="\2">\1</a>', text)
+    # 26/12/2026: cất thẻ <a ...> (URL) ra ngoài trước khi xử lý đậm/nghiêng — URL có "_" hoặc "*"
+    # (vd kworb vn_daily.html) từng bị biến thành <em> làm hỏng link
+    _tags = []
+    def _stash(m):
+        _tags.append(m.group(0)); return f"\x00{len(_tags)-1}\x00"
+    text = re.sub(r'<a [^>]*>', _stash, text)
     # in đậm **text** hoặc __text__
     text = re.sub(r'\*\*([^*]+)\*\*', r'<strong>\1</strong>', text)
-    text = re.sub(r'__([^_]+)__', r'<strong>\1</strong>', text)
-    # in nghiêng *text* hoặc _text_
+    text = re.sub(r'(?<!\w)__([^_]+)__(?!\w)', r'<strong>\1</strong>', text)
+    # in nghiêng *text* hoặc _text_ (gạch dưới chỉ khi đứng ngoài từ, như markdown chuẩn)
     text = re.sub(r'(?<!\*)\*(?!\*)([^*]+)\*(?!\*)', r'<em>\1</em>', text)
-    text = re.sub(r'(?<!_)_(?!_)([^_]+)_(?!_)', r'<em>\1</em>', text)
+    text = re.sub(r'(?<![\w_])_(?!_)([^_]+)_(?![\w_])', r'<em>\1</em>', text)
     # code `text`
     text = re.sub(r'`([^`]+)`', r'<code>\1</code>', text)
+    text = re.sub(r'\x00(\d+)\x00', lambda m: _tags[int(m.group(1))], text)
     return text
 
 def _youtube_id(url):
