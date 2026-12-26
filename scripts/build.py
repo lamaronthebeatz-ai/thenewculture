@@ -3180,6 +3180,10 @@ def author_byline_html(author_name):
             f'border-top:1px solid var(--c-line);border-bottom:1px solid var(--c-line);">'
             f'{avatar_html}<div><div style="font-weight:700;font-size:var(--t-sm);">{name_html}</div>')
 
+def author_name_html(author_name):
+    """Tên tác giả cho phần đầu bài căn giữa (26/12/2026): có hồ sơ → link trang tác giả."""
+    return f'<a href="{author_url(author_name)}">{_esc(author_name)}</a>' if EDITORS.get(author_name) else _esc(author_name)
+
 def author_bio_box_html(author_name):
     """Sinh khung giới thiệu đầy đủ biên tập viên, đặt cuối mỗi bài viết:
     ảnh đại diện cỡ lớn, tên, Editor Identity System (RoleChip/HonorChip/
@@ -5628,19 +5632,17 @@ def _render_article_page_std(a):
 <main>
   {render_sticky_ads_sidebar()}
   <article>
-    <div class="container" style="max-width:760px;padding-top:var(--s-6);">
-      <nav class="byline" style="margin-bottom:var(--s-5);" aria-label="breadcrumb">
+    <header class="container article-head">
+      <nav class="byline article-head__crumbs" aria-label="breadcrumb">
         <a href="index.html">Trang chủ</a> / <a href="{series_url(s['slug'])}">{s['name']}</a>
         <button class="reader-mode-toggle" type="button" aria-label="Chế độ đọc" title="Chế độ đọc">Chế độ đọc</button>
       </nav>
-      <span class="eyebrow eyebrow{s['accent']}" style="font-size:var(--t-sm);">{s['name']} · {art_code(a)}</span>
-      <h1 style="font-size:var(--t-3xl);margin:var(--s-4) 0;">{_esc(a['title'])}</h1>
-      <p style="font-size:var(--t-lg);color:var(--c-ink-2);line-height:1.4;margin-bottom:var(--s-5);">{_esc(a['dek'])}</p>
-      {author_byline_html(a['author'])}
-          <div class="byline">{a['date']} · {a['read_time']}</div>
-        </div>
-      </div>
-    </div>
+      <a class="article-head__label" href="{series_url(s['slug'])}">{s['name']}</a>
+      <h1 class="article-head__title">{_esc(a['title'])}</h1>
+      <p class="article-head__dek">{_esc(a['dek'])}</p>
+      <div class="article-head__by">Bởi <span class="article-head__author">{author_name_html(a['author'])}</span></div>
+      <div class="article-head__meta">{a['date']} · {a['read_time']} · {art_code(a)}</div>
+    </header>
 
     <div class="container" style="max-width:1100px;margin-block:var(--s-6);">
       <div class="media media--16-9">{zoom(a)}<span class="archive-code">{art_code(a)}</span></div>
