@@ -2634,3 +2634,9 @@ a:hover .rv-art .rv-art__bg{transform:scale(1.2);}
 html.menu-open .promo-banner,html.menu-open .sticky-banner{opacity:0;pointer-events:none;transition:opacity .2s ease;}
 .burger:hover{background:transparent;}
 .burger:focus:not(:focus-visible),.msearch__input:focus{outline:none;box-shadow:none;}
+
+/* 26/12/2026 (Chủ nhiệm): hero trang chủ trên điện thoại chỉ giữ tít, bỏ sapo, tít nhỏ lại để lộ ảnh */
+@media (max-width:899px){
+  .hero-full__dek{display:none;}
+  .hero-full__title{font-size:clamp(1.35rem,5.6vw,1.6rem);line-height:1.15;max-width:24ch;margin-bottom:var(--s-4);}
+}
