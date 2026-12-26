@@ -2899,16 +2899,6 @@ if('serviceWorker' in navigator){
   io.observe(sentinel);
 })();
 
-// 7. Reader Mode — ẩn header/sidebar quảng cáo, chỉ hiện nội dung
-(function(){
-  var btn=document.querySelector('.reader-mode-toggle');
-  if(!btn)return;
-  btn.addEventListener('click',function(){
-    document.body.classList.toggle('reader-mode');
-    btn.textContent=document.body.classList.contains('reader-mode')?'Thoát chế độ đọc':'Chế độ đọc';
-  });
-})();
-
 // 2. Text scramble cho tiêu đề hero — chỉ chạy 1 lần khi tải trang
 (function(){
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -3139,7 +3129,6 @@ def render_poster_card(a):
       <a class="poster-card" href="{article_url(a['slug'])}">
         <div class="poster-card__media">
           <img src="{a['poster']}" alt="{_esc(a['title'])}" loading="lazy">
-          <span class="poster-card__archive">{art_code(a)}</span>
         </div>
         <div class="poster-card__body">
           <h3 class="poster-card__title">{_esc(a['title'])}</h3>
@@ -3664,7 +3653,7 @@ def _render_hardcoded_homepage_body(ctx):
         s = SERIES_BY_SLUG[a["series"]]
         latest += f"""
       <a class="card" href="{article_url(a['slug'])}">
-        <div class="media media--3-2">{zoom(a)}<span class="archive-code">{art_code(a)}</span></div>
+        <div class="media media--3-2">{zoom(a)}</div>
         <span class="eyebrow eyebrow{s['accent']}">{s['name']}</span>
         <h3>{_esc(a['title'])}</h3>
         <span class="byline">{a['author']} · {a['date']}</span>
@@ -3678,7 +3667,7 @@ def _render_hardcoded_homepage_body(ctx):
     <div class="section-head"><h2>Câu chuyện nổi bật</h2></div>
     <div class="feature">
       <a href="{article_url(feat['slug'])}" aria-hidden="true" tabindex="-1">
-        <div class="media media--16-9">{zoom(feat)}<span class="archive-code">{art_code(feat)}</span></div>
+        <div class="media media--16-9">{zoom(feat)}</div>
       </a>
       <div>
         <span class="eyebrow eyebrow{fs['accent']}">{fs['name']}</span>
@@ -3752,7 +3741,7 @@ def _render_block_featured_story(block, ctx):
     <div class="section-head"><h2>Câu chuyện nổi bật</h2></div>
     <div class="feature">
       <a href="{article_url(feat['slug'])}" aria-hidden="true" tabindex="-1">
-        <div class="media media--16-9">{zoom(feat)}<span class="archive-code">{art_code(feat)}</span></div>
+        <div class="media media--16-9">{zoom(feat)}</div>
       </a>
       <div>
         <span class="eyebrow eyebrow{fs['accent']}">{fs['name']}</span>
@@ -3904,7 +3893,7 @@ def _render_block_latest_articles(block, ctx):
         # byte-for-byte với "Mới đăng" cũ lúc show_image=true/show_excerpt=false
         # (mặc định) — đã verify bằng build.py qua mock PostgREST.
         media_line = (
-            f'\n        <div class="media media--3-2">{zoom(a)}<span class="archive-code">{art_code(a)}</span></div>'
+            f'\n        <div class="media media--3-2">{zoom(a)}</div>'
             if show_image else ""
         )
         excerpt_line = f'\n        <p class="card__excerpt">{_esc(a["dek"])}</p>' if show_excerpt else ""
@@ -4034,7 +4023,7 @@ def _render_block_category_sections(block, ctx):
           <span class="eyebrow">{_esc(_cat_label(lead))}</span>
           <h3>{_esc(lead['title'])}</h3>
           <p class="cat-sec__dek">{_esc(lead['dek'])}</p>
-          <span class="byline">{lead['author']} · {lead['date']} · {lead['read_time']}</span>
+          <span class="byline">{lead['author']} · {lead['date']}</span>
         </a>
         <div class="cat-sec__list">{items}
         </div>
@@ -4062,12 +4051,12 @@ def _sortable_list(arts, empty_html=""):
     for a in arts:
         rows += f"""
       <a class="card js-sl-item" data-ts="{_art_ts(a)}" data-title="{_html_attr(a['title'])}" href="{article_url(a['slug'])}" style="flex-direction:row;gap:var(--s-5);align-items:center;">
-        <div class="media media--3-2" style="flex:0 0 220px;">{zoom(a)}<span class="archive-code">{art_code(a)}</span></div>
+        <div class="media media--3-2" style="flex:0 0 220px;">{zoom(a)}</div>
         <div>
           <span class="eyebrow">{_esc(_cat_label(a))}</span>
           <h3 style="font-size:var(--t-lg);margin:var(--s-2) 0;">{_esc(a['title'])}</h3>
           <p style="color:var(--c-ink-2);font-size:var(--t-sm);margin-bottom:var(--s-2);">{_esc(a['dek'])}</p>
-          <span class="byline">{a['author']} · {a['date']} · {a['read_time']}</span>
+          <span class="byline">{a['author']} · {a['date']}</span>
         </div>
       </a>"""
     n = len(arts)
@@ -4445,9 +4434,6 @@ def render_profiles_series_page(s):
     html += f"""
 <main>
   <section class="container" style="padding-top:var(--s-6);">
-    <nav class="byline" style="margin-bottom:var(--s-6);" aria-label="breadcrumb">
-      <a href="index.html">Trang chủ</a> / <a href="all-series.html">Series</a> / {s['name']}
-    </nav>
     <div style="border-bottom:2px solid var(--c-line-strong);padding-bottom:var(--s-6);margin-bottom:var(--s-6);">
       <span class="eyebrow eyebrow{s['accent']}" style="font-size:var(--t-sm);">{s['code']} · Series {s['num']} / {len(SERIES)}</span>
       <h1 style="font-size:var(--t-3xl);margin:var(--s-3) 0;max-width:18ch;">{s['name']}</h1>
@@ -4573,7 +4559,7 @@ def render_profile_page(p):
             rs = SERIES_BY_SLUG[r["series"]]
             cards += f"""
       <a class="card" href="{article_url(r['slug'])}">
-        <div class="media media--3-2">{zoom(r)}<span class="archive-code">{art_code(r)}</span></div>
+        <div class="media media--3-2">{zoom(r)}</div>
         <span class="eyebrow eyebrow{rs['accent']}">{rs['name']}</span>
         <h3>{r['title']}</h3>
         <span class="byline">{rs['name']} · {r['date']}</span>
@@ -4589,9 +4575,6 @@ def render_profile_page(p):
     html += f"""
 <main>
   <section class="container" style="padding-top:var(--s-6);">
-    <nav class="byline" style="margin-bottom:var(--s-6);" aria-label="breadcrumb">
-      <a href="index.html">Trang chủ</a> / <a href="series-tnc-profiles.html">Hồ sơ nghệ sĩ</a> / {p['name']}
-    </nav>
     <div class="profile-hero">
       {avatar_html}
       <div>
@@ -4630,7 +4613,7 @@ def render_community_series_page(s):
             else:
                 cards_html += f"""
       <a class="card" href="{article_url(a['slug'])}">
-        <div class="media media--3-2">{zoom(a)}<span class="archive-code">{art_code(a)}</span></div>
+        <div class="media media--3-2">{zoom(a)}</div>
         <span class="eyebrow eyebrow{s['accent']}">{s['name']}</span>
         <h3>{_esc(a['title'])}</h3>
         <span class="byline">{a['author']} · {a['date']}</span>
@@ -4657,9 +4640,6 @@ def render_community_series_page(s):
     html += f"""
 <main>
   <section class="container" style="padding-top:var(--s-6);">
-    <nav class="byline" style="margin-bottom:var(--s-6);" aria-label="breadcrumb">
-      <a href="index.html">Trang chủ</a> / <a href="all-series.html">Series</a> / {s['name']}
-    </nav>
     <div style="border-bottom:2px solid var(--c-line-strong);padding-bottom:var(--s-6);margin-bottom:var(--s-7);">
       <span class="eyebrow eyebrow{s['accent']}" style="font-size:var(--t-sm);">{s['code']} · Series {s['num']} / {len(SERIES)}</span>
       <h1 style="font-size:var(--t-3xl);margin:var(--s-3) 0;max-width:18ch;">{s['name']}</h1>
@@ -4882,12 +4862,12 @@ def render_series_page(s):
             hidden_attr = ' style="display:none;"' if idx >= 8 else ""
             rows += f"""
       <a class="card js-infinite-item" data-idx="{idx}"{hidden_attr} href="{article_url(a['slug'])}" style="flex-direction:row;gap:var(--s-5);align-items:center;">
-        <div class="media media--3-2" style="flex:0 0 260px;">{zoom(a)}<span class="archive-code">{art_code(a)}</span></div>
+        <div class="media media--3-2" style="flex:0 0 260px;">{zoom(a)}</div>
         <div>
           <span class="eyebrow eyebrow{s['accent']}">{s['name']}</span>
           <h3 style="font-size:var(--t-lg);margin:var(--s-2) 0;">{_esc(a['title'])}</h3>
           <p style="color:var(--c-ink-2);font-size:var(--t-sm);margin-bottom:var(--s-2);">{_esc(a['dek'])}</p>
-          <span class="byline">{a['author']} · {a['date']} · {a['read_time']}</span>
+          <span class="byline">{a['author']} · {a['date']}</span>
         </div>
       </a>"""
     else:
@@ -4910,9 +4890,6 @@ def render_series_page(s):
     html += f"""
 <main>
   <section class="container" style="padding-top:var(--s-6);">
-    <nav class="byline" style="margin-bottom:var(--s-6);" aria-label="breadcrumb">
-      <a href="index.html">Trang chủ</a> / <a href="all-series.html">Series</a> / {s['name']}
-    </nav>
     <div style="border-bottom:2px solid var(--c-line-strong);padding-bottom:var(--s-6);margin-bottom:var(--s-7);">
       <span class="eyebrow eyebrow{s['accent']}" style="font-size:var(--t-sm);">{s['code']} · Series {s['num']} / {len(SERIES)}</span>
       <h1 style="font-size:var(--t-3xl);margin:var(--s-3) 0;max-width:18ch;">{s['name']}</h1>
@@ -5286,7 +5263,6 @@ def render_album_page(a):
         <div class="aoty-sleeve__art"><img src="{alb.get('sleeve') or cover}" alt="" fetchpriority="high"></div>
       </div>
       <div class="aoty-meta">
-        <nav class="aoty-crumb" aria-label="breadcrumb"><a href="index.html">Trang chủ</a> / <a href="{series_url(s['slug'])}">{s['name']}</a></nav>
         <span class="aoty-kicker">{_esc(alb.get('kicker') or 'Album')}</span>
         <h1 class="aoty-h1"><span class="aoty-h1__big">{_esc(alb.get('display') or 'Best of the Year')}</span>
           <span class="aoty-h1__year">{_esc(alb.get('year') or '')}<svg viewBox="0 0 300 90" preserveAspectRatio="none" aria-hidden="true"><path d="M6 62 C 70 92, 230 90, 292 40 C 250 6, 90 4, 20 30"/></svg></span>
@@ -5612,7 +5588,7 @@ def _render_article_page_std(a):
         rs = SERIES_BY_SLUG[r["series"]]
         rel += f"""
       <a class="card" href="{article_url(r['slug'])}">
-        <div class="media media--3-2">{zoom(r)}<span class="archive-code">{art_code(r)}</span></div>
+        <div class="media media--3-2">{zoom(r)}</div>
         <span class="eyebrow eyebrow{rs['accent']}">{rs['name']}</span>
         <h3>{r['title']}</h3>
         <span class="byline">{rs['name']} · {r['date']}</span>
@@ -5640,19 +5616,15 @@ def _render_article_page_std(a):
   {render_sticky_ads_sidebar()}
   <article>
     <header class="container article-head">
-      <nav class="byline article-head__crumbs" aria-label="breadcrumb">
-        <a href="index.html">Trang chủ</a> / <a href="{series_url(s['slug'])}">{s['name']}</a>
-        <button class="reader-mode-toggle" type="button" aria-label="Chế độ đọc" title="Chế độ đọc">Chế độ đọc</button>
-      </nav>
       <a class="article-head__label" href="{series_url(s['slug'])}">{s['name']}</a>
       <h1 class="article-head__title">{_esc(a['title'])}</h1>
       <p class="article-head__dek">{_esc(a['dek'])}</p>
       <div class="article-head__by">Bởi <span class="article-head__author">{author_name_html(a['author'])}</span></div>
-      <div class="article-head__meta">{a['date']} · {a['read_time']} · {art_code(a)}</div>
+      <div class="article-head__meta">{a['date']}</div>
     </header>
 
     <div class="container" style="max-width:1100px;margin-block:var(--s-6);">
-      <div class="media media--16-9">{zoom(a)}<span class="archive-code">{art_code(a)}</span></div>
+      <div class="media media--16-9">{zoom(a)}</div>
       <p class="byline" style="text-align:right;margin-top:var(--s-2);">{a.get('cover_credit') or 'Ảnh minh họa — TNC Archive'}</p>
     </div>
 
@@ -6162,12 +6134,12 @@ def render_author_page(name, arts, intel, nav_editors=(None, None)):
         cats_attr = "|".join(a.get("tags", []))
         rows += f"""
       <a class="card" href="{article_url(a['slug'])}" style="flex-direction:row;gap:var(--s-5);align-items:center;" data-series="{s['slug']}" data-year="{year}" data-categories="{cats_attr}">
-        <div class="media media--3-2" style="flex:0 0 220px;">{zoom(a)}<span class="archive-code">{art_code(a)}</span></div>
+        <div class="media media--3-2" style="flex:0 0 220px;">{zoom(a)}</div>
         <div>
           <span class="eyebrow eyebrow{s['accent']}">{s['name']}</span>
           <h3 style="font-size:var(--t-lg);margin:var(--s-2) 0;">{_esc(a['title'])}</h3>
           <p style="color:var(--c-ink-2);font-size:var(--t-sm);margin-bottom:var(--s-2);">{_esc(a['dek'])}</p>
-          <span class="byline">{a['date']} · {a['read_time']}</span>
+          <span class="byline">{a['date']}</span>
         </div>
       </a>"""
 
@@ -6319,9 +6291,6 @@ def render_author_page(name, arts, intel, nav_editors=(None, None)):
 
     inner = f"""
   <section class="container author-hero js-reveal">
-    <nav class="byline author-hero__breadcrumb" aria-label="breadcrumb">
-      <a href="index.html">Trang chủ</a> / Biên tập viên
-    </nav>
     <span class="eyebrow">Biên Tập Viên</span>
     {avatar_html}
     <h1 class="author-hero__name">{name}</h1>
@@ -6355,9 +6324,6 @@ def render_tag_page(tslug, tag_name, arts):
     rows = _sortable_list(arts)
     inner = f"""
   <section class="container" style="padding-top:var(--s-6);">
-    <nav class="byline" style="margin-bottom:var(--s-6);" aria-label="breadcrumb">
-      <a href="index.html">Trang chủ</a> / <a href="all-tags.html">Chủ đề</a>
-    </nav>
     <div style="border-bottom:2px solid var(--c-line-strong);padding-bottom:var(--s-6);margin-bottom:var(--s-7);">
       <span class="eyebrow" style="font-size:var(--t-sm);">{display_tag}</span>
       <h1 style="font-size:var(--t-3xl);margin:var(--s-3) 0;">Chủ đề: {display_tag}</h1>
@@ -6711,9 +6677,6 @@ def render_review_page(a):
   
   <article class="rv-page">
     <div class="container rv-page__top">
-      <nav class="byline rv-page__crumb" aria-label="breadcrumb">{crumb_html}
-        <button class="reader-mode-toggle" type="button" aria-label="Chế độ đọc" title="Chế độ đọc">Chế độ đọc</button>
-      </nav>
       <header class="rv-p">
         <a class="rv-p__kind" href="{category_url(tslug) if tslug else category_url(REVIEW_ROOT)}">{_esc(_rv_type_name(tslug, short=True) or 'Review')}</a>
         <h1 class="rv-p__album">{_esc(rv['title'])}</h1>
@@ -6726,7 +6689,7 @@ def render_review_page(a):
         <hr class="rv-p__rule">
         <dl class="rv-p__facts">{facts}</dl>
         <div class="rv-p__by">Bởi {author_html}</div>
-        <div class="rv-p__date">Đánh giá ngày {a['date']} · {a['read_time']}</div>
+        <div class="rv-p__date">Đánh giá ngày {a['date']}</div>
         <h2 class="rv-p__headline">{_esc(a['title'])}</h2>
         <p class="rv-p__dek">{_esc(a['dek'])}</p>
         {_rv_player(rv, tslug)}
@@ -6861,9 +6824,6 @@ def render_category_page(c):
         subs_html = f'<div style="display:flex;flex-wrap:wrap;gap:var(--s-2);margin-top:var(--s-5);" aria-label="Tiểu mục">{pills}</div>'
     inner = f"""
   <section class="container" style="padding-top:var(--s-6);">
-    <nav class="byline" style="margin-bottom:var(--s-6);" aria-label="breadcrumb">
-      <a href="index.html">Trang chủ</a> / <a href="all-categories.html">Chuyên mục</a>{crumb_parent}
-    </nav>
     <div style="border-bottom:2px solid var(--c-line-strong);padding-bottom:var(--s-6);margin-bottom:var(--s-7);">
       <h1 style="font-size:var(--t-3xl);margin:0;">{_esc(c['name'])}</h1>
     </div>{rows}
@@ -7289,11 +7249,11 @@ def render_magazine_article_list(issue):
         s = SERIES_BY_SLUG[a["series"]]
         rows += f"""
       <a class="card" href="{article_url(a['slug'])}" style="flex-direction:row;gap:var(--s-5);align-items:center;">
-        <div class="media media--3-2" style="flex:0 0 220px;">{zoom(a)}<span class="archive-code">{art_code(a)}</span></div>
+        <div class="media media--3-2" style="flex:0 0 220px;">{zoom(a)}</div>
         <div>
           <span class="eyebrow eyebrow{s['accent']}">{s['name']}</span>
           <h3 style="font-size:var(--t-lg);margin:var(--s-2) 0;">{_esc(a['title'])}</h3>
-          <span class="byline">{a['author']} · {a['read_time']}</span>
+          <span class="byline">{a['author']}</span>
         </div>
       </a>"""
     return f"""
@@ -7310,7 +7270,7 @@ def render_magazine_cover_story(a):
     s = SERIES_BY_SLUG[a["series"]]
     return f"""
       <a class="magazine-coverstory" href="{article_url(a['slug'])}">
-        <div class="media media--3-2">{zoom(a)}<span class="archive-code">{art_code(a)}</span></div>
+        <div class="media media--3-2">{zoom(a)}</div>
         <div>
           <span class="eyebrow eyebrow--red">Cover Story</span>
           <h3 style="font-size:var(--t-2xl);margin:var(--s-3) 0;">{_esc(a['title'])}</h3>
@@ -7339,9 +7299,6 @@ def render_magazine_issue_page(issue):
     html += f"""
 <main>
   <section class="container" style="padding-top:var(--s-6);">
-    <nav class="byline" style="margin-bottom:var(--s-6);" aria-label="breadcrumb">
-      <a href="index.html">Trang chủ</a> / <a href="magazine-archive.html">TNC Magazine</a> / Issue #{issue['number_display']}
-    </nav>
 
     <div class="magazine-hero">
       <div class="media">{cover_html}</div>
@@ -7979,7 +7936,6 @@ def _render_chart_view(arts, i, key, label, fname):
       {_bbx_side(key, arts, fname, key, i)}
       <div class="bbx-main">
         {_bbx_banner((a.get("ranking") or [])[:3], big, plabel.capitalize())}
-        <nav class="byline bbx-crumb" aria-label="breadcrumb"><a href="index.html">Trang chủ</a> / <a href="{CHART_HUB}">Bảng xếp hạng</a> / {_chart_label(key, label) if latest else f'<a href="{fname}">{_chart_label(key, label)}</a> / {plabel.capitalize()}'}</nav>
         <header class="bbx-head">
           <h1 class="bbx-h1">TNC Selects {_esc(label)}{" tháng" if monthly else ""}</h1>
           <div class="bbx-head__row">
@@ -8183,9 +8139,6 @@ def render_artist_page(info):
     schema += _ld(_breadcrumb_ld([("Trang chủ", ""), ("Nghệ sĩ", ARTIST_INDEX), (name, None)]))
     inner = f"""
   <section class="container" style="max-width:820px;padding-top:var(--s-6);">
-    <nav class="byline" style="margin-bottom:var(--s-5);" aria-label="breadcrumb">
-      <a href="index.html">Trang chủ</a> / <a href="{ARTIST_INDEX}">Nghệ sĩ</a> / {ename}
-    </nav>
     <span class="eyebrow">Nghệ sĩ · TNC Selects</span>
     <h1 style="font-size:var(--t-3xl);margin:var(--s-4) 0;">{ename}</h1>
     <p class="artist-summary">{" · ".join(summary)}</p>
@@ -8213,7 +8166,6 @@ def render_artist_index():
     schema = _ld(_breadcrumb_ld([("Trang chủ", ""), ("Nghệ sĩ", None)]))
     inner = f"""
   <section class="container" style="max-width:820px;padding-top:var(--s-6);">
-    <nav class="byline" style="margin-bottom:var(--s-5);" aria-label="breadcrumb"><a href="index.html">Trang chủ</a> / Nghệ sĩ</nav>
     <h1 style="font-size:var(--t-3xl);margin:var(--s-4) 0;">Nghệ sĩ trên bảng xếp hạng TNC Selects</h1>
     <p style="font-size:var(--t-lg);color:var(--c-ink-2);">{desc}</p>
     {_chart_nav_html()}
