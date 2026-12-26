@@ -92,9 +92,6 @@
 <main>
 
   <section class="container" style="padding-top:var(--s-6);">
-    <nav class="byline" style="margin-bottom:var(--s-6);" aria-label="breadcrumb">
-      <a href="index.html">Trang chủ</a> / <a href="all-tags.html">Chủ đề</a>
-    </nav>
     <div style="border-bottom:2px solid var(--c-line-strong);padding-bottom:var(--s-6);margin-bottom:var(--s-7);">
       <span class="eyebrow" style="font-size:var(--t-sm);">#Nhạc game</span>
       <h1 style="font-size:var(--t-3xl);margin:var(--s-3) 0;">Chủ đề: #Nhạc game</h1>
@@ -114,21 +111,21 @@
       </div>
       <div class="grid sl-list" data-sl-list style="grid-template-columns:1fr;gap:var(--s-6);">
       <a class="card js-sl-item" data-ts="2026-12-13T01:19:38" data-title="Justice phát hành nhạc nền GTA VI sau khi thắng The Game Awards, &quot;My Only Vice&quot; cùng The Weeknd chính thức ra mắt" href="article-justice-the-weeknd-my-only-vice-gta-vi-original-score.html" style="flex-direction:row;gap:var(--s-5);align-items:center;">
-        <div class="media media--3-2" style="flex:0 0 220px;"><img class="media__zoom" src="img/covers/2ede47060e57970e.jpg" alt="" loading="lazy"><span class="archive-code">TNC·010</span></div>
+        <div class="media media--3-2" style="flex:0 0 220px;"><img class="media__zoom" src="img/covers/2ede47060e57970e.jpg" alt="" loading="lazy"></div>
         <div>
           <span class="eyebrow">Phát hành mới</span>
           <h3 style="font-size:var(--t-lg);margin:var(--s-2) 0;">Justice phát hành nhạc nền GTA VI sau khi thắng The Game Awards, &quot;My Only Vice&quot; cùng The Weeknd chính thức ra mắt</h3>
           <p style="color:var(--c-ink-2);font-size:var(--t-sm);margin-bottom:var(--s-2);">Bản nhạc nền có Tame Impala, SZA, Michael McDonald và King Gizzard &amp; The Lizard Wizard. Justice nói đã làm cho game nhiều nhạc hơn cả 25 năm sự nghiệp.</p>
-          <span class="byline">TNC Editorial · 13 Tháng 12, 2026 · 5 phút đọc</span>
+          <span class="byline">TNC Editorial · 13 Tháng 12, 2026</span>
         </div>
       </a>
       <a class="card js-sl-item" data-ts="2026-11-30T11:11:00" data-title="GTA VI: The Album trở thành album nhạc game đầu tiên đứng số 1 Billboard 200" href="article-gta-vi-the-album-album-nhac-game-dau-tien-dung-so-1-billboard-200.html" style="flex-direction:row;gap:var(--s-5);align-items:center;">
-        <div class="media media--3-2" style="flex:0 0 220px;"><img class="media__zoom" src="https://fbszztwnkyvvrrstpcmr.supabase.co/storage/v1/object/public/media/articles/cover/15fd87b9-6923-47c0-a33b-cfb40bb099ad.jpeg" alt="" loading="lazy"><span class="archive-code">TNC·011</span></div>
+        <div class="media media--3-2" style="flex:0 0 220px;"><img class="media__zoom" src="https://fbszztwnkyvvrrstpcmr.supabase.co/storage/v1/object/public/media/articles/cover/15fd87b9-6923-47c0-a33b-cfb40bb099ad.jpeg" alt="" loading="lazy"></div>
         <div>
           <span class="eyebrow">Bảng xếp hạng</span>
           <h3 style="font-size:var(--t-lg);margin:var(--s-2) 0;">GTA VI: The Album trở thành album nhạc game đầu tiên đứng số 1 Billboard 200</h3>
           <p style="color:var(--c-ink-2);font-size:var(--t-sm);margin-bottom:var(--s-2);">Với khoảng 165.000 đơn vị tiêu thụ tuần đầu, trong đó 57.000 bản vinyl, album của Rockstar và Atlantic Records chấm dứt chuỗi thống trị của Olivia Rodrigo và viết lại lịch sử bảng xếp hạng.</p>
-          <span class="byline">TNC Editorial · 30 Tháng 11, 2026 · 5 phút đọc</span>
+          <span class="byline">TNC Editorial · 30 Tháng 11, 2026</span>
         </div>
       </a>
       </div>
@@ -720,16 +717,6 @@ if('serviceWorker' in navigator){
     });
   },{rootMargin:'200px'});
   io.observe(sentinel);
-})();
-
-// 7. Reader Mode — ẩn header/sidebar quảng cáo, chỉ hiện nội dung
-(function(){
-  var btn=document.querySelector('.reader-mode-toggle');
-  if(!btn)return;
-  btn.addEventListener('click',function(){
-    document.body.classList.toggle('reader-mode');
-    btn.textContent=document.body.classList.contains('reader-mode')?'Thoát chế độ đọc':'Chế độ đọc';
-  });
 })();
 
 // 2. Text scramble cho tiêu đề hero — chỉ chạy 1 lần khi tải trang

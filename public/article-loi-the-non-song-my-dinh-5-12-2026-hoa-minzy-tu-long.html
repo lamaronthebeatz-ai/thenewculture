@@ -97,19 +97,15 @@
 
   <article>
     <header class="container article-head">
-      <nav class="byline article-head__crumbs" aria-label="breadcrumb">
-        <a href="index.html">Trang chủ</a> / <a href="category-su-kien-luu-dien.html">Concert & Sự kiện</a>
-        <button class="reader-mode-toggle" type="button" aria-label="Chế độ đọc" title="Chế độ đọc">Chế độ đọc</button>
-      </nav>
       <a class="article-head__label" href="category-su-kien-luu-dien.html">Concert & Sự kiện</a>
       <h1 class="article-head__title">&quot;Lời thề non sông&quot; ở Mỹ Đình ngày 5/12: 50.000 khán giả, 2.000 pháo hoa và khí tài quân sự trên sân khấu ca nhạc</h1>
       <p class="article-head__dek">Chương trình nghệ thuật chính luận kỷ niệm 80 năm Ngày Toàn quốc kháng chiến quy tụ NSND Tự Long, Hòa Minzy, Rhyder, DTAP cùng gần 2.000 nghệ sĩ, chiến sĩ — và là phép thử mới của dòng đại nhạc hội chính luận.</p>
       <div class="article-head__by">Bởi <span class="article-head__author">TNC Editorial</span></div>
-      <div class="article-head__meta">5 Tháng 12, 2026 · 5 phút đọc · TNC·019</div>
+      <div class="article-head__meta">5 Tháng 12, 2026</div>
     </header>
 
     <div class="container" style="max-width:1100px;margin-block:var(--s-6);">
-      <div class="media media--16-9"><img class="media__zoom" src="img/covers/1c18242720a8ab43.jpg" alt="" loading="lazy"><span class="archive-code">TNC·019</span></div>
+      <div class="media media--16-9"><img class="media__zoom" src="img/covers/1c18242720a8ab43.jpg" alt="" loading="lazy"></div>
       <p class="byline" style="text-align:right;margin-top:var(--s-2);">Ảnh: SVĐ Quốc gia Mỹ Đình, nơi diễn ra chương trình (ảnh chụp đêm chung kết bóng đá nam SEA Games 31, 2022) — Louis Anderson, Wikimedia Commons, CC BY-SA 4.0 (https://commons.wikimedia.org/wiki/File:My_Dinh_National_Stadium_-_31st_SEA_Games_Men's_Football_Final.jpg)</p>
     </div>
 
@@ -184,19 +180,19 @@
     <div class="section-head"><h2>Bài viết liên quan</h2></div>
     <div class="grid grid-3">
       <a class="card" href="article-countdown-2027-dem-giao-thua-nghe-nhac-o-dau-ha-noi-tphcm-da-nang-ha-long.html">
-        <div class="media media--3-2"><img class="media__zoom" src="img/covers/1cf6ff362b203304.jpg" alt="" loading="lazy"><span class="archive-code">TNC·007</span></div>
+        <div class="media media--3-2"><img class="media__zoom" src="img/covers/1cf6ff362b203304.jpg" alt="" loading="lazy"></div>
         <span class="eyebrow eyebrow--purple">Concert & Sự kiện</span>
         <h3>Countdown 2027 ở đâu: lịch nhạc giao thừa Hà Nội, TP.HCM, Đà Nẵng</h3>
         <span class="byline">Concert & Sự kiện · 15 Tháng 12, 2026</span>
       </a>
       <a class="card" href="article-buc-tuong-tix3-live-tour-ha-noi-sinh-nhat-tran-lap.html">
-        <div class="media media--3-2"><img class="media__zoom" src="img/covers/1e671a0dc9c68c94.jpg" alt="" loading="lazy"><span class="archive-code">TNC·006</span></div>
+        <div class="media media--3-2"><img class="media__zoom" src="img/covers/1e671a0dc9c68c94.jpg" alt="" loading="lazy"></div>
         <span class="eyebrow eyebrow--purple">Concert & Sự kiện</span>
         <h3>Bức Tường hát mừng sinh nhật Trần Lập ở đêm mở màn TIX3 Live Tour, chặng TP.HCM diễn ngày 26/12</h3>
         <span class="byline">Concert & Sự kiện · 13 Tháng 12, 2026</span>
       </a>
       <a class="card" href="article-duong-chung-ta-di-dem-nhac-100-nam-huy-du-hoc-vien-am-nhac.html">
-        <div class="media media--3-2"><img class="media__zoom" src="img/covers/a71a3a924562c783.jpg" alt="" loading="lazy"><span class="archive-code">TNC·009</span></div>
+        <div class="media media--3-2"><img class="media__zoom" src="img/covers/a71a3a924562c783.jpg" alt="" loading="lazy"></div>
         <span class="eyebrow eyebrow--purple">Concert & Sự kiện</span>
         <h3>"Đường chúng ta đi": đêm nhạc 100 năm Huy Du đặt ca khúc cách mạng bên giao hưởng, thính phòng và rock</h3>
         <span class="byline">Concert & Sự kiện · 12 Tháng 12, 2026</span>
@@ -760,16 +756,6 @@ if('serviceWorker' in navigator){
     });
   },{rootMargin:'200px'});
   io.observe(sentinel);
-})();
-
-// 7. Reader Mode — ẩn header/sidebar quảng cáo, chỉ hiện nội dung
-(function(){
-  var btn=document.querySelector('.reader-mode-toggle');
-  if(!btn)return;
-  btn.addEventListener('click',function(){
-    document.body.classList.toggle('reader-mode');
-    btn.textContent=document.body.classList.contains('reader-mode')?'Thoát chế độ đọc':'Chế độ đọc';
-  });
 })();
 
 // 2. Text scramble cho tiêu đề hero — chỉ chạy 1 lần khi tải trang

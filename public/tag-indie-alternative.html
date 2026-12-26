@@ -92,9 +92,6 @@
 <main>
 
   <section class="container" style="padding-top:var(--s-6);">
-    <nav class="byline" style="margin-bottom:var(--s-6);" aria-label="breadcrumb">
-      <a href="index.html">Trang chủ</a> / <a href="all-tags.html">Chủ đề</a>
-    </nav>
     <div style="border-bottom:2px solid var(--c-line-strong);padding-bottom:var(--s-6);margin-bottom:var(--s-7);">
       <span class="eyebrow" style="font-size:var(--t-sm);">#Indie / Alternative</span>
       <h1 style="font-size:var(--t-3xl);margin:var(--s-3) 0;">Chủ đề: #Indie / Alternative</h1>
@@ -114,21 +111,21 @@
       </div>
       <div class="grid sl-list" data-sl-list style="grid-template-columns:1fr;gap:var(--s-6);">
       <a class="card js-sl-item" data-ts="2026-12-24T05:54:36" data-title="TNC nhìn lại 2026: 10 album Việt định hình năm, từ &quot;NỔ&quot;, &quot;Tân Mùi&quot; tới death metal Sài Gòn" href="article-10-album-viet-dinh-hinh-nam-2026.html" style="flex-direction:row;gap:var(--s-5);align-items:center;">
-        <div class="media media--3-2" style="flex:0 0 220px;"><img class="media__zoom" src="img/covers/d97bb23216ae9266.jpg" alt="" loading="lazy"><span class="archive-code">TNC·001</span></div>
+        <div class="media media--3-2" style="flex:0 0 220px;"><img class="media__zoom" src="img/covers/d97bb23216ae9266.jpg" alt="" loading="lazy"></div>
         <div>
           <span class="eyebrow">Phân tích</span>
           <h3 style="font-size:var(--t-lg);margin:var(--s-2) 0;">TNC nhìn lại 2026: 10 album Việt định hình năm, từ &quot;NỔ&quot;, &quot;Tân Mùi&quot; tới death metal Sài Gòn</h3>
           <p style="color:var(--c-ink-2);font-size:var(--t-sm);margin-bottom:var(--s-2);">Mười album Việt đáng nhớ của năm 2026, xếp theo ngày phát hành và chia cho nhiều dòng nhạc. Bốn album chiếm 42 trong 49 track từng vào top 200 Spotify Việt Nam; bốn album khác không có track nào.</p>
-          <span class="byline">TNC Editorial · 24 Tháng 12, 2026 · 10 phút đọc</span>
+          <span class="byline">TNC Editorial · 24 Tháng 12, 2026</span>
         </div>
       </a>
       <a class="card js-sl-item" data-ts="2026-12-21T02:56:26" data-title="Nghệ sĩ độc lập phát hành nhạc thế nào: tự làm, ký hãng DIY như Tup Tac hay nhà phân phối, và tiền chia ra sao" href="article-nghe-si-doc-lap-phat-hanh-nhac-hang-diy-chia-doanh-thu.html" style="flex-direction:row;gap:var(--s-5);align-items:center;">
-        <div class="media media--3-2" style="flex:0 0 220px;"><img class="media__zoom" src="img/covers/cb42e601d6453ddb.jpg" alt="" loading="lazy"><span class="archive-code">TNC·004</span></div>
+        <div class="media media--3-2" style="flex:0 0 220px;"><img class="media__zoom" src="img/covers/cb42e601d6453ddb.jpg" alt="" loading="lazy"></div>
         <div>
           <span class="eyebrow">Kinh doanh âm nhạc</span>
           <h3 style="font-size:var(--t-lg);margin:var(--s-2) 0;">Nghệ sĩ độc lập phát hành nhạc thế nào: tự làm, ký hãng DIY như Tup Tac hay nhà phân phối, và tiền chia ra sao</h3>
           <p style="color:var(--c-ink-2);font-size:var(--t-sm);margin-bottom:var(--s-2);">Ba con đường phát hành khác nhau ở ai giữ master, ai bỏ tiền và công thức chia tiền. TNC tính thử một hợp đồng chia lợi nhuận ròng 50/50, phí Bandcamp, và điều Luật Sở hữu trí tuệ nói về chủ bản ghi.</p>
-          <span class="byline">TNC Editorial · 21 Tháng 12, 2026 · 12 phút đọc</span>
+          <span class="byline">TNC Editorial · 21 Tháng 12, 2026</span>
         </div>
       </a>
       </div>
@@ -720,16 +717,6 @@ if('serviceWorker' in navigator){
     });
   },{rootMargin:'200px'});
   io.observe(sentinel);
-})();
-
-// 7. Reader Mode — ẩn header/sidebar quảng cáo, chỉ hiện nội dung
-(function(){
-  var btn=document.querySelector('.reader-mode-toggle');
-  if(!btn)return;
-  btn.addEventListener('click',function(){
-    document.body.classList.toggle('reader-mode');
-    btn.textContent=document.body.classList.contains('reader-mode')?'Thoát chế độ đọc':'Chế độ đọc';
-  });
 })();
 
 // 2. Text scramble cho tiêu đề hero — chỉ chạy 1 lần khi tải trang

@@ -97,19 +97,15 @@
 
   <article>
     <header class="container article-head">
-      <nav class="byline article-head__crumbs" aria-label="breadcrumb">
-        <a href="index.html">Trang chủ</a> / <a href="category-phan-tich.html">Phân tích</a>
-        <button class="reader-mode-toggle" type="button" aria-label="Chế độ đọc" title="Chế độ đọc">Chế độ đọc</button>
-      </nav>
       <a class="article-head__label" href="category-phan-tich.html">Phân tích</a>
       <h1 class="article-head__title">Di sản Thanh Tùng: gia đình tự làm nhà sản xuất, từ hai đêm Hồ Gươm đến đĩa than &quot;Legacy of Love&quot;</h1>
       <p class="article-head__dek">Con gái nhạc sĩ Thanh Tùng điều phối chuỗi concert, triển lãm, đĩa than và CD trong hai năm. Bản thu mới tạo ra một loại tài sản khác với quyền tác giả được thừa kế.</p>
       <div class="article-head__by">Bởi <span class="article-head__author">TNC Editorial</span></div>
-      <div class="article-head__meta">22 Tháng 12, 2026 · 7 phút đọc · TNC·011</div>
+      <div class="article-head__meta">22 Tháng 12, 2026</div>
     </header>
 
     <div class="container" style="max-width:1100px;margin-block:var(--s-6);">
-      <div class="media media--16-9"><img class="media__zoom" src="img/covers/9914bca91d3b7924.jpg" alt="" loading="lazy"><span class="archive-code">TNC·011</span></div>
+      <div class="media media--16-9"><img class="media__zoom" src="img/covers/9914bca91d3b7924.jpg" alt="" loading="lazy"></div>
       <p class="byline" style="text-align:right;margin-top:var(--s-2);">Ảnh: khung hình video "NHỮNG HÌNH ẢNH CHƯA TỪNG ĐƯỢC CÔNG BỐ VỀ CỦA CỐ NHẠC SĨ THANH TÙNG – CAFE SÁNG VỚI VTV3" — kênh YouTube chính thức VTV3 (https://www.youtube.com/watch?v=ZixhJ_oGZNM)</p>
     </div>
 
@@ -193,19 +189,19 @@
     <div class="section-head"><h2>Bài viết liên quan</h2></div>
     <div class="grid grid-3">
       <a class="card" href="article-an-mv-phim-ca-nhac-giang-ho-youtube-catalog-nhac-viet.html">
-        <div class="media media--3-2"><img class="media__zoom" src="img/covers/88df0ba00d007fc9.jpg" alt="" loading="lazy"><span class="archive-code">TNC·008</span></div>
+        <div class="media media--3-2"><img class="media__zoom" src="img/covers/88df0ba00d007fc9.jpg" alt="" loading="lazy"></div>
         <span class="eyebrow eyebrow--green">Phân tích</span>
         <h3>Jack, Hồ Quang Hiếu, Lâm Chấn Khang ẩn MV, phim giang hồ trên YouTube: rủi ro với catalog nhạc Việt</h3>
         <span class="byline">Phân tích · 23 Tháng 12, 2026</span>
       </a>
       <a class="card" href="article-dien-tu-underground-ha-noi-2026-sau-savage-unmute-kinh-te-dem.html">
-        <div class="media media--3-2"><img class="media__zoom" src="img/covers/634594d349dc753d.jpg" alt="" loading="lazy"><span class="archive-code">TNC·012</span></div>
+        <div class="media media--3-2"><img class="media__zoom" src="img/covers/634594d349dc753d.jpg" alt="" loading="lazy"></div>
         <span class="eyebrow eyebrow--green">Phân tích</span>
         <h3>Điện tử underground Hà Nội sau Savage: festival hủy, nhạc dạt vào quán cà phê, Unmute vẫn sáng đèn</h3>
         <span class="byline">Phân tích · 22 Tháng 12, 2026</span>
       </a>
       <a class="card" href="article-tien-ban-quyen-nhac-quan-ca-phe-nghi-dinh-134-2026.html">
-        <div class="media media--3-2"><img class="media__zoom" src="img/covers/ea791d59bef6f17b.jpg" alt="" loading="lazy"><span class="archive-code">TNC·021</span></div>
+        <div class="media media--3-2"><img class="media__zoom" src="img/covers/ea791d59bef6f17b.jpg" alt="" loading="lazy"></div>
         <span class="eyebrow eyebrow--green">Phân tích</span>
         <h3>Tiền bản quyền nhạc ở quán cà phê: quán 40 m² trả 3,4 triệu đồng/năm, và vì sao có hai khoản</h3>
         <span class="byline">Phân tích · 22 Tháng 12, 2026</span>
@@ -769,16 +765,6 @@ if('serviceWorker' in navigator){
     });
   },{rootMargin:'200px'});
   io.observe(sentinel);
-})();
-
-// 7. Reader Mode — ẩn header/sidebar quảng cáo, chỉ hiện nội dung
-(function(){
-  var btn=document.querySelector('.reader-mode-toggle');
-  if(!btn)return;
-  btn.addEventListener('click',function(){
-    document.body.classList.toggle('reader-mode');
-    btn.textContent=document.body.classList.contains('reader-mode')?'Thoát chế độ đọc':'Chế độ đọc';
-  });
 })();
 
 // 2. Text scramble cho tiêu đề hero — chỉ chạy 1 lần khi tải trang

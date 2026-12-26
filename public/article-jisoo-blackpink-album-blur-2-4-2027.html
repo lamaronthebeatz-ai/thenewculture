@@ -97,19 +97,15 @@
 
   <article>
     <header class="container article-head">
-      <nav class="byline article-head__crumbs" aria-label="breadcrumb">
-        <a href="index.html">Trang chủ</a> / <a href="category-phat-hanh-moi.html">Phát hành mới</a>
-        <button class="reader-mode-toggle" type="button" aria-label="Chế độ đọc" title="Chế độ đọc">Chế độ đọc</button>
-      </nav>
       <a class="article-head__label" href="category-phat-hanh-moi.html">Phát hành mới</a>
       <h1 class="article-head__title">Jisoo (BLACKPINK) ra album solo đầu tay &quot;blur&quot; ngày 2/4/2027, một tuần trước Coachella</h1>
       <p class="article-head__dek">Jisoo là thành viên BLACKPINK cuối cùng có album phòng thu solo. Ở Việt Nam, bài mở đường &quot;ADDICTED&quot; từng có một ngày đứng số 1 Spotify rồi rơi nhanh khỏi nhóm đầu.</p>
       <div class="article-head__by">Bởi <span class="article-head__author">TNC Editorial</span></div>
-      <div class="article-head__meta">25 Tháng 12, 2026 · 5 phút đọc · TNC·009</div>
+      <div class="article-head__meta">25 Tháng 12, 2026</div>
     </header>
 
     <div class="container" style="max-width:1100px;margin-block:var(--s-6);">
-      <div class="media media--16-9"><img class="media__zoom" src="img/covers/e4e84ba5a2f81cf2.jpg" alt="" loading="lazy"><span class="archive-code">TNC·009</span></div>
+      <div class="media media--16-9"><img class="media__zoom" src="img/covers/e4e84ba5a2f81cf2.jpg" alt="" loading="lazy"></div>
       <p class="byline" style="text-align:right;margin-top:var(--s-2);">Ảnh: khung hình MV "JISOO - ADDICTED" — kênh YouTube chính thức JISOO (https://www.youtube.com/watch?v=Pksr9T8m_aA)</p>
     </div>
 
@@ -190,19 +186,19 @@
     <div class="section-head"><h2>Bài viết liên quan</h2></div>
     <div class="grid grid-3">
       <a class="card" href="article-jihyo-twice-on-my-way-ca-khuc-dau-tien-sau-khi-roi-jyp.html">
-        <div class="media media--3-2"><img class="media__zoom" src="img/covers/f062220806d5847d.jpg" alt="" loading="lazy"><span class="archive-code">TNC·008</span></div>
+        <div class="media media--3-2"><img class="media__zoom" src="img/covers/f062220806d5847d.jpg" alt="" loading="lazy"></div>
         <span class="eyebrow eyebrow--blue">Phát hành mới</span>
         <h3>Jihyo (TWICE) bất ngờ phát hành "on my way", ca khúc đầu tiên sau khi rời JYP</h3>
         <span class="byline">Phát hành mới · 9 Tháng 12, 2026</span>
       </a>
       <a class="card" href="article-cortis-redred-100-trieu-luot-xem-spotify-viet-nam.html">
-        <div class="media media--3-2"><img class="media__zoom" src="img/covers/c6abae445beaadfe.jpg" alt="" loading="lazy"><span class="archive-code">TNC·008</span></div>
+        <div class="media media--3-2"><img class="media__zoom" src="img/covers/c6abae445beaadfe.jpg" alt="" loading="lazy"></div>
         <span class="eyebrow eyebrow--purple">Bảng xếp hạng</span>
         <h3>MV "REDRED" của CORTIS vượt 100 triệu lượt xem; Việt Nam đứng thứ ba về lượt nghe trên bảng Spotify</h3>
         <span class="byline">Bảng xếp hạng · 25 Tháng 12, 2026</span>
       </a>
       <a class="card" href="article-golden-disc-awards-ha-noi-doi-hinh-tung-dem-spotify-viet-nam.html">
-        <div class="media media--3-2"><img class="media__zoom" src="img/covers/949019f88e46b818.jpg" alt="" loading="lazy"><span class="archive-code">TNC·010</span></div>
+        <div class="media media--3-2"><img class="media__zoom" src="img/covers/949019f88e46b818.jpg" alt="" loading="lazy"></div>
         <span class="eyebrow eyebrow--purple">Concert & Sự kiện</span>
         <h3>Golden Disc Awards ở Hà Nội: đội hình từng đêm và chỗ đứng trên Spotify Việt Nam</h3>
         <span class="byline">Concert & Sự kiện · 24 Tháng 12, 2026</span>
@@ -766,16 +762,6 @@ if('serviceWorker' in navigator){
     });
   },{rootMargin:'200px'});
   io.observe(sentinel);
-})();
-
-// 7. Reader Mode — ẩn header/sidebar quảng cáo, chỉ hiện nội dung
-(function(){
-  var btn=document.querySelector('.reader-mode-toggle');
-  if(!btn)return;
-  btn.addEventListener('click',function(){
-    document.body.classList.toggle('reader-mode');
-    btn.textContent=document.body.classList.contains('reader-mode')?'Thoát chế độ đọc':'Chế độ đọc';
-  });
 })();
 
 // 2. Text scramble cho tiêu đề hero — chỉ chạy 1 lần khi tải trang

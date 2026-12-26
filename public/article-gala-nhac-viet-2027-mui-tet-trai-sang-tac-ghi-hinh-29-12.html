@@ -97,19 +97,15 @@
 
   <article>
     <header class="container article-head">
-      <nav class="byline article-head__crumbs" aria-label="breadcrumb">
-        <a href="index.html">Trang chủ</a> / <a href="category-nhac-phim-giai-tri.html">Nhạc phim & Truyền hình</a>
-        <button class="reader-mode-toggle" type="button" aria-label="Chế độ đọc" title="Chế độ đọc">Chế độ đọc</button>
-      </nav>
       <a class="article-head__label" href="category-nhac-phim-giai-tri.html">Nhạc phim & Truyền hình</a>
       <h1 class="article-head__title">Gala Nhạc Việt 2027 ghi hình 29/12: 21 nhạc sĩ trẻ viết bài mới cho mốc 15 năm</h1>
       <p class="article-head__dek">Chủ đề &quot;Mùi Tết&quot; quy tụ hơn 50 nghệ sĩ, lấy bài từ trại sáng tác ở Mũi Né. Số liệu kênh YouTube cho thấy vì sao chương trình cần một bản hit mới: mùa 2026 chưa có bài hát nào chạm 1 triệu lượt xem.</p>
       <div class="article-head__by">Bởi <span class="article-head__author">TNC Editorial</span></div>
-      <div class="article-head__meta">24 Tháng 12, 2026 · 5 phút đọc · TNC·003</div>
+      <div class="article-head__meta">24 Tháng 12, 2026</div>
     </header>
 
     <div class="container" style="max-width:1100px;margin-block:var(--s-6);">
-      <div class="media media--16-9"><img class="media__zoom" src="img/covers/24d287f1ba87ac7a.jpg" alt="" loading="lazy"><span class="archive-code">TNC·003</span></div>
+      <div class="media media--16-9"><img class="media__zoom" src="img/covers/24d287f1ba87ac7a.jpg" alt="" loading="lazy"></div>
       <p class="byline" style="text-align:right;margin-top:var(--s-2);">Ảnh: khung hình video "Hành trình Trại Sáng Tác Gala Nhạc Việt 2026 – Vlog" — kênh YouTube chính thức Gala Nhạc Việt (https://www.youtube.com/watch?v=SfhHQp1SUM4)</p>
     </div>
 
@@ -187,19 +183,19 @@
     <div class="section-head"><h2>Bài viết liên quan</h2></div>
     <div class="grid grid-3">
       <a class="card" href="article-son-tung-m-tp-supercar-xich-lo-sieu-xe-chien-dich-truoc-gio-ra-mat.html">
-        <div class="media media--3-2"><img class="media__zoom" src="https://fbszztwnkyvvrrstpcmr.supabase.co/storage/v1/object/public/media/articles/cover/c3e63598-d501-47a7-bcec-d7376b6287e4.webp" alt="" loading="lazy"><span class="archive-code">TNC·001</span></div>
+        <div class="media media--3-2"><img class="media__zoom" src="https://fbszztwnkyvvrrstpcmr.supabase.co/storage/v1/object/public/media/articles/cover/c3e63598-d501-47a7-bcec-d7376b6287e4.webp" alt="" loading="lazy"></div>
         <span class="eyebrow eyebrow--blue">Mạng xã hội & Trend</span>
         <h3>Sơn Tùng M-TP và SUPERCAR: Chiếc xích lô đỏ, dàn siêu xe và câu hỏi "hạ nhiệt"</h3>
         <span class="byline">Mạng xã hội & Trend · 1 Tháng 12, 2026</span>
       </a>
       <a class="card" href="article-track-by-track-dan-choi-dan-ca-phuong-my-chi-dtap.html">
-        <div class="media media--3-2"><img class="media__zoom" src="img/covers/995117a4ca5143f0.jpg" alt="" loading="lazy"><span class="archive-code">TNC·001</span></div>
+        <div class="media media--3-2"><img class="media__zoom" src="img/covers/995117a4ca5143f0.jpg" alt="" loading="lazy"></div>
         <span class="eyebrow eyebrow--purple">Track-by-track</span>
         <h3>Track-by-track "DÂN CHƠI DÂN CA": Phương Mỹ Chi hay nhất khi mượn luật chơi, không chỉ mượn làn điệu</h3>
         <span class="byline">Track-by-track · 26 Tháng 12, 2026</span>
       </a>
       <a class="card" href="article-quai-vat-ti-hon-tai-hop-ha-noi-duong-ve-15-nam.html">
-        <div class="media media--3-2"><img class="media__zoom" src="img/covers/e28b56a2954e88b6.jpg" alt="" loading="lazy"><span class="archive-code">TNC·024</span></div>
+        <div class="media media--3-2"><img class="media__zoom" src="img/covers/e28b56a2954e88b6.jpg" alt="" loading="lazy"></div>
         <span class="eyebrow eyebrow--purple">Concert & Sự kiện</span>
         <h3>Quái Vật Tí Hon tái hợp ở Hà Nội: hơn 400 khán giả nghe trọn "Đường Về" sau 15 năm</h3>
         <span class="byline">Concert & Sự kiện · 26 Tháng 12, 2026</span>
@@ -763,16 +759,6 @@ if('serviceWorker' in navigator){
     });
   },{rootMargin:'200px'});
   io.observe(sentinel);
-})();
-
-// 7. Reader Mode — ẩn header/sidebar quảng cáo, chỉ hiện nội dung
-(function(){
-  var btn=document.querySelector('.reader-mode-toggle');
-  if(!btn)return;
-  btn.addEventListener('click',function(){
-    document.body.classList.toggle('reader-mode');
-    btn.textContent=document.body.classList.contains('reader-mode')?'Thoát chế độ đọc':'Chế độ đọc';
-  });
 })();
 
 // 2. Text scramble cho tiêu đề hero — chỉ chạy 1 lần khi tải trang

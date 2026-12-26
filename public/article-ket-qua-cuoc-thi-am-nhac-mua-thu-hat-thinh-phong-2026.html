@@ -97,19 +97,15 @@
 
   <article>
     <header class="container article-head">
-      <nav class="byline article-head__crumbs" aria-label="breadcrumb">
-        <a href="index.html">Trang chủ</a> / <a href="category-giai-thuong.html">Giải thưởng</a>
-        <button class="reader-mode-toggle" type="button" aria-label="Chế độ đọc" title="Chế độ đọc">Chế độ đọc</button>
-      </nav>
       <a class="article-head__label" href="category-giai-thuong.html">Giải thưởng</a>
       <h1 class="article-head__title">64 giải nhạc hàn lâm toàn quốc 2026: 11 giải Nhất, Nhạc viện TP.HCM có ít nhất ba</h1>
       <p class="article-head__dek">Cuộc thi Âm nhạc Mùa thu và Hát Thính phòng – Nhạc kịch – Hợp xướng trao giải tối 24/12 tại Hà Nội. TNC tổng hợp danh sách giải Nhất, nơi đào tạo và câu hỏi còn bỏ ngỏ: sau giải là sân khấu nào.</p>
       <div class="article-head__by">Bởi <span class="article-head__author">TNC Editorial</span></div>
-      <div class="article-head__meta">25 Tháng 12, 2026 · 5 phút đọc · TNC·006</div>
+      <div class="article-head__meta">25 Tháng 12, 2026</div>
     </header>
 
     <div class="container" style="max-width:1100px;margin-block:var(--s-6);">
-      <div class="media media--16-9"><img class="media__zoom" src="img/covers/9d7ab2ad6728defb.jpg" alt="" loading="lazy"><span class="archive-code">TNC·006</span></div>
+      <div class="media media--16-9"><img class="media__zoom" src="img/covers/9d7ab2ad6728defb.jpg" alt="" loading="lazy"></div>
       <p class="byline" style="text-align:right;margin-top:var(--s-2);">Ảnh: Biểu diễn violin cùng dàn nhạc trong khuôn khổ hai cuộc thi âm nhạc hàn lâm toàn quốc 2026 — Cục Nghệ thuật biểu diễn, nguồn: Cục Nghệ thuật biểu diễn (https://cucnghethuatbieudien.gov.vn/nhin-lai-hai-cuoc-thi-am-nhac-han-lam-toan-quoc-nam-2026)</p>
     </div>
 
@@ -186,19 +182,19 @@
     <div class="section-head"><h2>Bài viết liên quan</h2></div>
     <div class="grid grid-3">
       <a class="card" href="article-giai-mai-vang-2026-vong-binh-chon-concert-liveshow-hieuthuhai-my-tam.html">
-        <div class="media media--3-2"><img class="media__zoom" src="img/covers/0dd13a5e0fb648ff.jpg" alt="" loading="lazy"><span class="archive-code">TNC·003</span></div>
+        <div class="media media--3-2"><img class="media__zoom" src="img/covers/0dd13a5e0fb648ff.jpg" alt="" loading="lazy"></div>
         <span class="eyebrow eyebrow--amber">Giải thưởng</span>
         <h3>Mai Vàng 2026: bình chọn tới 7/1/2027, lần đầu có hạng mục concert và liveshow</h3>
         <span class="byline">Giải thưởng · 5 Tháng 12, 2026</span>
       </a>
       <a class="card" href="article-lang-lang-ha-noi-hoa-am-non-nuoc-nha-hat-ho-guom.html">
-        <div class="media media--3-2"><img class="media__zoom" src="img/covers/37c9872df79474d8.jpg" alt="" loading="lazy"><span class="archive-code">TNC·016</span></div>
+        <div class="media media--3-2"><img class="media__zoom" src="img/covers/37c9872df79474d8.jpg" alt="" loading="lazy"></div>
         <span class="eyebrow eyebrow--purple">Concert & Sự kiện</span>
         <h3>Lang Lang chơi "Hoàng Hà" ở Nhà hát Hồ Gươm, khép lại bốn ngày với ba đêm diễn tại Hà Nội</h3>
         <span class="byline">Concert & Sự kiện · 22 Tháng 12, 2026</span>
       </a>
       <a class="card" href="article-justice-the-weeknd-my-only-vice-gta-vi-original-score.html">
-        <div class="media media--3-2"><img class="media__zoom" src="img/covers/2ede47060e57970e.jpg" alt="" loading="lazy"><span class="archive-code">TNC·010</span></div>
+        <div class="media media--3-2"><img class="media__zoom" src="img/covers/2ede47060e57970e.jpg" alt="" loading="lazy"></div>
         <span class="eyebrow eyebrow--blue">Phát hành mới</span>
         <h3>Justice phát hành nhạc nền GTA VI sau khi thắng The Game Awards, "My Only Vice" cùng The Weeknd chính thức ra mắt</h3>
         <span class="byline">Phát hành mới · 13 Tháng 12, 2026</span>
@@ -762,16 +758,6 @@ if('serviceWorker' in navigator){
     });
   },{rootMargin:'200px'});
   io.observe(sentinel);
-})();
-
-// 7. Reader Mode — ẩn header/sidebar quảng cáo, chỉ hiện nội dung
-(function(){
-  var btn=document.querySelector('.reader-mode-toggle');
-  if(!btn)return;
-  btn.addEventListener('click',function(){
-    document.body.classList.toggle('reader-mode');
-    btn.textContent=document.body.classList.contains('reader-mode')?'Thoát chế độ đọc':'Chế độ đọc';
-  });
 })();
 
 // 2. Text scramble cho tiêu đề hero — chỉ chạy 1 lần khi tải trang

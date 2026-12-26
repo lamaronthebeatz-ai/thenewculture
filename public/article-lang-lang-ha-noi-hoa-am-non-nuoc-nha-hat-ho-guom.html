@@ -97,19 +97,15 @@
 
   <article>
     <header class="container article-head">
-      <nav class="byline article-head__crumbs" aria-label="breadcrumb">
-        <a href="index.html">Trang chủ</a> / <a href="category-su-kien-luu-dien.html">Concert & Sự kiện</a>
-        <button class="reader-mode-toggle" type="button" aria-label="Chế độ đọc" title="Chế độ đọc">Chế độ đọc</button>
-      </nav>
       <a class="article-head__label" href="category-su-kien-luu-dien.html">Concert & Sự kiện</a>
       <h1 class="article-head__title">Lang Lang chơi &quot;Hoàng Hà&quot; ở Nhà hát Hồ Gươm, khép lại bốn ngày với ba đêm diễn tại Hà Nội</h1>
       <p class="article-head__dek">Đêm hòa nhạc hữu nghị Việt – Trung &quot;Hòa âm non nước&quot; tối 21/12 đặt piano của Lang Lang cạnh đàn nguyệt Cồ Huy Hùng, violin Bùi Công Duy và gần 100 nghệ sĩ Trung Quốc.</p>
       <div class="article-head__by">Bởi <span class="article-head__author">TNC Editorial</span></div>
-      <div class="article-head__meta">22 Tháng 12, 2026 · 5 phút đọc · TNC·016</div>
+      <div class="article-head__meta">22 Tháng 12, 2026</div>
     </header>
 
     <div class="container" style="max-width:1100px;margin-block:var(--s-6);">
-      <div class="media media--16-9"><img class="media__zoom" src="img/covers/37c9872df79474d8.jpg" alt="" loading="lazy"><span class="archive-code">TNC·016</span></div>
+      <div class="media media--16-9"><img class="media__zoom" src="img/covers/37c9872df79474d8.jpg" alt="" loading="lazy"></div>
       <p class="byline" style="text-align:right;margin-top:var(--s-2);">Ảnh: khung hình video "[OFFICIAL TRAILER] Lang Lang Piano Recital in Hanoi – Cuộc hẹn với những kiệt tác vượt thời gian" — kênh YouTube chính thức MSB - Ngân hàng TMCP Hàng Hải Việt Nam (https://www.youtube.com/watch?v=9rFS170zLT0)</p>
     </div>
 
@@ -184,19 +180,19 @@
     <div class="section-head"><h2>Bài viết liên quan</h2></div>
     <div class="grid grid-3">
       <a class="card" href="article-golden-disc-awards-ha-noi-doi-hinh-tung-dem-spotify-viet-nam.html">
-        <div class="media media--3-2"><img class="media__zoom" src="img/covers/949019f88e46b818.jpg" alt="" loading="lazy"><span class="archive-code">TNC·010</span></div>
+        <div class="media media--3-2"><img class="media__zoom" src="img/covers/949019f88e46b818.jpg" alt="" loading="lazy"></div>
         <span class="eyebrow eyebrow--purple">Concert & Sự kiện</span>
         <h3>Golden Disc Awards ở Hà Nội: đội hình từng đêm và chỗ đứng trên Spotify Việt Nam</h3>
         <span class="byline">Concert & Sự kiện · 24 Tháng 12, 2026</span>
       </a>
       <a class="card" href="article-thanh-loc-hurrykng-da-co-hoai-lang-say-hi-2027.html">
-        <div class="media media--3-2"><img class="media__zoom" src="img/covers/574dd2b10b2e9554.jpg" alt="" loading="lazy"><span class="archive-code">TNC·026</span></div>
+        <div class="media media--3-2"><img class="media__zoom" src="img/covers/574dd2b10b2e9554.jpg" alt="" loading="lazy"></div>
         <span class="eyebrow eyebrow--purple">Concert & Sự kiện</span>
         <h3>Thành Lộc hát "Dạ cổ hoài lang" cùng HURRYKNG, Phương Mỹ Chi ở Say Hi 2027: bài ca trăm năm gặp rap</h3>
         <span class="byline">Concert & Sự kiện · 23 Tháng 12, 2026</span>
       </a>
       <a class="card" href="article-y-fest-2026-ha-noi-27-12-my-dinh-son-tung-hieuthuhai.html">
-        <div class="media media--3-2"><img class="media__zoom" src="img/covers/18edb4d14c60c2f9.jpg" alt="" loading="lazy"><span class="archive-code">TNC·030</span></div>
+        <div class="media media--3-2"><img class="media__zoom" src="img/covers/18edb4d14c60c2f9.jpg" alt="" loading="lazy"></div>
         <span class="eyebrow eyebrow--purple">Concert & Sự kiện</span>
         <h3>Y-Fest 2026 ở Hà Nội 27/12: Sơn Tùng M-TP, HIEUTHUHAI, Hoàng Thùy Linh diễn tại quảng trường Mỹ Đình</h3>
         <span class="byline">Concert & Sự kiện · 23 Tháng 12, 2026</span>
@@ -760,16 +756,6 @@ if('serviceWorker' in navigator){
     });
   },{rootMargin:'200px'});
   io.observe(sentinel);
-})();
-
-// 7. Reader Mode — ẩn header/sidebar quảng cáo, chỉ hiện nội dung
-(function(){
-  var btn=document.querySelector('.reader-mode-toggle');
-  if(!btn)return;
-  btn.addEventListener('click',function(){
-    document.body.classList.toggle('reader-mode');
-    btn.textContent=document.body.classList.contains('reader-mode')?'Thoát chế độ đọc':'Chế độ đọc';
-  });
 })();
 
 // 2. Text scramble cho tiêu đề hero — chỉ chạy 1 lần khi tải trang

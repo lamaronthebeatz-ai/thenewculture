@@ -97,19 +97,15 @@
 
   <article>
     <header class="container article-head">
-      <nav class="byline article-head__crumbs" aria-label="breadcrumb">
-        <a href="index.html">Trang chủ</a> / <a href="category-su-kien-luu-dien.html">Concert & Sự kiện</a>
-        <button class="reader-mode-toggle" type="button" aria-label="Chế độ đọc" title="Chế độ đọc">Chế độ đọc</button>
-      </nav>
       <a class="article-head__label" href="category-su-kien-luu-dien.html">Concert & Sự kiện</a>
       <h1 class="article-head__title">Hò Dô 2026 mở màn bằng cải lương và &quot;Lý kéo chài&quot;, Hoàng Thùy Linh hát &quot;Thầy dùi&quot;, còn một đêm 26/12</h1>
       <p class="article-head__dek">NSND Quế Trân diễn cùng Cao Bá Hưng, Quang Hùng MasterD hát cuối, hai ban nhạc Hàn Quốc chơi rock giữa đại lộ Lê Lợi. Số khán giả đêm đầu chưa được công bố; đêm bế mạc có Mỹ Tâm, Trúc Nhân, Hanbin.</p>
       <div class="article-head__by">Bởi <span class="article-head__author">TNC Editorial</span></div>
-      <div class="article-head__meta">26 Tháng 12, 2026 · 5 phút đọc · TNC·014</div>
+      <div class="article-head__meta">26 Tháng 12, 2026</div>
     </header>
 
     <div class="container" style="max-width:1100px;margin-block:var(--s-6);">
-      <div class="media media--16-9"><img class="media__zoom" src="img/covers/fe5e477c8789528c.jpg" alt="" loading="lazy"><span class="archive-code">TNC·014</span></div>
+      <div class="media media--16-9"><img class="media__zoom" src="img/covers/fe5e477c8789528c.jpg" alt="" loading="lazy"></div>
       <p class="byline" style="text-align:right;margin-top:var(--s-2);">Ảnh: khung hình video "TEASER HOZO 2026: THÀNH PHỐ SẮP CẤT LÊN MỘT NHỊP ĐIỆU MỚI!" — kênh YouTube chính thức Hozo Music Festival (https://www.youtube.com/watch?v=mB0mwuIqBhY)</p>
     </div>
 
@@ -188,19 +184,19 @@
     <div class="section-head"><h2>Bài viết liên quan</h2></div>
     <div class="grid grid-3">
       <a class="card" href="article-lan-song-xanh-2026-tong-ket-bxh-quang-hung-masterd-hngle.html">
-        <div class="media media--3-2"><img class="media__zoom" src="img/covers/e76639f3dccb8df6.jpg" alt="" loading="lazy"><span class="archive-code">TNC·008</span></div>
+        <div class="media media--3-2"><img class="media__zoom" src="img/covers/e76639f3dccb8df6.jpg" alt="" loading="lazy"></div>
         <span class="eyebrow eyebrow--amber">Giải thưởng</span>
         <h3>Làn Sóng Xanh 2026 tổng kết bảng xếp hạng: Quang Hùng MasterD có 6 bài, "Tìm em" của Hngle 15 tuần số 1</h3>
         <span class="byline">Giải thưởng · 17 Tháng 12, 2026</span>
       </a>
       <a class="card" href="article-hoang-thuy-linh-album-thuy-vol-5-den-hau-quat-khac-hung.html">
-        <div class="media media--3-2"><img class="media__zoom" src="https://fbszztwnkyvvrrstpcmr.supabase.co/storage/v1/object/public/media/articles/cover/301d58d5-ec03-4fc5-bdfa-ecad1789d012.jpeg" alt="" loading="lazy"><span class="archive-code">TNC·006</span></div>
+        <div class="media media--3-2"><img class="media__zoom" src="https://fbszztwnkyvvrrstpcmr.supabase.co/storage/v1/object/public/media/articles/cover/301d58d5-ec03-4fc5-bdfa-ecad1789d012.jpeg" alt="" loading="lazy"></div>
         <span class="eyebrow eyebrow--blue">Phát hành mới</span>
         <h3>Hoàng Thùy Linh ra mắt album THÙY: 11 ca khúc, một màn song ca với Đen và câu hỏi hậu "See Tình"</h3>
         <span class="byline">Phát hành mới · 1 Tháng 12, 2026</span>
       </a>
       <a class="card" href="article-quai-vat-ti-hon-tai-hop-ha-noi-duong-ve-15-nam.html">
-        <div class="media media--3-2"><img class="media__zoom" src="img/covers/e28b56a2954e88b6.jpg" alt="" loading="lazy"><span class="archive-code">TNC·024</span></div>
+        <div class="media media--3-2"><img class="media__zoom" src="img/covers/e28b56a2954e88b6.jpg" alt="" loading="lazy"></div>
         <span class="eyebrow eyebrow--purple">Concert & Sự kiện</span>
         <h3>Quái Vật Tí Hon tái hợp ở Hà Nội: hơn 400 khán giả nghe trọn "Đường Về" sau 15 năm</h3>
         <span class="byline">Concert & Sự kiện · 26 Tháng 12, 2026</span>
@@ -764,16 +760,6 @@ if('serviceWorker' in navigator){
     });
   },{rootMargin:'200px'});
   io.observe(sentinel);
-})();
-
-// 7. Reader Mode — ẩn header/sidebar quảng cáo, chỉ hiện nội dung
-(function(){
-  var btn=document.querySelector('.reader-mode-toggle');
-  if(!btn)return;
-  btn.addEventListener('click',function(){
-    document.body.classList.toggle('reader-mode');
-    btn.textContent=document.body.classList.contains('reader-mode')?'Thoát chế độ đọc':'Chế độ đọc';
-  });
 })();
 
 // 2. Text scramble cho tiêu đề hero — chỉ chạy 1 lần khi tải trang

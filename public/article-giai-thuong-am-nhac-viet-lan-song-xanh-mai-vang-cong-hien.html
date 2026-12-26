@@ -97,19 +97,15 @@
 
   <article>
     <header class="container article-head">
-      <nav class="byline article-head__crumbs" aria-label="breadcrumb">
-        <a href="index.html">Trang chủ</a> / <a href="category-kinh-doanh-am-nhac.html">Kinh doanh âm nhạc</a>
-        <button class="reader-mode-toggle" type="button" aria-label="Chế độ đọc" title="Chế độ đọc">Chế độ đọc</button>
-      </nav>
       <a class="article-head__label" href="category-kinh-doanh-am-nhac.html">Kinh doanh âm nhạc</a>
       <h1 class="article-head__title">Làn Sóng Xanh, Mai Vàng, Cống hiến: các giải thưởng âm nhạc Việt chọn người thắng thế nào</h1>
       <p class="article-head__dek">Ai đề cử, ai bỏ lá phiếu cuối, tác phẩm nào đủ điều kiện: cách ba giải thưởng âm nhạc lớn nhất Việt Nam vận hành, và vì sao cùng một năm âm nhạc lại cho ra những người thắng khác nhau.</p>
       <div class="article-head__by">Bởi <span class="article-head__author">TNC Editorial</span></div>
-      <div class="article-head__meta">16 Tháng 12, 2026 · 12 phút đọc · TNC·002</div>
+      <div class="article-head__meta">16 Tháng 12, 2026</div>
     </header>
 
     <div class="container" style="max-width:1100px;margin-block:var(--s-6);">
-      <div class="media media--16-9"><img class="media__zoom" src="img/covers/7f7a7e73b6c4aaf3.jpg" alt="" loading="lazy"><span class="archive-code">TNC·002</span></div>
+      <div class="media media--16-9"><img class="media__zoom" src="img/covers/7f7a7e73b6c4aaf3.jpg" alt="" loading="lazy"></div>
       <p class="byline" style="text-align:right;margin-top:var(--s-2);">Ảnh: Nhà hát Hòa Bình, TP.HCM, nơi tổ chức lễ trao giải Làn Sóng Xanh và Mai Vàng — Blueconcorde, Wikimedia Commons, CC0 (https://commons.wikimedia.org/wiki/File:Hoà_Bình_Theatre.jpg)</p>
     </div>
 
@@ -200,19 +196,19 @@
     <div class="section-head"><h2>Bài viết liên quan</h2></div>
     <div class="grid grid-3">
       <a class="card" href="article-lich-concert-thang-1-2027-golden-disc-sao-nhap-ngu-mai-vang.html">
-        <div class="media media--3-2"><img class="media__zoom" src="img/covers/c400d9ae846760f0.jpg" alt="" loading="lazy"><span class="archive-code">TNC·017</span></div>
+        <div class="media media--3-2"><img class="media__zoom" src="img/covers/c400d9ae846760f0.jpg" alt="" loading="lazy"></div>
         <span class="eyebrow eyebrow--purple">Concert & Sự kiện</span>
         <h3>Lịch concert tháng 1/2027: Sao Nhập Ngũ, Golden Disc, Mai Vàng</h3>
         <span class="byline">Concert & Sự kiện · 18 Tháng 12, 2026</span>
       </a>
       <a class="card" href="article-phan-phoi-so-distributor-lam-gi-chia-doanh-thu.html">
-        <div class="media media--3-2"><img class="media__zoom" src="img/covers/ca4f8d9502e609c9.jpg" alt="" loading="lazy"><span class="archive-code">TNC·005</span></div>
+        <div class="media media--3-2"><img class="media__zoom" src="img/covers/ca4f8d9502e609c9.jpg" alt="" loading="lazy"></div>
         <span class="eyebrow eyebrow--green">Kinh doanh âm nhạc</span>
         <h3>Phân phối số: DistroKid, CD Baby, VIEENT đưa nhạc lên nền tảng thế nào và lấy phần nào của nghệ sĩ</h3>
         <span class="byline">Kinh doanh âm nhạc · 18 Tháng 12, 2026</span>
       </a>
       <a class="card" href="article-lan-song-xanh-2026-tong-ket-bxh-quang-hung-masterd-hngle.html">
-        <div class="media media--3-2"><img class="media__zoom" src="img/covers/e76639f3dccb8df6.jpg" alt="" loading="lazy"><span class="archive-code">TNC·008</span></div>
+        <div class="media media--3-2"><img class="media__zoom" src="img/covers/e76639f3dccb8df6.jpg" alt="" loading="lazy"></div>
         <span class="eyebrow eyebrow--amber">Giải thưởng</span>
         <h3>Làn Sóng Xanh 2026 tổng kết bảng xếp hạng: Quang Hùng MasterD có 6 bài, "Tìm em" của Hngle 15 tuần số 1</h3>
         <span class="byline">Giải thưởng · 17 Tháng 12, 2026</span>
@@ -776,16 +772,6 @@ if('serviceWorker' in navigator){
     });
   },{rootMargin:'200px'});
   io.observe(sentinel);
-})();
-
-// 7. Reader Mode — ẩn header/sidebar quảng cáo, chỉ hiện nội dung
-(function(){
-  var btn=document.querySelector('.reader-mode-toggle');
-  if(!btn)return;
-  btn.addEventListener('click',function(){
-    document.body.classList.toggle('reader-mode');
-    btn.textContent=document.body.classList.contains('reader-mode')?'Thoát chế độ đọc':'Chế độ đọc';
-  });
 })();
 
 // 2. Text scramble cho tiêu đề hero — chỉ chạy 1 lần khi tải trang

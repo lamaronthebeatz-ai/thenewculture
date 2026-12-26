@@ -97,19 +97,15 @@
 
   <article>
     <header class="container article-head">
-      <nav class="byline article-head__crumbs" aria-label="breadcrumb">
-        <a href="index.html">Trang chủ</a> / <a href="category-giai-thuong.html">Giải thưởng</a>
-        <button class="reader-mode-toggle" type="button" aria-label="Chế độ đọc" title="Chế độ đọc">Chế độ đọc</button>
-      </nav>
       <a class="article-head__label" href="category-giai-thuong.html">Giải thưởng</a>
       <h1 class="article-head__title">Mai Vàng 2026: bình chọn tới 7/1/2027, lần đầu có hạng mục concert và liveshow</h1>
       <p class="article-head__dek">Vòng bầu chọn Giải Mai Vàng lần thứ 32 kéo dài đến 7/1/2027 với 16 hạng mục. Hoàng Dũng có mặt ở bốn hạng mục, nhiều nhất mảng âm nhạc.</p>
       <div class="article-head__by">Bởi <span class="article-head__author">TNC Editorial</span></div>
-      <div class="article-head__meta">5 Tháng 12, 2026 · 4 phút đọc · TNC·003</div>
+      <div class="article-head__meta">5 Tháng 12, 2026</div>
     </header>
 
     <div class="container" style="max-width:1100px;margin-block:var(--s-6);">
-      <div class="media media--16-9"><img class="media__zoom" src="img/covers/0dd13a5e0fb648ff.jpg" alt="" loading="lazy"><span class="archive-code">TNC·003</span></div>
+      <div class="media media--16-9"><img class="media__zoom" src="img/covers/0dd13a5e0fb648ff.jpg" alt="" loading="lazy"></div>
       <p class="byline" style="text-align:right;margin-top:var(--s-2);">Ảnh: khung hình MV "HOÀNG DŨNG - LÝ GIẢI" — kênh YouTube chính thức Hoàng Dũng (https://www.youtube.com/watch?v=oQKZC6Qnrqw)</p>
     </div>
 
@@ -180,19 +176,19 @@
     <div class="section-head"><h2>Bài viết liên quan</h2></div>
     <div class="grid grid-3">
       <a class="card" href="article-mai-vang-2026-theo-doi-binh-chon.html">
-        <div class="media media--3-2"><img class="media__zoom" src="img/covers/bc8846875d1bc689.jpg" alt="" loading="lazy"><span class="archive-code">TNC·009</span></div>
+        <div class="media media--3-2"><img class="media__zoom" src="img/covers/bc8846875d1bc689.jpg" alt="" loading="lazy"></div>
         <span class="eyebrow eyebrow--amber">Giải thưởng</span>
         <h3>Theo dõi Mai Vàng 2026: bảng bầu chọn cập nhật mỗi thứ Hai</h3>
         <span class="byline">Giải thưởng · 6 Tháng 12, 2026</span>
       </a>
       <a class="card" href="article-v-concert-2026-trai-tim-phuong-nam-vung-tau-30000-ve-mien-phi.html">
-        <div class="media media--3-2"><img class="media__zoom" src="img/covers/87e1c118084676a2.jpg" alt="" loading="lazy"><span class="archive-code">TNC·028</span></div>
+        <div class="media media--3-2"><img class="media__zoom" src="img/covers/87e1c118084676a2.jpg" alt="" loading="lazy"></div>
         <span class="eyebrow eyebrow--purple">Concert & Sự kiện</span>
         <h3>V Concert 2026 vào phía Nam: hơn 30.000 vé miễn phí, HIEUTHUHAI, Hồ Ngọc Hà, Phương Mỹ Chi ở Vũng Tàu 20/12</h3>
         <span class="byline">Concert & Sự kiện · 11 Tháng 12, 2026</span>
       </a>
       <a class="card" href="article-mv-thien-duong-voi-nguoi-thuong-50-trieu-luot-xem-phuong-my-chi-dtap.html">
-        <div class="media media--3-2"><img class="media__zoom" src="img/covers/b0ea1aa07a4c5efd.jpg" alt="" loading="lazy"><span class="archive-code">TNC·013</span></div>
+        <div class="media media--3-2"><img class="media__zoom" src="img/covers/b0ea1aa07a4c5efd.jpg" alt="" loading="lazy"></div>
         <span class="eyebrow eyebrow--purple">Bảng xếp hạng</span>
         <h3>MV "Thiên đường với người thương" vượt 50 triệu lượt xem: Phương Mỹ Chi và sức bền của dân gian đương đại</h3>
         <span class="byline">Bảng xếp hạng · 7 Tháng 12, 2026</span>
@@ -756,16 +752,6 @@ if('serviceWorker' in navigator){
     });
   },{rootMargin:'200px'});
   io.observe(sentinel);
-})();
-
-// 7. Reader Mode — ẩn header/sidebar quảng cáo, chỉ hiện nội dung
-(function(){
-  var btn=document.querySelector('.reader-mode-toggle');
-  if(!btn)return;
-  btn.addEventListener('click',function(){
-    document.body.classList.toggle('reader-mode');
-    btn.textContent=document.body.classList.contains('reader-mode')?'Thoát chế độ đọc':'Chế độ đọc';
-  });
 })();
 
 // 2. Text scramble cho tiêu đề hero — chỉ chạy 1 lần khi tải trang

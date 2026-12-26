@@ -669,16 +669,6 @@ if('serviceWorker' in navigator){
   io.observe(sentinel);
 })();
 
-// 7. Reader Mode — ẩn header/sidebar quảng cáo, chỉ hiện nội dung
-(function(){
-  var btn=document.querySelector('.reader-mode-toggle');
-  if(!btn)return;
-  btn.addEventListener('click',function(){
-    document.body.classList.toggle('reader-mode');
-    btn.textContent=document.body.classList.contains('reader-mode')?'Thoát chế độ đọc':'Chế độ đọc';
-  });
-})();
-
 // 2. Text scramble cho tiêu đề hero — chỉ chạy 1 lần khi tải trang
 (function(){
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;

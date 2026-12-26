@@ -97,19 +97,15 @@
 
   <article>
     <header class="container article-head">
-      <nav class="byline article-head__crumbs" aria-label="breadcrumb">
-        <a href="index.html">Trang chủ</a> / <a href="category-bang-xep-hang.html">Bảng xếp hạng</a>
-        <button class="reader-mode-toggle" type="button" aria-label="Chế độ đọc" title="Chế độ đọc">Chế độ đọc</button>
-      </nav>
       <a class="article-head__label" href="category-bang-xep-hang.html">Bảng xếp hạng</a>
       <h1 class="article-head__title">&quot;Love is Blind&quot; của CODE KUNST và Jung Kook đứng số 1 Spotify Việt Nam, cao hơn cả ở Hàn Quốc</h1>
       <p class="article-head__dek">Bài hát dẫn đầu bảng ngày 7/12 với 179.418 lượt nghe, gần gấp ba lượt nghe tại Hàn Quốc, nơi nó chỉ đứng thứ 6.</p>
       <div class="article-head__by">Bởi <span class="article-head__author">TNC Editorial</span></div>
-      <div class="article-head__meta">9 Tháng 12, 2026 · 4 phút đọc · TNC·012</div>
+      <div class="article-head__meta">9 Tháng 12, 2026</div>
     </header>
 
     <div class="container" style="max-width:1100px;margin-block:var(--s-6);">
-      <div class="media media--16-9"><img class="media__zoom" src="img/covers/68063b51b0e12d80.jpg" alt="" loading="lazy"><span class="archive-code">TNC·012</span></div>
+      <div class="media media--16-9"><img class="media__zoom" src="img/covers/68063b51b0e12d80.jpg" alt="" loading="lazy"></div>
       <p class="byline" style="text-align:right;margin-top:var(--s-2);">Ảnh: khung hình video "CODE KUNST - 'Love is Blind (Feat. Jung Kook of BTS)' Visual Artwork" — kênh YouTube chính thức duover (https://www.youtube.com/watch?v=VkpkUWj_hgQ)</p>
     </div>
 
@@ -182,19 +178,19 @@
     <div class="section-head"><h2>Bài viết liên quan</h2></div>
     <div class="grid grid-3">
       <a class="card" href="article-bestie-love-options-2013-so-1-spotify-han-quoc-dai-loan-singapore.html">
-        <div class="media media--3-2"><img class="media__zoom" src="img/covers/ef5a56f0b5e71ba5.jpg" alt="" loading="lazy"><span class="archive-code">TNC·001</span></div>
+        <div class="media media--3-2"><img class="media__zoom" src="img/covers/ef5a56f0b5e71ba5.jpg" alt="" loading="lazy"></div>
         <span class="eyebrow eyebrow--purple">Bảng xếp hạng</span>
         <h3>"Love Options" (2013) của BESTie số 1 Spotify Hàn Quốc, Đài Loan, Singapore; trụ 44 ngày ở Việt Nam</h3>
         <span class="byline">Bảng xếp hạng · 16 Tháng 12, 2026</span>
       </a>
       <a class="card" href="article-cortis-redred-100-trieu-luot-xem-spotify-viet-nam.html">
-        <div class="media media--3-2"><img class="media__zoom" src="img/covers/c6abae445beaadfe.jpg" alt="" loading="lazy"><span class="archive-code">TNC·008</span></div>
+        <div class="media media--3-2"><img class="media__zoom" src="img/covers/c6abae445beaadfe.jpg" alt="" loading="lazy"></div>
         <span class="eyebrow eyebrow--purple">Bảng xếp hạng</span>
         <h3>MV "REDRED" của CORTIS vượt 100 triệu lượt xem; Việt Nam đứng thứ ba về lượt nghe trên bảng Spotify</h3>
         <span class="byline">Bảng xếp hạng · 25 Tháng 12, 2026</span>
       </a>
       <a class="card" href="article-nhac-giang-sinh-spotify-viet-nam-2026-so-sanh-chau-a.html">
-        <div class="media media--3-2"><img class="media__zoom" src="img/covers/16565b5aa1614ca4.jpg" alt="" loading="lazy"><span class="archive-code">TNC·014</span></div>
+        <div class="media media--3-2"><img class="media__zoom" src="img/covers/16565b5aa1614ca4.jpg" alt="" loading="lazy"></div>
         <span class="eyebrow eyebrow--purple">Bảng xếp hạng</span>
         <h3>Spotify Việt Nam chỉ có một bài Giáng sinh trong top 200, và đó là nhạc Việt</h3>
         <span class="byline">Bảng xếp hạng · 22 Tháng 12, 2026</span>
@@ -758,16 +754,6 @@ if('serviceWorker' in navigator){
     });
   },{rootMargin:'200px'});
   io.observe(sentinel);
-})();
-
-// 7. Reader Mode — ẩn header/sidebar quảng cáo, chỉ hiện nội dung
-(function(){
-  var btn=document.querySelector('.reader-mode-toggle');
-  if(!btn)return;
-  btn.addEventListener('click',function(){
-    document.body.classList.toggle('reader-mode');
-    btn.textContent=document.body.classList.contains('reader-mode')?'Thoát chế độ đọc':'Chế độ đọc';
-  });
 })();
 
 // 2. Text scramble cho tiêu đề hero — chỉ chạy 1 lần khi tải trang

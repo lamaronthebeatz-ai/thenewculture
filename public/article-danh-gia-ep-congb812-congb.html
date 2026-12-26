@@ -94,9 +94,6 @@
   
   <article class="rv-page">
     <div class="container rv-page__top">
-      <nav class="byline rv-page__crumb" aria-label="breadcrumb"><a href="index.html">Trang chủ</a> / <a href="category-danh-gia.html">Reviews</a> / <a href="category-danh-gia-ep.html">EP Reviews</a>
-        <button class="reader-mode-toggle" type="button" aria-label="Chế độ đọc" title="Chế độ đọc">Chế độ đọc</button>
-      </nav>
       <header class="rv-p">
         <a class="rv-p__kind" href="category-danh-gia-ep.html">EP</a>
         <h1 class="rv-p__album">CONGB812</h1>
@@ -109,7 +106,7 @@
         <hr class="rv-p__rule">
         <dl class="rv-p__facts"><div><dt>Dòng nhạc:</dt><dd>Pop</dd></div><div><dt>Hãng đĩa:</dt><dd>VIVI ENM</dd></div><div><dt>Phát hành:</dt><dd>16/12/2026</dd></div><div><dt>Thông tin:</dt><dd>EP · 4 bài · 12:20 · VIVI ENM / ASIIX</dd></div></dl>
         <div class="rv-p__by">Bởi TNC Editorial</div>
-        <div class="rv-p__date">Đánh giá ngày 23 Tháng 12, 2026 · 6 phút đọc</div>
+        <div class="rv-p__date">Đánh giá ngày 23 Tháng 12, 2026</div>
         <h2 class="rv-p__headline">Đánh giá EP &quot;CONGB812&quot;: CONGB mượn hành tinh của Hoàng tử bé, bài hay nhất lại do người khác viết</h2>
         <p class="rv-p__dek">EP thứ hai của CONGB có một phép chơi chữ gọn, một ẩn dụ đẹp và một cốt truyện không khớp với lời hát. Sợi chỉ thật của bốn bài là sự chờ đợi, đề tài anh theo từ năm 2023 mà chưa viết tới cùng.</p>
         <div class="rv-player"><iframe title="Nghe CONGB812 trên Spotify" src="https://open.spotify.com/embed/album/0H8OVwq9RHmjVFrXHZEJ1g?utm_source=generator" height="352" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" style="border:0;border-radius:12px;width:100%;"></iframe><a class="rv-listen" href="https://open.spotify.com/album/0H8OVwq9RHmjVFrXHZEJ1g" target="_blank" rel="noopener">Mở trên Spotify ↗</a></div>
@@ -778,16 +775,6 @@ if('serviceWorker' in navigator){
     });
   },{rootMargin:'200px'});
   io.observe(sentinel);
-})();
-
-// 7. Reader Mode — ẩn header/sidebar quảng cáo, chỉ hiện nội dung
-(function(){
-  var btn=document.querySelector('.reader-mode-toggle');
-  if(!btn)return;
-  btn.addEventListener('click',function(){
-    document.body.classList.toggle('reader-mode');
-    btn.textContent=document.body.classList.contains('reader-mode')?'Thoát chế độ đọc':'Chế độ đọc';
-  });
 })();
 
 // 2. Text scramble cho tiêu đề hero — chỉ chạy 1 lần khi tải trang

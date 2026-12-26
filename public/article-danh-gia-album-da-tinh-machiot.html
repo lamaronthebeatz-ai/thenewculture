@@ -94,9 +94,6 @@
   
   <article class="rv-page">
     <div class="container rv-page__top">
-      <nav class="byline rv-page__crumb" aria-label="breadcrumb"><a href="index.html">Trang chủ</a> / <a href="category-danh-gia.html">Reviews</a> / <a href="category-danh-gia-album.html">Album Reviews</a>
-        <button class="reader-mode-toggle" type="button" aria-label="Chế độ đọc" title="Chế độ đọc">Chế độ đọc</button>
-      </nav>
       <header class="rv-p">
         <a class="rv-p__kind" href="category-danh-gia-album.html">Album</a>
         <h1 class="rv-p__album">Đa Tình</h1>
@@ -109,7 +106,7 @@
         <hr class="rv-p__rule">
         <dl class="rv-p__facts"><div><dt>Dòng nhạc:</dt><dd>Hip-Hop</dd></div><div><dt>Hãng đĩa:</dt><dd>M Music Records</dd></div><div><dt>Phát hành:</dt><dd>10/12/2026</dd></div></dl>
         <div class="rv-p__by">Bởi TNC Editorial</div>
-        <div class="rv-p__date">Đánh giá ngày 17 Tháng 12, 2026 · 7 phút đọc</div>
+        <div class="rv-p__date">Đánh giá ngày 17 Tháng 12, 2026</div>
         <h2 class="rv-p__headline">Đánh giá album &quot;Đa Tình&quot;: Machiot tự sản xuất cả 11 bài, người nghe tìm tới qua khách mời</h2>
         <p class="rv-p__dek">Machiot sản xuất trọn 11 bài, đưa bản demo 2020 &quot;Bế Em Qua Thềm&quot; trở lại cùng Low G. Một tuần sau phát hành, 59% lượt xem YouTube của album dồn vào năm bài có khách mời.</p>
         <div class="rv-player"><iframe title="Nghe Đa Tình trên Spotify" src="https://open.spotify.com/embed/album/5jBN40SdrtmTRWptAA05g0?utm_source=generator" height="352" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" style="border:0;border-radius:12px;width:100%;"></iframe><a class="rv-listen" href="https://open.spotify.com/album/5jBN40SdrtmTRWptAA05g0" target="_blank" rel="noopener">Mở trên Spotify ↗</a></div>
@@ -770,16 +767,6 @@ if('serviceWorker' in navigator){
     });
   },{rootMargin:'200px'});
   io.observe(sentinel);
-})();
-
-// 7. Reader Mode — ẩn header/sidebar quảng cáo, chỉ hiện nội dung
-(function(){
-  var btn=document.querySelector('.reader-mode-toggle');
-  if(!btn)return;
-  btn.addEventListener('click',function(){
-    document.body.classList.toggle('reader-mode');
-    btn.textContent=document.body.classList.contains('reader-mode')?'Thoát chế độ đọc':'Chế độ đọc';
-  });
 })();
 
 // 2. Text scramble cho tiêu đề hero — chỉ chạy 1 lần khi tải trang

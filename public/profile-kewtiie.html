@@ -92,9 +92,6 @@
 
 <main>
   <section class="container" style="padding-top:var(--s-6);">
-    <nav class="byline" style="margin-bottom:var(--s-6);" aria-label="breadcrumb">
-      <a href="index.html">Trang chủ</a> / <a href="series-tnc-profiles.html">Hồ sơ nghệ sĩ</a> / Kewtiie
-    </nav>
     <div class="profile-hero">
       <img src="/uploads/3826.jpg" alt="Kewtiie" class="profile-hero__avatar" data-tier="legendary">
       <div>
@@ -132,7 +129,7 @@
     <div class="section-head"><h2>Bài viết liên quan</h2></div>
     <div class="grid grid-3">
       <a class="card" href="article-hieu-thu-nhat-phia-sau-hieuthuhai.html">
-        <div class="media media--3-2"><img class="media__zoom" src="/uploads/3826.jpg" alt="" loading="lazy"><span class="archive-code">TNC·001</span></div>
+        <div class="media media--3-2"><img class="media__zoom" src="/uploads/3826.jpg" alt="" loading="lazy"></div>
         <span class="eyebrow eyebrow--amber">Người làm nghề</span>
         <h3>Hiếu thứ nhất phía sau HIEUTHUHAI</h3>
         <span class="byline">Người làm nghề · 10 Tháng 7, 2026</span>
@@ -684,16 +681,6 @@ if('serviceWorker' in navigator){
     });
   },{rootMargin:'200px'});
   io.observe(sentinel);
-})();
-
-// 7. Reader Mode — ẩn header/sidebar quảng cáo, chỉ hiện nội dung
-(function(){
-  var btn=document.querySelector('.reader-mode-toggle');
-  if(!btn)return;
-  btn.addEventListener('click',function(){
-    document.body.classList.toggle('reader-mode');
-    btn.textContent=document.body.classList.contains('reader-mode')?'Thoát chế độ đọc':'Chế độ đọc';
-  });
 })();
 
 // 2. Text scramble cho tiêu đề hero — chỉ chạy 1 lần khi tải trang

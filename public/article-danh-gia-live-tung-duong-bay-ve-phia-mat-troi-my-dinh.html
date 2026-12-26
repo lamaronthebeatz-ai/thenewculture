@@ -94,9 +94,6 @@
   
   <article class="rv-page">
     <div class="container rv-page__top">
-      <nav class="byline rv-page__crumb" aria-label="breadcrumb"><a href="index.html">Trang chủ</a> / <a href="category-danh-gia.html">Reviews</a> / <a href="category-danh-gia-live.html">Live Reviews</a>
-        <button class="reader-mode-toggle" type="button" aria-label="Chế độ đọc" title="Chế độ đọc">Chế độ đọc</button>
-      </nav>
       <header class="rv-p">
         <a class="rv-p__kind" href="category-danh-gia-live.html">Live</a>
         <h1 class="rv-p__album">Bay về phía mặt trời (live concert)</h1>
@@ -109,7 +106,7 @@
         <hr class="rv-p__rule">
         <dl class="rv-p__facts"><div><dt>Dòng nhạc:</dt><dd>Pop</dd></div><div><dt>Phát hành:</dt><dd>19/12/2026</dd></div><div><dt>Thông tin:</dt><dd>Live concert · Sân vận động Quốc gia Mỹ Đình, Hà Nội · 19/12/2026 · hơn 3 tiếng, gần 40 ca khúc</dd></div></dl>
         <div class="rv-p__by">Bởi TNC Editorial</div>
-        <div class="rv-p__date">Đánh giá ngày 25 Tháng 12, 2026 · 7 phút đọc</div>
+        <div class="rv-p__date">Đánh giá ngày 25 Tháng 12, 2026</div>
         <h2 class="rv-p__headline">Đánh giá concert &quot;Bay về phía mặt trời&quot;: Tùng Dương thắng Mỹ Đình bằng nhạc khó, hụt nhịp vì khách mời</h2>
         <p class="rv-p__dek">Hai đầu đêm diễn được dựng chặt, giọng hát và phần phối ở mức cao. Chương nhạc trẻ với 13 ca khúc lại kéo một đêm tự sự về gần khuôn gala.</p>
         
@@ -785,16 +782,6 @@ if('serviceWorker' in navigator){
     });
   },{rootMargin:'200px'});
   io.observe(sentinel);
-})();
-
-// 7. Reader Mode — ẩn header/sidebar quảng cáo, chỉ hiện nội dung
-(function(){
-  var btn=document.querySelector('.reader-mode-toggle');
-  if(!btn)return;
-  btn.addEventListener('click',function(){
-    document.body.classList.toggle('reader-mode');
-    btn.textContent=document.body.classList.contains('reader-mode')?'Thoát chế độ đọc':'Chế độ đọc';
-  });
 })();
 
 // 2. Text scramble cho tiêu đề hero — chỉ chạy 1 lần khi tải trang

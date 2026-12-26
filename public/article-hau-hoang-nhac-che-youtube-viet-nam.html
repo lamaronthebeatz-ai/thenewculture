@@ -97,19 +97,15 @@
 
   <article>
     <header class="container article-head">
-      <nav class="byline article-head__crumbs" aria-label="breadcrumb">
-        <a href="index.html">Trang chủ</a> / <a href="category-phan-tich.html">Phân tích</a>
-        <button class="reader-mode-toggle" type="button" aria-label="Chế độ đọc" title="Chế độ đọc">Chế độ đọc</button>
-      </nav>
       <a class="article-head__label" href="category-phan-tich.html">Phân tích</a>
       <h1 class="article-head__title">Hậu Hoàng và nhạc chế trên YouTube Việt Nam: di sản của một người viết lại lời</h1>
       <p class="article-head__dek">Đo 367 video trên kênh Hậu Hoàng: riêng năm 2019 chiếm 53% trong 3,84 tỷ lượt xem. Phía sau là một nghề viết lời, và cú rẽ năm 2020 từ giai điệu mượn sang nhạc đặt riêng.</p>
       <div class="article-head__by">Bởi <span class="article-head__author">TNC Editorial</span></div>
-      <div class="article-head__meta">26 Tháng 12, 2026 · 7 phút đọc · TNC·013</div>
+      <div class="article-head__meta">26 Tháng 12, 2026</div>
     </header>
 
     <div class="container" style="max-width:1100px;margin-block:var(--s-6);">
-      <div class="media media--16-9"><img class="media__zoom" src="img/covers/790f1867301d910a.jpg" alt="" loading="lazy"><span class="archive-code">TNC·013</span></div>
+      <div class="media media--16-9"><img class="media__zoom" src="img/covers/790f1867301d910a.jpg" alt="" loading="lazy"></div>
       <p class="byline" style="text-align:right;margin-top:var(--s-2);">Ảnh: khung hình video "[Nhạc chế] - SỨC MẠNH CỦA SAO ĐỎ – Hậu Hoàng" — kênh YouTube chính thức Hau Hoang (https://www.youtube.com/watch?v=1juIFmPyG-Y)</p>
     </div>
 
@@ -190,19 +186,19 @@
     <div class="section-head"><h2>Bài viết liên quan</h2></div>
     <div class="grid grid-3">
       <a class="card" href="article-tien-ban-quyen-nhac-quan-ca-phe-nghi-dinh-134-2026.html">
-        <div class="media media--3-2"><img class="media__zoom" src="img/covers/ea791d59bef6f17b.jpg" alt="" loading="lazy"><span class="archive-code">TNC·021</span></div>
+        <div class="media media--3-2"><img class="media__zoom" src="img/covers/ea791d59bef6f17b.jpg" alt="" loading="lazy"></div>
         <span class="eyebrow eyebrow--green">Phân tích</span>
         <h3>Tiền bản quyền nhạc ở quán cà phê: quán 40 m² trả 3,4 triệu đồng/năm, và vì sao có hai khoản</h3>
         <span class="byline">Phân tích · 22 Tháng 12, 2026</span>
       </a>
       <a class="card" href="article-mv-viet-nhieu-luot-xem-nhat-2026-youtube-bang-tnc.html">
-        <div class="media media--3-2"><img class="media__zoom" src="img/covers/c4961145ed1d3860.jpg" alt="" loading="lazy"><span class="archive-code">TNC·017</span></div>
+        <div class="media media--3-2"><img class="media__zoom" src="img/covers/c4961145ed1d3860.jpg" alt="" loading="lazy"></div>
         <span class="eyebrow eyebrow--green">Phân tích</span>
         <h3>MV Việt nhiều lượt xem nhất 2026 trên YouTube: "Tìm em" của Hngle vượt 105 triệu, HIEUTHUHAI thứ hai</h3>
         <span class="byline">Phân tích · 21 Tháng 12, 2026</span>
       </a>
       <a class="card" href="article-ca-si-ai-2026-xania-monet-tieu-my-rayn-tien-hop-dong-nen-tang.html">
-        <div class="media media--3-2"><img class="media__zoom" src="img/covers/19e1db94b090c38c.jpg" alt="" loading="lazy"><span class="archive-code">TNC·010</span></div>
+        <div class="media media--3-2"><img class="media__zoom" src="img/covers/19e1db94b090c38c.jpg" alt="" loading="lazy"></div>
         <span class="eyebrow eyebrow--green">Phân tích</span>
         <h3>Ca sĩ AI năm 2026: Xania Monet, Tiểu Mỹ, Rayn và dòng tiền nền tảng đang khóa lại</h3>
         <span class="byline">Phân tích · 14 Tháng 12, 2026</span>
@@ -766,16 +762,6 @@ if('serviceWorker' in navigator){
     });
   },{rootMargin:'200px'});
   io.observe(sentinel);
-})();
-
-// 7. Reader Mode — ẩn header/sidebar quảng cáo, chỉ hiện nội dung
-(function(){
-  var btn=document.querySelector('.reader-mode-toggle');
-  if(!btn)return;
-  btn.addEventListener('click',function(){
-    document.body.classList.toggle('reader-mode');
-    btn.textContent=document.body.classList.contains('reader-mode')?'Thoát chế độ đọc':'Chế độ đọc';
-  });
 })();
 
 // 2. Text scramble cho tiêu đề hero — chỉ chạy 1 lần khi tải trang

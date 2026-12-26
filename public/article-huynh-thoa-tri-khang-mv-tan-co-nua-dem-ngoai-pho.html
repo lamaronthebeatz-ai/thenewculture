@@ -97,19 +97,15 @@
 
   <article>
     <header class="container article-head">
-      <nav class="byline article-head__crumbs" aria-label="breadcrumb">
-        <a href="index.html">Trang chủ</a> / <a href="category-phat-hanh-moi.html">Phát hành mới</a>
-        <button class="reader-mode-toggle" type="button" aria-label="Chế độ đọc" title="Chế độ đọc">Chế độ đọc</button>
-      </nav>
       <a class="article-head__label" href="category-phat-hanh-moi.html">Phát hành mới</a>
       <h1 class="article-head__title">Chuông vàng vọng cổ Huỳnh Thoa và quán quân Bông lúa vàng Trí Khang ra MV tân cổ &quot;Nửa đêm ngoài phố&quot;</h1>
       <p class="article-head__dek">Một người đăng quang, một người dừng bước ở cùng cuộc thi rồi thắng giải khác. Hai giọng ca trái ngược chọn bài của Trúc Phương, lời cổ Viễn Châu cho MV chung đầu tiên.</p>
       <div class="article-head__by">Bởi <span class="article-head__author">TNC Editorial</span></div>
-      <div class="article-head__meta">22 Tháng 12, 2026 · 5 phút đọc · TNC·007</div>
+      <div class="article-head__meta">22 Tháng 12, 2026</div>
     </header>
 
     <div class="container" style="max-width:1100px;margin-block:var(--s-6);">
-      <div class="media media--16-9"><img class="media__zoom" src="img/covers/a4c0f3114604803a.jpg" alt="" loading="lazy"><span class="archive-code">TNC·007</span></div>
+      <div class="media media--16-9"><img class="media__zoom" src="img/covers/a4c0f3114604803a.jpg" alt="" loading="lazy"></div>
       <p class="byline" style="text-align:right;margin-top:var(--s-2);">Ảnh: khung hình MV "Tân cổ Nửa Đêm Ngoài Phố - Huỳnh Thoa ft Trí Khang" — kênh YouTube chính thức Huỳnh Thoa Official (https://www.youtube.com/watch?v=qE9NwyhkGfE)</p>
     </div>
 
@@ -184,19 +180,19 @@
     <div class="section-head"><h2>Bài viết liên quan</h2></div>
     <div class="grid grid-3">
       <a class="card" href="article-cay-sau-rieng-tro-bong-nha-hat-tran-huu-trang-dung-lai-50-nam.html">
-        <div class="media media--3-2"><img class="media__zoom" src="img/covers/dec78c8403f3de83.jpg" alt="" loading="lazy"><span class="archive-code">TNC·001</span></div>
+        <div class="media media--3-2"><img class="media__zoom" src="img/covers/dec78c8403f3de83.jpg" alt="" loading="lazy"></div>
         <span class="eyebrow eyebrow--blue">Dân gian đương đại</span>
         <h3>Trần Hữu Trang dựng lại "Cây sầu riêng trổ bông" sau 50 năm: Lê Tứ, Lê Hồng Thắm thay Thanh Tuấn, Lệ Thủy</h3>
         <span class="byline">Dân gian đương đại · 18 Tháng 12, 2026</span>
       </a>
       <a class="card" href="article-stray-kids-skz-replay-2026-pt2-irreplaceable.html">
-        <div class="media media--3-2"><img class="media__zoom" src="img/covers/c9bc14e8865d852c.jpg" alt="" loading="lazy"><span class="archive-code">TNC·016</span></div>
+        <div class="media media--3-2"><img class="media__zoom" src="img/covers/c9bc14e8865d852c.jpg" alt="" loading="lazy"></div>
         <span class="eyebrow eyebrow--blue">Phát hành mới</span>
         <h3>Stray Kids phát hành "SKZ-REPLAY 2026 Pt.2": 21 bài tự sáng tác, "Irreplaceable" là bài mới duy nhất</h3>
         <span class="byline">Phát hành mới · 17 Tháng 12, 2026</span>
       </a>
       <a class="card" href="article-vuong-phi-faye-wong-ban-thu-moi-sau-23-nam.html">
-        <div class="media media--3-2"><img class="media__zoom" src="img/covers/7d3d8aa8c35735e1.jpg" alt="" loading="lazy"><span class="archive-code">TNC·020</span></div>
+        <div class="media media--3-2"><img class="media__zoom" src="img/covers/7d3d8aa8c35735e1.jpg" alt="" loading="lazy"></div>
         <span class="eyebrow eyebrow--blue">Phát hành mới</span>
         <h3>Vương Phi phát hành EP "是名王菲", bản thu mới đầu tiên sau 23 năm: 8 track cùng Trương Á Đông</h3>
         <span class="byline">Phát hành mới · 16 Tháng 12, 2026</span>
@@ -760,16 +756,6 @@ if('serviceWorker' in navigator){
     });
   },{rootMargin:'200px'});
   io.observe(sentinel);
-})();
-
-// 7. Reader Mode — ẩn header/sidebar quảng cáo, chỉ hiện nội dung
-(function(){
-  var btn=document.querySelector('.reader-mode-toggle');
-  if(!btn)return;
-  btn.addEventListener('click',function(){
-    document.body.classList.toggle('reader-mode');
-    btn.textContent=document.body.classList.contains('reader-mode')?'Thoát chế độ đọc':'Chế độ đọc';
-  });
 })();
 
 // 2. Text scramble cho tiêu đề hero — chỉ chạy 1 lần khi tải trang

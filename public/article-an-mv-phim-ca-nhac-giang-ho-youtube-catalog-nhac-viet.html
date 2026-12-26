@@ -97,19 +97,15 @@
 
   <article>
     <header class="container article-head">
-      <nav class="byline article-head__crumbs" aria-label="breadcrumb">
-        <a href="index.html">Trang chủ</a> / <a href="category-phan-tich.html">Phân tích</a>
-        <button class="reader-mode-toggle" type="button" aria-label="Chế độ đọc" title="Chế độ đọc">Chế độ đọc</button>
-      </nav>
       <a class="article-head__label" href="category-phan-tich.html">Phân tích</a>
       <h1 class="article-head__title">Jack, Hồ Quang Hiếu, Lâm Chấn Khang ẩn MV, phim giang hồ trên YouTube: rủi ro với catalog nhạc Việt</h1>
       <p class="article-head__dek">TNC kiểm từng video bằng YouTube API: &quot;Ngôi sao cô đơn&quot;, 10 video &quot;Hiếu bến tàu&quot; và phần 6 &quot;Người trong giang hồ&quot; đang ở chế độ riêng tư, chưa bị xóa. Các nghệ sĩ chưa công bố lý do và không có tên trong danh sách bị can vụ &quot;Bạn và Bè&quot;.</p>
       <div class="article-head__by">Bởi <span class="article-head__author">TNC Editorial</span></div>
-      <div class="article-head__meta">23 Tháng 12, 2026 · 7 phút đọc · TNC·008</div>
+      <div class="article-head__meta">23 Tháng 12, 2026</div>
     </header>
 
     <div class="container" style="max-width:1100px;margin-block:var(--s-6);">
-      <div class="media media--16-9"><img class="media__zoom" src="img/covers/88df0ba00d007fc9.jpg" alt="" loading="lazy"><span class="archive-code">TNC·008</span></div>
+      <div class="media media--16-9"><img class="media__zoom" src="img/covers/88df0ba00d007fc9.jpg" alt="" loading="lazy"></div>
       <p class="byline" style="text-align:right;margin-top:var(--s-2);">Ảnh: trụ sở YouTube tại San Bruno, California (chụp năm 2017) — Coolcaesar, Wikimedia Commons, CC BY-SA 4.0 (https://commons.wikimedia.org/wiki/File:901_Cherry_Avenue.jpg)</p>
     </div>
 
@@ -194,19 +190,19 @@
     <div class="section-head"><h2>Bài viết liên quan</h2></div>
     <div class="grid grid-3">
       <a class="card" href="article-reservoir-media-rut-khoi-nasdaq-11-75-usd-catalog-roi-san.html">
-        <div class="media media--3-2"><img class="media__zoom" src="img/covers/1f4b12ef9d336718.jpg" alt="" loading="lazy"><span class="archive-code">TNC·018</span></div>
+        <div class="media media--3-2"><img class="media__zoom" src="img/covers/1f4b12ef9d336718.jpg" alt="" loading="lazy"></div>
         <span class="eyebrow eyebrow--green">Phân tích</span>
         <h3>Reservoir Media rút khỏi Nasdaq với giá 11,75 USD/cổ phiếu: vì sao công ty catalog chọn vốn tư nhân</h3>
         <span class="byline">Phân tích · 17 Tháng 12, 2026</span>
       </a>
       <a class="card" href="article-ca-si-ai-2026-xania-monet-tieu-my-rayn-tien-hop-dong-nen-tang.html">
-        <div class="media media--3-2"><img class="media__zoom" src="img/covers/19e1db94b090c38c.jpg" alt="" loading="lazy"><span class="archive-code">TNC·010</span></div>
+        <div class="media media--3-2"><img class="media__zoom" src="img/covers/19e1db94b090c38c.jpg" alt="" loading="lazy"></div>
         <span class="eyebrow eyebrow--green">Phân tích</span>
         <h3>Ca sĩ AI năm 2026: Xania Monet, Tiểu Mỹ, Rayn và dòng tiền nền tảng đang khóa lại</h3>
         <span class="byline">Phân tích · 14 Tháng 12, 2026</span>
       </a>
       <a class="card" href="article-suno-ung-ho-youtube-cat-tien-nhac-ai-dinh-nghia-nhac-con-nguoi.html">
-        <div class="media media--3-2"><img class="media__zoom" src="img/covers/b19398957e6af455.png" alt="" loading="lazy"><span class="archive-code">TNC·019</span></div>
+        <div class="media media--3-2"><img class="media__zoom" src="img/covers/b19398957e6af455.png" alt="" loading="lazy"></div>
         <span class="eyebrow eyebrow--green">Phân tích</span>
         <h3>Suno ủng hộ YouTube cắt tiền nhạc AI: đổi phe hay giành quyền định nghĩa "nhạc của con người"?</h3>
         <span class="byline">Phân tích · 8 Tháng 12, 2026</span>
@@ -770,16 +766,6 @@ if('serviceWorker' in navigator){
     });
   },{rootMargin:'200px'});
   io.observe(sentinel);
-})();
-
-// 7. Reader Mode — ẩn header/sidebar quảng cáo, chỉ hiện nội dung
-(function(){
-  var btn=document.querySelector('.reader-mode-toggle');
-  if(!btn)return;
-  btn.addEventListener('click',function(){
-    document.body.classList.toggle('reader-mode');
-    btn.textContent=document.body.classList.contains('reader-mode')?'Thoát chế độ đọc':'Chế độ đọc';
-  });
 })();
 
 // 2. Text scramble cho tiêu đề hero — chỉ chạy 1 lần khi tải trang

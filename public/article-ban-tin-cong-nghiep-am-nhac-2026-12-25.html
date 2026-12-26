@@ -97,19 +97,15 @@
 
   <article>
     <header class="container article-head">
-      <nav class="byline article-head__crumbs" aria-label="breadcrumb">
-        <a href="index.html">Trang chủ</a> / <a href="category-cong-nghiep-am-nhac.html">Công nghiệp âm nhạc</a>
-        <button class="reader-mode-toggle" type="button" aria-label="Chế độ đọc" title="Chế độ đọc">Chế độ đọc</button>
-      </nav>
       <a class="article-head__label" href="category-cong-nghiep-am-nhac.html">Công nghiệp âm nhạc</a>
       <h1 class="article-head__title">Bản tin công nghiệp âm nhạc 25/12/2026: TP.HCM hỗ trợ không gian sáng tạo, IVE vào sân 67.000 chỗ, Suno Spin</h1>
       <p class="article-head__dek">11 diễn biến sáng 25/12: dự thảo hỗ trợ tới 5 tỷ đồng cho không gian sáng tạo ở TP.HCM, London cho thị trưởng lật quyết định từ chối cấp phép địa điểm nhạc sống, IVE đặt hai đêm ở Sân vận động Quốc gia Tokyo, nhạc AI giữ số 1 YouTube Việt Nam.</p>
       <div class="article-head__by">Bởi <span class="article-head__author">TNC Editorial</span></div>
-      <div class="article-head__meta">25 Tháng 12, 2026 · 15 phút đọc · TNC·021</div>
+      <div class="article-head__meta">25 Tháng 12, 2026</div>
     </header>
 
     <div class="container" style="max-width:1100px;margin-block:var(--s-6);">
-      <div class="media media--16-9"><img class="media__zoom" src="img/covers/cffb685ded2c3684.jpg" alt="" loading="lazy"><span class="archive-code">TNC·021</span></div>
+      <div class="media media--16-9"><img class="media__zoom" src="img/covers/cffb685ded2c3684.jpg" alt="" loading="lazy"></div>
       <p class="byline" style="text-align:right;margin-top:var(--s-2);">Ảnh: khung hình MV "IVE 아이브 'I AM'" — kênh YouTube chính thức STARSHIP (https://www.youtube.com/watch?v=6ZUIwj3FgUY)</p>
     </div>
 
@@ -249,19 +245,19 @@
     <div class="section-head"><h2>Bài viết liên quan</h2></div>
     <div class="grid grid-3">
       <a class="card" href="article-ban-tin-cong-nghiep-am-nhac-2026-12-22.html">
-        <div class="media media--3-2"><img class="media__zoom" src="img/covers/2abdd2f64108ce86.jpg" alt="" loading="lazy"><span class="archive-code">TNC·018</span></div>
+        <div class="media media--3-2"><img class="media__zoom" src="img/covers/2abdd2f64108ce86.jpg" alt="" loading="lazy"></div>
         <span class="eyebrow eyebrow--blue">Công nghiệp âm nhạc</span>
         <h3>Bản tin công nghiệp âm nhạc 22/12/2026: Hò Dô bắt tay Say Hi, Wise Music kiện Suno, Deezer lọc nhạc AI</h3>
         <span class="byline">Công nghiệp âm nhạc · 22 Tháng 12, 2026</span>
       </a>
       <a class="card" href="article-ban-tin-cong-nghiep-am-nhac-2026-12-21.html">
-        <div class="media media--3-2"><img class="media__zoom" src="img/covers/cc212e2df31421b3.jpg" alt="" loading="lazy"><span class="archive-code">TNC·017</span></div>
+        <div class="media media--3-2"><img class="media__zoom" src="img/covers/cc212e2df31421b3.jpg" alt="" loading="lazy"></div>
         <span class="eyebrow eyebrow--blue">Công nghiệp âm nhạc</span>
         <h3>Bản tin công nghiệp âm nhạc 21/12/2026: V Concert phát 30.552 vé miễn phí, Tencent chuyển cổ phần YG</h3>
         <span class="byline">Công nghiệp âm nhạc · 21 Tháng 12, 2026</span>
       </a>
       <a class="card" href="article-ban-tin-cong-nghiep-am-nhac-2026-12-20.html">
-        <div class="media media--3-2"><img class="media__zoom" src="img/covers/66cd71d4c593e07b.jpg" alt="" loading="lazy"><span class="archive-code">TNC·016</span></div>
+        <div class="media media--3-2"><img class="media__zoom" src="img/covers/66cd71d4c593e07b.jpg" alt="" loading="lazy"></div>
         <span class="eyebrow eyebrow--blue">Công nghiệp âm nhạc</span>
         <h3>Bản tin công nghiệp âm nhạc 20/12/2026: Tùng Dương hết vé Mỹ Đình, Ryman giữ Opry, Big Freedia kiện Lizzo</h3>
         <span class="byline">Công nghiệp âm nhạc · 20 Tháng 12, 2026</span>
@@ -825,16 +821,6 @@ if('serviceWorker' in navigator){
     });
   },{rootMargin:'200px'});
   io.observe(sentinel);
-})();
-
-// 7. Reader Mode — ẩn header/sidebar quảng cáo, chỉ hiện nội dung
-(function(){
-  var btn=document.querySelector('.reader-mode-toggle');
-  if(!btn)return;
-  btn.addEventListener('click',function(){
-    document.body.classList.toggle('reader-mode');
-    btn.textContent=document.body.classList.contains('reader-mode')?'Thoát chế độ đọc':'Chế độ đọc';
-  });
 })();
 
 // 2. Text scramble cho tiêu đề hero — chỉ chạy 1 lần khi tải trang

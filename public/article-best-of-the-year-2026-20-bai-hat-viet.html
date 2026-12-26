@@ -259,7 +259,6 @@
         <div class="aoty-sleeve__art"><img src="https://fbszztwnkyvvrrstpcmr.supabase.co/storage/v1/object/public/media/media/6f94d322-6e9e-4c6d-a410-35cd22500ac7.jpg" alt="" fetchpriority="high"></div>
       </div>
       <div class="aoty-meta">
-        <nav class="aoty-crumb" aria-label="breadcrumb"><a href="index.html">Trang chủ</a> / <a href="category-danh-gia-dac-biet.html">Special Projects</a></nav>
         <span class="aoty-kicker">Album</span>
         <h1 class="aoty-h1"><span class="aoty-h1__big">Best of the Year</span>
           <span class="aoty-h1__year">2026<svg viewBox="0 0 300 90" preserveAspectRatio="none" aria-hidden="true"><path d="M6 62 C 70 92, 230 90, 292 40 C 250 6, 90 4, 20 30"/></svg></span>
@@ -1485,16 +1484,6 @@ if('serviceWorker' in navigator){
     });
   },{rootMargin:'200px'});
   io.observe(sentinel);
-})();
-
-// 7. Reader Mode — ẩn header/sidebar quảng cáo, chỉ hiện nội dung
-(function(){
-  var btn=document.querySelector('.reader-mode-toggle');
-  if(!btn)return;
-  btn.addEventListener('click',function(){
-    document.body.classList.toggle('reader-mode');
-    btn.textContent=document.body.classList.contains('reader-mode')?'Thoát chế độ đọc':'Chế độ đọc';
-  });
 })();
 
 // 2. Text scramble cho tiêu đề hero — chỉ chạy 1 lần khi tải trang

@@ -97,19 +97,15 @@
 
   <article>
     <header class="container article-head">
-      <nav class="byline article-head__crumbs" aria-label="breadcrumb">
-        <a href="index.html">Trang chủ</a> / <a href="category-su-kien-luu-dien.html">Concert & Sự kiện</a>
-        <button class="reader-mode-toggle" type="button" aria-label="Chế độ đọc" title="Chế độ đọc">Chế độ đọc</button>
-      </nav>
       <a class="article-head__label" href="category-su-kien-luu-dien.html">Concert & Sự kiện</a>
       <h1 class="article-head__title">Lịch concert tháng 1/2027: Sao Nhập Ngũ, Golden Disc, Mai Vàng</h1>
       <p class="article-head__dek">Sáu sự kiện đã chốt ngày, địa điểm và kênh bán vé chính thức, từ đêm 2/1 ở sân Mỹ Đình tới lễ trao giải Làn Sóng Xanh ngày 20/1; giá vé thấp nhất từ 499.000 đồng.</p>
       <div class="article-head__by">Bởi <span class="article-head__author">TNC Editorial</span></div>
-      <div class="article-head__meta">18 Tháng 12, 2026 · 6 phút đọc · TNC·017</div>
+      <div class="article-head__meta">18 Tháng 12, 2026</div>
     </header>
 
     <div class="container" style="max-width:1100px;margin-block:var(--s-6);">
-      <div class="media media--16-9"><img class="media__zoom" src="img/covers/c400d9ae846760f0.jpg" alt="" loading="lazy"><span class="archive-code">TNC·017</span></div>
+      <div class="media media--16-9"><img class="media__zoom" src="img/covers/c400d9ae846760f0.jpg" alt="" loading="lazy"></div>
       <p class="byline" style="text-align:right;margin-top:var(--s-2);">Ảnh minh họa: Sân khấu concert — Shixart1985, Wikimedia Commons, CC BY 2.0 (https://commons.wikimedia.org/wiki/File:Drummer_performing_on_stage_during_a_live_music_concert_at_night_with_dynamic_lighting_effects.jpg)</p>
     </div>
 
@@ -186,19 +182,19 @@
     <div class="section-head"><h2>Bài viết liên quan</h2></div>
     <div class="grid grid-3">
       <a class="card" href="article-giai-thuong-am-nhac-viet-lan-song-xanh-mai-vang-cong-hien.html">
-        <div class="media media--3-2"><img class="media__zoom" src="img/covers/7f7a7e73b6c4aaf3.jpg" alt="" loading="lazy"><span class="archive-code">TNC·002</span></div>
+        <div class="media media--3-2"><img class="media__zoom" src="img/covers/7f7a7e73b6c4aaf3.jpg" alt="" loading="lazy"></div>
         <span class="eyebrow eyebrow--green">Kinh doanh âm nhạc</span>
         <h3>Làn Sóng Xanh, Mai Vàng, Cống hiến: các giải thưởng âm nhạc Việt chọn người thắng thế nào</h3>
         <span class="byline">Kinh doanh âm nhạc · 16 Tháng 12, 2026</span>
       </a>
       <a class="card" href="article-countdown-2027-dem-giao-thua-nghe-nhac-o-dau-ha-noi-tphcm-da-nang-ha-long.html">
-        <div class="media media--3-2"><img class="media__zoom" src="img/covers/1cf6ff362b203304.jpg" alt="" loading="lazy"><span class="archive-code">TNC·007</span></div>
+        <div class="media media--3-2"><img class="media__zoom" src="img/covers/1cf6ff362b203304.jpg" alt="" loading="lazy"></div>
         <span class="eyebrow eyebrow--purple">Concert & Sự kiện</span>
         <h3>Countdown 2027 ở đâu: lịch nhạc giao thừa Hà Nội, TP.HCM, Đà Nẵng</h3>
         <span class="byline">Concert & Sự kiện · 15 Tháng 12, 2026</span>
       </a>
       <a class="card" href="article-buc-tuong-tix3-live-tour-ha-noi-sinh-nhat-tran-lap.html">
-        <div class="media media--3-2"><img class="media__zoom" src="img/covers/1e671a0dc9c68c94.jpg" alt="" loading="lazy"><span class="archive-code">TNC·006</span></div>
+        <div class="media media--3-2"><img class="media__zoom" src="img/covers/1e671a0dc9c68c94.jpg" alt="" loading="lazy"></div>
         <span class="eyebrow eyebrow--purple">Concert & Sự kiện</span>
         <h3>Bức Tường hát mừng sinh nhật Trần Lập ở đêm mở màn TIX3 Live Tour, chặng TP.HCM diễn ngày 26/12</h3>
         <span class="byline">Concert & Sự kiện · 13 Tháng 12, 2026</span>
@@ -762,16 +758,6 @@ if('serviceWorker' in navigator){
     });
   },{rootMargin:'200px'});
   io.observe(sentinel);
-})();
-
-// 7. Reader Mode — ẩn header/sidebar quảng cáo, chỉ hiện nội dung
-(function(){
-  var btn=document.querySelector('.reader-mode-toggle');
-  if(!btn)return;
-  btn.addEventListener('click',function(){
-    document.body.classList.toggle('reader-mode');
-    btn.textContent=document.body.classList.contains('reader-mode')?'Thoát chế độ đọc':'Chế độ đọc';
-  });
 })();
 
 // 2. Text scramble cho tiêu đề hero — chỉ chạy 1 lần khi tải trang

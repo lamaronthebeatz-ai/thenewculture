@@ -92,9 +92,6 @@
 <main>
 
   <section class="container" style="max-width:820px;padding-top:var(--s-6);">
-    <nav class="byline" style="margin-bottom:var(--s-5);" aria-label="breadcrumb">
-      <a href="index.html">Trang chủ</a> / <a href="nghe-si.html">Nghệ sĩ</a> / Sơn Tùng M-TP
-    </nav>
     <span class="eyebrow">Nghệ sĩ · TNC Selects</span>
     <h1 style="font-size:var(--t-3xl);margin:var(--s-4) 0;">Sơn Tùng M-TP</h1>
     <p class="artist-summary">5 lượt lọt bảng TNC Selects · 2 bài hát · hạng cao nhất #1 (Nhạc Việt)</p>
@@ -707,16 +704,6 @@ if('serviceWorker' in navigator){
     });
   },{rootMargin:'200px'});
   io.observe(sentinel);
-})();
-
-// 7. Reader Mode — ẩn header/sidebar quảng cáo, chỉ hiện nội dung
-(function(){
-  var btn=document.querySelector('.reader-mode-toggle');
-  if(!btn)return;
-  btn.addEventListener('click',function(){
-    document.body.classList.toggle('reader-mode');
-    btn.textContent=document.body.classList.contains('reader-mode')?'Thoát chế độ đọc':'Chế độ đọc';
-  });
 })();
 
 // 2. Text scramble cho tiêu đề hero — chỉ chạy 1 lần khi tải trang
