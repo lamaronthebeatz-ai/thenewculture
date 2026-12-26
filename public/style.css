@@ -2667,6 +2667,9 @@ html.menu-open .promo-banner,html.menu-open .sticky-banner{opacity:0;pointer-eve
   .hero-full__dek,.hero-full__cta{display:none;}
   .hero-full__title{font-size:clamp(1.9rem,2.6vw,2.5rem);line-height:1.12;max-width:24ch;}
 }
+/* 26/12/2026 (Chủ nhiệm): header có viền đậm trên + dưới kiểu tạp chí in */
+.masthead{border-top:3px solid var(--c-ink);border-bottom:3px solid var(--c-ink);}
+.masthead.is-scrolled{box-shadow:none;}
 
 /* ----- ARTICLE BODY ----- */
 .article-body p{margin-bottom:1.4em;}
