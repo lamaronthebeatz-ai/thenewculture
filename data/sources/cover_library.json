@@ -407,7 +407,68 @@
   },
   "guitar": {
    "label": "Ban nhạc biểu diễn",
-   "images": []
+   "images": [
+    {
+     "file": "File:Musician performs on stage with electric guitar during live concert at local venue in evening light.jpg",
+     "file_page": "https://commons.wikimedia.org/wiki/File:Musician_performs_on_stage_with_electric_guitar_during_live_concert_at_local_venue_in_evening_light.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Musician_performs_on_stage_with_electric_guitar_during_live_concert_at_local_venue_in_evening_light.jpg/1280px-Musician_performs_on_stage_with_electric_guitar_during_live_concert_at_local_venue_in_evening_light.jpg",
+     "width": 2300,
+     "height": 1530,
+     "author": "Shixart1985",
+     "license": "CC BY 2.0",
+     "desc": "A musician plays an electric guitar passionately while performing on stage. The venue is filled with energy as the audience enjoys the live music experience late in the evening."
+    },
+    {
+     "file": "File:Musician adjusts effects pedals while performing on stage with electric guitar during live concert at evening event.jpg",
+     "file_page": "https://commons.wikimedia.org/wiki/File:Musician_adjusts_effects_pedals_while_performing_on_stage_with_electric_guitar_during_live_concert_at_evening_event.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Musician_adjusts_effects_pedals_while_performing_on_stage_with_electric_guitar_during_live_concert_at_evening_event.jpg/1280px-Musician_adjusts_effects_pedals_while_performing_on_stage_with_electric_guitar_during_live_concert_at_evening_event.jpg",
+     "width": 6048,
+     "height": 4024,
+     "author": "Shixart1985",
+     "license": "CC BY 2.0",
+     "desc": "Musician kneels on stage while playing an electric guitar, focused on adjusting effects pedals. The atmosphere is lively, filled with lights and energy from the audience."
+    },
+    {
+     "file": "File:Live rock concert performance featuring musicians playing guitar on stage at night with vibrant lighting effects.jpg",
+     "file_page": "https://commons.wikimedia.org/wiki/File:Live_rock_concert_performance_featuring_musicians_playing_guitar_on_stage_at_night_with_vibrant_lighting_effects.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Live_rock_concert_performance_featuring_musicians_playing_guitar_on_stage_at_night_with_vibrant_lighting_effects.jpg/1280px-Live_rock_concert_performance_featuring_musicians_playing_guitar_on_stage_at_night_with_vibrant_lighting_effects.jpg",
+     "width": 2300,
+     "height": 1530,
+     "author": "Shixart1985",
+     "license": "CC BY 2.0",
+     "desc": "Musicians perform on stage during a lively rock concert, showcasing their guitar skills under dynamic lighting. The atmosphere is electric, capturing the energy of the crowd."
+    },
+    {
+     "file": "File:DSC 7853 A musician passionately sings and plays an electric guitar into a microphone during a live indoor performance.jpg",
+     "file_page": "https://commons.wikimedia.org/wiki/File:DSC_7853_A_musician_passionately_sings_and_plays_an_electric_guitar_into_a_microphone_during_a_live_indoor_performance.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/DSC_7853_A_musician_passionately_sings_and_plays_an_electric_guitar_into_a_microphone_during_a_live_indoor_performance.jpg/1280px-DSC_7853_A_musician_passionately_sings_and_plays_an_electric_guitar_into_a_microphone_during_a_live_indoor_performance.jpg",
+     "width": 5568,
+     "height": 3712,
+     "author": "PattayaPatrol",
+     "license": "CC BY-SA 4.0",
+     "desc": "This photo captures a passionate live musical performance in an indoor venue in Klet Kaeo, Sattahip District, Thailand. A male musician with short dark hair sits on a wooden chair, deeply immersed in "
+    },
+    {
+     "file": "File:Live rock music performance at a festival with energetic musicians playing guitars on stage surrounded by lights and smoke.jpg",
+     "file_page": "https://commons.wikimedia.org/wiki/File:Live_rock_music_performance_at_a_festival_with_energetic_musicians_playing_guitars_on_stage_surrounded_by_lights_and_smoke.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Live_rock_music_performance_at_a_festival_with_energetic_musicians_playing_guitars_on_stage_surrounded_by_lights_and_smoke.jpg/1280px-Live_rock_music_performance_at_a_festival_with_energetic_musicians_playing_guitars_on_stage_surrounded_by_lights_and_smoke.jpg",
+     "width": 2300,
+     "height": 1530,
+     "author": "Shixart1985",
+     "license": "CC BY 2.0",
+     "desc": "Musicians perform passionately on stage during a lively rock music festival. Bright lights and smoke enhance the electric atmosphere as the crowd enjoys the event."
+    },
+    {
+     "file": "File:Live rock concert featuring musicians playing electric guitars on stage at night with vibrant lights and an enthusiastic crowd present.jpg",
+     "file_page": "https://commons.wikimedia.org/wiki/File:Live_rock_concert_featuring_musicians_playing_electric_guitars_on_stage_at_night_with_vibrant_lights_and_an_enthusiastic_crowd_present.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Live_rock_concert_featuring_musicians_playing_electric_guitars_on_stage_at_night_with_vibrant_lights_and_an_enthusiastic_crowd_present.jpg/1280px-Live_rock_concert_featuring_musicians_playing_electric_guitars_on_stage_at_night_with_vibrant_lights_and_an_enthusiastic_crowd_present.jpg",
+     "width": 2300,
+     "height": 1530,
+     "author": "Shixart1985",
+     "license": "CC BY 2.0",
+     "desc": "Musicians perform energetically with electric guitars on stage at a live rock concert, illuminated by colorful lights while the audience enjoys the performance at night."
+    }
+   ]
   },
   "piano": {
    "label": "Đàn piano",
