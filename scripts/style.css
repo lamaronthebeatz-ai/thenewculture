@@ -2662,3 +2662,8 @@ html.menu-open .promo-banner,html.menu-open .sticky-banner{opacity:0;pointer-eve
   .article-head__title{font-size:clamp(1.85rem,8.4vw,2.4rem);}
   .article-head__dek{font-size:1.06rem;}
 }
+/* 26/12/2026 (Chủ nhiệm): máy tính làm giống điện thoại — hero chỉ giữ nhãn + tít (bấm tít vào bài) */
+@media (min-width:900px){
+  .hero-full__dek,.hero-full__cta{display:none;}
+  .hero-full__title{font-size:clamp(1.9rem,2.6vw,2.5rem);line-height:1.12;max-width:24ch;}
+}
