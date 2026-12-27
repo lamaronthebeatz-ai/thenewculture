@@ -2671,6 +2671,69 @@ html.menu-open .promo-banner,html.menu-open .sticky-banner{opacity:0;pointer-eve
 .masthead{border-top:3px solid var(--c-ink);border-bottom:3px solid var(--c-ink);}
 .masthead.is-scrolled{box-shadow:none;}
 
+/* ===== 27/12/2026 — Hero trang chủ tràn màn hình, header chìm vào hero (tham chiếu Crack Magazine) =====
+   html.has-hero-overlay do JS gắn khi <main> mở đầu bằng .hero-full (chỉ trang chủ).
+   .masthead.is-over-hero: đang nằm trên hero → nền trong suốt, chữ/logo trắng; cuộn qua hero → về header thường. */
+html.has-hero-overlay .masthead{position:fixed;top:0;left:0;right:0;transition:background .3s ease,border-color .3s ease,color .3s ease;}
+html.has-hero-overlay .masthead.is-over-hero{background:transparent;border-color:transparent;color:#fff;}
+html.has-hero-overlay .masthead.is-over-hero .masthead__main{background:transparent;}
+html.has-hero-overlay .masthead.is-over-hero .icon-btn,
+html.has-hero-overlay .masthead.is-over-hero .burger{color:#fff;}
+html.has-hero-overlay .masthead.is-over-hero .burger__l{background:#fff;}
+html.has-hero-overlay .masthead.is-over-hero .wordmark img,
+html.has-hero-overlay .masthead.is-over-hero .wordmark svg{filter:brightness(0) invert(1);}
+html.has-hero-overlay .masthead.is-over-hero .btn--solid{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.85);}
+/* Đang mở menu hoặc ô tìm kiếm → header đặc như thường để dễ đọc */
+html.has-hero-overlay.menu-open .masthead.is-over-hero,
+html.has-hero-overlay .masthead.is-over-hero.is-searching{background:var(--c-bg);border-color:var(--c-ink);color:var(--c-ink);}
+html.has-hero-overlay.menu-open .masthead.is-over-hero .burger__l,
+html.has-hero-overlay .masthead.is-over-hero.is-searching .burger__l{background:currentColor;}
+html.has-hero-overlay.menu-open .masthead.is-over-hero .icon-btn,
+html.has-hero-overlay.menu-open .masthead.is-over-hero .burger,
+html.has-hero-overlay .masthead.is-over-hero.is-searching .icon-btn,
+html.has-hero-overlay .masthead.is-over-hero.is-searching .burger{color:var(--c-ink);}
+html.has-hero-overlay.menu-open .masthead.is-over-hero .wordmark img,
+html.has-hero-overlay .masthead.is-over-hero.is-searching .wordmark img{filter:none;}
+
+/* Hero cao trọn màn hình */
+html.has-hero-overlay main > .hero-full:first-child{aspect-ratio:auto;height:100vh;height:100svh;min-height:560px;max-height:none;}
+html.has-hero-overlay main > .hero-full:first-child .hero-full__scrim{
+  background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,0) 22%),
+             linear-gradient(0deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.18) 38%,rgba(0,0,0,0) 60%);
+}
+/* Tít chữ không chân đậm, góc dưới trái như Crack */
+html.has-hero-overlay main > .hero-full:first-child .hero-full__content{left:0;bottom:0;max-width:none;padding:0 var(--gutter) clamp(40px,7vh,84px);}
+html.has-hero-overlay main > .hero-full:first-child .hero-full__eyebrow{background:none;padding:0;border-radius:0;font-family:var(--f-body,Inter),sans-serif;font-size:12px;letter-spacing:.12em;margin-bottom:12px;color:#fff;opacity:.92;}
+html.has-hero-overlay main > .hero-full:first-child .hero-full__title{
+  font-family:'Inter',system-ui,sans-serif;font-weight:700;letter-spacing:-0.02em !important;
+  font-size:clamp(1.9rem,7.4vw,2.6rem);line-height:1.08;max-width:16ch;margin:0;text-wrap:balance;
+}
+html.has-hero-overlay main > .hero-full:first-child .hero-full__title a{text-decoration:none;}
+html.has-hero-overlay main > .hero-full:first-child .hero-full__title a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px;}
+@media (min-width:900px){
+  html.has-hero-overlay main > .hero-full:first-child .hero-full__content{padding-left:22vw;padding-bottom:clamp(48px,6vh,80px);}
+  html.has-hero-overlay main > .hero-full:first-child .hero-full__title{font-size:clamp(2.4rem,3.4vw,3.6rem);max-width:15ch;}
+}
+
+/* 27/12/2026 — Hero cuộn (html.hero-scroll do JS gắn): hero cao N màn hình, khung ảnh dính trần */
+html.hero-scroll main > .hero-full:first-child{height:calc(var(--hero-n,3) * 100vh);height:calc(var(--hero-n,3) * 100svh);max-height:none;overflow:visible;cursor:auto;user-select:auto;touch-action:auto;}
+html.hero-scroll main > .hero-full:first-child .hero-slideshow__track{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;}
+html.hero-scroll main > .hero-full:first-child .hero-full-slide{display:block;animation:none;will-change:opacity;}
+html.hero-scroll main > .hero-full:first-child .hero-full__media{animation:none;will-change:transform;}
+html.hero-scroll main > .hero-full:first-child .hero-full__content{will-change:transform,opacity;}
+html.hero-scroll main > .hero-full:first-child .hero-progress{display:none;}
+/* Header: trên hero trong suốt; hết hero trượt xuống mượt với nền đặc */
+html.has-hero-overlay .masthead:not(.is-over-hero){animation:mastIn .45s cubic-bezier(.2,.7,.2,1);}
+@keyframes mastIn{from{transform:translateY(-100%);}to{transform:translateY(0);}}
+/* 27/12/2026 (Chủ nhiệm): tít hero nhỏ, gọn ở góc dưới trái, không lấn ảnh */
+html.has-hero-overlay main > .hero-full:first-child .hero-full__content{padding:0 var(--gutter) 28px;}
+html.has-hero-overlay main > .hero-full:first-child .hero-full__eyebrow{font-size:10px;margin-bottom:8px;}
+html.has-hero-overlay main > .hero-full:first-child .hero-full__title{font-size:1.15rem;line-height:1.22;max-width:22ch;letter-spacing:-0.01em !important;}
+@media (min-width:900px){
+  html.has-hero-overlay main > .hero-full:first-child .hero-full__content{padding-left:clamp(24px,3vw,48px);padding-bottom:36px;}
+  html.has-hero-overlay main > .hero-full:first-child .hero-full__title{font-size:1.35rem;max-width:36ch;}
+}
+
 /* ----- ARTICLE BODY ----- */
 .article-body p{margin-bottom:1.4em;}
 .article-body h2{font-size:var(--t-lg);margin:1.6em 0 0.6em;}
