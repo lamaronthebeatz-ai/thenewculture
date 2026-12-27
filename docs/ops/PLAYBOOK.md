@@ -188,6 +188,7 @@ Không trùng ảnh bìa trong 14 ngày (công cụ tự kiểm 60 bài gần nh
 
 | Sự cố | Xử lý |
 |---|---|
+| curl tải báo Việt ra trang rỗng hoặc 404 (Tiền Phong, Tin tức, Znews, VietnamPlus, VnExpress) | `curl -sL --compressed -A "TNC-newsroom" <url>`; chỉ coi là link chết khi vẫn lỗi sau cách này (27/12/2026). |
 | Post Facebook tự động chỉ chủ Page thấy (reach 1, người ngoài "không xem được") | App Meta "The New Culture" (id 1601497768672929) phải ở trạng thái đã Xuất bản/Live (10/12/2026 đã xuất bản; Privacy URL = /chinh-sach-bao-mat). Kiểm hiển thị công khai: tải `https://www.facebook.com/plugins/post.php?href=<permalink>` không đăng nhập — phải thấy chữ của post |
 | Prompt lịch cũ còn ghi link `thenewculture.pages.dev` (từ 12/12/2026 tên miền chính là thenewculture.net) | Luôn viết link `https://thenewculture.net/...` (bài FB, bình luận link, ảnh BXH); link pages.dev cũ vẫn chạy nhờ chuyển 301 |
 | Cloudflare trả 404 1–3 phút sau build | `verify_live.py` tự lặp; không kết luận lỗi sớm |
@@ -237,6 +238,11 @@ Không trùng ảnh bìa trong 14 ngày (công cụ tự kiểm 60 bài gần nh
 
 ## 10. Bài học (rà soát tuần cập nhật — mới nhất ở trên)
 
+- **27/12/2026** Tải báo Việt bằng curl: luôn `curl -sL --compressed` (Tiền Phong, Tin tức, Znews, VietnamPlus trả gzip/br — 4 lượt tuần này ghi lại cùng lỗi). VnExpress trả 404 với User-Agent mặc định của curl: thêm `-A "TNC-newsroom"` (tên client chung, không giả trình duyệt) trước khi kết luận link chết.
+- **27/12/2026** Ảnh bìa thư viện chung 6/59 bài (cover_ok 90% — sát mục tiêu, tuần trước 94%); 5/6 là bài kinh doanh/pháp lý (`kinh-doanh-am-nhac`, `cong-nghiep-am-nhac`). Trước khi xuống bậc `library_image.py`, thử ảnh chính chủ của sự kiện/cơ quan/nghệ sĩ được nêu trong bài (hội thảo, buổi công bố, trang cơ quan dùng giấy phép mở).
+- **27/12/2026** Bìa BXH tuần: số 1 giữ ngôi nhiều tuần làm MV số 2–4 đều đã dùng → đi tiếp xuống bảng tới MV chưa dùng 14 ngày; BXH không dùng `allow_dup_cover` (§6, phiếu QA 1226-R-7564).
+- **27/12/2026** Facebook 20–26/12: ảnh 14 post, 19,1 lượt xem/post, 14 lượt bấm; link 4 post, 7,8 lượt xem/post, 0 bấm — tuần thứ ba liên tiếp ảnh hơn link, giữ tỉ lệ ảnh cao.
+- **27/12/2026** Kiểm định 15+ khẳng định (Hò Dô 2026, đề cử Làn Sóng Xanh, số liệu concert của Bộ VHTTDL, phép tính tương tác YouTube): 0 sai.
 - **20/12/2026** Trần 45 bài/tuần: chỉ đếm bằng `scripts/newsdesk/cap.py` — tuần 13–19/12 các bàn tự viết câu đếm, ra 45 đến 54, có lượt bỏ sai.
 - **20/12/2026** Tít ≤ 110 ký tự: 6 bài tuần này vượt (bản tin, tin số liệu Spotify). Viết tít 1 ý chính, đưa vế phụ xuống sapo.
 - **20/12/2026** Lượt bỏ/thiếu bài vì ảnh hoặc nguồn = 16 (KPI ≤ 4): ảnh không còn là lý do bỏ (thang §6 tới `library_image.py`); thiếu nguồn B thứ hai → tìm nguồn chính chủ (Ticketbox/Vticket JSON-LD, kênh YouTube chính thức) trước khi bỏ.
