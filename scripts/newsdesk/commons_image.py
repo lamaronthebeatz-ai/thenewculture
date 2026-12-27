@@ -6,7 +6,7 @@ Dùng:
 In JSON: {ok, file_page, author, license, license_url, width, height, cover_image_url,
           cover_credit, reused, problems}
 ok=false khi: không đọc được trang, giấy phép không phải CC/PD/CC0, thiếu tác giả,
-ảnh dọc hoặc rộng < 960px (cảnh báo nhẹ hơn: problems), hoặc đã dùng ở 60 bài gần nhất (~14 ngày).
+ảnh dọc rộng < 1080px hoặc rộng < 960px (cảnh báo nhẹ hơn: problems), hoặc đã dùng ở 60 bài gần nhất (~14 ngày).
 Gặp 429: tự thử lại 2 lần (8s, 20s); vẫn lỗi → KHÔNG bỏ bài, chuyển openverse_image.py → library_image.py (PLAYBOOK §6).
 
 Đọc thẳng trang File: (API Commons hay trả 429), dùng UA bot tự khai — KHÔNG giả
@@ -98,8 +98,9 @@ def main():
         fatal.append("không đọc được tác giả")
     if w and w < 960:
         out["problems"].append(f"ảnh hẹp {w}px (< 960)")
-    if w and h and h > w:
-        out["problems"].append("ảnh dọc (bìa cần ảnh ngang)")
+    # 28/12/2026 (Chủ nhiệm): trang bài nhận ảnh bìa dọc; thẻ trang chủ/hero vẫn cắt 16:9 ở giữa ảnh
+    if w and h and h > w and w < 1080:
+        out["problems"].append(f"ảnh dọc hẹp {w}px (ảnh dọc cần rộng ≥ 1080)")
     try:
         used = [c for c in common.recent_covers(60) if fn in c or name in urllib.parse.unquote(c)]
     except Exception:
