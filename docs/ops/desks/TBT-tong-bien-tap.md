@@ -61,6 +61,7 @@ Với từng bài (đọc tít, sapo, 2 đoạn đầu, câu có số liệu —
 
 ## 3. Trang chủ (luật PLAYBOOK §7)
 **Ghim Hero:** không còn bài ghim (Chủ nhiệm bỏ ghim `best-of-the-year-2026-20-bai-hat-viet` ngày 27/12/2026); xoay đủ 3 ô theo luật dưới.
+**Ảnh Hero/Cover phải độ phân giải cao, nét (Chủ nhiệm 27/12/2026):** trước khi bật `hero_priority`/`featured` chạy `python3 scripts/newsdesk/image_quality.py --slug <slug> --strict-hero` — chỉ chọn bài **OK** (ngang ≥ 1280 px, nét ≥ 1000; ưu tiên ngang ≥ 1920). Cuối lượt chạy `image_quality.py --hero`: ô nào XX → thay bài khác. Ảnh khung video mờ/vỡ hạt không bao giờ lên Hero.
 Ứng viên: bài published ≤ 4 ngày + bài đang hero/featured. HERO đúng 3 bài, ≤ 72 giờ, ≥ 1 (ưu tiên 2) bài Việt Nam,
 ảnh bìa liên quan (không "Ảnh minh họa"), không 2 bài cùng sự kiện, không 3 bài cùng tiểu mục; bản tin ngày không lên Hero.
 COVER STORY: 1 bài featured, không trùng Hero, ưu tiên phân tích/chuyên sâu/kiến thức dài; giữ tối đa 3–4 ngày.
