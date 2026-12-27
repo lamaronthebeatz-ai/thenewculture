@@ -153,7 +153,7 @@ Không trùng ảnh bìa trong 14 ngày (công cụ tự kiểm 60 bài gần nh
 
 **Ảnh nghệ sĩ cung cấp (yêu cầu chủ tạp chí 07/12/2026)**: khi nghệ sĩ/ê-kíp gửi tệp ảnh và đồng ý cho TNC dùng, bài về nghệ sĩ đó PHẢI chèn thêm ảnh giữa bài (bài chân dung/giới thiệu: 3–5 ảnh; tin phát hành: 2–3 ảnh), ngoài ảnh bìa. Cách làm: tải ảnh gốc, chọn ảnh khác nhau (cận mặt, toàn thân, concept), thu về rộng 1200px (JPEG ~80%), lưu `public/uploads/<nghe-si>/<ten>.jpg` (commit qua PR); ảnh bìa cắt khổ ngang 1920×1080 từ ảnh gốc (không méo, không chữ đè). Trong body: 1 ảnh đứng riêng `![Chú thích. Ảnh: <nhiếp ảnh gia>](/uploads/...)`; 2 ảnh trở lên viết liền nhau mỗi dòng 1 ảnh trong cùng đoạn → site tự xếp lưới 2 cột. Đặt ảnh sau các H2, không đặt 2 khối ảnh liền nhau. Chú thích luôn ghi tên nhiếp ảnh gia.
 
-**Kỹ thuật**: ảnh ngang ≥ 960px; build tự lưu mọi ảnh bìa ngoài về `img/covers/` (trừ ảnh ban biên tập tải lên Supabase Storage). Không trùng ảnh 15 bài gần nhất trừ bài tiếp nối cùng sự kiện. Mẫu credit:
+**Kỹ thuật**: ảnh ngang ≥ 960px, hoặc **ảnh dọc ≥ 1080px rộng** (từ 28/12/2026 trang bài hiện ảnh bìa theo tỉ lệ gốc, ảnh dọc cao trọn màn hình; thẻ trang chủ/Hero vẫn cắt 16:9 ở giữa nên chủ thể phải nằm giữa ảnh; Hero vẫn ưu tiên ảnh ngang); build tự lưu mọi ảnh bìa ngoài về `img/covers/` (trừ ảnh ban biên tập tải lên Supabase Storage). Không trùng ảnh 15 bài gần nhất trừ bài tiếp nối cùng sự kiện. Mẫu credit:
 - `Ảnh: khung hình MV "<tên>" — kênh YouTube chính thức <kênh> (<link video>)`
 - `Ảnh: <bối cảnh — ><tác giả/chủ thể>, nguồn: <chủ thể> (<trang nguồn>)`
 - `Ảnh: <tác giả>, Wikimedia Commons, <giấy phép> (<link File:>)` · ảnh minh họa chung thêm tiền tố "Ảnh minh họa".

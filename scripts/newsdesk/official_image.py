@@ -138,7 +138,7 @@ def generic(url, source_page, owner, author, context):
         if w and w < 960:
             out["problems"].append(f"ảnh hẹp {w}px (< 960)")
         if w and h and h > w:
-            out["problems"].append("ảnh dọc — bìa sẽ bị cắt mạnh, ưu tiên ảnh ngang")
+            out["problems"].append("ảnh dọc — trang bài hiện trọn; thẻ trang chủ/hero cắt 16:9 ở giữa, kiểm chủ thể nằm giữa ảnh")
     except Exception as e:
         out["problems"].append(f"FATAL không tải được ảnh: {e}")
     who = author or owner
