@@ -2769,6 +2769,8 @@ def footer():
     ticking=true;
     requestAnimationFrame(update);
   }
+  /* 28/12: ảnh bìa cao theo ảnh gốc — tính lại khi ảnh tải xong/đổi khổ màn hình */
+  if(hero){var hi=hero.querySelector('img');if(hi&&!hi.complete)hi.addEventListener('load',onScroll);window.addEventListener('resize',onScroll);window.addEventListener('load',onScroll);}
   window.addEventListener('scroll',onScroll,{passive:true});
   update();
 })();
@@ -2904,6 +2906,13 @@ if('serviceWorker' in navigator){
 })();
 
 // 28/12/2026 (Chủ nhiệm): bỏ hero cuộn — trang chủ quay lại tự chuyển 5 giây (slideshow phía trên).
+
+// 28/12/2026 — ảnh bìa trang bài giữ đúng tỉ lệ gốc; ảnh dọc gắn .is-portrait (máy tính hiện cao trọn màn hình, nền mờ hai bên)
+(function(){
+  var m=document.querySelector('.article-cover__media');if(!m)return;var img=m.querySelector('img');if(!img)return;
+  function mark(){if(img.naturalWidth)m.classList.toggle('is-portrait',img.naturalHeight>img.naturalWidth*1.02);}
+  if(img.complete)mark();else img.addEventListener('load',mark);
+})();
 
 // 2. Text scramble cho tiêu đề hero — chỉ chạy 1 lần khi tải trang
 (function(){
@@ -5622,7 +5631,7 @@ def _render_article_page_std(a):
   {render_sticky_ads_sidebar()}
   <article>
     <figure class="article-cover">
-      <div class="article-cover__media">{zoom(a)}<div class="article-cover__scrim"></div></div>
+      <div class="article-cover__media"{f' style="--cover-bg:url({_esc(a.get("cover",""))})"' if a.get("cover") else ''}>{zoom(a, eager=True)}<div class="article-cover__scrim"></div></div>
     </figure>
     <header class="container article-head">
       <a class="article-head__label" href="{series_url(s['slug'])}">{s['name']}</a>
