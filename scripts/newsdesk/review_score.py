@@ -3,7 +3,7 @@
 
 Thang công khai 0.0–10.0 (1 chữ số thập phân), nhãn theo bảng Chủ nhiệm duyệt. Điểm cuối = trung bình có trọng số
 của 5 tiêu chí; MỖI tiêu chí phải có căn cứ kiểm chứng được (evidence: link/dữ kiện). Tiêu chí không đủ căn cứ ghi
-"na" → bị loại và trọng số chia lại; còn < 3 tiêu chí có căn cứ → KHÔNG chấm điểm (đăng không điểm hoặc bỏ lượt).
+"na" → bị loại và trọng số chia lại; còn < 3 tiêu chí có căn cứ → phải bổ sung căn cứ; từ 27/12/2026 không đăng review không điểm.
 
   python3 scripts/newsdesk/review_score.py rubric <file.json>          # tính điểm + kiểm hiệu chuẩn
   python3 scripts/newsdesk/review_score.py spotify "<tên album nghệ sĩ>" | --album <id/url>   # dữ kiện phát hành chính thức
@@ -12,7 +12,6 @@ của 5 tiêu chí; MỖI tiêu chí phải có căn cứ kiểm chứng đượ
 
 file.json: {"release_title","artist","genres":[slug…],"release_date":"YYYY-MM-DD","release_info","label":"<hãng đĩa từ spotify>","related":[…],
             "spotify":"https://open.spotify.com/album/…","artwork_url":"https://i.scdn.co/…",
-            "no_score": false,   # true cho Track-by-track / Producer Reviews
             "criteria":{"concept":{"score":7.5,"evidence":"…"}, "writing":{…}, "production":{…},
                         "performance":{…} | "na", "impact":{…}}}
 """
@@ -48,8 +47,8 @@ def published_scores():
 
 
 def compute(rub):
-    if rub.get("no_score"):  # Track-by-track / Producer Reviews: phân tích không chấm điểm tổng (R-phe-binh.md §3)
-        return None, ["no_score: định dạng phân tích không chấm điểm"], {}
+    if rub.get("no_score"):  # bỏ từ 27/12/2026: Chủ nhiệm yêu cầu MỌI review đều chấm điểm (kể cả Track-by-track/Producer)
+        sys.exit("no_score không còn được phép (Chủ nhiệm 27/12/2026): mọi định dạng review đều chấm điểm — bỏ khóa no_score")
     crit, used, problems = rub.get("criteria") or {}, {}, []
     for k, (w, name, _) in CRITERIA.items():
         c = crit.get(k)
@@ -65,7 +64,7 @@ def compute(rub):
             sys.exit(f"{name}: điểm {sc} ngoài 0–10")
         used[k] = (w, sc)
     if len(used) < 3:
-        return None, problems + ["< 3 tiêu chí có căn cứ → KHÔNG chấm điểm (đăng không điểm hoặc bỏ lượt)"], used
+        return None, problems + ["< 3 tiêu chí có căn cứ → chưa chấm được: bổ sung căn cứ tới khi đủ ≥ 3 tiêu chí (không đăng review không điểm)"], used
     tw = sum(w for w, _ in used.values())
     score = round(sum(w * s for w, s in used.values()) / tw + 1e-9, 1)
     return score, problems, used
