@@ -2733,3 +2733,11 @@ html.has-hero-overlay main > .hero-full:first-child .hero-full__title{font-size:
   html.has-hero-overlay main > .hero-full:first-child .hero-full__content{padding-left:clamp(24px,3vw,48px);padding-bottom:36px;}
   html.has-hero-overlay main > .hero-full:first-child .hero-full__title{font-size:1.35rem;max-width:36ch;}
 }
+/* 27/12/2026 (Chủ nhiệm): iPhone — khi thanh Safari thu lại, 100svh để hở dải đen dưới chân hero.
+   Khung ảnh dùng 100lvh (chiều cao lớn nhất của màn hình) để luôn phủ kín; tít đặt theo 100svh để không bị thanh công cụ che. */
+html.has-hero-overlay main > .hero-full:first-child{height:100vh;height:100lvh;}
+html.hero-scroll main > .hero-full:first-child{height:calc(var(--hero-n,3) * 100vh);height:calc((var(--hero-n,3) - 1) * 100svh + 100lvh);}
+html.hero-scroll main > .hero-full:first-child .hero-slideshow__track{height:100vh;height:100lvh;}
+@supports (height:100lvh){
+  html.has-hero-overlay main > .hero-full:first-child .hero-full__content{bottom:calc(100lvh - 100svh);}
+}
