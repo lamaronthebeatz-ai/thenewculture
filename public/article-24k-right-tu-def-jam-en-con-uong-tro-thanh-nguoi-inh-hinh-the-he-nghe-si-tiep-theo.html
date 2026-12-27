@@ -28,7 +28,7 @@
 <meta name="twitter:description" content="Sau sáu năm đồng hành cùng Def Jam Vietnam, 24k.Right được bổ nhiệm vào vị trí Artists Strategy Advisor, trở thành người tham gia định hướng chiến lược phát …">
 <meta name="twitter:image" content="https://thenewculture.net/uploads/3895.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..800;1,6..72,400..700&family=Inter:wght@400..900&family=Anton&display=swap" rel="stylesheet"><meta name="view-transition" content="same-origin">
-<link rel="stylesheet" href="style.css?v=01d5ebb786">
+<link rel="stylesheet" href="style.css?v=8a95fd6a53">
 <link rel="alternate" type="application/rss+xml" title="The New Culture" href="rss.xml">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "24k.Right: Từ Def Jam đến con đường trở thành người định hình thế hệ nghệ sĩ tiếp theo", "description": "Sau sáu năm đồng hành cùng Def Jam Vietnam, 24k.Right được bổ nhiệm vào vị trí Artists Strategy Advisor, trở thành người tham gia định hướng chiến lược phát triển nghệ sĩ của hãng.", "image": ["https://thenewculture.net/uploads/3895.jpg"], "datePublished": "2026-07-13T07:00:00+00:00", "dateModified": "2026-07-13T07:00:00+00:00", "inLanguage": "vi-VN", "author": {"@type": "Person", "name": "Lamar", "url": "https://thenewculture.net/author-lamar"}, "publisher": {"@type": "Organization", "name": "The New Culture", "logo": {"@type": "ImageObject", "url": "https://thenewculture.net/favicon.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thenewculture.net/article-24k-right-tu-def-jam-en-con-uong-tro-thanh-nguoi-inh-hinh-the-he-nghe-si-tiep-theo"}, "articleSection": "Chân dung", "keywords": "#24k.right, #Defjam, #TNC, #TNCRadar"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://thenewculture.net/"}, {"@type": "ListItem", "position": 2, "name": "Chân dung", "item": "https://thenewculture.net/category-chan-dung"}, {"@type": "ListItem", "position": 3, "name": "24k.Right: Từ Def Jam đến con đường trở thành người định hình thế hệ nghệ sĩ tiếp theo"}]}</script>
 </head>
@@ -96,6 +96,9 @@
   <div class="ad-sidebar ad-sidebar--right"></div>
 
   <article>
+    <figure class="article-cover">
+      <div class="article-cover__media"><img class="media__zoom" src="/uploads/3895.jpg" alt="" loading="lazy"><div class="article-cover__scrim"></div></div>
+    </figure>
     <header class="container article-head">
       <a class="article-head__label" href="category-chan-dung.html">Chân dung</a>
       <h1 class="article-head__title">24k.Right: Từ Def Jam đến con đường trở thành người định hình thế hệ nghệ sĩ tiếp theo</h1>
@@ -103,11 +106,6 @@
       <div class="article-head__by">Bởi <span class="article-head__author"><a href="author-lamar.html">Lamar</a></span></div>
       <div class="article-head__meta">13 Tháng 7, 2026</div>
     </header>
-
-    <div class="container" style="max-width:1100px;margin-block:var(--s-6);">
-      <div class="media media--16-9"><img class="media__zoom" src="/uploads/3895.jpg" alt="" loading="lazy"></div>
-      <p class="byline" style="text-align:right;margin-top:var(--s-2);">Def Jam Vietnam</p>
-    </div>
 
     <div class="container article-body" style="max-width:680px;font-size:var(--t-md);line-height:1.8;">
       <p>Trong nhiều năm qua, <a href="profile-24k.right.html">24k.Right</a> là một trong số ít rapper Việt Nam gắn bó với Def Jam Recordings Vietnam ngay từ những ngày đầu hãng đĩa này đặt nền móng tại thị trường trong nước. Tuy nhiên, điều đáng chú ý ở hành trình của anh không chỉ nằm ở những sản phẩm âm nhạc, mà còn ở cách vai trò của một rapper dần mở rộng sang tư duy chiến lược và phát triển nghệ sĩ.</p>
@@ -121,6 +119,8 @@
 
     <div class="container ranking-wrap">
     </div>
+
+    <p class="container byline article-cover__credit">Def Jam Vietnam</p>
 
     <div class="container" style="max-width:680px;margin-top:var(--s-6);display:flex;gap:var(--s-2);flex-wrap:wrap;">
       <a href="tag-24k-right.html" class="tag">#24k.right</a><a href="tag-defjam.html" class="tag">#Defjam</a><a href="tag-tnc.html" class="tag">#TNC</a><a href="tag-tncradar.html" class="tag">#TNCRadar</a>
@@ -624,14 +624,14 @@
 (function(){
   var header=document.querySelector('.masthead');
   if(!header)return;
-  var hero=document.querySelector('main > .hero-full:first-child');
+  var hero=document.querySelector('main > .hero-full:first-child')||document.querySelector('main .article-cover'); /* 27/12: trang bài — ảnh bìa tràn ngang, header trong suốt */
   if(hero)document.documentElement.classList.add('has-hero-overlay');
   var ticking=false;
   function update(){
     ticking=false;
     header.classList.toggle('is-scrolled',window.scrollY>4);
     /* 27/12/2026: trang chủ — header trong suốt nằm trên hero, đặc lại khi cuộn qua hero */
-    if(hero){var over=hero.getBoundingClientRect().bottom>header.offsetHeight;header.classList.toggle('is-over-hero',over);}
+    if(hero){var over=hero.getBoundingClientRect().bottom>header.offsetHeight;header.classList.toggle('is-over-hero',over);document.documentElement.classList.toggle('is-over-hero',over);}
   }
   function onScroll(){
     if(ticking)return;

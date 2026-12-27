@@ -28,7 +28,7 @@
 <meta name="twitter:description" content="Tháng 7/2026, câu chuyện xoay quanh album HVL của MCK nhanh chóng vượt ra khỏi phạm vi của một sản phẩm âm nhạc để trở thành chủ đề được thảo luận rộng rãi v…">
 <meta name="twitter:image" content="https://fbszztwnkyvvrrstpcmr.supabase.co/storage/v1/object/public/media/articles/cover/ebe64e1e-d15b-403c-a5ca-d87b76e4c347.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..800;1,6..72,400..700&family=Inter:wght@400..900&family=Anton&display=swap" rel="stylesheet"><meta name="view-transition" content="same-origin">
-<link rel="stylesheet" href="style.css?v=01d5ebb786">
+<link rel="stylesheet" href="style.css?v=8a95fd6a53">
 <link rel="alternate" type="application/rss+xml" title="The New Culture" href="rss.xml">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Có hay không sự bóp nghẹt sáng tạo của nghệ sĩ thông qua “thuần phong mỹ tục”?", "description": "Tháng 7/2026, câu chuyện xoay quanh album HVL của MCK nhanh chóng vượt ra khỏi phạm vi của một sản phẩm âm nhạc để trở thành chủ đề được thảo luận rộng rãi về chính sách quản lý văn hóa và quyền tự do sáng tạo tại Việt Nam.", "image": ["https://fbszztwnkyvvrrstpcmr.supabase.co/storage/v1/object/public/media/articles/cover/ebe64e1e-d15b-403c-a5ca-d87b76e4c347.webp"], "datePublished": "2026-08-01T05:14:00+00:00", "dateModified": "2026-08-01T05:14:00+00:00", "inLanguage": "vi-VN", "author": {"@type": "Person", "name": "Lamar", "url": "https://thenewculture.net/author-lamar"}, "publisher": {"@type": "Organization", "name": "The New Culture", "logo": {"@type": "ImageObject", "url": "https://thenewculture.net/favicon.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thenewculture.net/article-thuan-phong-my-tuc-mck"}, "articleSection": "Phân tích", "keywords": ""}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://thenewculture.net/"}, {"@type": "ListItem", "position": 2, "name": "Phân tích", "item": "https://thenewculture.net/category-phan-tich"}, {"@type": "ListItem", "position": 3, "name": "Có hay không sự bóp nghẹt sáng tạo của nghệ sĩ thông qua “thuần phong mỹ tục”?"}]}</script>
 </head>
@@ -96,6 +96,9 @@
   <div class="ad-sidebar ad-sidebar--right"></div>
 
   <article>
+    <figure class="article-cover">
+      <div class="article-cover__media"><img class="media__zoom" src="https://fbszztwnkyvvrrstpcmr.supabase.co/storage/v1/object/public/media/articles/cover/ebe64e1e-d15b-403c-a5ca-d87b76e4c347.webp" alt="" loading="lazy"><div class="article-cover__scrim"></div></div>
+    </figure>
     <header class="container article-head">
       <a class="article-head__label" href="category-phan-tich.html">Phân tích</a>
       <h1 class="article-head__title">Có hay không sự bóp nghẹt sáng tạo của nghệ sĩ thông qua “thuần phong mỹ tục”?</h1>
@@ -103,11 +106,6 @@
       <div class="article-head__by">Bởi <span class="article-head__author"><a href="author-lamar.html">Lamar</a></span></div>
       <div class="article-head__meta">1 Tháng 8, 2026</div>
     </header>
-
-    <div class="container" style="max-width:1100px;margin-block:var(--s-6);">
-      <div class="media media--16-9"><img class="media__zoom" src="https://fbszztwnkyvvrrstpcmr.supabase.co/storage/v1/object/public/media/articles/cover/ebe64e1e-d15b-403c-a5ca-d87b76e4c347.webp" alt="" loading="lazy"></div>
-      <p class="byline" style="text-align:right;margin-top:var(--s-2);">Tuổi Trẻ Online</p>
-    </div>
 
     <div class="container article-body" style="max-width:680px;font-size:var(--t-md);line-height:1.8;">
       <p>Có hay không sự bóp nghẹt sáng tạo của nghệ sĩ thông qua “thuần phong mỹ tục”?</p>
@@ -126,6 +124,8 @@
 
     <div class="container ranking-wrap">
     </div>
+
+    <p class="container byline article-cover__credit">Tuổi Trẻ Online</p>
 
     <div class="container" style="max-width:680px;margin-top:var(--s-6);display:flex;gap:var(--s-2);flex-wrap:wrap;">
       
@@ -633,14 +633,14 @@
 (function(){
   var header=document.querySelector('.masthead');
   if(!header)return;
-  var hero=document.querySelector('main > .hero-full:first-child');
+  var hero=document.querySelector('main > .hero-full:first-child')||document.querySelector('main .article-cover'); /* 27/12: trang bài — ảnh bìa tràn ngang, header trong suốt */
   if(hero)document.documentElement.classList.add('has-hero-overlay');
   var ticking=false;
   function update(){
     ticking=false;
     header.classList.toggle('is-scrolled',window.scrollY>4);
     /* 27/12/2026: trang chủ — header trong suốt nằm trên hero, đặc lại khi cuộn qua hero */
-    if(hero){var over=hero.getBoundingClientRect().bottom>header.offsetHeight;header.classList.toggle('is-over-hero',over);}
+    if(hero){var over=hero.getBoundingClientRect().bottom>header.offsetHeight;header.classList.toggle('is-over-hero',over);document.documentElement.classList.toggle('is-over-hero',over);}
   }
   function onScroll(){
     if(ticking)return;

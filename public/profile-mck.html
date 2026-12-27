@@ -28,7 +28,7 @@
 <meta name="twitter:description" content="MCK (tên thật Trần Lê Hoàng Long, sinh năm 2000) là rapper Gen Z tài năng, nổi bật nhờ flow mượt, melody rap cảm xúc và hit liên tục như Tại Vì Sao, Chỉ Một …">
 <meta name="twitter:image" content="https://thenewculture.net/og-default.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..800;1,6..72,400..700&family=Inter:wght@400..900&family=Anton&display=swap" rel="stylesheet"><meta name="view-transition" content="same-origin">
-<link rel="stylesheet" href="style.css?v=01d5ebb786">
+<link rel="stylesheet" href="style.css?v=8a95fd6a53">
 <link rel="alternate" type="application/rss+xml" title="The New Culture" href="rss.xml">
 
 </head>
@@ -531,14 +531,14 @@
 (function(){
   var header=document.querySelector('.masthead');
   if(!header)return;
-  var hero=document.querySelector('main > .hero-full:first-child');
+  var hero=document.querySelector('main > .hero-full:first-child')||document.querySelector('main .article-cover'); /* 27/12: trang bài — ảnh bìa tràn ngang, header trong suốt */
   if(hero)document.documentElement.classList.add('has-hero-overlay');
   var ticking=false;
   function update(){
     ticking=false;
     header.classList.toggle('is-scrolled',window.scrollY>4);
     /* 27/12/2026: trang chủ — header trong suốt nằm trên hero, đặc lại khi cuộn qua hero */
-    if(hero){var over=hero.getBoundingClientRect().bottom>header.offsetHeight;header.classList.toggle('is-over-hero',over);}
+    if(hero){var over=hero.getBoundingClientRect().bottom>header.offsetHeight;header.classList.toggle('is-over-hero',over);document.documentElement.classList.toggle('is-over-hero',over);}
   }
   function onScroll(){
     if(ticking)return;
