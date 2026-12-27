@@ -125,6 +125,8 @@ def main():
             ex = r.get("extra") or {}
             if r.get("score") is None and not ex:
                 v("Q9", "R", f"{s}: review chưa có dòng bảng reviews (tác phẩm/nghệ sĩ/điểm/ảnh bìa)"); continue
+            if r.get("score") is None and not ex.get("pending_score") and day >= dt.date(2026, 12, 27):
+                v("Q9", "R", f"{s}: review chưa có điểm — mọi review phải chấm điểm (Chủ nhiệm 27/12/2026)")
             if r.get("score") is not None and len(ex.get("rubric_used") or []) < 3:
                 v("Q9", "R", f"{s}: có điểm nhưng rubric < 3 tiêu chí có căn cứ (review_score.py)")
             if r.get("score") is not None and float(r["score"]) >= 8.5 and not ex.get("tbt_ok"):

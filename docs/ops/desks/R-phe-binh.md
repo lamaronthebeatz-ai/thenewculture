@@ -34,14 +34,14 @@ lấy định dạng kế tiếp trong bảng, KHÔNG bỏ lượt):
 | T2 | **Album Reviews** — phê bình album có hệ thống, chuyên sâu | `danh-gia-album` | `review-album` | 900–1.300 | có |
 | T3 | **Track Reviews** — 1 ca khúc/MV như tác phẩm độc lập | `danh-gia-single-mv` | `review-single` | 600–900 | có |
 | T4 | **EP Reviews** — định dạng chưa có hệ thống đánh giá riêng ở VN | `danh-gia-ep` | `review-album` | 800–1.100 | có |
-| T5 | **Producer Reviews** — vai trò nhà sản xuất trong 1 phát hành/1 giai đoạn: âm thanh, phối khí, dấu ấn | `danh-gia-producer` | `review-producer` | 1.200–1.800 | không (`no_score`) |
+| T5 | **Producer Reviews** — vai trò nhà sản xuất trong 1 phát hành/1 giai đoạn: âm thanh, phối khí, dấu ấn | `danh-gia-producer` | `review-producer` | 1.200–1.800 | có — chấm phần việc nhà sản xuất (sáng tác `na` nếu không viết lời) |
 | T6 | **Live Reviews** khi có đêm diễn/festival đáng kể trong 10 ngày (căn cứ: setlist, video chính thức, mô tả BTC, phóng sự ảnh); không có → **Album Reviews** | `danh-gia-live` | `review-live` | 800–1.200 | có |
-| T7 | **Track-by-track Analysis** — album quan trọng (đã/chưa review): từng bài, cấu trúc, ý tưởng xuyên suốt | `danh-gia-track-by-track` | `review-tbt` | 1.500–2.500 | không (`no_score`) |
+| T7 | **Track-by-track Analysis** — album quan trọng (đã/chưa review): từng bài, cấu trúc, ý tưởng xuyên suốt | `danh-gia-track-by-track` | `review-tbt` | 1.500–2.500 | có |
 | CN | **Retrospective Reviews** — tái thẩm định album Việt kinh điển (≥ 10 năm, nhân dịp kỷ niệm/tái bản) — hoặc **Reissue Reviews** khi có remaster/deluxe/archival | `danh-gia-retrospective` · `danh-gia-reissue` | `review-retro` · `review-album` | 1.200–1.800 · 900–1.300 | có |
 
 Chọn tác phẩm: phát hành Việt Nam ≤ 21 ngày cho Album/Track/EP; quốc tế có ý nghĩa với khán giả Việt ≤ 25% số bài/tháng.
 Dò trùng 30 ngày; không review lại tác phẩm đã có review cùng định dạng. Series nội bộ `tnc-reviews` (Retrospective/Reissue: `tnc-origins`).
-Track-by-track/Producer vẫn ghi bảng `reviews` (tác phẩm, nghệ sĩ, ảnh bìa, dòng nhạc) với `"no_score": true` trong rubric.json.
+**Mọi định dạng đều chấm điểm** (Chủ nhiệm 27/12/2026) — kể cả Track-by-track và Producer Reviews; khóa `no_score` đã bỏ (tool báo lỗi). Đoạn minh bạch nêu tiêu chí nào không tính và vì sao.
 **Bàn R miễn trần 45 bài/tuần** (Chủ nhiệm duyệt 19/12/2026): bài Reviews không bị trần và không tính vào trần của các bàn khác — KHÔNG bỏ lượt vì trần.
 
 ## 4. Giọng văn & cấu trúc — chuyên nghiệp, uy tín
@@ -77,7 +77,7 @@ Quy trình:
 1. `python3 scripts/newsdesk/review_score.py spotify "<album nghệ sĩ>"` → tracklist, thời lượng, hãng, ngày phát hành, `artwork_url`.
 2. Viết `rubric.json` (mẫu trong docstring của tool): mỗi tiêu chí `{"score": x.x, "evidence": "<dữ kiện + link>"}`; thiếu căn cứ → `"na"`.
 3. `review_score.py rubric rubric.json` → điểm cuối (trung bình có trọng số, tiêu chí `na`/căn cứ mỏng bị loại và chia lại trọng số;
-   < 3 tiêu chí có căn cứ → **không chấm điểm**: đăng review không điểm hoặc bỏ).
+   < 3 tiêu chí có căn cứ → **chưa được đăng**: tìm thêm căn cứ (credit, lời bài, video chính thức) tới khi đủ 3; không đăng review không điểm — QA Q9 bắt lỗi).
 4. **Hiệu chuẩn** (tool tự cảnh báo): điểm là so sánh với chuẩn chung, không phải khen xã giao. Mục tiêu phân bố: trung vị ~6.8–7.2;
    ≥ 9.0 tối đa ~5%/năm. **Điểm ≥ 8.5**: KHÔNG tự công bố — ghi `score` = null và `extra.pending_score` = điểm (sửa SQL do tool sinh),
    tạo phiếu cho TBT (`assign.py add --desk TBT … --topic "Xác nhận điểm <x> review <slug>"`, nếu `--desk` không nhận TBT thì ghi runlog `--issue`); TBT xác nhận mới hiện điểm (QA Q9).
