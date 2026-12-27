@@ -384,7 +384,6 @@
   if(!root)return;
   var slides=Array.prototype.slice.call(root.querySelectorAll('.hero-full-slide'));
   if(slides.length<2)return;
-  if(root.matches('main > .hero-full:first-child'))return; /* 27/12/2026: trang chủ dùng hero cuộn (IIFE 'Hero cuộn' bên dưới) */
   var current=0;
   var intervalMs=parseInt(root.getAttribute('data-slide-interval'),10)||5000;
   var timer=null;
@@ -706,7 +705,6 @@
 (function(){
   var heroSection=document.querySelector('.hero-full');
   if(!heroSection||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  if(heroSection.matches('main > .hero-full:first-child'))return; /* 27/12/2026: hero cuộn trang chủ tự lo chuyển động */
   var slideshowRoot=document.querySelector('[data-slideshow]');
   var MEDIA_RATE=0.25;
   var CONTENT_RATE=0.12;
@@ -815,40 +813,7 @@ if('serviceWorker' in navigator){
   io.observe(sentinel);
 })();
 
-// 27/12/2026 — Hero cuộn trang chủ (tham chiếu Crack Magazine, Chủ nhiệm gửi video):
-// hero cao N màn hình, khung ảnh dính trần; cuộn xuống thì ảnh sau hiện dần đè ảnh trước
-// (mờ + phóng nhẹ), tít trượt lên rồi mờ đi. Hết hero → header trượt xuống, nền đặc.
-(function(){
-  var root=document.querySelector('main > .hero-full:first-child');
-  if(!root)return;
-  var slides=Array.prototype.slice.call(root.querySelectorAll('.hero-full-slide'));
-  var n=slides.length;
-  if(n<2||window.matchMedia('(prefers-reduced-motion: reduce)').matches){if(n)slides.forEach(function(s,i){s.classList.toggle('is-active',i===0);});return;}
-  document.documentElement.classList.add('hero-scroll');
-  root.style.setProperty('--hero-n',n);
-  var ticking=false;
-  function clamp(x){return x<0?0:x>1?1:x;}
-  function update(){
-    ticking=false;
-    var vh=window.innerHeight, top=root.getBoundingClientRect().top;
-    var p=-top/vh; /* 0..n-1 khi đang trong hero */
-    for(var i=0;i<n;i++){
-      var s=slides[i], m=s.querySelector('.hero-full__media'), c=s.querySelector('.hero-full__content');
-      var enter=i===0?1:clamp(p-(i-1)-0.35)/0.65;  /* ảnh i hiện dần ở 35%→100% chặng trước */
-      enter=i===0?1:clamp(enter);
-      var local=p-i; /* tiến độ trong chặng của slide i */
-      s.style.opacity=enter;
-      s.style.zIndex=i+1;
-      s.style.pointerEvents=(local>-0.5&&local<0.5)?'auto':'none';
-      if(m)m.style.transform='scale('+(1.08-0.08*enter+Math.max(0,local)*0.04)+')';
-      if(c){var t=local<0?(1-enter):local; c.style.transform='translate3d(0,'+(-t*70)+'px,0)'; c.style.opacity=local<0?clamp((enter-0.6)/0.4):clamp(1-local*2.6);}
-    }
-  }
-  function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(update);}}
-  window.addEventListener('scroll',onScroll,{passive:true});
-  window.addEventListener('resize',onScroll);
-  update();
-})();
+// 28/12/2026 (Chủ nhiệm): bỏ hero cuộn — trang chủ quay lại tự chuyển 5 giây (slideshow phía trên).
 
 // 2. Text scramble cho tiêu đề hero — chỉ chạy 1 lần khi tải trang
 (function(){
