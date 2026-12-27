@@ -190,6 +190,7 @@ Không trùng ảnh bìa trong 14 ngày (công cụ tự kiểm 60 bài gần nh
 
 | Sự cố | Xử lý |
 |---|---|
+| QA Q8 báo đổi Hero/Cover "người đổi: unknown" (27/12/2026: phiên chính đổi Hero theo lệnh Chủ nhiệm nhưng không khai người đổi) | MỌI phiên (kể cả phiên chính) khi đổi `hero_priority`/`featured` phải chạy chung lệnh: `select set_config('tnc.actor','claude-newsroom',true); update articles …` và ghi `activity_log` kèm `approved`. |
 | curl tải báo Việt ra trang rỗng hoặc 404 (Tiền Phong, Tin tức, Znews, VietnamPlus, VnExpress) | `curl -sL --compressed -A "TNC-newsroom" <url>`; chỉ coi là link chết khi vẫn lỗi sau cách này (27/12/2026). |
 | Post Facebook tự động chỉ chủ Page thấy (reach 1, người ngoài "không xem được") | App Meta "The New Culture" (id 1601497768672929) phải ở trạng thái đã Xuất bản/Live (10/12/2026 đã xuất bản; Privacy URL = /chinh-sach-bao-mat). Kiểm hiển thị công khai: tải `https://www.facebook.com/plugins/post.php?href=<permalink>` không đăng nhập — phải thấy chữ của post |
 | Prompt lịch cũ còn ghi link `thenewculture.pages.dev` (từ 12/12/2026 tên miền chính là thenewculture.net) | Luôn viết link `https://thenewculture.net/...` (bài FB, bình luận link, ảnh BXH); link pages.dev cũ vẫn chạy nhờ chuyển 301 |
