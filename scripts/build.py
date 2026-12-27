@@ -2756,14 +2756,14 @@ def footer():
 (function(){
   var header=document.querySelector('.masthead');
   if(!header)return;
-  var hero=document.querySelector('main > .hero-full:first-child');
+  var hero=document.querySelector('main > .hero-full:first-child')||document.querySelector('main .article-cover'); /* 27/12: trang bài — ảnh bìa tràn ngang, header trong suốt */
   if(hero)document.documentElement.classList.add('has-hero-overlay');
   var ticking=false;
   function update(){
     ticking=false;
     header.classList.toggle('is-scrolled',window.scrollY>4);
     /* 27/12/2026: trang chủ — header trong suốt nằm trên hero, đặc lại khi cuộn qua hero */
-    if(hero){var over=hero.getBoundingClientRect().bottom>header.offsetHeight;header.classList.toggle('is-over-hero',over);}
+    if(hero){var over=hero.getBoundingClientRect().bottom>header.offsetHeight;header.classList.toggle('is-over-hero',over);document.documentElement.classList.toggle('is-over-hero',over);}
   }
   function onScroll(){
     if(ticking)return;
@@ -5656,6 +5656,9 @@ def _render_article_page_std(a):
 <main>
   {render_sticky_ads_sidebar()}
   <article>
+    <figure class="article-cover">
+      <div class="article-cover__media">{zoom(a)}<div class="article-cover__scrim"></div></div>
+    </figure>
     <header class="container article-head">
       <a class="article-head__label" href="{series_url(s['slug'])}">{s['name']}</a>
       <h1 class="article-head__title">{_esc(a['title'])}</h1>
@@ -5664,17 +5667,14 @@ def _render_article_page_std(a):
       <div class="article-head__meta">{a['date']}</div>
     </header>
 
-    <div class="container" style="max-width:1100px;margin-block:var(--s-6);">
-      <div class="media media--16-9">{zoom(a)}</div>
-      <p class="byline" style="text-align:right;margin-top:var(--s-2);">{a.get('cover_credit') or 'Ảnh minh họa — TNC Archive'}</p>
-    </div>
-
     <div class="container article-body" style="max-width:680px;font-size:var(--t-md);line-height:1.8;">
 {body}
     </div>
 
     <div class="container ranking-wrap">{render_ranking(a.get('ranking'))}{chart_links}
     </div>
+
+    <p class="container byline article-cover__credit">{a.get('cover_credit') or 'Ảnh minh họa — TNC Archive'}</p>
 
     <div class="container" style="max-width:680px;margin-top:var(--s-6);display:flex;gap:var(--s-2);flex-wrap:wrap;">
       {tags}

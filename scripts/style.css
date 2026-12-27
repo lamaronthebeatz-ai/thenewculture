@@ -2741,3 +2741,17 @@ html.hero-scroll main > .hero-full:first-child .hero-slideshow__track{height:100
 @supports (height:100lvh){
   html.has-hero-overlay main > .hero-full:first-child .hero-full__content{bottom:calc(100lvh - 100svh);}
 }
+
+/* ===== 27/12/2026 — Trang bài: ảnh bìa tràn ngang ở đầu trang, header trong suốt nằm trên ảnh ===== */
+.article-cover{position:relative;width:100vw;margin:0 0 0 calc(50% - 50vw);}
+.article-cover__media{position:relative;aspect-ratio:16/9;max-height:92vh;overflow:hidden;background:#0a0a0a;}
+.article-cover__media img,.article-cover__media .media__zoom{width:100%;height:100%;object-fit:cover;display:block;}
+.article-cover__scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 38%);}
+.article-cover__credit{max-width:1100px;margin:var(--s-2) auto 0;padding:0 var(--gutter);text-align:right;}
+.article-cover + .article-head{padding-top:clamp(28px,5vw,56px);}
+@media (max-width:899px){.article-cover__scrim{background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 60%);}}
+/* Quảng bá dọc hai bên không đè lên ảnh bìa/hero khi đang ở đầu trang */
+.ad-sidebar{transition:opacity .3s ease,visibility .3s;}
+html.is-over-hero .ad-sidebar{opacity:0;visibility:hidden;}
+/* Chú thích nguồn ảnh bìa nằm cuối bài (Chủ nhiệm 27/12/2026) */
+p.article-cover__credit{max-width:680px;margin:var(--s-6) auto 0;padding:0 var(--gutter);text-align:left;font-size:12px;}
