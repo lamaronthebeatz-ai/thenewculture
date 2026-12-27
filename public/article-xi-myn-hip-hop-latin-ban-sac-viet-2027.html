@@ -28,7 +28,7 @@
 <meta name="twitter:description" content="Trước khi ra mắt &quot;Đừng trách M&quot;, nữ ca sĩ R&amp;B/pop Hà Nội chia sẻ với TNC về quãng thời gian đứng trên sân khấu truyền hình, lựa chọn Hip-hop Latin và kế hoạc…">
 <meta name="twitter:image" content="https://thenewculture.net/uploads/xi-myn-chan-dung.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..800;1,6..72,400..700&family=Inter:wght@400..900&family=Anton&display=swap" rel="stylesheet"><meta name="view-transition" content="same-origin">
-<link rel="stylesheet" href="style.css?v=8a95fd6a53">
+<link rel="stylesheet" href="style.css?v=bffd793609">
 <link rel="alternate" type="application/rss+xml" title="The New Culture" href="rss.xml">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Xi Myn: rời hình ảnh \"ngoan hiền\", đi vào Hip-hop Latin và hẹn bản sắc Việt năm 2027", "description": "Trước khi ra mắt \"Đừng trách M\", nữ ca sĩ R&B/pop Hà Nội chia sẻ với TNC về quãng thời gian đứng trên sân khấu truyền hình, lựa chọn Hip-hop Latin và kế hoạch đưa chất liệu Việt vào âm nhạc.", "image": ["https://thenewculture.net/uploads/xi-myn-chan-dung.jpg"], "datePublished": "2026-12-07T03:04:19.559205+00:00", "dateModified": "2026-12-07T03:04:19.559205+00:00", "inLanguage": "vi-VN", "author": {"@type": "Organization", "name": "TNC Editorial", "url": "https://thenewculture.net/"}, "publisher": {"@type": "Organization", "name": "The New Culture", "logo": {"@type": "ImageObject", "url": "https://thenewculture.net/favicon.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thenewculture.net/article-xi-myn-hip-hop-latin-ban-sac-viet-2027"}, "articleSection": "Nghệ sĩ mới", "keywords": "#VietNam, R&B, Xi Myn, Nghệ sĩ mới, Hip-hop Latin"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://thenewculture.net/"}, {"@type": "ListItem", "position": 2, "name": "Nghệ sĩ mới", "item": "https://thenewculture.net/category-nghe-si-moi"}, {"@type": "ListItem", "position": 3, "name": "Xi Myn: rời hình ảnh \"ngoan hiền\", đi vào Hip-hop Latin và hẹn bản sắc Việt năm 2027"}]}</script>
 </head>
@@ -97,7 +97,7 @@
 
   <article>
     <figure class="article-cover">
-      <div class="article-cover__media"><img class="media__zoom" src="/uploads/xi-myn-chan-dung.jpg" alt="" loading="lazy"><div class="article-cover__scrim"></div></div>
+      <div class="article-cover__media" style="--cover-bg:url(/uploads/xi-myn-chan-dung.jpg)"><img class="media__zoom" src="/uploads/xi-myn-chan-dung.jpg" alt="" fetchpriority="high"><div class="article-cover__scrim"></div></div>
     </figure>
     <header class="container article-head">
       <a class="article-head__label" href="category-nghe-si-moi.html">Nghệ sĩ mới</a>
@@ -644,6 +644,8 @@
     ticking=true;
     requestAnimationFrame(update);
   }
+  /* 28/12: ảnh bìa cao theo ảnh gốc — tính lại khi ảnh tải xong/đổi khổ màn hình */
+  if(hero){var hi=hero.querySelector('img');if(hi&&!hi.complete)hi.addEventListener('load',onScroll);window.addEventListener('resize',onScroll);window.addEventListener('load',onScroll);}
   window.addEventListener('scroll',onScroll,{passive:true});
   update();
 })();
@@ -779,6 +781,13 @@ if('serviceWorker' in navigator){
 })();
 
 // 28/12/2026 (Chủ nhiệm): bỏ hero cuộn — trang chủ quay lại tự chuyển 5 giây (slideshow phía trên).
+
+// 28/12/2026 — ảnh bìa trang bài giữ đúng tỉ lệ gốc; ảnh dọc gắn .is-portrait (máy tính hiện cao trọn màn hình, nền mờ hai bên)
+(function(){
+  var m=document.querySelector('.article-cover__media');if(!m)return;var img=m.querySelector('img');if(!img)return;
+  function mark(){if(img.naturalWidth)m.classList.toggle('is-portrait',img.naturalHeight>img.naturalWidth*1.02);}
+  if(img.complete)mark();else img.addEventListener('load',mark);
+})();
 
 // 2. Text scramble cho tiêu đề hero — chỉ chạy 1 lần khi tải trang
 (function(){

@@ -28,7 +28,7 @@
 <meta name="twitter:description" content="Chín nghệ sĩ góp mặt trong đêm nhạc của Viettel ngay sau No Drugs Concert. Đây là đội hình, những gì đã rõ về vé và các điểm khán giả nên kiểm tra trước khi …">
 <meta name="twitter:image" content="https://thenewculture.net/img/covers/18edb4d14c60c2f9.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..800;1,6..72,400..700&family=Inter:wght@400..900&family=Anton&display=swap" rel="stylesheet"><meta name="view-transition" content="same-origin">
-<link rel="stylesheet" href="style.css?v=8a95fd6a53">
+<link rel="stylesheet" href="style.css?v=bffd793609">
 <link rel="alternate" type="application/rss+xml" title="The New Culture" href="rss.xml">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Y-Fest 2026 ở Hà Nội 27/12: Sơn Tùng M-TP, HIEUTHUHAI, Hoàng Thùy Linh diễn tại quảng trường Mỹ Đình", "description": "Chín nghệ sĩ góp mặt trong đêm nhạc của Viettel ngay sau No Drugs Concert. Đây là đội hình, những gì đã rõ về vé và các điểm khán giả nên kiểm tra trước khi đi.", "image": ["https://thenewculture.net/img/covers/18edb4d14c60c2f9.jpg"], "datePublished": "2026-12-23T07:41:35.531041+00:00", "dateModified": "2026-12-23T07:41:35.531041+00:00", "inLanguage": "vi-VN", "author": {"@type": "Organization", "name": "TNC Editorial", "url": "https://thenewculture.net/"}, "publisher": {"@type": "Organization", "name": "The New Culture", "logo": {"@type": "ImageObject", "url": "https://thenewculture.net/favicon.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thenewculture.net/article-y-fest-2026-ha-noi-27-12-my-dinh-son-tung-hieuthuhai"}, "articleSection": "Concert & Sự kiện", "keywords": "HIEUTHUHAI, Sơn Tùng M-TP, #VietNam, Y-Fest 2026, Hoàng Thùy Linh, V-pop"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://thenewculture.net/"}, {"@type": "ListItem", "position": 2, "name": "Concert & Sự kiện", "item": "https://thenewculture.net/category-su-kien-luu-dien"}, {"@type": "ListItem", "position": 3, "name": "Y-Fest 2026 ở Hà Nội 27/12: Sơn Tùng M-TP, HIEUTHUHAI, Hoàng Thùy Linh diễn tại quảng trường Mỹ Đình"}]}</script>
 </head>
@@ -97,7 +97,7 @@
 
   <article>
     <figure class="article-cover">
-      <div class="article-cover__media"><img class="media__zoom" src="img/covers/18edb4d14c60c2f9.jpg" alt="" loading="lazy"><div class="article-cover__scrim"></div></div>
+      <div class="article-cover__media" style="--cover-bg:url(img/covers/18edb4d14c60c2f9.jpg)"><img class="media__zoom" src="img/covers/18edb4d14c60c2f9.jpg" alt="" fetchpriority="high"><div class="article-cover__scrim"></div></div>
     </figure>
     <header class="container article-head">
       <a class="article-head__label" href="category-su-kien-luu-dien.html">Concert & Sự kiện</a>
@@ -629,6 +629,8 @@
     ticking=true;
     requestAnimationFrame(update);
   }
+  /* 28/12: ảnh bìa cao theo ảnh gốc — tính lại khi ảnh tải xong/đổi khổ màn hình */
+  if(hero){var hi=hero.querySelector('img');if(hi&&!hi.complete)hi.addEventListener('load',onScroll);window.addEventListener('resize',onScroll);window.addEventListener('load',onScroll);}
   window.addEventListener('scroll',onScroll,{passive:true});
   update();
 })();
@@ -764,6 +766,13 @@ if('serviceWorker' in navigator){
 })();
 
 // 28/12/2026 (Chủ nhiệm): bỏ hero cuộn — trang chủ quay lại tự chuyển 5 giây (slideshow phía trên).
+
+// 28/12/2026 — ảnh bìa trang bài giữ đúng tỉ lệ gốc; ảnh dọc gắn .is-portrait (máy tính hiện cao trọn màn hình, nền mờ hai bên)
+(function(){
+  var m=document.querySelector('.article-cover__media');if(!m)return;var img=m.querySelector('img');if(!img)return;
+  function mark(){if(img.naturalWidth)m.classList.toggle('is-portrait',img.naturalHeight>img.naturalWidth*1.02);}
+  if(img.complete)mark();else img.addEventListener('load',mark);
+})();
 
 // 2. Text scramble cho tiêu đề hero — chỉ chạy 1 lần khi tải trang
 (function(){

@@ -2755,6 +2755,20 @@ html.hero-scroll main > .hero-full:first-child .hero-slideshow__track{height:100
 html.is-over-hero .ad-sidebar{opacity:0;visibility:hidden;}
 /* Chú thích nguồn ảnh bìa nằm cuối bài (Chủ nhiệm 27/12/2026) */
 p.article-cover__credit{max-width:680px;margin:var(--s-6) auto 0;padding:0 var(--gutter);text-align:left;font-size:12px;}
+/* 28/12/2026 (Chủ nhiệm): ảnh bìa trang bài lớn như The Line of Best Fit — giữ tỉ lệ gốc, nhận cả ảnh dọc */
+.article-cover__media{aspect-ratio:auto;max-height:none;}
+.article-cover__media img.media__zoom{position:relative;inset:auto;width:100%;height:auto;max-height:none;object-fit:cover;transform:none;}
+@media (max-width:899px){
+  /* điện thoại/tablet: tràn ngang, cao theo ảnh; ảnh quá dài cắt ở 1,35 màn hình */
+  .article-cover__media img.media__zoom{max-height:135svh;}
+}
+@media (min-width:900px){
+  .article-cover__media img.media__zoom{max-height:100vh;}
+  /* ảnh dọc trên máy tính: cao trọn màn hình, căn giữa, hai bên là chính ảnh đó làm mờ */
+  .article-cover__media.is-portrait{height:100vh;display:flex;justify-content:center;background:#111;}
+  .article-cover__media.is-portrait::before{content:"";position:absolute;inset:-40px;background:var(--cover-bg) center/cover no-repeat;filter:blur(36px) brightness(.55);transform:scale(1.1);}
+  .article-cover__media.is-portrait img.media__zoom{position:relative;width:auto;height:100%;max-height:none;}
+}
 
 /* ----- ARTICLE BODY ----- */
 .article-body p{margin-bottom:1.4em;}

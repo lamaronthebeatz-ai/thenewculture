@@ -28,7 +28,7 @@
 <meta name="twitter:description" content="Với sự kết hợp giữa Trần Bảo và Young Trên Má Em, LUXURIA được định hình như một dự án đặt trọng tâm vào bầu không khí, chủ đề và hình tượng nghệ thuật.">
 <meta name="twitter:image" content="https://fbszztwnkyvvrrstpcmr.supabase.co/storage/v1/object/public/media/articles/cover/c675974f-a905-4209-97c3-93930c97262e.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..800;1,6..72,400..700&family=Inter:wght@400..900&family=Anton&display=swap" rel="stylesheet"><meta name="view-transition" content="same-origin">
-<link rel="stylesheet" href="style.css?v=8a95fd6a53">
+<link rel="stylesheet" href="style.css?v=bffd793609">
 <link rel="alternate" type="application/rss+xml" title="The New Culture" href="rss.xml">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "LUXURIA: TRẦN BẢO VÀ YOUNG TRÊN MÁ EM BƯỚC VÀO THẾ GIỚI CỦA DỤC VỌNG VÀ CÁM DỖ", "description": "Với sự kết hợp giữa Trần Bảo và Young Trên Má Em, LUXURIA được định hình như một dự án đặt trọng tâm vào bầu không khí, chủ đề và hình tượng nghệ thuật.", "image": ["https://fbszztwnkyvvrrstpcmr.supabase.co/storage/v1/object/public/media/articles/cover/c675974f-a905-4209-97c3-93930c97262e.png"], "datePublished": "2026-10-19T17:58:00+00:00", "dateModified": "2026-10-19T17:58:00+00:00", "inLanguage": "vi-VN", "author": {"@type": "Person", "name": "Lamar", "url": "https://thenewculture.net/author-lamar"}, "publisher": {"@type": "Organization", "name": "The New Culture", "logo": {"@type": "ImageObject", "url": "https://thenewculture.net/favicon.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://thenewculture.net/article-Luxuria"}, "articleSection": "Nghệ sĩ mới", "keywords": ""}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://thenewculture.net/"}, {"@type": "ListItem", "position": 2, "name": "Nghệ sĩ mới", "item": "https://thenewculture.net/category-nghe-si-moi"}, {"@type": "ListItem", "position": 3, "name": "LUXURIA: TRẦN BẢO VÀ YOUNG TRÊN MÁ EM BƯỚC VÀO THẾ GIỚI CỦA DỤC VỌNG VÀ CÁM DỖ"}]}</script>
 </head>
@@ -97,7 +97,7 @@
 
   <article>
     <figure class="article-cover">
-      <div class="article-cover__media"><img class="media__zoom" src="https://fbszztwnkyvvrrstpcmr.supabase.co/storage/v1/object/public/media/articles/cover/c675974f-a905-4209-97c3-93930c97262e.png" alt="" loading="lazy"><div class="article-cover__scrim"></div></div>
+      <div class="article-cover__media" style="--cover-bg:url(https://fbszztwnkyvvrrstpcmr.supabase.co/storage/v1/object/public/media/articles/cover/c675974f-a905-4209-97c3-93930c97262e.png)"><img class="media__zoom" src="https://fbszztwnkyvvrrstpcmr.supabase.co/storage/v1/object/public/media/articles/cover/c675974f-a905-4209-97c3-93930c97262e.png" alt="" fetchpriority="high"><div class="article-cover__scrim"></div></div>
     </figure>
     <header class="container article-head">
       <a class="article-head__label" href="category-nghe-si-moi.html">Nghệ sĩ mới</a>
@@ -630,6 +630,8 @@
     ticking=true;
     requestAnimationFrame(update);
   }
+  /* 28/12: ảnh bìa cao theo ảnh gốc — tính lại khi ảnh tải xong/đổi khổ màn hình */
+  if(hero){var hi=hero.querySelector('img');if(hi&&!hi.complete)hi.addEventListener('load',onScroll);window.addEventListener('resize',onScroll);window.addEventListener('load',onScroll);}
   window.addEventListener('scroll',onScroll,{passive:true});
   update();
 })();
@@ -765,6 +767,13 @@ if('serviceWorker' in navigator){
 })();
 
 // 28/12/2026 (Chủ nhiệm): bỏ hero cuộn — trang chủ quay lại tự chuyển 5 giây (slideshow phía trên).
+
+// 28/12/2026 — ảnh bìa trang bài giữ đúng tỉ lệ gốc; ảnh dọc gắn .is-portrait (máy tính hiện cao trọn màn hình, nền mờ hai bên)
+(function(){
+  var m=document.querySelector('.article-cover__media');if(!m)return;var img=m.querySelector('img');if(!img)return;
+  function mark(){if(img.naturalWidth)m.classList.toggle('is-portrait',img.naturalHeight>img.naturalWidth*1.02);}
+  if(img.complete)mark();else img.addEventListener('load',mark);
+})();
 
 // 2. Text scramble cho tiêu đề hero — chỉ chạy 1 lần khi tải trang
 (function(){

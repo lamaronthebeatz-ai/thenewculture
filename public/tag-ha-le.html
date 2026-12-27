@@ -28,7 +28,7 @@
 <meta name="twitter:description" content="Tất cả bài viết về chủ đề &quot;#Hà Lê&quot; trên The New Culture.">
 <meta name="twitter:image" content="https://thenewculture.net/og-default.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..800;1,6..72,400..700&family=Inter:wght@400..900&family=Anton&display=swap" rel="stylesheet"><meta name="view-transition" content="same-origin">
-<link rel="stylesheet" href="style.css?v=8a95fd6a53">
+<link rel="stylesheet" href="style.css?v=bffd793609">
 <link rel="alternate" type="application/rss+xml" title="The New Culture" href="rss.xml">
 
 </head>
@@ -580,6 +580,8 @@ render(false);});})();
     ticking=true;
     requestAnimationFrame(update);
   }
+  /* 28/12: ảnh bìa cao theo ảnh gốc — tính lại khi ảnh tải xong/đổi khổ màn hình */
+  if(hero){var hi=hero.querySelector('img');if(hi&&!hi.complete)hi.addEventListener('load',onScroll);window.addEventListener('resize',onScroll);window.addEventListener('load',onScroll);}
   window.addEventListener('scroll',onScroll,{passive:true});
   update();
 })();
@@ -715,6 +717,13 @@ if('serviceWorker' in navigator){
 })();
 
 // 28/12/2026 (Chủ nhiệm): bỏ hero cuộn — trang chủ quay lại tự chuyển 5 giây (slideshow phía trên).
+
+// 28/12/2026 — ảnh bìa trang bài giữ đúng tỉ lệ gốc; ảnh dọc gắn .is-portrait (máy tính hiện cao trọn màn hình, nền mờ hai bên)
+(function(){
+  var m=document.querySelector('.article-cover__media');if(!m)return;var img=m.querySelector('img');if(!img)return;
+  function mark(){if(img.naturalWidth)m.classList.toggle('is-portrait',img.naturalHeight>img.naturalWidth*1.02);}
+  if(img.complete)mark();else img.addEventListener('load',mark);
+})();
 
 // 2. Text scramble cho tiêu đề hero — chỉ chạy 1 lần khi tải trang
 (function(){
