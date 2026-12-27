@@ -107,6 +107,8 @@ Kỹ thuật: WebFetch bị chặn → dùng nhiều truy vấn WebSearch song s
 
 ## 6. Chuẩn ảnh — LIÊN QUAN TRỰC TIẾP tới bài (quyết định của người dùng, 05/12/2026)
 
+> **Độ phân giải (Chủ nhiệm 27/12/2026):** ảnh bìa phải nét, độ phân giải cao — ngang ≥ 1280 px, ưu tiên ≥ 1920; kiểm bằng `python3 scripts/newsdesk/image_quality.py --url <ảnh>` (bìa thường: nét ≥ 600; Hero/Cover: nét ≥ 1000 với `--strict-hero`). Khung video YouTube mờ/vỡ hạt → thử `maxres1/2/3.jpg` cùng video, ảnh poster/ảnh chính chủ, hoặc bậc tiếp theo trong thang dưới.
+
 **Căn cứ**: điểm đ khoản 1 Điều 25 Luật SHTT (sửa đổi 2022) — trích dẫn hợp lý tác phẩm, không làm sai ý tác giả, để bình luận, giới thiệu, minh họa, **viết báo, dùng trong ấn phẩm định kỳ**; không phải xin phép, không trả tiền nhưng **phải ghi tên tác giả và nguồn gốc, xuất xứ**; + Điều 28 Nghị định 17/2023/NĐ-CP (điều kiện trích dẫn hợp lý). TNC là tạp chí nhỏ, mới → làm đúng các điều kiện dưới đây cho mọi ảnh.
 
 **Điều kiện bắt buộc với mọi ảnh trích dẫn**
