@@ -1,9 +1,9 @@
 {
   "TNC Business": {
     "metrics": {
-      "article_count": 45,
+      "article_count": 46,
       "series_count": 2,
-      "category_count": 76,
+      "category_count": 77,
       "first_article": {
         "slug": "mua-concert-cuoi-nam-2026-ban-sach-ve-co-dong-nghia-co-lai",
         "title": "Mùa concert cuối năm 2026: Bán sạch vé có đồng nghĩa với có lãi?",
@@ -11,10 +11,10 @@
         "series": "cat-cong-nghiep-am-nhac"
       },
       "latest_article": {
-        "slug": "nghe-si-nhac-cong-tu-do-thue-thu-nhap-ca-nhan-khau-tru-quyet-toan",
-        "title": "Nghệ sĩ, nhạc công tự do nộp thuế thế nào: cát-xê, khấu trừ 10%, cam kết và quyết toán năm 2026",
-        "date": "28 Tháng 12, 2026",
-        "series": "cat-kinh-doanh-am-nhac"
+        "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-29",
+        "title": "Bản tin công nghiệp âm nhạc 29/12/2026: Quốc Thiên vượt nhạc AI, thẩm vấn Chủ tịch HYBE, tác quyền AI ở Hàn",
+        "date": "29 Tháng 12, 2026",
+        "series": "cat-cong-nghiep-am-nhac"
       },
       "active_years": 1,
       "published_since": 2026
@@ -27,19 +27,25 @@
         "series": "cat-cong-nghiep-am-nhac"
       },
       {
-        "slug": "an-toan-dam-dong-dem-nhac-mien-phi-trach-nhiem-ban-to-chuc",
-        "title": "An toàn đám đông ở đêm nhạc miễn phí: luật giao gì cho ban tổ chức trước đêm countdown 31/12",
-        "date": "28 Tháng 12, 2026",
+        "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-29",
+        "title": "Bản tin công nghiệp âm nhạc 29/12/2026: Quốc Thiên vượt nhạc AI, thẩm vấn Chủ tịch HYBE, tác quyền AI ở Hàn",
+        "date": "29 Tháng 12, 2026",
         "series": "cat-cong-nghiep-am-nhac"
       },
       {
-        "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-28",
-        "title": "Bản tin công nghiệp âm nhạc 28/12/2026: Hò Dô 170.000 lượt khách, thảm kịch ở Cameroon, Bing Crosby số 1",
+        "slug": "an-toan-dam-dong-dem-nhac-mien-phi-trach-nhiem-ban-to-chuc",
+        "title": "An toàn đám đông ở đêm nhạc miễn phí: luật giao gì cho ban tổ chức trước đêm countdown 31/12",
         "date": "28 Tháng 12, 2026",
         "series": "cat-cong-nghiep-am-nhac"
       }
     ],
     "recent_articles": [
+      {
+        "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-29",
+        "title": "Bản tin công nghiệp âm nhạc 29/12/2026: Quốc Thiên vượt nhạc AI, thẩm vấn Chủ tịch HYBE, tác quyền AI ở Hàn",
+        "date": "29 Tháng 12, 2026",
+        "series": "cat-cong-nghiep-am-nhac"
+      },
       {
         "slug": "an-toan-dam-dong-dem-nhac-mien-phi-trach-nhiem-ban-to-chuc",
         "title": "An toàn đám đông ở đêm nhạc miễn phí: luật giao gì cho ban tổ chức trước đêm countdown 31/12",
@@ -62,12 +68,6 @@
         "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-27",
         "title": "Bản tin công nghiệp âm nhạc 27/12/2026: Hò Dô bế mạc, K-pop dựa vào BTS, \"Hamilton\" mất tour Trung Quốc",
         "date": "27 Tháng 12, 2026",
-        "series": "cat-cong-nghiep-am-nhac"
-      },
-      {
-        "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-26",
-        "title": "Bản tin công nghiệp âm nhạc 26/12/2026: Làn Sóng Xanh chưa xét nhạc AI, Hò Dô khai mạc, Wham! lập kỷ lục",
-        "date": "26 Tháng 12, 2026",
         "series": "cat-cong-nghiep-am-nhac"
       }
     ],
@@ -120,6 +120,7 @@
       "Phân phối số",
       "Pollstar",
       "Quản lý nghệ sĩ",
+      "Quốc Thiên",
       "Quốc tế",
       "Reservoir Media",
       "Rock",
@@ -153,7 +154,7 @@
     "timeline": [
       {
         "year": 2026,
-        "count": 45,
+        "count": 46,
         "articles": [
           {
             "slug": "mua-concert-cuoi-nam-2026-ban-sach-ve-co-dong-nghia-co-lai",
@@ -424,6 +425,12 @@
             "title": "Nghệ sĩ, nhạc công tự do nộp thuế thế nào: cát-xê, khấu trừ 10%, cam kết và quyết toán năm 2026",
             "date": "28 Tháng 12, 2026",
             "series": "cat-kinh-doanh-am-nhac"
+          },
+          {
+            "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-29",
+            "title": "Bản tin công nghiệp âm nhạc 29/12/2026: Quốc Thiên vượt nhạc AI, thẩm vấn Chủ tịch HYBE, tác quyền AI ở Hàn",
+            "date": "29 Tháng 12, 2026",
+            "series": "cat-cong-nghiep-am-nhac"
           }
         ]
       }
