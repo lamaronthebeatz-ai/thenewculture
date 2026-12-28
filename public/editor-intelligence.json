@@ -1637,9 +1637,9 @@
   },
   "TNC Newsdesk": {
     "metrics": {
-      "article_count": 76,
+      "article_count": 77,
       "series_count": 10,
-      "category_count": 171,
+      "category_count": 172,
       "first_article": {
         "slug": "grammy-2027-hang-muc-pop-chau-a-dau-tien-bini-sb19-ive-kiiikiii-lisa-babymetal",
         "title": "Grammy 2027: Hạng mục pop châu Á đầu tiên gọi tên BINI, SB19, IVE, KiiiKiii, LiSA và BABYMETAL",
@@ -1669,13 +1669,19 @@
         "series": "cat-su-kien-luu-dien"
       },
       {
-        "slug": "ho-do-2026-be-mac-hanbin-my-tam-say-hi-2027-thanh-loc",
-        "title": "Hò Dô 2026 bế mạc: Hanbin hát solo 10 bài, Mỹ Tâm khép màn, bên kia sông Say Hi có \"Dạ cổ hoài lang\"",
-        "date": "27 Tháng 12, 2026",
+        "slug": "buc-tuong-tix3-live-tour-tphcm-rach-mieu-thuy-chi-phuong-thanh",
+        "title": "Bức Tường khép TIX3 Live Tour ở TP.HCM: Thùy Chi hát \"Bông hồng thủy tinh\", Phương Thanh góp giọng bất ngờ",
+        "date": "28 Tháng 12, 2026",
         "series": "cat-su-kien-luu-dien"
       }
     ],
     "recent_articles": [
+      {
+        "slug": "buc-tuong-tix3-live-tour-tphcm-rach-mieu-thuy-chi-phuong-thanh",
+        "title": "Bức Tường khép TIX3 Live Tour ở TP.HCM: Thùy Chi hát \"Bông hồng thủy tinh\", Phương Thanh góp giọng bất ngờ",
+        "date": "28 Tháng 12, 2026",
+        "series": "cat-su-kien-luu-dien"
+      },
       {
         "slug": "y-fest-ha-noi-son-tung-m-tp-hieuthuhai-dien-gi",
         "title": "Y-Fest Hà Nội: Sơn Tùng M-TP diễn khoảng 48 phút, đàn hát cùng fan và khép đêm bằng \"SUPERCAR\"",
@@ -1699,12 +1705,6 @@
         "title": "Đề cử Làn Sóng Xanh 2026: HIEUTHUHAI dẫn đầu, Phương Mỹ Chi theo sau, Sơn Tùng M-TP vắng mặt",
         "date": "26 Tháng 12, 2026",
         "series": "cat-giai-thuong"
-      },
-      {
-        "slug": "quai-vat-ti-hon-tai-hop-ha-noi-duong-ve-15-nam",
-        "title": "Quái Vật Tí Hon tái hợp ở Hà Nội: hơn 400 khán giả nghe trọn \"Đường Về\" sau 15 năm",
-        "date": "26 Tháng 12, 2026",
-        "series": "cat-su-kien-luu-dien"
       }
     ],
     "series": [],
@@ -1856,6 +1856,7 @@
       "The Four Seasons",
       "The Weeknd",
       "Thành Lộc",
+      "Thùy Chi",
       "Trí Khang",
       "Trúc Nhân",
       "Trần Lập",
@@ -1884,7 +1885,7 @@
     "timeline": [
       {
         "year": 2026,
-        "count": 76,
+        "count": 77,
         "articles": [
           {
             "slug": "grammy-2027-hang-muc-pop-chau-a-dau-tien-bini-sb19-ive-kiiikiii-lisa-babymetal",
@@ -2134,7 +2135,7 @@
           },
           {
             "slug": "countdown-2027-dem-giao-thua-nghe-nhac-o-dau-ha-noi-tphcm-da-nang-ha-long",
-            "title": "Countdown 2027 ở đâu: lịch nhạc giao thừa Hà Nội, TP.HCM, Đà Nẵng",
+            "title": "Countdown 2027 ở đâu: Sơn Tùng M-TP ở Hà Nội, Mỹ Tâm ở Đà Nẵng, lịch nhạc giao thừa 31/12",
             "date": "15 Tháng 12, 2026",
             "series": "cat-su-kien-luu-dien"
           },
@@ -2334,6 +2335,12 @@
             "slug": "ho-do-2026-be-mac-hanbin-my-tam-say-hi-2027-thanh-loc",
             "title": "Hò Dô 2026 bế mạc: Hanbin hát solo 10 bài, Mỹ Tâm khép màn, bên kia sông Say Hi có \"Dạ cổ hoài lang\"",
             "date": "27 Tháng 12, 2026",
+            "series": "cat-su-kien-luu-dien"
+          },
+          {
+            "slug": "buc-tuong-tix3-live-tour-tphcm-rach-mieu-thuy-chi-phuong-thanh",
+            "title": "Bức Tường khép TIX3 Live Tour ở TP.HCM: Thùy Chi hát \"Bông hồng thủy tinh\", Phương Thanh góp giọng bất ngờ",
+            "date": "28 Tháng 12, 2026",
             "series": "cat-su-kien-luu-dien"
           },
           {
