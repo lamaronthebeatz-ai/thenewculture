@@ -505,7 +505,7 @@ def load_articles():
     rows = _supabase_get(
         "articles",
         "select=slug,title,dek,body,cover_image_url,cover_credit,poster_image_url,"
-        "sort_order,featured,hero_priority,read_time_minutes,ranking,published_at,"
+        "sort_order,featured,hero_priority,read_time_minutes,ranking,published_at,content_updated_at,"
         "authors!articles_author_id_fkey(name),series(slug),categories(slug),article_tags(tags(name))"
         "&status=eq.published&deleted_at=is.null&order=sort_order.asc,slug.asc"
     )
@@ -530,6 +530,8 @@ def load_articles():
             "author": row["authors"]["name"] if row.get("authors") else "TNC Editorial",
             "date": _format_vn_date(row["published_at"]),
             "published_iso": row.get("published_at") or "",
+            # ngày sửa NỘI DUNG thật (cột content_updated_at, trigger DB) — cho dateModified/lastmod
+            "modified_iso": max(row.get("content_updated_at") or "", row.get("published_at") or ""),
             "read_time": read_time,
             "cover": row.get("cover_image_url") or "",
             "cover_credit": (row.get("cover_credit") or "").strip(),
@@ -5155,7 +5157,7 @@ def article_schema_json(a, s, path):
         "description": a["dek"],
         "image": [img_url],
         "datePublished": a.get("published_iso") or a["date"],
-        "dateModified": a.get("published_iso") or a["date"],
+        "dateModified": a.get("modified_iso") or a.get("published_iso") or a["date"],
         "inLanguage": "vi-VN",
         "author": ({"@type": ("Organization" if EDITORS[a["author"]].get("role_id") in DESK_ROLES else "Person"), "name": a["author"], "url": f"{SITE_URL}/{author_url(a['author'])}"}
                    if a["author"] in EDITORS else {"@type": "Organization", "name": a["author"], "url": SITE_URL + "/"}),
@@ -5824,7 +5826,7 @@ def build_sitemap():
     for a in ARTICLES:
         urls.append(f"{SITE_URL}/{article_url(a['slug'])}")
         if a.get("published_iso"):
-            art_lastmod[f"{SITE_URL}/{article_url(a['slug'])}"] = a["published_iso"][:10]
+            art_lastmod[f"{SITE_URL}/{article_url(a['slug'])}"] = (a.get("modified_iso") or a["published_iso"])[:10]
     for tslug in TAGS_BY_SLUG:
         urls.append(f"{SITE_URL}/{tag_url(tslug)}")
     _latest_chart = (_chart_articles() or [{}])[0].get("published_iso", "")[:10]
