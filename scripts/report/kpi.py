@@ -46,6 +46,7 @@ def cloudflare(days=7):
       pages: rumPageloadEventsAdaptiveGroups(filter:$f,limit:500,orderBy:[count_DESC]){count dimensions{requestPath}}
       refs: rumPageloadEventsAdaptiveGroups(filter:$f,limit:50,orderBy:[count_DESC]){count sum{visits} dimensions{refererHost}}
       countries: rumPageloadEventsAdaptiveGroups(filter:$f,limit:30,orderBy:[count_DESC]){count sum{visits} dimensions{countryName}}
+      refcountry: rumPageloadEventsAdaptiveGroups(filter:$f,limit:200,orderBy:[count_DESC]){count sum{visits} dimensions{refererHost countryName}}
     }}}"""
     body = json.dumps({"query": q, "variables": {"a": cfg["cloudflare_account_id"], "f": flt}}).encode()
     for attempt in range(4):
@@ -141,6 +142,13 @@ def main():
             # chính xác hơn post_clicks của Graph API (luôn trả 0 với post dạng link, kiểm 14/12/2026).
             v["fb_clicks_week"] = sum((r.get("sum") or {}).get("visits") or r["count"] for r in cf.get("refs", [])
                                       if "facebook." in (r["dimensions"]["refererHost"] or ""))
+            # 28/12/2026 (raise 1228-R-bc75): lượt Facebook từ Việt Nam — số tổng lẫn máy quét US/SE/IE của Meta.
+            if cf.get("refcountry"):
+                v["fb_clicks_vn_week"] = sum((r.get("sum") or {}).get("visits") or r["count"] for r in cf["refcountry"]
+                                             if "facebook." in (r["dimensions"]["refererHost"] or "")
+                                             and (r["dimensions"]["countryName"] or "") in ("VN", "Vietnam", "Viet Nam"))
+                notes.append(f"Lượt Facebook về site: {v['fb_clicks_week']} tổng · {v['fb_clicks_vn_week']} từ Việt Nam "
+                             "(đánh giá thật bằng số Việt Nam)")
             v["bxh_views_week"] = sum(r["count"] for r in cf.get("pages", [])
                                       if "bxh" in r["dimensions"]["requestPath"]
                                       or "tnc-selects" in r["dimensions"]["requestPath"])
