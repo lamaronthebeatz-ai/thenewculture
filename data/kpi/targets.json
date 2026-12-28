@@ -13,15 +13,16 @@
    "label": "Bài/tuần",
    "baseline": 47,
    "target_m1": [
-    40,
-    50
+    45,
+    55
    ],
    "target_q1": [
-    40,
-    50
+    45,
+    55
    ],
    "dir": "range",
-   "owner": "Các trưởng ban"
+   "owner": "Các trưởng ban",
+   "note": "28/12/2026: Chủ nhiệm nâng trần 45 → 55 bài/tuần (Reviews và review Classic Culture không tính trần)."
   },
   {
    "key": "vn_share_pct",

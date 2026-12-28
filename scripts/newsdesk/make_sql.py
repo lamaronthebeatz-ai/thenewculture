@@ -25,7 +25,7 @@ from lint_article import lint  # noqa: E402
 
 # 28/12/2026 (Chủ nhiệm duyệt): mỗi ban một tài khoản tác giả. Spec có thể ghi "author": "<slug>";
 # không ghi thì suy từ chuyên mục/series theo bảng dưới (docs/ops/desks/GIONG-VAN.md).
-DESK_AUTHORS = ("tnc-newsdesk", "tnc-business", "tnc-data", "tnc-phe-binh", "tnc-charts", "tnc-editorial", "lamar")
+DESK_AUTHORS = ("tnc-newsdesk", "tnc-business", "tnc-data", "tnc-phe-binh", "tnc-charts", "tnc-editorial", "tnc-classic", "lamar")
 CAT_AUTHOR = {
     "danh-gia": "tnc-phe-binh",
     "bang-xep-hang": "tnc-charts",
@@ -49,6 +49,8 @@ def pick_author(sp):
         return CAT_AUTHOR[cat]
     if cat.startswith("danh-gia"):
         return "tnc-phe-binh"
+    if cat == "classic-culture" or cat.startswith("cc-"):  # Ban Classic Culture (28/12/2026)
+        return "tnc-classic"
     return SERIES_AUTHOR.get(sp.get("series", ""), "tnc-newsdesk")
 
 

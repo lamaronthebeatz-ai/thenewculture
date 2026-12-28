@@ -22,6 +22,7 @@ SCHEDULE = [("brief", "06:35", None, "C"), ("desk-a", "07:40", None, "A"), ("des
             ("desk-a", "14:40", None, "A"), ("desk-b", "16:20", None, "B"), ("tbt", "17:30", None, "TBT"),
             ("mkt", "17:45", None, "MKT"), ("report", "21:23", None, "BC"), ("bao-tri", "21:53", None, "TK"),
             ("desk-d", "10:00", {0, 2, 4}, "D"), ("desk-e", "13:00", {1, 3, 5}, "E"), ("desk-r", "15:10", None, "R"),
+            ("desk-cc", "10:40", {1, 3, 5}, "CC"),
             ("bxh-tuan", "09:43", {5}, "BXH"), ("review-tuan", "10:37", {6}, "QA"), ("qa", "21:05", None, "QA")]
 PUBLISHED_BY = {}  # slug → ban, lấy từ ops_runlog.runs[].published (bảo trì 21/12/2026, QA raise_issue 1221-R-7420)
 
@@ -36,10 +37,12 @@ def desk_of(slug):
         return "C"
     if slug.startswith("danh-gia-"):
         return "R"
+    if slug.startswith("cc-"):
+        return "CC"
     return "?"
 
 
-WRITING = {"desk-a": "A", "desk-b": "B", "desk-c": "C", "desk-d": "D", "desk-e": "E", "desk-r": "R", "brief": "C", "insights": "E"}
+WRITING = {"desk-a": "A", "desk-b": "B", "desk-c": "C", "desk-d": "D", "desk-e": "E", "desk-r": "R", "brief": "C", "insights": "E", "desk-cc": "CC"}
 GRACE_MIN = 90  # lượt chạy + ghi runlog trong 90 phút sau giờ hẹn
 
 
@@ -138,6 +141,31 @@ def main():
                 v("Q9", "R", f"{s}: thiếu đoạn minh bạch 'Cách TNC đánh giá…'")
             if re.search(r"Đánh giá:?\s*\**\s*\d+([.,]\d)?\s*/\s*10", body):
                 v("Q9", "R", f"{s}: ghi điểm trong thân bài (điểm chỉ nằm ở bảng reviews)")
+    # Q10–Q13 Classic Culture (ban CC, từ 29/12/2026 — họp CC/TBT/Chuẩn mực 28/12/2026)
+    if day >= dt.date(2026, 12, 29):
+        WORK = re.compile(r"(Giao hưởng số|Concerto|Sonata|Prelude|Fugue|Rhapsody|Requiem|Symphony|Serenade|Partita|Nocturne|Étude|Etude)")
+        CATNO = re.compile(r"(Op\.\s?\d|BWV\s?\d|K\.\s?\d|KV\s?\d|D\.\s?\d|Hob\.|RV\s?\d|S\.\s?\d|cung (Đô|Rê|Mi|Fa|Pha|Sol|La|Si)\b)")
+        ev_art = {r["slug"] for r in db("select a.slug from events e join articles a on a.id=e.article_id where e.deleted_at is null")}
+        cc_rv = {r["slug"]: r for r in db("select a.slug, r.score, r.extra from articles a left join reviews r on r.article_id=a.id "
+                                            f"where a.published_at >= '{start}' and a.published_at < '{end}' and a.deleted_at is null")}
+        for x in arts:
+            cat = (x.get("categories") or {}).get("slug", "")
+            if not cat.startswith("cc-") and cat != "classic-culture":
+                continue
+            s, body = x["slug"], x.get("body") or ""
+            if WORK.search(body) and not CATNO.search(body):
+                v("Q10", "CC", f"{s}: nhắc tác phẩm nhưng không có số danh mục (Op./BWV/K./D./Hob.) hay giọng — ghi đủ ở lần đầu")
+            if cat == "cc-tin-hoa-nhac" and s not in ev_art:
+                v("Q11", "CC", f"{s}: tin hòa nhạc chưa có dòng Lịch diễn gắn bài (event_sql.py, \"article\")")
+            if cat == "cc-tin-hoa-nhac" and "chương trình công bố" not in body:
+                v("Q11", "CC", f"{s}: thiếu câu 'theo chương trình công bố ngày …'")
+            for para in body.split("\n\n"):
+                if re.search(r"\bNS(ND|ƯT)\b", para) and "](http" not in para:
+                    v("Q12", "CC", f"{s}: danh hiệu NSND/NSƯT không có link nguồn chính thức trong cùng đoạn"); break
+            if cat == "cc-review":
+                ex = (cc_rv.get(s) or {}).get("extra") or {}
+                if ex.get("source_basis") not in ("ban-thu", "video", "ghi-chu-nghe"):
+                    v("Q13", "CC", f"{s}: review CC thiếu extra.source_basis (ban-thu|video|ghi-chu-nghe)")
     # Q7 phiếu quá hạn
     for r in db("select e->>'id' id, e->>'desk' desk, e->>'status' st, e->>'due' due, e->>'topic' topic "
                 "from chart_snapshots c cross join lateral jsonb_array_elements(c.rows->'items') e "

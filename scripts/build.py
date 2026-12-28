@@ -200,6 +200,13 @@ def load_categories():
 
 CATEGORIES = load_categories()
 CATEGORIES_BY_SLUG = {c["slug"]: c for c in CATEGORIES}
+# Classic Culture (28/12/2026): tên tiểu mục CC mang ký tự đánh dấu CC_MARK_CH — lúc ghi trang,
+# _cc_mark_labels() đổi ký tự này thành logo CC nhỏ trong nội dung hiển thị và XOÁ nó ở <title>,
+# thuộc tính, <script>, JSON/XML (tên tiểu mục CC có thể trùng tên mục khác, vd "Chân dung").
+CC_MARK_CH = "\ue0cc"
+for _c in CATEGORIES:
+    if (CATEGORIES_BY_SLUG.get(_c.get("parent") or "") or {}).get("slug") == "classic-culture":
+        _c["name"] = CC_MARK_CH + _c["name"]
 TOP_CATEGORIES = [c for c in CATEGORIES if not c["parent"]]
 
 # Sinh mã lưu trữ + accent màu cho mỗi series
@@ -910,6 +917,7 @@ EDITOR_ROLES = {
     "ban-phe-binh": "Ban Phê bình",
     "ban-bxh": "Ban Bảng xếp hạng",
     "ban-bien-tap": "Ban Biên tập",
+    "ban-classic": "Ban Classic Culture",
 }
 DESK_ROLES = {k for k in EDITOR_ROLES if k.startswith("ban-")}
 
@@ -6822,10 +6830,119 @@ def render_reviews_home_block(block=None):
   </section>"""
 
 
+# -----------------------------------------------------------------
+# CLASSIC CULTURE (CC) — Chủ nhiệm duyệt 28/12/2026. Chuyên mục cấp 1 `classic-culture`
+# có masthead logo riêng; MỌI chỗ hiện tên tiểu mục CC có logo CC nhỏ phía trước
+# (hậu kỳ _cc_mark_labels() lúc ghi trang). Dữ liệu: Dashboard › Categories.
+# -----------------------------------------------------------------
+CC_ROOT = "classic-culture"
+CC_LOGO = "img/cc/cc-logo.png"
+CC_MARK = "img/cc/cc-mark.png"
+
+
+def _cc_family():
+    root = CATEGORIES_BY_SLUG.get(CC_ROOT)
+    if not root:
+        return None, []
+    return root, [CATEGORIES_BY_SLUG[k] for k in root.get("children", []) if k in CATEGORIES_BY_SLUG]
+
+
+def _cc_card(a):
+    return (f'<a class="cc-card" href="{article_url(a['slug'])}"><div class="media media--3-2 cc-card__img">{zoom(a)}</div>'
+            f'<span class="cc-kick">{_esc(_cat_label(a))}</span><h3>{_esc(a['title'])}</h3>'
+            f'<span class="byline">{_esc(a.get("author") or "")} · {a["date"]}</span></a>')
+
+
+def render_cc_page(c):
+    root, subs = _cc_family()
+    is_root = c["slug"] == CC_ROOT
+    arts = sorted(ARTICLES_BY_CATEGORY.get(c["slug"], []), key=_art_ts, reverse=True)
+    pills = f'<a class="cc-pill{" is-cur" if is_root else ""}" href="{category_url(CC_ROOT)}">Classic Culture</a>'
+    for k in subs:
+        cur = " is-cur" if k["slug"] == c["slug"] else ""
+        pills += f'<a class="cc-pill{cur}" href="{category_url(k["slug"])}"><span>{_esc(k["name"])}</span></a>'
+    head = f"""
+  <section class="cc-mast">
+    <h1 class="cc-mast__title"><a href="{category_url(CC_ROOT)}"><img src="{CC_LOGO}" alt="Classic Culture" width="1200" height="267"></a>
+      {"" if is_root else f'<span class="sr-only"> — {_esc(c["name"])}</span>'}</h1>
+    <nav class="cc-nav" aria-label="Classic Culture">{pills}</nav>
+  </section>"""
+    empty = ('<p class="cc-empty">Chuyên mục đang chờ bài đầu tiên.</p>')
+    if is_root and arts:
+        lead, rest = arts[0], arts[1:]
+        body = f"""
+    <section class="cc-feature">
+      <a class="cc-feature__img" href="{article_url(lead['slug'])}"><div class="media media--3-2">{zoom(lead, eager=True)}</div></a>
+      <div><span class="cc-kick">{_esc(_cat_label(lead))}</span>
+        <h2><a href="{article_url(lead['slug'])}">{_esc(lead['title'])}</a></h2>
+        <p>{_esc(lead.get('dek') or '')}</p><span class="byline">{_esc(lead.get('author') or '')} · {lead['date']}</span></div>
+    </section>"""
+        if rest:
+            body += f'<div class="cc-sec"><h2>Mới nhất</h2></div><div class="cc-grid">{"".join(_cc_card(a) for a in rest[:12])}</div>'
+        # Mùa diễn: buổi "Hòa nhạc"/cổ điển trong 45 ngày tới từ Lịch diễn
+        try:
+            import datetime as _dt
+            _now = _dt.datetime.now(_vn_tz())
+            _evs = [e for e in EVENTS if (e.get("type") or "") in ("Hòa nhạc", "Opera", "Ballet", "Nhạc kịch")
+                    and _now <= e["start"] <= _now + _dt.timedelta(days=45)][:6]
+        except Exception:  # noqa: BLE001
+            _evs = []
+        if _evs:
+            li = "".join(f'<li><b>{_ev_date_long(e)}</b> · <a href="{event_url(e)}">{_esc(e["title"])}</a>'
+                         f'{f" — {_esc(e.get("venue") or "")}" if e.get("venue") else ""}</li>' for e in _evs)
+            body += f'<section class="cc-guide"><h2>Mùa diễn sắp tới</h2><ol>{li}</ol><a href="{EVENTS_PAGE}">Toàn bộ lịch diễn →</a></section>'
+    elif arts:
+        body = f'<div class="cc-sec"><h2>{_esc(c["name"])}</h2></div><div class="cc-grid">{"".join(_cc_card(a) for a in arts)}</div>'
+    else:
+        body = empty
+    inner = f"""{head}
+  <div class="container cc-body">{body}
+  </div>
+"""
+    title = "Classic Culture" if is_root else f'{c["name"]} — Classic Culture'
+    return page_wrap(title, c["desc"] or "Classic Culture — âm nhạc cổ điển và hàn lâm trên The New Culture.", inner,
+                     path=category_url(c["slug"]))
+
+
+def _cc_mark_labels(out_dir):
+    """Logo CC nhỏ trước MỌI tên tiểu mục Classic Culture: (1) link tới trang tiểu mục CC
+    (menu đọc nhãn từ Menu Builder) được gắn ký tự đánh dấu; (2) ký tự đánh dấu trong chữ hiển thị
+    → <img> logo nhỏ; trong <title>/<script>/<style>/thuộc tính thẻ và file JSON/XML/TXT → xoá."""
+    import re as _re
+    ch = CC_MARK_CH
+    mark = f'<img class="cc-mark" src="{CC_MARK}" alt="" aria-hidden="true" width="54" height="12">'
+    link = _re.compile(r'(<a\b[^>]*href="category-cc-[^"]*"[^>]*>\s*(?:<span>)?)(?!' + ch + r')(?=[^<\s])')
+    block = _re.compile(r'<(script|style|title)\b[^>]*>.*?</\1>|<[^>]+>', _re.S)
+    n = 0
+    for root, _d, files in os.walk(out_dir):
+        for fn in files:
+            if not fn.endswith((".html", ".json", ".xml", ".txt")):
+                continue
+            fp = os.path.join(root, fn)
+            with open(fp, encoding="utf-8", errors="surrogateescape") as f:
+                txt = f.read()
+            if fn.endswith(".html"):
+                txt2 = link.sub(lambda m: m.group(1) + ch, txt)
+                if ch not in txt2:
+                    continue
+                txt2 = block.sub(lambda m: m.group(0).replace(ch, ""), txt2)
+                n += txt2.count(ch)
+                txt2 = txt2.replace(ch, mark)
+            else:
+                if ch not in txt:
+                    continue
+                txt2 = txt.replace(ch, "")
+            with open(fp, "w", encoding="utf-8", errors="surrogateescape") as f:
+                f.write(txt2)
+    print(f"Classic Culture: gắn logo nhỏ {n} nhãn tiểu mục")
+
+
 def render_category_page(c):
     """Trang lọc theo chuyên mục (category) — liệt kê mọi bài viết được gán
     category này. Tái sử dụng nguyên khuôn card của render_tag_page(), không
     tạo component/CSS mới (Phase 2A: giữ nguyên thiết kế hiện có)."""
+    if c["slug"] == CC_ROOT or c.get("parent") == CC_ROOT:
+        return render_cc_page(c)
     arts = ARTICLES_BY_CATEGORY.get(c["slug"], [])
     _empty = """
       <div style="grid-column:1/-1;padding:var(--s-8);text-align:center;border:1px dashed var(--c-line);">
@@ -8917,6 +9034,7 @@ self.addEventListener('fetch',e=>{
     with open(os.path.join(OUT,"robots.txt"),"w",encoding="utf-8") as f:
         f.write(robots_txt)
 
+    _cc_mark_labels(OUT)
     _canonicalize_abs_urls(OUT)
 
     generated_authors = len(authors) - len(skipped_authors)

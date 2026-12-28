@@ -12,7 +12,8 @@ Phân bổ & ngưỡng: `data/budget/allocation.json`. Công cụ: `scripts/repo
 | Marketing (lịch đăng, kế hoạch, bình luận link) | 8 | mkt, fb_link_comments |
 | Bảng xếp hạng tuần/tháng | 5 | bxh-tuan, bxh-thang |
 | Báo cáo xu hướng | 2 | insights |
-| Chủ nhiệm làm việc trực tiếp (phiên chính, dự án đặc biệt) | 18 | — |
+| Ban Classic Culture (thử 4 tuần từ 29/12/2026) | 3 | desk-cc |
+| Chủ nhiệm làm việc trực tiếp (phiên chính, dự án đặc biệt) | 15 (18 → 15 ngày 28/12/2026 cho ban CC) | — |
 | Dự phòng (tin nóng, sự cố) | 10 | — |
 
 Phân bổ là tạm tính; Trưởng ban Chuẩn mực đề xuất chỉnh sau 2 tuần đo (Chủ nhiệm duyệt).

@@ -62,6 +62,7 @@ Chi tiết từng bàn: `docs/ops/desks/` (README = quy tắc chung: khởi đ�
 | 11:30 | Bàn C — bài sâu kinh doanh/công nghiệp | `desk-c` |
 | T3, T5, T7 13:00 | Bàn E — phân tích dữ liệu & chuyên sâu | `desk-e` |
 | 15:10 hằng ngày | Bàn R — phê bình (Reviews, 8 định dạng, chấm điểm) | `desk-r` |
+| 10:40 T3, T5, T7 | Ban Classic Culture — cổ điển & hàn lâm (thử 29/12/2026–25/1/2027) | `desk-cc` |
 | 19:50 · 20:50 | Bình luận link Facebook | `fb_link_comments` |
 | 21:23 | Báo cáo ngày | `report` |
 | Thứ Bảy 09:43 | 3 BXH tuần | `bxh-tuan` |

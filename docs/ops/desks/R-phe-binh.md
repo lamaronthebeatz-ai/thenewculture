@@ -42,7 +42,7 @@ lấy định dạng kế tiếp trong bảng, KHÔNG bỏ lượt):
 Chọn tác phẩm: phát hành Việt Nam ≤ 21 ngày cho Album/Track/EP; quốc tế có ý nghĩa với khán giả Việt ≤ 25% số bài/tháng.
 Dò trùng 30 ngày; không review lại tác phẩm đã có review cùng định dạng. Series nội bộ `tnc-reviews` (Retrospective/Reissue: `tnc-origins`).
 **Mọi định dạng đều chấm điểm** (Chủ nhiệm 27/12/2026) — kể cả Track-by-track và Producer Reviews; khóa `no_score` đã bỏ (tool báo lỗi). Đoạn minh bạch nêu tiêu chí nào không tính và vì sao.
-**Bàn R miễn trần 45 bài/tuần** (Chủ nhiệm duyệt 19/12/2026): bài Reviews không bị trần và không tính vào trần của các bàn khác — KHÔNG bỏ lượt vì trần.
+**Bàn R miễn trần 55 bài/tuần** (Chủ nhiệm duyệt 19/12/2026): bài Reviews không bị trần và không tính vào trần của các bàn khác — KHÔNG bỏ lượt vì trần.
 
 ## 4. Giọng văn & cấu trúc — chuyên nghiệp, uy tín
 
