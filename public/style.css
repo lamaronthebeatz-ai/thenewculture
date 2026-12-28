@@ -2946,6 +2946,9 @@ p.article-cover__credit{max-width:680px;margin:var(--s-6) auto 0;padding:0 var(-
 .cc-pill{flex:0 0 auto;}
 .cc-pill .cc-mark{max-height:14px;}
 .article-head__label .cc-mark{background:#fff;padding:2px 4px;box-sizing:content-box;height:11px;vertical-align:-3px;}
+/* Header trang/bài Classic Culture: logo CC thay logo TNC (29/12/2026) */
+.wordmark--cc img{height:64px!important;max-width:300px!important;}
+@media (max-width:899px){.masthead__main .wordmark--cc img{height:40px!important;max-width:180px!important;}}
 
 /* ----- ARTICLE BODY ----- */
 .article-body p{margin-bottom:1.4em;}
