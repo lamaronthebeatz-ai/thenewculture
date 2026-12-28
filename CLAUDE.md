@@ -141,3 +141,4 @@ Phạm vi từ 10/12/2026: mọi thứ về âm nhạc, kể cả kinh doanh/cô
 - Không dùng API không chính thức của YouTube; không giả User-Agent trình duyệt với Wikimedia.
 - Không chi tiền quảng cáo, không mua like/follow, không spam nhóm/bình luận.
 - Không chép nguyên văn nguồn.
+- **Không bao giờ nhắc tới AI/quy trình tự động trong nội dung công khai** (bài, trang ban, giới thiệu, Facebook, phản hồi bạn đọc) — Chủ nhiệm quyết 28/12/2026. Tạp chí xuất hiện như tòa soạn chuyên nghiệp ký tên các ban. Đồng thời KHÔNG bịa nhà báo là người thật (tên/ảnh mặt/tiểu sử giả). Tin về AI trong ngành nhạc vẫn viết bình thường.

@@ -1,7 +1,7 @@
 # Tài khoản tác giả & giọng văn từng ban (Chủ nhiệm duyệt 28/12/2026)
 
 Mỗi ban ký bài bằng **tài khoản ban** của mình (bảng `authors`, role `ban-*`). Không tạo tên người giả,
-không dùng ảnh mặt người cho tài khoản ban. Bài Chủ nhiệm tự viết giữ tài khoản `lamar`.
+không dùng ảnh mặt người cho tài khoản ban. **Không bao giờ nhắc AI, máy, "tự động", lượt chạy, tên công cụ trong bài hay trên trang công khai** (Chủ nhiệm 28/12/2026); người đọc chỉ thấy tòa soạn và các ban. Bài Chủ nhiệm tự viết giữ tài khoản `lamar`.
 
 `make_sql.py` tự chọn tác giả theo chuyên mục/series; muốn ghi rõ thì thêm `"author": "<slug>"` vào spec.
 
