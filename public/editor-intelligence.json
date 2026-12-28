@@ -1,9 +1,9 @@
 {
   "TNC Business": {
     "metrics": {
-      "article_count": 44,
+      "article_count": 45,
       "series_count": 2,
-      "category_count": 75,
+      "category_count": 76,
       "first_article": {
         "slug": "mua-concert-cuoi-nam-2026-ban-sach-ve-co-dong-nghia-co-lai",
         "title": "Mùa concert cuối năm 2026: Bán sạch vé có đồng nghĩa với có lãi?",
@@ -27,19 +27,25 @@
         "series": "cat-cong-nghiep-am-nhac"
       },
       {
-        "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-28",
-        "title": "Bản tin công nghiệp âm nhạc 28/12/2026: Hò Dô 170.000 lượt khách, thảm kịch ở Cameroon, Bing Crosby số 1",
+        "slug": "an-toan-dam-dong-dem-nhac-mien-phi-trach-nhiem-ban-to-chuc",
+        "title": "An toàn đám đông ở đêm nhạc miễn phí: luật giao gì cho ban tổ chức trước đêm countdown 31/12",
         "date": "28 Tháng 12, 2026",
         "series": "cat-cong-nghiep-am-nhac"
       },
       {
-        "slug": "nghe-si-nhac-cong-tu-do-thue-thu-nhap-ca-nhan-khau-tru-quyet-toan",
-        "title": "Nghệ sĩ, nhạc công tự do nộp thuế thế nào: cát-xê, khấu trừ 10%, cam kết và quyết toán năm 2026",
+        "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-28",
+        "title": "Bản tin công nghiệp âm nhạc 28/12/2026: Hò Dô 170.000 lượt khách, thảm kịch ở Cameroon, Bing Crosby số 1",
         "date": "28 Tháng 12, 2026",
-        "series": "cat-kinh-doanh-am-nhac"
+        "series": "cat-cong-nghiep-am-nhac"
       }
     ],
     "recent_articles": [
+      {
+        "slug": "an-toan-dam-dong-dem-nhac-mien-phi-trach-nhiem-ban-to-chuc",
+        "title": "An toàn đám đông ở đêm nhạc miễn phí: luật giao gì cho ban tổ chức trước đêm countdown 31/12",
+        "date": "28 Tháng 12, 2026",
+        "series": "cat-cong-nghiep-am-nhac"
+      },
       {
         "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-28",
         "title": "Bản tin công nghiệp âm nhạc 28/12/2026: Hò Dô 170.000 lượt khách, thảm kịch ở Cameroon, Bing Crosby số 1",
@@ -62,12 +68,6 @@
         "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-26",
         "title": "Bản tin công nghiệp âm nhạc 26/12/2026: Làn Sóng Xanh chưa xét nhạc AI, Hò Dô khai mạc, Wham! lập kỷ lục",
         "date": "26 Tháng 12, 2026",
-        "series": "cat-cong-nghiep-am-nhac"
-      },
-      {
-        "slug": "du-thao-tp-hcm-khong-gian-sang-tao-van-hoa-phong-nhac-song",
-        "title": "TP.HCM tính hỗ trợ không gian sáng tạo từ 2.000 m²: phòng nhạc sống nhỏ đứng ngoài cửa",
-        "date": "25 Tháng 12, 2026",
         "series": "cat-cong-nghiep-am-nhac"
       }
     ],
@@ -98,6 +98,7 @@
       "HIEUTHUHAI",
       "HYBE",
       "Hanoi Rock City",
+      "Hà Nội",
       "Hàn Quốc",
       "Hãng độc lập",
       "Hò Dô",
@@ -152,7 +153,7 @@
     "timeline": [
       {
         "year": 2026,
-        "count": 44,
+        "count": 45,
         "articles": [
           {
             "slug": "mua-concert-cuoi-nam-2026-ban-sach-ve-co-dong-nghia-co-lai",
@@ -407,6 +408,12 @@
             "series": "cat-cong-nghiep-am-nhac"
           },
           {
+            "slug": "an-toan-dam-dong-dem-nhac-mien-phi-trach-nhiem-ban-to-chuc",
+            "title": "An toàn đám đông ở đêm nhạc miễn phí: luật giao gì cho ban tổ chức trước đêm countdown 31/12",
+            "date": "28 Tháng 12, 2026",
+            "series": "cat-cong-nghiep-am-nhac"
+          },
+          {
             "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-28",
             "title": "Bản tin công nghiệp âm nhạc 28/12/2026: Hò Dô 170.000 lượt khách, thảm kịch ở Cameroon, Bing Crosby số 1",
             "date": "28 Tháng 12, 2026",
@@ -430,7 +437,7 @@
       {
         "name": "TNC Data",
         "shared_series": 0,
-        "shared_tags": 23
+        "shared_tags": 24
       },
       {
         "name": "TNC Charts",
@@ -1495,7 +1502,7 @@
       {
         "name": "TNC Business",
         "shared_series": 0,
-        "shared_tags": 23
+        "shared_tags": 24
       },
       {
         "name": "TNC Newsdesk",
