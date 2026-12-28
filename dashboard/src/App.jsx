@@ -34,6 +34,7 @@ const BlockRegistry = lazy(() => import("./pages/BlockRegistry"));
 const TncSelectsManager = lazy(() => import("./pages/TncSelectsManager"));
 const ChartArtistsManager = lazy(() => import("./pages/ChartArtistsManager"));
 const ReviewsManager = lazy(() => import("./pages/ReviewsManager"));
+const EventsManager = lazy(() => import("./pages/EventsManager"));
 const MagazineManager = lazy(() => import("./pages/MagazineManager"));
 const AssetOverview = lazy(() => import("./pages/assets/AssetOverview"));
 const AssetCategories = lazy(() => import("./pages/assets/AssetCategories"));
@@ -83,6 +84,7 @@ function DashboardRoutes() {
           <Route path="tnc-selects" element={<TncSelectsManager />} />
           <Route path="chart-artists" element={<ChartArtistsManager />} />
           <Route path="reviews" element={<ReviewsManager />} />
+          <Route path="events" element={<EventsManager />} />
           <Route path="magazine" element={<MagazineManager />} />
 
           <Route path="media" element={<MediaList />} />

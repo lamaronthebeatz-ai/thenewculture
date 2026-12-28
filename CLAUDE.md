@@ -30,6 +30,7 @@ Mọi thứ biên tập viên có thể muốn đổi **phải nằm trong dữ 
 | Footer | `footer_settings`, `footer_partners` | Footer Builder |
 | Reviews: tác phẩm, nghệ sĩ, điểm 0–10, ảnh bìa, dòng nhạc, Essential, Featured | `reviews` (khóa `article_id`), `review_genres` | Reviews |
 | Nghệ sĩ BXH (duyệt cờ Việt/Underground/Indie) | `chart_artists` | Nghệ sĩ BXH |
+| Lịch diễn (buổi diễn, vé, poster; khối trang chủ `events_week`, `lich-dien.html`, `su-kien-*.html`) | `events` | Lịch diễn |
 | Bố cục trang | `page_layouts`, `layout_blocks` | Bố cục Website |
 | Nhật ký thay đổi | `activity_log` | Activity Log |
 

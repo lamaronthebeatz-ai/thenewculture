@@ -2768,3 +2768,143 @@ p.article-cover__credit{max-width:680px;margin:var(--s-6) auto 0;padding:0 var(-
   .article-cover__media.is-portrait{height:100vh;}
   .article-cover__media.is-portrait img.media__zoom{width:100%;height:100%;max-height:none;object-fit:cover;object-position:50% 22%;}
 }
+
+/* =========================================================
+   LỊCH DIỄN (28/12/2026) — khối trang chủ, lich-dien.html, su-kien-*.html
+   ========================================================= */
+.evw{margin-top:clamp(48px,7vw,88px);margin-bottom:clamp(48px,7vw,88px);}
+.evw__head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px 24px;border-top:3px solid var(--c-ink);padding-top:18px;}
+.evw__title{font-family:var(--f-display);font-weight:800;font-size:clamp(2.1rem,5.4vw,3.4rem);line-height:1;letter-spacing:-.02em;margin:0;}
+.evw__all{font-family:var(--f-body,Inter),sans-serif;font-weight:700;font-size:15px;color:var(--c-ink);text-decoration:none;border-bottom:2px solid var(--c-ink);padding-bottom:2px;white-space:nowrap;}
+.evw__all:hover{color:var(--c-red);border-color:var(--c-red);}
+.evw__range{font-family:Inter,sans-serif;font-weight:600;font-size:15px;color:var(--c-ink-2);margin:20px 0 12px;}
+.evw__days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;border-top:1px solid var(--c-line);border-bottom:1px solid var(--c-line);padding:10px 0;}
+.evw__day{appearance:none;background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 0 12px;color:var(--c-ink-2);position:relative;font:inherit;transition:background .2s,color .2s;}
+.evw__day[hidden]{display:none;}
+.evw__day span{font-family:Inter,sans-serif;font-size:13px;font-weight:600;letter-spacing:.02em;}
+.evw__day b{font-family:var(--f-display);font-weight:800;font-size:clamp(1.6rem,4.6vw,2.3rem);line-height:1;color:var(--c-ink);}
+.evw__day.has-ev::after{content:"";position:absolute;bottom:5px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--c-red);}
+.evw__day:hover{background:var(--c-bg-subtle);}
+.evw__day.is-active{background:var(--c-ink);color:#fff;}
+.evw__day.is-active b{color:#fff;}
+.evw__day.is-active.has-ev::after{background:#fff;}
+.evw__day:focus-visible{outline:2px solid var(--c-red);outline-offset:2px;}
+.evw__list{margin-top:6px;}
+.evw__panel[hidden]{display:none;}
+.evw__empty{font-family:Inter,sans-serif;color:var(--c-ink-2);font-size:15px;padding:28px 0;border-bottom:1px solid var(--c-line);margin:0;}
+.evw__empty a{color:var(--c-ink);font-weight:700;}
+@media (min-width:900px){
+  .evw__panel{display:grid;grid-template-columns:1fr 1fr;column-gap:48px;}
+  .evw__panel .evw__empty{grid-column:1/-1;}
+}
+/* 1 buổi diễn */
+.evi{display:flex;align-items:flex-start;gap:16px;padding:22px 0;border-bottom:1px solid var(--c-line);}
+.evi__body{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;}
+.evi__type{font-family:Inter,sans-serif;font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--c-red);display:flex;gap:10px;align-items:center;}
+.evi__status{background:var(--c-ink);color:#fff;letter-spacing:.08em;padding:2px 6px;font-size:10.5px;}
+.evi__title{font-family:var(--f-display);font-weight:700;font-size:clamp(1.35rem,3.4vw,1.65rem);line-height:1.12;letter-spacing:-.01em;color:var(--c-ink);text-decoration:none;}
+.evi__title:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;}
+.evi__meta{font-family:Inter,sans-serif;font-size:15px;color:var(--c-ink-2);line-height:1.45;}
+.evi__artists{font-family:Inter,sans-serif;font-size:14px;color:var(--c-ink);margin:2px 0 0;line-height:1.5;}
+.evi__actions{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:8px;}
+.evi__price{font-family:Inter,sans-serif;font-size:13px;font-weight:700;color:var(--c-ink);margin-right:4px;}
+.evi__ticket,.evi__more{font-family:Inter,sans-serif;font-size:12.5px;font-weight:700;letter-spacing:.02em;text-decoration:none;display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border:1.5px solid var(--c-ink);color:var(--c-ink);transition:background .2s,color .2s;}
+.evi__ticket svg{width:13px;height:13px;}
+.evi__ticket:hover{background:var(--c-ink);color:#fff;}
+.evi__more{border-color:var(--c-line);color:var(--c-ink-2);}
+.evi__more:hover{border-color:var(--c-ink);color:var(--c-ink);}
+.evi__go{flex:0 0 auto;width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;background:var(--c-ink);color:#fff;margin-top:22px;transition:background .2s,transform .2s;}
+.evi__go:hover{background:var(--c-red);transform:translate(2px,-2px);}
+.evi__go--info{background:transparent;color:var(--c-ink);border:1.5px solid var(--c-ink);}
+.evi__go--info:hover{background:var(--c-ink);color:#fff;}
+.evi--cancelled .evi__title{text-decoration:line-through;color:var(--c-ink-3);}
+/* Trang Lịch diễn */
+.evc{max-width:1100px;padding-bottom:clamp(48px,8vw,96px);}
+.evc__hero{padding:clamp(40px,7vw,80px) 0 clamp(24px,4vw,40px);border-bottom:3px solid var(--c-ink);}
+.evc__h1{font-family:var(--f-display);font-weight:800;font-size:clamp(2.6rem,8vw,5.2rem);line-height:.95;letter-spacing:-.025em;margin:12px 0 16px;}
+.evc__dek{font-family:var(--f-display);font-size:clamp(1.1rem,2.4vw,1.35rem);line-height:1.45;color:var(--c-ink-2);max-width:46ch;margin:0;}
+.evc__filters{display:flex;flex-direction:column;gap:10px;padding:20px 0;border-bottom:1px solid var(--c-line);}
+.evc__frow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+.evc__flabel{font-family:Inter,sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--c-ink-3-accessible);min-width:88px;}
+.evc__chip{appearance:none;font:600 13px Inter,sans-serif;padding:7px 12px;border:1.5px solid var(--c-line);background:#fff;color:var(--c-ink);cursor:pointer;transition:all .2s;}
+.evc__chip:hover{border-color:var(--c-ink);}
+.evc__chip.is-on{background:var(--c-ink);border-color:var(--c-ink);color:#fff;}
+.evc__month[hidden],.evc__row[hidden]{display:none;}
+.evc__mhead{font-family:var(--f-display);font-weight:800;font-size:clamp(1.6rem,4vw,2.2rem);margin:clamp(32px,5vw,52px) 0 0;padding-bottom:10px;border-bottom:3px solid var(--c-ink);}
+.evc__row{display:grid;grid-template-columns:74px 1fr;gap:0 18px;border-bottom:1px solid var(--c-line);}
+.evc__items .evi{border-bottom:1px solid var(--c-line);}
+.evc__items .evi:last-child{border-bottom:0;}
+.evc__items .evi[hidden]{display:none;}
+.evc__items .evi.is-past{opacity:.55;}
+.evc__date--multi b{font-size:1.6rem !important;}
+
+.evc__date{display:flex;flex-direction:column;align-items:flex-start;padding-top:22px;}
+.evc__date span{font:700 12px Inter,sans-serif;letter-spacing:.06em;color:var(--c-ink-2);}
+.evc__date b{font-family:var(--f-display);font-weight:800;font-size:2.2rem;line-height:1;margin:2px 0;}
+.evc__date em{font:700 11px Inter,sans-serif;font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--c-red);}
+@media (min-width:900px){.evc__row{grid-template-columns:120px 1fr;}.evc__date b{font-size:2.8rem;}}
+.evc__past{display:block;margin:28px auto 0;font:700 14px Inter,sans-serif;padding:12px 20px;border:1.5px solid var(--c-ink);background:#fff;cursor:pointer;}
+.evc__past:hover{background:var(--c-ink);color:#fff;}
+.evc__none{font-family:Inter,sans-serif;color:var(--c-ink-2);padding:28px 0;}
+.evc__note{font-family:Inter,sans-serif;font-size:13px;line-height:1.6;color:var(--c-ink-3-accessible);margin-top:36px;max-width:70ch;}
+.evc__note a{color:var(--c-ink);}
+/* Trang 1 buổi diễn */
+.evp{max-width:1100px;padding-top:clamp(24px,4vw,40px);padding-bottom:clamp(48px,8vw,96px);}
+.evp__back{font:700 13px Inter,sans-serif;color:var(--c-ink-2);text-decoration:none;}
+.evp__back:hover{color:var(--c-ink);}
+.evp__head{padding:clamp(24px,4vw,40px) 0 24px;border-bottom:3px solid var(--c-ink);}
+.evp__title{font-family:var(--f-display);font-weight:800;font-size:clamp(2.2rem,6.4vw,4.2rem);line-height:1;letter-spacing:-.02em;margin:12px 0 18px;}
+.evp__when{font:700 clamp(1rem,2.4vw,1.2rem) Inter,sans-serif;margin:0 0 4px;}
+.evp__where{font:500 clamp(.95rem,2.2vw,1.1rem) Inter,sans-serif;color:var(--c-ink-2);margin:0;}
+.evp__cover{margin:28px 0 0;aspect-ratio:16/9;overflow:hidden;background:var(--c-bg-subtle);}
+.evp__cover img{width:100%;height:100%;object-fit:cover;display:block;}
+.evp__grid{display:grid;gap:32px;margin-top:32px;}
+@media (min-width:900px){.evp__grid{grid-template-columns:minmax(0,1fr) 340px;gap:56px;}.evp__side{order:2;}}
+.evp__desc p{font-size:1.1rem;}
+.evp__facts{margin:0;border-top:1px solid var(--c-ink);}
+.evp__row{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--c-line);}
+.evp__row dt{font:700 11px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--c-ink-3-accessible);padding-top:3px;}
+.evp__row dd{margin:0;font:500 15px/1.5 Inter,sans-serif;color:var(--c-ink);}
+.evp__btns{display:flex;flex-direction:column;gap:10px;margin-top:20px;}
+.evp__buy,.evp__cal{display:flex;justify-content:center;align-items:center;gap:8px;text-align:center;}
+.evp__cal{border:1.5px solid var(--c-ink);}
+.evp__src{font:13px/1.5 Inter,sans-serif;color:var(--c-ink-3-accessible);margin-top:16px;}
+.evp__src a{color:var(--c-ink);}
+.evp__art{display:grid;grid-template-columns:160px 1fr;gap:16px;align-items:center;margin-top:28px;padding-top:20px;border-top:1px solid var(--c-line);text-decoration:none;color:var(--c-ink);}
+.evp__art h3{font-family:var(--f-display);font-size:1.25rem;line-height:1.2;margin:6px 0 0;}
+.evp__artlabel{font:700 11px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--c-red);}
+.evp__art:hover h3{text-decoration:underline;}
+.evc__date b{white-space:nowrap;}
+@media (max-width:899px){
+  .evc__date--multi b{font-size:1.2rem !important;}
+  .evc__frow{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin-right:calc(-1*var(--gutter));padding-right:var(--gutter);}
+  .evc__frow::-webkit-scrollbar{display:none;}
+  .evc__chip{flex:0 0 auto;}
+  .evc__flabel{min-width:0;margin-right:4px;flex:0 0 auto;}
+}
+/* Lịch diễn — chỉnh theo Chủ nhiệm 28/12/2026 */
+/* dải ngày trang chủ tràn hết chiều ngang, ngày chọn = ô đỏ TNC */
+.evw__days{width:100vw;margin-left:calc(50% - 50vw);padding:10px var(--gutter);box-sizing:border-box;}
+.evw__day.is-active{background:var(--c-red);color:#fff;}
+.evw__day.is-active b{color:#fff;}
+.evw__day.is-active.has-ev::after{background:#fff;}
+/* poster nền: rõ ở bên phải, mờ dần rồi mất phía sau tên */
+.evi--poster{position:relative;isolation:isolate;}
+.evi__bg{position:absolute;top:0;bottom:0;right:0;width:min(78%,640px);background-position:center;background-size:cover;z-index:-1;pointer-events:none;
+  -webkit-mask-image:linear-gradient(to left,#000 0%,rgba(0,0,0,.85) 22%,rgba(0,0,0,.35) 55%,transparent 88%);
+          mask-image:linear-gradient(to left,#000 0%,rgba(0,0,0,.85) 22%,rgba(0,0,0,.35) 55%,transparent 88%);}
+.evi--poster .evi__title,.evi--poster .evi__meta,.evi--poster .evi__artists{text-shadow:0 0 10px #fff,0 0 2px #fff;}
+.evi--poster .evi__body{padding-right:8px;}
+.evi--poster .evi__go--info{background:#fff;}
+.evc__items .evi--poster{padding-left:14px;}
+@media (min-width:900px){.evw__panel .evi--poster{padding-left:14px;}}
+/* trang buổi diễn có poster */
+.evp__hero{margin-top:0;}
+.evp--hero{padding-top:clamp(20px,3vw,32px);}
+.evp__credit{margin-top:28px;font-size:12px;}
+.evw__day{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;}
+@media (max-width:899px){
+  .evi__bg{width:72%;
+    -webkit-mask-image:linear-gradient(to left,rgba(0,0,0,.95) 0%,rgba(0,0,0,.6) 25%,rgba(0,0,0,.18) 55%,transparent 78%);
+            mask-image:linear-gradient(to left,rgba(0,0,0,.95) 0%,rgba(0,0,0,.6) 25%,rgba(0,0,0,.18) 55%,transparent 78%);}
+}
