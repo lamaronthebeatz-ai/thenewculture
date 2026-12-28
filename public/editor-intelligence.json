@@ -1638,7 +1638,7 @@
   "TNC Newsdesk": {
     "metrics": {
       "article_count": 78,
-      "series_count": 10,
+      "series_count": 12,
       "category_count": 174,
       "first_article": {
         "slug": "grammy-2027-hang-muc-pop-chau-a-dau-tien-bini-sb19-ive-kiiikiii-lisa-babymetal",
@@ -2085,7 +2085,7 @@
             "slug": "duong-chung-ta-di-dem-nhac-100-nam-huy-du-hoc-vien-am-nhac",
             "title": "\"Đường chúng ta đi\": đêm nhạc 100 năm Huy Du đặt ca khúc cách mạng bên giao hưởng, thính phòng và rock",
             "date": "12 Tháng 12, 2026",
-            "series": "cat-su-kien-luu-dien"
+            "series": "cat-cc-tin-hoa-nhac"
           },
           {
             "slug": "phuong-my-chi-dan-choi-dan-ca-vietnam-icontent-awards-2026",
@@ -2247,7 +2247,7 @@
             "slug": "lang-lang-ha-noi-hoa-am-non-nuoc-nha-hat-ho-guom",
             "title": "Lang Lang chơi \"Hoàng Hà\" ở Nhà hát Hồ Gươm, khép lại bốn ngày với ba đêm diễn tại Hà Nội",
             "date": "22 Tháng 12, 2026",
-            "series": "cat-su-kien-luu-dien"
+            "series": "cat-cc-tin-hoa-nhac"
           },
           {
             "slug": "tup-tac-records-pop-punk-sai-gon-2026",
@@ -2313,7 +2313,7 @@
             "slug": "ket-qua-cuoc-thi-am-nhac-mua-thu-hat-thinh-phong-2026",
             "title": "64 giải nhạc hàn lâm toàn quốc 2026: 11 giải Nhất, Nhạc viện TP.HCM có ít nhất ba",
             "date": "25 Tháng 12, 2026",
-            "series": "cat-giai-thuong"
+            "series": "cat-cc-thi-truong"
           },
           {
             "slug": "ho-do-2026-dem-mo-man-hoang-thuy-linh-quang-hung-masterd",
