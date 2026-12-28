@@ -2387,9 +2387,9 @@
   },
   "TNC Phê bình": {
     "metrics": {
-      "article_count": 13,
+      "article_count": 14,
       "series_count": 7,
-      "category_count": 42,
+      "category_count": 43,
       "first_article": {
         "slug": "danh-gia-album-canh-chim-tu-do-vo-ha-tram",
         "title": "Đánh giá album \"Cánh chim tự do\": Võ Hạ Trâm trao 11 bài hát cho một dàn nhạc châu Âu",
@@ -2397,10 +2397,10 @@
         "series": "cat-danh-gia-album"
       },
       "latest_article": {
-        "slug": "retrospective-album-ngot-2016-muoi-nam",
-        "title": "Ngọt, \"Ngọt\" (2016): mười năm sau, album đầu tay vẫn đứng vững nhờ ca từ về tuổi hai mươi",
-        "date": "27 Tháng 12, 2026",
-        "series": "cat-danh-gia-retrospective"
+        "slug": "danh-gia-ep-love-pham-dinh-thai-ngan",
+        "title": "Đánh giá EP \"LÔVE\": Phạm Đình Thái Ngân hay nhất khi làm người đến sau, hụt khi ngước nhìn trăng sao",
+        "date": "28 Tháng 12, 2026",
+        "series": "cat-danh-gia-ep"
       },
       "active_years": 1,
       "published_since": 2026
@@ -2413,19 +2413,25 @@
         "series": "cat-danh-gia-track-by-track"
       },
       {
+        "slug": "danh-gia-ep-love-pham-dinh-thai-ngan",
+        "title": "Đánh giá EP \"LÔVE\": Phạm Đình Thái Ngân hay nhất khi làm người đến sau, hụt khi ngước nhìn trăng sao",
+        "date": "28 Tháng 12, 2026",
+        "series": "cat-danh-gia-ep"
+      },
+      {
         "slug": "retrospective-album-ngot-2016-muoi-nam",
         "title": "Ngọt, \"Ngọt\" (2016): mười năm sau, album đầu tay vẫn đứng vững nhờ ca từ về tuổi hai mươi",
         "date": "27 Tháng 12, 2026",
         "series": "cat-danh-gia-retrospective"
-      },
-      {
-        "slug": "danh-gia-live-tung-duong-bay-ve-phia-mat-troi-my-dinh",
-        "title": "Đánh giá concert \"Bay về phía mặt trời\": Tùng Dương thắng Mỹ Đình bằng nhạc khó, hụt nhịp vì khách mời",
-        "date": "25 Tháng 12, 2026",
-        "series": "cat-danh-gia-live"
       }
     ],
     "recent_articles": [
+      {
+        "slug": "danh-gia-ep-love-pham-dinh-thai-ngan",
+        "title": "Đánh giá EP \"LÔVE\": Phạm Đình Thái Ngân hay nhất khi làm người đến sau, hụt khi ngước nhìn trăng sao",
+        "date": "28 Tháng 12, 2026",
+        "series": "cat-danh-gia-ep"
+      },
       {
         "slug": "retrospective-album-ngot-2016-muoi-nam",
         "title": "Ngọt, \"Ngọt\" (2016): mười năm sau, album đầu tay vẫn đứng vững nhờ ca từ về tuổi hai mươi",
@@ -2449,12 +2455,6 @@
         "title": "DONAL, một nửa của \"trái tim băng bó\": nhà sản xuất thắng nhờ lùi lại sau giọng Dangrangto",
         "date": "24 Tháng 12, 2026",
         "series": "cat-danh-gia-producer"
-      },
-      {
-        "slug": "danh-gia-ep-congb812-congb",
-        "title": "Đánh giá EP \"CONGB812\": CONGB mượn hành tinh của Hoàng tử bé, bài hay nhất lại do người khác viết",
-        "date": "23 Tháng 12, 2026",
-        "series": "cat-danh-gia-ep"
       }
     ],
     "series": [],
@@ -2489,6 +2489,7 @@
       "Orange",
       "PatGM",
       "Phương Mỹ Chi",
+      "Phạm Đình Thái Ngân",
       "R&B",
       "R&B/Soul",
       "Rap / Hip-hop",
@@ -2505,7 +2506,7 @@
     "timeline": [
       {
         "year": 2026,
-        "count": 13,
+        "count": 14,
         "articles": [
           {
             "slug": "danh-gia-album-canh-chim-tu-do-vo-ha-tram",
@@ -2584,6 +2585,12 @@
             "title": "Ngọt, \"Ngọt\" (2016): mười năm sau, album đầu tay vẫn đứng vững nhờ ca từ về tuổi hai mươi",
             "date": "27 Tháng 12, 2026",
             "series": "cat-danh-gia-retrospective"
+          },
+          {
+            "slug": "danh-gia-ep-love-pham-dinh-thai-ngan",
+            "title": "Đánh giá EP \"LÔVE\": Phạm Đình Thái Ngân hay nhất khi làm người đến sau, hụt khi ngước nhìn trăng sao",
+            "date": "28 Tháng 12, 2026",
+            "series": "cat-danh-gia-ep"
           }
         ]
       }
