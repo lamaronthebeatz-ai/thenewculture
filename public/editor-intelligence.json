@@ -432,7 +432,7 @@
       {
         "name": "TNC Newsdesk",
         "shared_series": 0,
-        "shared_tags": 25
+        "shared_tags": 26
       },
       {
         "name": "TNC Data",
@@ -1637,9 +1637,9 @@
   },
   "TNC Newsdesk": {
     "metrics": {
-      "article_count": 77,
+      "article_count": 78,
       "series_count": 10,
-      "category_count": 172,
+      "category_count": 174,
       "first_article": {
         "slug": "grammy-2027-hang-muc-pop-chau-a-dau-tien-bini-sb19-ive-kiiikiii-lisa-babymetal",
         "title": "Grammy 2027: Hạng mục pop châu Á đầu tiên gọi tên BINI, SB19, IVE, KiiiKiii, LiSA và BABYMETAL",
@@ -1683,6 +1683,12 @@
         "series": "cat-su-kien-luu-dien"
       },
       {
+        "slug": "sm-xtns-nhom-nam-moi-ra-mat-11-1-2027",
+        "title": "SM công bố XTNS, nhóm nam chín thành viên ra mắt ngày 11/1/2027, trùng ngày với oftheblue của JYP",
+        "date": "28 Tháng 12, 2026",
+        "series": "cat-phat-hanh-moi"
+      },
+      {
         "slug": "y-fest-ha-noi-son-tung-m-tp-hieuthuhai-dien-gi",
         "title": "Y-Fest Hà Nội: Sơn Tùng M-TP diễn khoảng 48 phút, đàn hát cùng fan và khép đêm bằng \"SUPERCAR\"",
         "date": "28 Tháng 12, 2026",
@@ -1699,12 +1705,6 @@
         "title": "Hò Dô 2026 mở màn bằng cải lương và \"Lý kéo chài\", Hoàng Thùy Linh hát \"Thầy dùi\", còn một đêm 26/12",
         "date": "26 Tháng 12, 2026",
         "series": "cat-su-kien-luu-dien"
-      },
-      {
-        "slug": "lan-song-xanh-2026-de-cu-hieuthuhai-phuong-my-chi",
-        "title": "Đề cử Làn Sóng Xanh 2026: HIEUTHUHAI dẫn đầu, Phương Mỹ Chi theo sau, Sơn Tùng M-TP vắng mặt",
-        "date": "26 Tháng 12, 2026",
-        "series": "cat-giai-thuong"
       }
     ],
     "series": [],
@@ -1840,6 +1840,7 @@
       "Rap / Hip-hop",
       "Rap Việt",
       "Rock",
+      "SM Entertainment",
       "Saabirose",
       "Sao nhập ngũ",
       "Say Hi 2027",
@@ -1875,6 +1876,7 @@
       "Võ Hạ Trâm",
       "Văn hóa concert",
       "Vương Phi",
+      "XTNS",
       "Xi Myn",
       "Y-Fest 2026",
       "Yung Ni99",
@@ -1885,7 +1887,7 @@
     "timeline": [
       {
         "year": 2026,
-        "count": 77,
+        "count": 78,
         "articles": [
           {
             "slug": "grammy-2027-hang-muc-pop-chau-a-dau-tien-bini-sb19-ive-kiiikiii-lisa-babymetal",
@@ -2344,6 +2346,12 @@
             "series": "cat-su-kien-luu-dien"
           },
           {
+            "slug": "sm-xtns-nhom-nam-moi-ra-mat-11-1-2027",
+            "title": "SM công bố XTNS, nhóm nam chín thành viên ra mắt ngày 11/1/2027, trùng ngày với oftheblue của JYP",
+            "date": "28 Tháng 12, 2026",
+            "series": "cat-phat-hanh-moi"
+          },
+          {
             "slug": "y-fest-ha-noi-son-tung-m-tp-hieuthuhai-dien-gi",
             "title": "Y-Fest Hà Nội: Sơn Tùng M-TP diễn khoảng 48 phút, đàn hát cùng fan và khép đêm bằng \"SUPERCAR\"",
             "date": "28 Tháng 12, 2026",
@@ -2371,7 +2379,7 @@
       {
         "name": "TNC Business",
         "shared_series": 0,
-        "shared_tags": 25
+        "shared_tags": 26
       },
       {
         "name": "TNC Data",
