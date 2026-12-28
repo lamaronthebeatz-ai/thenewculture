@@ -6,6 +6,8 @@ Làm theo `docs/ops/desks/README.md` (§0 khởi động, §1 tiết kiệm, §2
 
 **Mỗi lượt: 2–3 bài** (tin 600–900 từ; feature 900–1.400 khi đủ tư liệu). Lượt sáng thứ Hai: cập nhật thêm bài sống Mai Vàng theo PLAYBOOK §7c (tới 7/1/2027).
 
+**Lịch diễn (Chủ nhiệm duyệt 28/12/2026, BẮT BUỘC):** tin concert/lễ hội/lễ trao giải đã chốt ngày → thêm buổi diễn vào Lịch diễn; lượt 07:40 thứ Hai rà toàn bộ lịch 14 ngày tới + thêm buổi 4 tuần tới. Quy trình: `docs/ops/desks/LICH-DIEN.md`.
+
 **Scene underground & indie (Chủ nhiệm giao 19/12/2026, BẮT BUỘC):** nguồn khai thác và hạn mức tuần của bàn này ở `docs/ops/desks/SCENE-underground-indie.md` §1 — ≥ 2 bài/tuần (1 tin phát hành/sự kiện scene + 1 bài Nghệ sĩ mới `nghe-si-moi`); dò thêm nguồn §5–§7 mỗi lượt sáng. Runlog thêm `--metric scene=<số bài>`.
 
 ## Quy trình

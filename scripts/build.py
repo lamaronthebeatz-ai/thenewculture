@@ -2125,7 +2125,7 @@ def masthead(active=None):
       <a href="all-categories.html">Chuyên mục</a>
       <a href="all-tags.html">Tất cả chủ đề</a>
       <a href="video.html">Video</a>
-      <a href="su-kien.html">Sự kiện</a>
+      <a href="lich-dien.html">Lịch diễn</a>
       <a href="tnc-sessions.html">TNC Sessions</a>
       <a href="newsletter.html">Newsletter</a>
     </div>
@@ -2303,7 +2303,7 @@ _FOOTER_FALLBACK_COLUMNS = [
         ("Toàn bộ bài viết", "archive.html"),
         ("TNC Magazine", "magazine-archive.html"),
         ("Video", "video.html"),
-        ("Sự kiện", "su-kien.html"),
+        ("Lịch diễn", "lich-dien.html"),
         ("Newsletter", "newsletter.html"),
     ]),
     ("Chuyên mục", [
@@ -4147,6 +4147,7 @@ BLOCK_RENDERERS = {
     "latest_articles": _render_block_latest_articles,
     "category_sections": _render_block_category_sections,
     "reviews_home": lambda block, ctx: render_reviews_home_block(block),
+    "events_week": lambda block, ctx: render_events_week_block(block, ctx),
     "custom_html": _render_block_custom_html,
     "custom_markdown": _render_block_custom_markdown,
 }
@@ -5842,7 +5843,9 @@ def build_sitemap():
         art_lastmod[_u] = max(e["date_iso"] for e in _info["entries"])
     for issue in MAGAZINE_ISSUES:
         urls.append(f"{SITE_URL}/{magazine.issue_url(issue)}")
-    for extra in ["all-categories.html","all-tags.html","archive.html","magazine-archive.html","video.html","search.html","su-kien.html",
+    for _e in EVENTS:
+        urls.append(f"{SITE_URL}/{event_page_url(_e)}")
+    for extra in ["all-categories.html","all-tags.html","archive.html","magazine-archive.html","video.html","search.html","lich-dien.html",
                   "ve-tnc.html","lien-he.html","hop-tac.html","chinh-sach-bao-mat.html","tuyen-dung.html","tnc-sessions.html"]:
         urls.append(f"{SITE_URL}/{extra}")
     items = "\n".join(
@@ -6990,36 +6993,396 @@ def render_video_page():
 """
     return page_wrap("Video", "Toàn bộ video của The New Culture", inner)
 
-def render_events_page():
-    events = [
-        ("15.07.2026","Cypher đường phố Sài Gòn","Quận 1, TP.HCM","Đêm cypher mở, tự do tham gia — do cộng đồng tổ chức."),
-        ("22.07.2026","TNC Sessions Live #15","Hà Nội","Buổi ghi hình phỏng vấn công khai với khách mời là một producer kỳ cựu."),
-        ("05.08.2026","Workshop sản xuất beat","Đà Nẵng","Buổi chia sẻ kiến thức mở cho nghệ sĩ trẻ khu vực miền Trung."),
-        ("19.08.2026","Showcase nghệ sĩ mới","TP.HCM","Đêm giới thiệu các dự án mới thuộc tuyến TNC Discovery."),
-    ]
-    rows = ""
-    for date,title,loc,desc in events:
-        rows += f"""
-      <a class="card" href="su-kien.html" style="flex-direction:row;gap:var(--s-5);align-items:center;border-bottom:1px solid var(--c-line);padding-bottom:var(--s-5);">
-        <div style="font-family:var(--f-mono);font-size:var(--t-sm);color:var(--c-red);min-width:110px;font-weight:600;">{date}</div>
-        <div>
-          <h3 style="font-size:var(--t-lg);margin-bottom:var(--s-1);">{title}</h3>
-          <p style="color:var(--c-ink-2);font-size:var(--t-sm);margin-bottom:var(--s-1);">{desc}</p>
-          <span class="byline">{loc}</span>
-        </div>
-      </a>"""
-    inner = f"""
-  <section class="container">
-    <div class="page-hero">
-      <span class="eyebrow eyebrow--green">Sự kiện</span>
-      <h1>Sự kiện cộng đồng</h1>
-      <p>Lịch các sự kiện, workshop, cypher và showcase mà TNC theo dõi và đồng hành cùng cộng đồng âm nhạc Việt.</p>
+# -----------------------------------------------------------------
+# LỊCH DIỄN (28/12/2026) — bảng public.events (Dashboard › Lịch diễn).
+# Khối trang chủ "Lịch diễn trong tuần" (events_week), trang lich-dien.html,
+# trang chi tiết su-kien-<slug>.html (khi buổi diễn chưa có bài viết).
+# -----------------------------------------------------------------
+EVENTS_PAGE = "lich-dien.html"
+_VN_TZ = None
+_EV_WD = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"]
+_EV_WD_FULL = ["Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy", "Chủ nhật"]
+_EV_STATUS = {"postponed": "Hoãn", "cancelled": "Đã hủy", "sold_out": "Hết vé"}
+
+
+def _vn_tz():
+    global _VN_TZ
+    if _VN_TZ is None:
+        import datetime as _dt
+        try:
+            from zoneinfo import ZoneInfo
+            _VN_TZ = ZoneInfo("Asia/Ho_Chi_Minh")
+        except Exception:  # noqa: BLE001
+            _VN_TZ = _dt.timezone(_dt.timedelta(hours=7))
+    return _VN_TZ
+
+
+def _load_events():
+    import datetime as _dt
+    try:
+        rows = _supabase_get("events", "select=*,articles(slug,status,deleted_at)&deleted_at=is.null&is_published=eq.true"
+                             "&order=starts_at.asc&limit=1000")
+    except Exception as e:  # noqa: BLE001 — bảng chưa có/lỗi mạng: không chặn build
+        print(f"  ! Không tải được events: {e}")
+        return []
+    out = []
+    tz = _vn_tz()
+    for r in rows:
+        try:
+            st = _dt.datetime.fromisoformat(r["starts_at"].replace("Z", "+00:00")).astimezone(tz)
+            en = (_dt.datetime.fromisoformat(r["ends_at"].replace("Z", "+00:00")).astimezone(tz)
+                  if r.get("ends_at") else None)
+        except Exception:  # noqa: BLE001
+            continue
+        art = r.get("articles") or {}
+        aslug = art.get("slug") if art and art.get("status") == "published" and not art.get("deleted_at") else None
+        if aslug and aslug not in ARTICLES_BY_SLUG:
+            aslug = None
+        tickets = [t for t in (r.get("ticket_links") or []) if isinstance(t, dict) and str(t.get("url", "")).startswith("http")]
+        out.append({
+            "slug": r["slug"], "title": r["title"], "type": r.get("event_type") or "Concert",
+            "artists": [x for x in (r.get("artists") or []) if x], "venue": r.get("venue") or "", "city": r.get("city") or "",
+            "start": st, "end": en, "tbc": bool(r.get("time_tbc")), "summary": r.get("summary") or "",
+            "description": r.get("description") or "", "price": r.get("price_text") or "", "tickets": tickets,
+            "article": aslug, "cover": r.get("cover_image_url") or (ARTICLES_BY_SLUG[aslug]["cover"] if aslug else ""),
+            "cover_credit": r.get("cover_credit") or (ARTICLES_BY_SLUG[aslug].get("cover_credit") if aslug else ""),
+            "source": r.get("source_url") or "", "status": r.get("status") or "scheduled", "featured": bool(r.get("featured")),
+            "poster": r.get("poster_url") or "", "poster_credit": r.get("poster_credit") or "",
+        })
+    # poster dán link ngoài (trang bán vé/ban tổ chức) -> lưu về img/covers/ như ảnh bìa
+    _tmp = [{"slug": e["slug"], "cover": e["poster"]} for e in out if e["poster"].startswith("https://")]
+    if _tmp:
+        _mirror_covers(_tmp, limit=20)
+        _m = {x["slug"]: x["cover"] for x in _tmp}
+        for e in out:
+            e["poster"] = _m.get(e["slug"], e["poster"])
+    return out
+
+
+EVENTS = _load_events()
+
+
+def event_page_url(e):
+    return f"su-kien-{e['slug']}.html"
+
+
+def event_url(e):
+    """Yêu cầu Chủ nhiệm: buổi diễn có bài thì dẫn vào bài, chưa có bài thì vào trang thông tin buổi diễn."""
+    return article_url(e["article"]) if e.get("article") else event_page_url(e)
+
+
+def _ev_days(e):
+    """Các ngày (date) buổi diễn chiếm — sự kiện nhiều ngày hiện ở mọi ngày; qua nửa đêm < 6h không tính ngày sau."""
+    import datetime as _dt
+    d0 = e["start"].date()
+    end = e["end"]
+    d1 = d0
+    if end:
+        d1 = (end - _dt.timedelta(hours=6)).date() if end.hour < 6 else end.date()
+        d1 = max(d0, d1)
+    return [d0 + _dt.timedelta(days=i) for i in range((d1 - d0).days + 1)]
+
+
+def _ev_time(e, day=None):
+    if e["tbc"]:
+        return "Giờ chưa công bố"
+    if day and day != e["start"].date():
+        return "Cả ngày" if not e["end"] else f"Đến {e['end']:%H:%M}" if e["end"].date() == day else "Tiếp diễn"
+    t = f"{e['start']:%H:%M}"
+    if e["end"] and e["end"].date() == e["start"].date():
+        t += f"–{e['end']:%H:%M}"
+    return t
+
+
+def _ev_date_long(e):
+    s = e["start"]
+    txt = f"{_EV_WD_FULL[s.weekday()]}, {s.day}/{s.month}/{s.year}"
+    if e["end"] and _ev_days(e)[-1] != s.date():
+        d = _ev_days(e)[-1]
+        txt = f"{s.day}/{s.month} – {d.day}/{d.month}/{d.year}"
+    return txt
+
+
+_EV_ARROW = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg>'
+
+
+def _ev_item(e, day=None, full=False):
+    """1 dòng buổi diễn: nhãn loại, tên (dẫn vào bài / trang buổi diễn), giờ · địa điểm · thành phố, nút ↗ mua vé."""
+    meta = " · ".join(x for x in [_ev_time(e, day), e["venue"], e["city"]] if x)
+    st = _EV_STATUS.get(e["status"])
+    st_html = f'<span class="evi__status">{st}</span>' if st else ""
+    extra = ""
+    if full:
+        if e["artists"]:
+            extra += f'<p class="evi__artists">{_esc(", ".join(e["artists"][:8]))}{"…" if len(e["artists"]) > 8 else ""}</p>'
+        bits = []
+        if e["price"]:
+            bits.append(f'<span class="evi__price">{_esc(e["price"])}</span>')
+        for t in e["tickets"]:
+            bits.append(f'<a class="evi__ticket" href="{_esc(t["url"])}" target="_blank" rel="noopener">Vé · {_esc(t.get("vendor") or "Mua vé")} {_EV_ARROW}</a>')
+        if e.get("article"):
+            bits.append(f'<a class="evi__more" href="{event_page_url(e)}">Thông tin buổi diễn</a>')
+        extra += f'<div class="evi__actions">{"".join(bits)}</div>' if bits else ""
+    if e["tickets"]:
+        t = e["tickets"][0]
+        btn = (f'<a class="evi__go" href="{_esc(t["url"])}" target="_blank" rel="noopener" '
+               f'aria-label="Mua vé {_esc(e["title"])} trên {_esc(t.get("vendor") or "trang bán vé")}" title="Mua vé trên {_esc(t.get("vendor") or "trang bán vé")}">{_EV_ARROW}</a>')
+    else:
+        btn = f'<a class="evi__go evi__go--info" href="{event_url(e)}" aria-label="Xem thông tin {_esc(e["title"])}">{_EV_ARROW}</a>'
+    return f"""
+        <div class="evi{' evi--' + e['status'] if st else ''}{' evi--poster' if e.get('poster') else ''}" data-city="{_esc(e['city'])}" data-type="{_esc(e['type'])}">{f'<span class="evi__bg" style="background-image:url({_esc(e["poster"])})" aria-hidden="true"></span>' if e.get('poster') else ''}
+          <div class="evi__body">
+            <span class="evi__type">{_esc(e['type'])}{st_html}</span>
+            <a class="evi__title" href="{event_url(e)}">{_esc(e['title'])}</a>
+            <span class="evi__meta">{_esc(meta)}</span>{extra}
+          </div>
+          {btn}
+        </div>"""
+
+
+def _ev_range_label(days):
+    a, b = days[0], days[-1]
+    if (a.month, a.year) == (b.month, b.year):
+        return f"Tháng {a.month}/{a.year}"
+    if a.year == b.year:
+        return f"Tháng {a.month} – tháng {b.month}/{b.year}"
+    return f"Tháng {a.month}/{a.year} – tháng {b.month}/{b.year}"
+
+
+def render_events_week_block(block=None, ctx=None):
+    """Khối trang chủ "Lịch diễn trong tuần": dải 7 ngày (hôm nay đầu tiên, ô đen), bấm ngày để xem buổi diễn.
+    Build tĩnh dựng 14 ngày; JS theo ngày trên máy người đọc ẩn các ngày đã qua và giữ 7 ngày tới."""
+    import datetime as _dt
+    if not EVENTS:
+        return ""
+    today = _dt.datetime.now(_vn_tz()).date()
+    days = [today + _dt.timedelta(days=i) for i in range(14)]
+    by_day = {d: [] for d in days}
+    for e in EVENTS:
+        for d in _ev_days(e):
+            if d in by_day:
+                by_day[d].append(e)
+    if not any(by_day[d] for d in days):
+        return ""
+    strip = ""
+    panels = ""
+    for i, d in enumerate(days):
+        iso = d.isoformat()
+        has = " has-ev" if by_day[d] else ""
+        strip += (f'<button type="button" class="evw__day{has}{" is-active" if i == 0 else ""}" data-day="{iso}"'
+                  f'{"" if i < 7 else " hidden"} aria-pressed="{"true" if i == 0 else "false"}">'
+                  f'<span>{_EV_WD[d.weekday()]}</span><b>{d.day}</b></button>')
+        items = "".join(_ev_item(e, d) for e in by_day[d]) or (
+            f'<p class="evw__empty">Chưa có buổi diễn nào được ghi nhận trong ngày này. '
+            f'<a href="{EVENTS_PAGE}">Xem toàn bộ lịch diễn →</a></p>')
+        panels += f'<div class="evw__panel" data-day="{iso}"{"" if i == 0 else " hidden"}>{items}</div>'
+    return f"""
+  <section class="container evw" data-evw aria-label="Lịch diễn trong tuần">
+    <div class="evw__head">
+      <h2 class="evw__title">Lịch diễn trong tuần</h2>
+      <a class="evw__all" href="{EVENTS_PAGE}">Toàn bộ lịch diễn →</a>
     </div>
-    <div class="grid" style="grid-template-columns:1fr;gap:var(--s-5);">{rows}
-    </div>
+    <div class="evw__range" data-evw-range>{_ev_range_label(days[:7])}</div>
+    <div class="evw__days" role="group" aria-label="Chọn ngày">{strip}</div>
+    <div class="evw__list">{panels}</div>
   </section>
-"""
-    return page_wrap("Sự kiện", "Lịch sự kiện âm nhạc Việt", inner)
+  <script>
+  (function(){{
+    var root=document.querySelector('[data-evw]');if(!root)return;
+    var btns=[].slice.call(root.querySelectorAll('.evw__day')),panels=[].slice.call(root.querySelectorAll('.evw__panel'));
+    function vnToday(){{var d=new Date(Date.now()+(7*60+new Date().getTimezoneOffset())*60000);return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}}
+    var t=vnToday(),vis=btns.filter(function(b){{return b.dataset.day>=t;}}).slice(0,7);
+    if(vis.length){{btns.forEach(function(b){{b.hidden=vis.indexOf(b)<0;}});}}
+    var M=['','1','2','3','4','5','6','7','8','9','10','11','12'];
+    function lab(){{var v=btns.filter(function(b){{return !b.hidden;}});if(!v.length)return;var a=v[0].dataset.day.split('-'),z=v[v.length-1].dataset.day.split('-');
+      root.querySelector('[data-evw-range]').textContent=(a[1]===z[1]&&a[0]===z[0])?'Tháng '+(+a[1])+'/'+a[0]:(a[0]===z[0]?'Tháng '+(+a[1])+' – tháng '+(+z[1])+'/'+z[0]:'Tháng '+(+a[1])+'/'+a[0]+' – tháng '+(+z[1])+'/'+z[0]);}}
+    function pick(day){{btns.forEach(function(b){{var on=b.dataset.day===day;b.classList.toggle('is-active',on);b.setAttribute('aria-pressed',on?'true':'false');}});
+      panels.forEach(function(p){{p.hidden=p.dataset.day!==day;}});}}
+    btns.forEach(function(b){{b.addEventListener('click',function(){{pick(b.dataset.day);}});}});
+    lab();var first=btns.filter(function(b){{return !b.hidden;}})[0];if(first)pick(first.dataset.day);
+  }})();
+  </script>"""
+
+
+def _render_block_events_week(block, ctx):
+    return render_events_week_block(block, ctx)
+
+
+def render_events_calendar_page():
+    """Trang lich-dien.html: mọi buổi diễn sắp tới, nhóm theo tháng → ngày, lọc theo thành phố/loại;
+    buổi đã qua (theo ngày trên máy người đọc) ẩn sau nút "Buổi diễn đã qua"."""
+    import datetime as _dt
+    today = _dt.datetime.now(_vn_tz()).date()
+    evs = [e for e in EVENTS if _ev_days(e)[-1] >= today - _dt.timedelta(days=60)]
+    cities = sorted({e["city"] for e in evs if e["city"]}, key=lambda c: (c not in ("Hà Nội", "TP.HCM"), c))
+    types = sorted({e["type"] for e in evs})
+    chips = lambda key, vals: "".join(f'<button type="button" class="evc__chip" data-f="{key}" data-v="{_esc(v)}">{_esc(v)}</button>' for v in vals)
+    body = ""
+    groups = []  # [(start_date, span_days, [events])] — 1 nhóm = 1 ngày bắt đầu (sự kiện nhiều ngày đứng riêng)
+    for e in evs:
+        span = _ev_days(e)
+        if groups and len(span) == 1 and groups[-1][1] == 1 and groups[-1][0] == span[0]:
+            groups[-1][2].append(e)
+        else:
+            groups.append((span[0], len(span), [e]))
+    cur_month = None
+    for d, n, es in groups:
+        if (d.year, d.month) != cur_month:
+            if cur_month:
+                body += "</div>"
+            cur_month = (d.year, d.month)
+            body += f'<div class="evc__month"><h2 class="evc__mhead">Tháng {d.month}/{d.year}</h2>'
+        span = _ev_days(es[0])
+        multi = n > 1
+        dlabel = f"{d.day}" if not multi else f"{d.day}–{span[-1].day}"
+        wd = _EV_WD[d.weekday()] if not multi else f"{_EV_WD[d.weekday()]}–{_EV_WD[span[-1].weekday()]}"
+        items = "".join(_ev_item(e, None, full=True).replace('<div class="evi', f'<div data-last="{_ev_days(e)[-1].isoformat()}" class="evi', 1) for e in es)
+        body += f"""
+      <div class="evc__row">
+        <div class="evc__date{' evc__date--multi' if multi else ''}"><span>{wd}</span><b>{dlabel}</b><em>Th{d.month}</em></div>
+        <div class="evc__items">{items}</div>
+      </div>"""
+    if cur_month:
+        body += "</div>"
+    if not evs:
+        body = '<p class="evw__empty">Chưa có buổi diễn nào trong lịch.</p>'
+    inner = f"""
+  <section class="container evc">
+    <div class="evc__hero">
+      <span class="eyebrow">Lịch diễn</span>
+      <h1 class="evc__h1">Lịch diễn âm nhạc</h1>
+    </div>
+    <div class="evc__filters" role="group" aria-label="Lọc lịch diễn">
+      <div class="evc__frow"><span class="evc__flabel">Thành phố</span><button type="button" class="evc__chip is-on" data-f="city" data-v="">Tất cả</button>{chips('city', cities)}</div>
+      <div class="evc__frow"><span class="evc__flabel">Loại</span><button type="button" class="evc__chip is-on" data-f="type" data-v="">Tất cả</button>{chips('type', types)}</div>
+    </div>
+    <div class="evc__list" data-evc>{body}</div>
+    <p class="evc__none" hidden>Không có buổi diễn phù hợp bộ lọc.</p>
+    <button type="button" class="evc__past" hidden>Xem buổi diễn đã qua</button>
+    <p class="evc__note">Giờ diễn theo giờ Việt Nam. Ban tổ chức có thể thay đổi chương trình; hãy kiểm tra lại trên kênh bán vé chính thức trước khi thanh toán và chỉ mua vé ở kênh ban tổ chức công bố. Có lịch diễn muốn gửi tới TNC? <a href="lien-he.html">Liên hệ tòa soạn</a>.</p>
+  </section>
+  <script>
+  (function(){{
+    var list=document.querySelector('[data-evc]');if(!list)return;
+    var rows=[].slice.call(list.querySelectorAll('.evc__items .evi')),f={{city:'',type:''}},showPast=false;
+    var d=new Date(Date.now()+(7*60+new Date().getTimezoneOffset())*60000),t=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+    var pastBtn=document.querySelector('.evc__past'),none=document.querySelector('.evc__none');
+    function apply(){{var n=0,past=0;rows.forEach(function(r){{var isPast=r.dataset.last<t;if(isPast)past++;
+      var ok=(!f.city||r.dataset.city===f.city)&&(!f.type||r.dataset.type===f.type)&&(showPast||!isPast);r.hidden=!ok;r.classList.toggle('is-past',isPast);if(ok)n++;}});
+      [].slice.call(list.querySelectorAll('.evc__row')).forEach(function(g){{var v=g.querySelectorAll('.evi:not([hidden])');g.hidden=!v.length;g.classList.toggle('is-past',v.length>0&&!g.querySelector('.evi:not([hidden]):not(.is-past)'));}});
+      [].slice.call(list.querySelectorAll('.evc__month')).forEach(function(m){{m.hidden=!m.querySelector('.evc__row:not([hidden])');}});
+      none.hidden=n>0;pastBtn.hidden=!past||showPast;}}
+    [].slice.call(document.querySelectorAll('.evc__chip')).forEach(function(c){{c.addEventListener('click',function(){{f[c.dataset.f]=c.dataset.v;
+      [].slice.call(document.querySelectorAll('.evc__chip[data-f="'+c.dataset.f+'"]')).forEach(function(x){{x.classList.toggle('is-on',x===c);}});apply();}});}});
+    pastBtn.addEventListener('click',function(){{showPast=true;apply();}});apply();
+  }})();
+  </script>"""
+    schema = {"@context": "https://schema.org", "@type": "ItemList", "name": "Lịch diễn âm nhạc — The New Culture",
+              "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE_URL}/{event_page_url(e)}"}
+                                  for i, e in enumerate([x for x in evs if _ev_days(x)[-1] >= today][:50])]}
+    return page_wrap("Lịch diễn âm nhạc", "Lịch concert, lễ hội, lễ trao giải và đêm nhạc trên khắp Việt Nam, kèm kênh bán vé chính thức.",
+                     inner, path=EVENTS_PAGE, schema_json=_ld(schema))
+
+
+def _ev_ics(e):
+    import datetime as _dt
+    import urllib.parse as _up
+    st = e["start"].astimezone(_dt.timezone.utc)
+    en = (e["end"] or (e["start"] + _dt.timedelta(hours=3))).astimezone(_dt.timezone.utc)
+    if e["tbc"]:
+        dt = f"DTSTART;VALUE=DATE:{e['start']:%Y%m%d}\r\nDTEND;VALUE=DATE:{(e['start'] + _dt.timedelta(days=1)):%Y%m%d}"
+    else:
+        dt = f"DTSTART:{st:%Y%m%dT%H%M%SZ}\r\nDTEND:{en:%Y%m%dT%H%M%SZ}"
+    loc = ", ".join(x for x in [e["venue"], e["city"]] if x).replace(",", "\\,")
+    ics = ("BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//The New Culture//Lich dien//VI\r\nBEGIN:VEVENT\r\n"
+           f"UID:{e['slug']}@thenewculture.net\r\n{dt}\r\nSUMMARY:{e['title']}\r\nLOCATION:{loc}\r\n"
+           f"URL:{SITE_URL}/{event_url(e)}\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n")
+    return "data:text/calendar;charset=utf-8," + _up.quote(ics)
+
+
+def render_event_page(e):
+    """Trang thông tin 1 buổi diễn: thời gian, địa điểm, nghệ sĩ, giá vé, nút mua vé, bài TNC liên quan."""
+    st = _EV_STATUS.get(e["status"])
+    rows = [("Thời gian", f"{_ev_date_long(e)} · {_ev_time(e)}"), ("Địa điểm", ", ".join(x for x in [e['venue'], e['city']] if x))]
+    if e["artists"]:
+        rows.append(("Nghệ sĩ", ", ".join(e["artists"])))
+    if e["price"]:
+        rows.append(("Giá vé", e["price"]))
+    if st:
+        rows.append(("Tình trạng", st))
+    table = "".join(f'<div class="evp__row"><dt>{k}</dt><dd>{_esc(v)}</dd></div>' for k, v in rows)
+    tickets = "".join(f'<a class="btn btn--solid evp__buy" href="{_esc(t["url"])}" target="_blank" rel="noopener">Mua vé trên {_esc(t.get("vendor") or "trang bán vé")} {_EV_ARROW}</a>'
+                      for t in e["tickets"])
+    tickets += f'<a class="btn evp__cal" href="{_ev_ics(e)}" download="{e["slug"]}.ics">Thêm vào lịch</a>'
+    desc = ""
+    if e["description"]:
+        desc = render_body_blocks(_md_body_to_blocks(e["description"]))
+    elif e["summary"]:
+        desc = f'<p>{_esc(e["summary"])}</p>'
+    art = ""
+    if e.get("article"):
+        a = ARTICLES_BY_SLUG[e["article"]]
+        art = f"""
+      <a class="evp__art" href="{article_url(a['slug'])}">
+        <div class="media media--16-9">{zoom(a)}</div>
+        <div><span class="evp__artlabel">Đọc trên TNC</span><h3>{_esc(a['title'])}</h3></div>
+      </a>"""
+    src = ""
+    if e["source"]:
+        import urllib.parse as _up
+        host = _up.urlparse(e["source"]).netloc.replace("www.", "")
+        src = f'<p class="evp__src">Thông tin đối chiếu từ <a href="{_esc(e["source"])}" target="_blank" rel="noopener">{_esc(host)}</a>.</p>'
+    cover = ""
+    hero = ""
+    if e.get("poster"):  # Chủ nhiệm 28/12: poster tràn ngang đầu trang, header trong suốt như trang bài
+        hero = (f'<figure class="article-cover evp__hero"><div class="article-cover__media" style="--cover-bg:url({_esc(e["poster"])})">'
+                f'<img class="media__zoom" src="{_esc(e["poster"])}" alt="Poster {_esc(e["title"])}" fetchpriority="high">'
+                f'<div class="article-cover__scrim"></div></div></figure>')
+    elif e["cover"]:
+        cover = f'<figure class="evp__cover"><img src="{_esc(e["cover"])}" alt="" loading="eager"></figure>'
+    credit = f'<p class="byline evp__credit">{_esc(e["poster_credit"])}</p>' if e.get("poster") and e.get("poster_credit") else ""
+    inner = f"""{hero}
+  <article class="container evp{' evp--hero' if hero else ''}">
+    <a class="evp__back" href="{EVENTS_PAGE}">← Toàn bộ lịch diễn</a>
+    <header class="evp__head">
+      <span class="evi__type">{_esc(e['type'])}{f'<span class="evi__status">{st}</span>' if st else ''}</span>
+      <h1 class="evp__title">{_esc(e['title'])}</h1>
+      <p class="evp__when">{_esc(_ev_date_long(e))} · {_esc(_ev_time(e))}</p>
+      <p class="evp__where">{_esc(', '.join(x for x in [e['venue'], e['city']] if x))}</p>
+    </header>
+    {cover}
+    <div class="evp__grid">
+      <div class="evp__main">
+        <div class="prose evp__desc">{desc}</div>
+        {art}
+      </div>
+      <aside class="evp__side">
+        <dl class="evp__facts">{table}</dl>
+        <div class="evp__btns">{tickets}</div>
+        {src}
+      </aside>
+    </div>
+    {credit}
+    <p class="evc__note">Giờ diễn theo giờ Việt Nam. Ban tổ chức có thể thay đổi chương trình; hãy kiểm tra lại trên kênh bán vé chính thức trước khi thanh toán.</p>
+  </article>"""
+    schema = {"@context": "https://schema.org", "@type": "MusicEvent", "name": e["title"],
+              "startDate": e["start"].date().isoformat() if e["tbc"] else e["start"].isoformat(),
+              "eventStatus": {"cancelled": "https://schema.org/EventCancelled", "postponed": "https://schema.org/EventPostponed"}.get(e["status"], "https://schema.org/EventScheduled"),
+              "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+              "location": {"@type": "Place", "name": e["venue"] or e["city"], "address": {"@type": "PostalAddress", "addressLocality": e["city"], "addressCountry": "VN"}},
+              "url": f"{SITE_URL}/{event_page_url(e)}"}
+    if e["end"]:
+        schema["endDate"] = e["end"].isoformat()
+    if e["artists"]:
+        schema["performer"] = [{"@type": "PerformingGroup", "name": x} for x in e["artists"][:20]]
+    if e["tickets"]:
+        schema["offers"] = [{"@type": "Offer", "url": t["url"], "availability": "https://schema.org/SoldOut" if e["status"] == "sold_out" else "https://schema.org/InStock"} for t in e["tickets"]]
+    _img = e.get("poster") or e["cover"]
+    if _img:
+        schema["image"] = [_img if _img.startswith("http") else f"{SITE_URL}/{_img.lstrip('/')}"]
+    desc_meta = e["summary"] or f"{e['title']} — {_ev_date_long(e)}, {e['venue']}, {e['city']}."
+    return page_wrap(e["title"], desc_meta, inner, path=event_page_url(e), image=e.get("poster") or e["cover"], schema_json=_ld(schema))
+
 
 def render_about_page():
     inner = f"""
@@ -8452,7 +8815,8 @@ self.addEventListener('fetch',e=>{
         "magazine-archive.html": render_magazine_archive_page(),
         "video.html": render_video_page(),
         "search.html": render_search_page(),
-        "su-kien.html": render_events_page(),
+        "su-kien.html": _redirect_page(EVENTS_PAGE),  # 28/12/2026: trang mẫu cũ → Lịch diễn
+        EVENTS_PAGE: render_events_calendar_page(),
         "ve-tnc.html": render_about_page(),
         "lien-he.html": render_contact_page(),
         "hop-tac.html": render_partner_page(),
@@ -8466,6 +8830,10 @@ self.addEventListener('fetch',e=>{
     for fname, content in extra.items():
         with open(os.path.join(OUT, fname),"w",encoding="utf-8") as f:
             f.write(content)
+    for _e in EVENTS:  # 28/12/2026: trang thông tin từng buổi diễn
+        with open(os.path.join(OUT, event_page_url(_e)), "w", encoding="utf-8") as f:
+            f.write(render_event_page(_e))
+    print(f"Lịch diễn: {len(EVENTS)} buổi diễn")
 
     # Trang tác giả — CHỈ sinh cho tác giả có role_id THẬT trong bảng
     # public.authors trên Supabase (xem load_editors()); tránh trang trống

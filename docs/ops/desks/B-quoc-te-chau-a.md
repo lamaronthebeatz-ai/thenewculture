@@ -21,3 +21,5 @@ quốc tịch, năm, số liệu với nguồn A (đã sai: quốc tịch Gotye,
 3. Claim (README §2) → kiểm chứng → ảnh bìa (MV/video chính thức trên kênh chính chủ; đọc mô tả kênh — tránh kênh fan có tên giống công ty) → viết → lint → make_sql | db.py -x → verify_live → đề cử FB → runlog `desk-b`.
 
 Tiểu mục: phat-hanh-moi, bang-xep-hang, giai-thuong, su-kien-luu-dien. Tag `quoc-te` (+ `k-pop`… + nghệ sĩ). Series `tnc-radar`.
+
+**Lịch diễn (28/12/2026):** nghệ sĩ quốc tế diễn tại Việt Nam (hoặc châu Á, có khán giả Việt đi xem) đã chốt ngày → thêm vào Lịch diễn theo `docs/ops/desks/LICH-DIEN.md`.
