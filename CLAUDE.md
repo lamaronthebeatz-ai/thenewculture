@@ -122,7 +122,7 @@ Bàn A tin Việt Nam (07:40, 14:40) · Bàn B quốc tế & châu Á (08:20, 16
 Bàn D kiến thức kinh doanh âm nhạc (T2/T4/T6 10:00, tiểu mục `kinh-doanh-am-nhac`) · Bàn E phân tích dữ liệu & chuyên sâu (T3/T5/T7 13:00) ·
 Bàn R **Phê bình âm nhạc — Reviews** (hằng ngày 15:10, 7 bài/tuần, 8 định dạng Album/Track/EP/Live/Reissue/Retrospective/Track-by-track/Producer, `desks/R-phe-binh.md`, chấm điểm bằng `scripts/newsdesk/review_score.py`: rubric 5 tiêu chí, mỗi tiêu chí phải có căn cứ, hiệu chuẩn chống lạm phát điểm; Essential/Featured do TBT/Chủ nhiệm quyết) ·
 Tổng biên tập (09:30, 17:30: Hero/Cover + duyệt post Facebook) · Marketing & Tăng trưởng (T2 08:50 kế hoạch tuần; 11:45, 17:45 xếp post Facebook ở 19:15, 20:15 + 12:15 chỉ tin nóng; ngày 2 kế hoạch tháng) · Bình luận link FB 19:50/20:50 ·
-Báo cáo 21:23 · BXH tuần T7 09:43 · BXH tháng ngày 1 · Rà soát tuần CN 10:37 · TNC Insights "Nhịp thị trường" ngày 3 hằng tháng (`docs/ops/desks/INS-xu-huong.md`, sổ dự đoán `data/insights/forecasts.json`). Các bàn viết bài KHÔNG tự đăng Facebook/đổi Hero.
+Báo cáo 21:23 · BXH tuần T7 09:43 · BXH tháng ngày 1 · Rà soát tuần CN 10:37 · TNC Insights "Nhịp thị trường" ngày 3 hằng tháng (`docs/ops/desks/INS-xu-huong.md`, sổ dự đoán `data/insights/forecasts.json`). Các bàn viết bài KHÔNG tự đăng Facebook/đổi Hero. **Tác giả = tài khoản ban** (duyệt 28/12/2026): `tnc-newsdesk`, `tnc-business`, `tnc-data`, `tnc-phe-binh`, `tnc-charts`, `tnc-editorial` (+ `lamar` cho bài Chủ nhiệm); giọng văn từng ban ở `docs/ops/desks/GIONG-VAN.md`, `make_sql.py` tự gán theo chuyên mục.
 Phạm vi từ 10/12/2026: mọi thứ về âm nhạc, kể cả kinh doanh/công nghiệp âm nhạc và kiến thức kinh doanh âm nhạc; Việt Nam ≥ 50% số bài.
 
 ## 8. Chuẩn biên tập (tóm tắt — đầy đủ trong PLAYBOOK §4–§6)

@@ -32,6 +32,13 @@ export const EDITOR_ROLES = {
   "giam-doc-sang-tao": "Giám đốc Sáng tạo",
   "bien-tap-vien-hinh-anh": "Biên tập viên Hình ảnh",
   "cong-tac-vien": "Cộng tác viên",
+  // 28/12/2026: tài khoản BAN (byline của từng ban, không phải người)
+  "ban-tin-tuc": "Ban Tin tức",
+  "ban-kinh-doanh": "Ban Công nghiệp & Kinh doanh",
+  "ban-du-lieu": "Ban Dữ liệu & Chuyên sâu",
+  "ban-phe-binh": "Ban Phê bình",
+  "ban-bxh": "Ban Bảng xếp hạng",
+  "ban-bien-tap": "Ban Biên tập",
 };
 
 export const EDITOR_HONORS = {

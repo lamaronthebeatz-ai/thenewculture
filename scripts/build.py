@@ -901,7 +901,15 @@ EDITOR_ROLES = {
     "giam-doc-sang-tao": "Giám đốc Sáng tạo",
     "bien-tap-vien-hinh-anh": "Biên tập viên Hình ảnh",
     "cong-tac-vien": "Cộng tác viên",
+    # 28/12/2026 (Chủ nhiệm duyệt): tài khoản BAN — mỗi ban một byline, không phải người
+    "ban-tin-tuc": "Ban Tin tức",
+    "ban-kinh-doanh": "Ban Công nghiệp & Kinh doanh",
+    "ban-du-lieu": "Ban Dữ liệu & Chuyên sâu",
+    "ban-phe-binh": "Ban Phê bình",
+    "ban-bxh": "Ban Bảng xếp hạng",
+    "ban-bien-tap": "Ban Biên tập",
 }
+DESK_ROLES = {k for k in EDITOR_ROLES if k.startswith("ban-")}
 
 # Nhóm huy hiệu (taxonomy) — mỗi badge thuộc đúng 1 nhóm.
 EDITOR_BADGE_CATEGORIES = {
@@ -3238,7 +3246,7 @@ def author_bio_box_html(author_name):
       <a class="author-box" href="{author_url(author_name)}" aria-label="Xem hồ sơ biên tập viên {author_name}">
         {avatar_html}
         <div class="author-box__body">
-          <span class="author-box__label">Về tác giả</span>
+          <span class="author-box__label">{'Về ban thực hiện' if ed.get('role_id') in DESK_ROLES else 'Về tác giả'}</span>
           <span class="author-box__name">{author_name}</span>
           <div class="author-box__role">{role_chip_html}</div>
           {honor_section}
@@ -5148,7 +5156,7 @@ def article_schema_json(a, s, path):
         "datePublished": a.get("published_iso") or a["date"],
         "dateModified": a.get("published_iso") or a["date"],
         "inLanguage": "vi-VN",
-        "author": ({"@type": "Person", "name": a["author"], "url": f"{SITE_URL}/{author_url(a['author'])}"}
+        "author": ({"@type": ("Organization" if EDITORS[a["author"]].get("role_id") in DESK_ROLES else "Person"), "name": a["author"], "url": f"{SITE_URL}/{author_url(a['author'])}"}
                    if a["author"] in EDITORS else {"@type": "Organization", "name": a["author"], "url": SITE_URL + "/"}),
         "publisher": {"@type": "Organization", "name": SITE_SETTINGS["site_name"],
                        "logo": {"@type": "ImageObject", "url": f"{SITE_URL}{SITE_SETTINGS['favicon_image']}"}},
@@ -6306,7 +6314,7 @@ def render_author_page(name, arts, intel, nav_editors=(None, None)):
 
     inner = f"""
   <section class="container author-hero js-reveal">
-    <span class="eyebrow">Biên Tập Viên</span>
+    <span class="eyebrow">{"Ban chuyên môn" if ed.get("role_id") in DESK_ROLES else "Biên Tập Viên"}</span>
     {avatar_html}
     <h1 class="author-hero__name">{name}</h1>
     <div class="author-hero__role">{role_chip_html}</div>

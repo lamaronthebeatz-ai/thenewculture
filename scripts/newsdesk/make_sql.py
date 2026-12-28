@@ -8,6 +8,7 @@ spec.json:
    "type": "tin",                       # khung độ dài cho lint (common.LENGTH)
    "cover_image_url": "...", "cover_credit": "...",
    "category": "phat-hanh-moi", "series": "tnc-radar",
+   "author": "tnc-newsdesk",            # tùy chọn — mặc định suy từ chuyên mục (xem DESK_AUTHORS)
    "tags": [["quoc-te","Quốc tế"], ["slayyyter","Slayyyter"]],
    "published_offset_minutes": 0,       # now() - N phút (để sắp thứ tự)
    "ranking_file": "ranking.json"}      # tùy chọn (bảng xếp hạng)
@@ -22,7 +23,37 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common  # noqa: E402
 from lint_article import lint  # noqa: E402
 
-AUTHOR = "(select id from public.authors where slug='tnc-editorial' limit 1)"
+# 28/12/2026 (Chủ nhiệm duyệt): mỗi ban một tài khoản tác giả. Spec có thể ghi "author": "<slug>";
+# không ghi thì suy từ chuyên mục/series theo bảng dưới (docs/ops/desks/GIONG-VAN.md).
+DESK_AUTHORS = ("tnc-newsdesk", "tnc-business", "tnc-data", "tnc-phe-binh", "tnc-charts", "tnc-editorial", "lamar")
+CAT_AUTHOR = {
+    "danh-gia": "tnc-phe-binh",
+    "bang-xep-hang": "tnc-charts",
+    "cong-nghiep-am-nhac": "tnc-business", "kinh-doanh-am-nhac": "tnc-business",
+    "phan-tich": "tnc-data", "du-lieu-xu-huong": "tnc-data", "lich-su-am-nhac": "tnc-data",
+    "kien-thuc-am-nhac": "tnc-data", "nghien-cuu": "tnc-data",
+    "goc-nhin": "tnc-editorial",
+}
+SERIES_AUTHOR = {"tnc-reviews": "tnc-phe-binh", "tnc-records": "tnc-phe-binh", "tnc-tracks": "tnc-phe-binh",
+                 "tnc-selects": "tnc-charts", "tnc-breakdown": "tnc-data", "tnc-editorial": "tnc-editorial"}
+
+
+def pick_author(sp):
+    a = sp.get("author")
+    if a:
+        if a not in DESK_AUTHORS:
+            raise SystemExit(f"author '{a}' không hợp lệ — chọn 1 trong {DESK_AUTHORS}")
+        return a
+    cat = sp.get("category", "")
+    if cat in CAT_AUTHOR:
+        return CAT_AUTHOR[cat]
+    if cat.startswith("danh-gia"):
+        return "tnc-phe-binh"
+    return SERIES_AUTHOR.get(sp.get("series", ""), "tnc-newsdesk")
+
+
+def author_sql(slug):
+    return f"(select id from public.authors where slug='{slug}' and deleted_at is null limit 1)"
 D = "$tnc$"
 
 
@@ -67,6 +98,8 @@ def one(spec_path, existing):
     tags = sp.get("tags", [])
     if not 3 <= len(tags) <= 6:
         print(f"[{slug}]   WARN  {len(tags)} tag (chuẩn 3–6)", file=sys.stderr)
+    au = pick_author(sp)
+    print(f"[{slug}]   tác giả: {au}", file=sys.stderr)
     cat = f"(select id from public.categories where slug='{sp['category']}' and deleted_at is null limit 1)"
     ser = f"(select id from public.series where slug='{sp.get('series', 'tnc-radar')}' limit 1)"
     off = int(sp.get("published_offset_minutes", 0))
@@ -75,7 +108,7 @@ def one(spec_path, existing):
     vals = (f"'{slug}',{q(sp['title'])},{q(sp.get('dek', ''))},{q(body)},"
             f"{q(sp.get('cover_image_url')) if sp.get('cover_image_url') else 'null'},"
             f"{q(sp.get('cover_credit')) if sp.get('cover_credit') else 'null'},"
-            f"{AUTHOR},{cat},{ser},{r['info']['read_time']},'published',{pub}")
+            f"{author_sql(au)},{cat},{ser},{r['info']['read_time']},'published',{pub}")
     if sp.get("ranking_file"):
         rk = json.load(open(os.path.join(base, sp["ranking_file"]), encoding="utf-8"))
         cols += ",ranking"

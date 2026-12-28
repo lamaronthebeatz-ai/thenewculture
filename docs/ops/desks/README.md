@@ -128,3 +128,7 @@ Ban Chuẩn mực kiểm mọi ban theo quy tắc cứng (`docs/ops/desks/QA-chu
 
 ## 8. Scene underground & indie (Chủ nhiệm giao 19/12/2026)
 Mọi bàn A, B, C, D, E, R mở rộng đề tài sang underground miền Nam/miền Bắc, crew/hãng độc lập, ban nhạc indie/punk/rock và thị trường bên trong. Nguồn khai thác + hạn mức tuần + chuyên mục: `docs/ops/desks/SCENE-underground-indie.md`. Dữ kiện trong file là điểm xuất phát — vẫn phải xác minh nguồn chính chủ trước khi viết. Bàn nào xác minh được crew/ban/hãng mới → thêm vào file (PR) kèm nguồn.
+
+## Tài khoản tác giả & giọng văn (28/12/2026)
+
+Mỗi ban ký bài bằng tài khoản ban riêng và viết theo giọng văn riêng: **đọc [`GIONG-VAN.md`](GIONG-VAN.md) trước khi viết.** `make_sql.py` tự gán tác giả theo chuyên mục; ghi `"author"` trong spec khi cần.
