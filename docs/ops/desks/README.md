@@ -10,6 +10,7 @@ Mỗi bàn là 1 lịch tự động, **mỗi lượt chạy trong một phiên 
 | Biên tập viên cao cấp – Kiến thức ngành (bàn D) | `D-kien-thuc-kinh-doanh.md` | T2, T4, T6 10:00 | `desk-d` |
 | Trưởng ban Đánh giá & Chuyên đề (bàn E) | `E-danh-gia-chuyen-sau.md` | T3, T5, T7 13:00 | `desk-e` |
 | Trưởng ban Phê bình âm nhạc — Reviews (bàn R) | `R-phe-binh.md` | hằng ngày 15:10 | `desk-r` |
+| Trưởng ban Classic Culture (CC) | `CC-classic-culture.md` | T3, T5, T7 10:40 | `desk-cc` |
 | Tổng biên tập | `TBT-tong-bien-tap.md` | 09:30 · 17:30 | `tbt` |
 | TNC Insights — Nhịp thị trường (Trưởng ban Đánh giá & Chuyên đề) | `INS-xu-huong.md` | ngày 3 hằng tháng 10:37 | `insights` |
 | Giám đốc Marketing & Tăng trưởng | `MKT-marketing.md` | T2 08:50 · 11:45 · 17:45 · ngày 2 | `mkt` |
@@ -36,9 +37,9 @@ Mọi khối SQL trong các file bàn đều chạy theo cách này.
 **Kỷ luật & trần sản lượng (họp tòa soạn 17/12/2026 — bắt buộc, Ban Chuẩn mực kiểm hằng ngày bằng `qa_check.py`)**:
 - Xem vi phạm QA của ban mình hôm qua và SỬA trong lượt này (nếu còn sửa được):
   `python3 scripts/newsdesk/db.py -q "select rows->'violations' v from chart_snapshots where source='qa_violations' and period_end >= current_date - 1"`
-- **Trần 45 bài/tuần**: `python3 scripts/newsdesk/cap.py --desk <A|B|C…>` — MỘT cách đếm cho mọi bàn (rà soát tuần 20/12/2026: các bàn tự đếm lệch 45–54), in luôn quyết định; ghi `n` của cap.py vào runlog (bài Reviews không tính vào trần)
+- **Trần 55 bài/tuần** (Chủ nhiệm nâng từ 45 ngày 28/12/2026; review Classic Culture `cc-review` cũng miễn trần): `python3 scripts/newsdesk/cap.py --desk <A|B|C…>` — MỘT cách đếm cho mọi bàn (rà soát tuần 20/12/2026: các bàn tự đếm lệch 45–54), in luôn quyết định; ghi `n` của cap.py vào runlog (bài Reviews không tính vào trần)
   → n ≥ 45: lượt này CHỈ làm phiếu của Tổng biên tập (§2b) + tối đa 1 bài Việt Nam nếu hôm nay chưa có bài Việt Nam nào; không có phiếu
-  → runlog `skipped --issue "đạt trần 45 bài/tuần"`. (Bàn D, E, **R — Reviews (miễn trần, Chủ nhiệm duyệt 19/12/2026)**, tối đa 5 bài scene/tuần gắn tag `underground`/`indie` (Chủ nhiệm duyệt 20/12/2026, `cap.py` tự trừ), bản tin 06:35, BXH, Insights không bị trần.)
+  → runlog `skipped --issue "đạt trần 55 bài/tuần"`. (Bàn D, E, **R — Reviews (miễn trần, Chủ nhiệm duyệt 19/12/2026)**, tối đa 5 bài scene/tuần gắn tag `underground`/`indie` (Chủ nhiệm duyệt 20/12/2026, `cap.py` tự trừ), bản tin 06:35, BXH, Insights không bị trần.)
 
 **Ngân sách token** (`docs/ops/BUDGET.md`): ngay sau khi khởi động, đọc chế độ tuần
 `python3 scripts/report/budget.py --status | grep '"mode"'` (chỉ tính tuần hiện tại; tuần mới tự về `binh-thuong`).

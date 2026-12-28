@@ -34,6 +34,14 @@
    ]
   },
   {
+   "key": "classic",
+   "label": "Ban Classic Culture (3 lượt/tuần, thử 4 tuần từ 29/12/2026, Chủ nhiệm duyệt 28/12/2026 — lấy từ quỹ Chủ nhiệm 18 → 15)",
+   "units": 3,
+   "jobs": [
+    "desk-cc"
+   ]
+  },
+  {
    "key": "editorial",
    "label": "Tổng biên tập, Thư ký tòa soạn, Chuẩn mực, Báo cáo ngày",
    "units": 12,
@@ -74,7 +82,7 @@
   {
    "key": "owner",
    "label": "Chủ nhiệm làm việc trực tiếp (phiên chính, dự án đặc biệt)",
-   "units": 18,
+   "units": 15,
    "jobs": []
   },
   {

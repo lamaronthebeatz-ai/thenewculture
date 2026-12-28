@@ -120,7 +120,7 @@ mục Facebook đã duyệt/phủ quyết, đề xuất Marketing đã duyệt/t
 - **Chỉ giao phiếu khi đã có link nguồn chính chủ** (`--source`); tin chưa xác nhận (lệch ngày, mới là tin đồn) → không giao, ghi "theo dõi" trong runlog.
 - `assign.py add` tự dò trùng 30 ngày (`--subject "<chủ thể>"`); phiếu có hạn 72 giờ. **Mỗi lượt**: `db.py -q "$(assign.py list --overdue)"` → đóng
   (`drop --reason`) hoặc giao lại; phiếu "chờ nguồn" quá hạn → đóng.
-- **Trần 45 bài/tuần** (README §0): khi gần trần, ưu tiên giao phiếu bài Việt Nam, evergreen dễ tìm qua Google (Marketing đề xuất), bài có ảnh chính chủ đẹp (cho post ảnh).
+- **Trần 55 bài/tuần** (README §0): khi gần trần, ưu tiên giao phiếu bài Việt Nam, evergreen dễ tìm qua Google (Marketing đề xuất), bài có ảnh chính chủ đẹp (cho post ảnh).
 - Thiếu ảnh không còn là lý do trả phiếu (thang ảnh PLAYBOOK §6, bậc cuối `library_image.py`; bài nào còn bìa thẻ chữ nền đen → thay ngay).
 
 ## Theo dõi quyết định họp tòa soạn (từ 17/12/2026)
@@ -128,3 +128,7 @@ mục Facebook đã duyệt/phủ quyết, đề xuất Marketing đã duyệt/t
 Mỗi lượt: `select rows->'decisions' from chart_snapshots where source='meeting_minutes' and period_end >= current_date - 14 order by period_end desc limit 1`.
 Quyết định nào thuộc biên tập mà chưa làm → giao phiếu (`assign.py add --by tbt`) hoặc nhắc trong báo cáo lượt.
 Không tự mở cuộc họp — chỉ Chủ nhiệm triệu tập (`docs/ops/HOP-toa-soan.md`).
+
+## Classic Culture (Chủ nhiệm duyệt 28/12/2026)
+- Ban CC (`desks/CC-classic-culture.md`) chạy T3/T5/T7 10:40, thử 4 tuần (29/12/2026–25/1/2027). Tổng biên tập giao phiếu cho CC (`assign.py --desk CC`), duyệt review CC điểm ≥ 8.5 (`extra.tbt_ok`), xét Hero/Facebook bài CC như mọi ban.
+- Tin hòa nhạc cổ điển/hàn lâm thuộc CC, không giao Ban A. Hết thử nghiệm: cùng Ban Chuẩn mực đánh giá theo CC §8, báo Chủ nhiệm.

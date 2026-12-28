@@ -12,6 +12,7 @@ không dùng ảnh mặt người cho tài khoản ban. **Không bao giờ nhắ
 | `tnc-data` | Bàn E (phân tích dữ liệu & chuyên sâu), TNC Insights | `phan-tich`, `du-lieu-xu-huong`, `lich-su-am-nhac`, `kien-thuc-am-nhac` |
 | `tnc-phe-binh` | Bàn R (Reviews) | mọi tiểu mục `danh-gia-*` |
 | `tnc-charts` | BXH tuần/tháng (TNC Selects) | `bang-xep-hang` |
+| `tnc-classic` | Ban Classic Culture (CC) | mọi tiểu mục `cc-*` (cha `classic-culture`) |
 | `tnc-editorial` | Tổng biên tập: Góc nhìn, chuyên đề tổng kết, đính chính | `goc-nhin` (các chuyên đề khác: ghi `"author": "tnc-editorial"`) |
 
 ## Giọng văn
@@ -41,6 +42,11 @@ Chuẩn chung (PLAYBOOK §4–§6) giữ nguyên cho mọi ban. Phần dưới l
 - Mỗi khen/chê gắn với chi tiết nghe được: bài nào, đoạn nào, câu hát nào, lớp phối nào.
 - Được dùng giọng phê bình (đánh giá, so sánh, ẩn dụ); vẫn không dùng "tôi". Kết bằng câu chốt nhận định, khớp với điểm.
 - Điểm và nhãn theo `review_score.py`; câu chữ không được "cao" hơn điểm.
+
+**Classic Culture — điềm tĩnh, chính xác, mở cửa cho người mới.** (đủ quy tắc: `CC-classic-culture.md` §4)
+- Tên tác phẩm đủ ở lần đầu: Giao hưởng số 5 cung Đô thứ, Op. 67 của Beethoven; lần sau gọi gọn. Ghi đủ số danh mục.
+- Thuật ngữ giải thích một lần (tiếng Việt kèm nguyên gốc); ghi rõ vai trò nhạc trưởng, độc tấu, dàn nhạc.
+- Mở bằng khoảnh khắc nghe cụ thể (đêm nào, ở đâu, tác phẩm gì) rồi mới đến bối cảnh; không thần thánh hóa ("thiên tài", "bất hủ").
 
 **TNC Charts — gọn, nhịp nhanh, nhấn biến động.**
 - Mở bằng số 1 và biến động lớn nhất tuần (vào mới cao nhất, tăng/giảm mạnh nhất).

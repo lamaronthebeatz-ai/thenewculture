@@ -39,6 +39,7 @@ export const EDITOR_ROLES = {
   "ban-phe-binh": "Ban Phê bình",
   "ban-bxh": "Ban Bảng xếp hạng",
   "ban-bien-tap": "Ban Biên tập",
+  "ban-classic": "Ban Classic Culture",
 };
 
 export const EDITOR_HONORS = {

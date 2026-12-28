@@ -9,7 +9,7 @@ Giai đoạn: **tháng 1** (tới 31/01/2027) dùng `target_m1`, **quý I** (t�
 
 | Nhóm | Chỉ số (key) | Cách đo (7 ngày gần nhất) | Mốc 13/12 | Tháng 1 | Quý I | Chịu trách nhiệm |
 |---|---|---|---|---|---|---|
-| Sản lượng | Bài/tuần (`articles_week`) | `audit_week.py --days 7` | 47 | 40–50 | 40–50 | Các trưởng ban |
+| Sản lượng | Bài/tuần (`articles_week`) | `audit_week.py --days 7` | 47 | 45–55 | 45–55 | Các trưởng ban |
 | | Tỷ lệ bài Việt Nam (`vn_share_pct`) | audit_week | 66% | ≥ 60% | ≥ 60% | Trưởng ban Tin tức VN |
 | | Bài chuyên sâu/review (`deep_week`) | loại phan-tich + chuyen-sau + review-* | 10 | ≥ 10 | ≥ 12 | Trưởng ban Đánh giá · Kinh doanh · Phê bình |
 | Phê bình (bàn R, từ 19/12/2026) | Bài Reviews/tuần (`reviews_week`) | dòng bảng `reviews`, bài đăng 7 ngày, mọi định dạng | 0 | 7 | 7 | Trưởng ban Phê bình |
@@ -26,8 +26,10 @@ Giai đoạn: **tháng 1** (tới 31/01/2027) dùng `target_m1`, **quý I** (t�
 | Facebook | Người theo dõi (`fb_followers`) | `fb_post.py --stats` | 86 | ≥ 150 | ≥ 400 | Marketing & Tăng trưởng |
 | | Lượt xem/post (`fb_views_per_post`) | trung bình post 7 ngày | 16,9 | ≥ 30 | ≥ 60 | Marketing & Tăng trưởng |
 | | Lượt bấm link (`fb_clicks_week`) | lượt truy cập có referer facebook.com (Cloudflare) — từ 14/12/2026 thay `post_clicks` của Graph API (luôn = 0 với post dạng link) | 310 | ≥ 500 | ≥ 1.000 | Marketing & Tăng trưởng |
+| Classic Culture (ban CC, thử 29/12/2026–25/1/2027) | Bài CC/tuần · % Việt Nam · đính chính · QA Q10–Q13 · tin hòa nhạc có Lịch diễn | xem `desks/CC-classic-culture.md` §8 | — | 3 · ≥ 70% · 0 · ≥ 95% · ≥ 90% | đánh giá sau thử | Trưởng ban Classic Culture |
 | BXH | Lượt xem trang BXH (`bxh_views_week`) | đường dẫn chứa `bxh` hoặc `tnc-selects` | 68 | ≥ 80 | ≥ 200 | Giám đốc BXH |
 
+> 28/12/2026 Chủ nhiệm nâng trần 45 → 55 bài/tuần → mục tiêu bài/tuần 45–55; lập ban Classic Culture (KPI thử nghiệm ở trên).
 > 13/12/2026 Chủ nhiệm duyệt nâng mục tiêu bài chuyên sâu/review lên ≥ 10 (tháng 1), ≥ 12 (quý I) và giao các chỉ số độc giả/Facebook cho Phòng Marketing & Tăng trưởng.
 > Mốc 13/12 đo bằng script; 3 mốc ước tính lúc đề xuất lệch (chuyên sâu 10 chứ không phải ~3, bấm link 8 chứ không phải 0,
 > BXH 68 chứ không phải ~30). Mục tiêu giữ nguyên theo bản đã duyệt — Tổng biên tập đề xuất điều chỉnh ở đánh giá tháng.
