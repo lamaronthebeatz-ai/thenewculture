@@ -6913,6 +6913,9 @@ def _cc_mark_labels(out_dir):
     mark = f'<img class="cc-mark" src="{CC_MARK}" alt="" aria-hidden="true" width="54" height="12">'
     link = _re.compile(r'(<a\b[^>]*href="category-cc-[^"]*"[^>]*>\s*(?:<span>)?)(?!' + ch + r')(?=[^<\s])')
     block = _re.compile(r'<(script|style|title)\b[^>]*>.*?</\1>|<[^>]+>', _re.S)
+    wm = _re.compile(r'<a href="index\.html" class="wordmark wordmark--img wordmark--lead"[^>]*>\s*<img[^>]*>\s*</a>')
+    _fam = {CC_ROOT} | {k for k in (CATEGORIES_BY_SLUG.get(CC_ROOT) or {}).get("children", [])}
+    cc_pages = {category_url(k) for k in _fam} | {article_url(a["slug"]) for a in ARTICLES if a.get("category") in _fam}
     n = 0
     for root, _d, files in os.walk(out_dir):
         for fn in files:
@@ -6922,8 +6925,15 @@ def _cc_mark_labels(out_dir):
             with open(fp, encoding="utf-8", errors="surrogateescape") as f:
                 txt = f.read()
             if fn.endswith(".html"):
+                # Header: trang chuyên mục CC và bài thuộc CC dùng logo CC thay logo TNC (Chủ nhiệm 29/12/2026)
+                if root == out_dir and fn in cc_pages:
+                    txt = wm.sub(f'<a href="{category_url(CC_ROOT)}" class="wordmark wordmark--img wordmark--lead wordmark--cc" '
+                                 f'aria-label="Classic Culture — The New Culture"><img src="{CC_LOGO}" alt="Classic Culture"></a>', txt, count=1)
+                    changed_hdr = True
+                else:
+                    changed_hdr = False
                 txt2 = link.sub(lambda m: m.group(1) + ch, txt)
-                if ch not in txt2:
+                if ch not in txt2 and not changed_hdr:
                     continue
                 txt2 = block.sub(lambda m: m.group(0).replace(ch, ""), txt2)
                 n += txt2.count(ch)
