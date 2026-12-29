@@ -439,7 +439,7 @@
       {
         "name": "TNC Newsdesk",
         "shared_series": 0,
-        "shared_tags": 26
+        "shared_tags": 27
       },
       {
         "name": "TNC Data",
@@ -772,7 +772,7 @@
       {
         "name": "TNC Newsdesk",
         "shared_series": 2,
-        "shared_tags": 3
+        "shared_tags": 4
       },
       {
         "name": "TNC Phê bình",
@@ -1156,7 +1156,7 @@
       {
         "name": "TNC Newsdesk",
         "shared_series": 1,
-        "shared_tags": 25
+        "shared_tags": 26
       },
       {
         "name": "TNC Data",
@@ -1502,6 +1502,11 @@
         "shared_tags": 7
       },
       {
+        "name": "TNC Newsdesk",
+        "shared_series": 1,
+        "shared_tags": 22
+      },
+      {
         "name": "TNC Editorial",
         "shared_series": 1,
         "shared_tags": 6
@@ -1510,11 +1515,6 @@
         "name": "TNC Business",
         "shared_series": 0,
         "shared_tags": 24
-      },
-      {
-        "name": "TNC Newsdesk",
-        "shared_series": 0,
-        "shared_tags": 21
       },
       {
         "name": "TNC Charts",
@@ -1644,9 +1644,9 @@
   },
   "TNC Newsdesk": {
     "metrics": {
-      "article_count": 78,
-      "series_count": 12,
-      "category_count": 174,
+      "article_count": 80,
+      "series_count": 13,
+      "category_count": 180,
       "first_article": {
         "slug": "grammy-2027-hang-muc-pop-chau-a-dau-tien-bini-sb19-ive-kiiikiii-lisa-babymetal",
         "title": "Grammy 2027: Hạng mục pop châu Á đầu tiên gọi tên BINI, SB19, IVE, KiiiKiii, LiSA và BABYMETAL",
@@ -1654,10 +1654,10 @@
         "series": "cat-giai-thuong"
       },
       "latest_article": {
-        "slug": "y-fest-ha-noi-son-tung-m-tp-hieuthuhai-dien-gi",
-        "title": "Y-Fest Hà Nội: Sơn Tùng M-TP diễn khoảng 48 phút, đàn hát cùng fan và khép đêm bằng \"SUPERCAR\"",
-        "date": "28 Tháng 12, 2026",
-        "series": "cat-su-kien-luu-dien"
+        "slug": "van-xuan-vtv-dai-nhac-hoi-giao-thua-dinh-mui-2027",
+        "title": "Giao thừa Đinh Mùi không có Táo quân: VTV phát đại nhạc hội \"Vạn Xuân\" 270 phút trên sáu kênh",
+        "date": "29 Tháng 12, 2026",
+        "series": "cat-nhac-phim-giai-tri"
       },
       "active_years": 1,
       "published_since": 2026
@@ -1676,13 +1676,25 @@
         "series": "cat-su-kien-luu-dien"
       },
       {
-        "slug": "sm-xtns-nhom-nam-moi-ra-mat-11-1-2027",
-        "title": "SM công bố XTNS, nhóm nam chín thành viên ra mắt ngày 11/1/2027, trùng ngày với oftheblue của JYP",
-        "date": "28 Tháng 12, 2026",
-        "series": "cat-phat-hanh-moi"
+        "slug": "bang-khuang-justatee-top-10-spotify-viet-nam-sau-kosmik",
+        "title": "\"Bâng Khuâng\" của JustaTee lần đầu vào top 10 Spotify Việt Nam, 11 ngày sau đêm KOSMIK",
+        "date": "29 Tháng 12, 2026",
+        "series": "cat-du-lieu-xu-huong"
       }
     ],
     "recent_articles": [
+      {
+        "slug": "bang-khuang-justatee-top-10-spotify-viet-nam-sau-kosmik",
+        "title": "\"Bâng Khuâng\" của JustaTee lần đầu vào top 10 Spotify Việt Nam, 11 ngày sau đêm KOSMIK",
+        "date": "29 Tháng 12, 2026",
+        "series": "cat-du-lieu-xu-huong"
+      },
+      {
+        "slug": "van-xuan-vtv-dai-nhac-hoi-giao-thua-dinh-mui-2027",
+        "title": "Giao thừa Đinh Mùi không có Táo quân: VTV phát đại nhạc hội \"Vạn Xuân\" 270 phút trên sáu kênh",
+        "date": "29 Tháng 12, 2026",
+        "series": "cat-nhac-phim-giai-tri"
+      },
       {
         "slug": "buc-tuong-tix3-live-tour-tphcm-rach-mieu-thuy-chi-phuong-thanh",
         "title": "Bức Tường khép TIX3 Live Tour ở TP.HCM: Thùy Chi hát \"Bông hồng thủy tinh\", Phương Thanh góp giọng bất ngờ",
@@ -1700,24 +1712,13 @@
         "title": "Y-Fest Hà Nội: Sơn Tùng M-TP diễn khoảng 48 phút, đàn hát cùng fan và khép đêm bằng \"SUPERCAR\"",
         "date": "28 Tháng 12, 2026",
         "series": "cat-su-kien-luu-dien"
-      },
-      {
-        "slug": "ho-do-2026-be-mac-hanbin-my-tam-say-hi-2027-thanh-loc",
-        "title": "Hò Dô 2026 bế mạc: Hanbin hát solo 10 bài, Mỹ Tâm khép màn, bên kia sông Say Hi có \"Dạ cổ hoài lang\"",
-        "date": "27 Tháng 12, 2026",
-        "series": "cat-su-kien-luu-dien"
-      },
-      {
-        "slug": "ho-do-2026-dem-mo-man-hoang-thuy-linh-quang-hung-masterd",
-        "title": "Hò Dô 2026 mở màn bằng cải lương và \"Lý kéo chài\", Hoàng Thùy Linh hát \"Thầy dùi\", còn một đêm 26/12",
-        "date": "26 Tháng 12, 2026",
-        "series": "cat-su-kien-luu-dien"
       }
     ],
     "series": [],
     "categories": [
       "#HipHop",
       "#Indie",
+      "#Justatee",
       "#Rock",
       "#RockyCDE",
       "#Spacespeakers",
@@ -1853,6 +1854,7 @@
       "Say Hi 2027",
       "Shayne Ward",
       "Slayyyter",
+      "Spotify",
       "Stray Kids",
       "Superstar K",
       "Sơn Tùng M-TP",
@@ -1865,6 +1867,7 @@
       "The Weeknd",
       "Thành Lộc",
       "Thùy Chi",
+      "Touliver",
       "Trí Khang",
       "Trúc Nhân",
       "Trần Lập",
@@ -1872,6 +1875,7 @@
       "Tùng Linh",
       "Tăng Duy Tân",
       "Tưởng niệm",
+      "Tết 2027",
       "Tết Dương lịch",
       "Tụp Tắc Records",
       "Tự Long",
@@ -1879,10 +1883,12 @@
       "Undersouthern",
       "V-pop",
       "VSTRA",
+      "VTV",
       "Vé concert",
       "Võ Hạ Trâm",
       "Văn hóa concert",
       "Vương Phi",
+      "Vạn Xuân",
       "XTNS",
       "Xi Myn",
       "Y-Fest 2026",
@@ -1894,7 +1900,7 @@
     "timeline": [
       {
         "year": 2026,
-        "count": 78,
+        "count": 80,
         "articles": [
           {
             "slug": "grammy-2027-hang-muc-pop-chau-a-dau-tien-bini-sb19-ive-kiiikiii-lisa-babymetal",
@@ -2363,6 +2369,18 @@
             "title": "Y-Fest Hà Nội: Sơn Tùng M-TP diễn khoảng 48 phút, đàn hát cùng fan và khép đêm bằng \"SUPERCAR\"",
             "date": "28 Tháng 12, 2026",
             "series": "cat-su-kien-luu-dien"
+          },
+          {
+            "slug": "bang-khuang-justatee-top-10-spotify-viet-nam-sau-kosmik",
+            "title": "\"Bâng Khuâng\" của JustaTee lần đầu vào top 10 Spotify Việt Nam, 11 ngày sau đêm KOSMIK",
+            "date": "29 Tháng 12, 2026",
+            "series": "cat-du-lieu-xu-huong"
+          },
+          {
+            "slug": "van-xuan-vtv-dai-nhac-hoi-giao-thua-dinh-mui-2027",
+            "title": "Giao thừa Đinh Mùi không có Táo quân: VTV phát đại nhạc hội \"Vạn Xuân\" 270 phút trên sáu kênh",
+            "date": "29 Tháng 12, 2026",
+            "series": "cat-nhac-phim-giai-tri"
           }
         ]
       }
@@ -2371,27 +2389,27 @@
       {
         "name": "Lamar",
         "shared_series": 2,
-        "shared_tags": 3
+        "shared_tags": 4
       },
       {
         "name": "TNC Charts",
         "shared_series": 1,
-        "shared_tags": 25
+        "shared_tags": 26
+      },
+      {
+        "name": "TNC Data",
+        "shared_series": 1,
+        "shared_tags": 22
+      },
+      {
+        "name": "TNC Business",
+        "shared_series": 0,
+        "shared_tags": 27
       },
       {
         "name": "TNC Phê bình",
         "shared_series": 0,
         "shared_tags": 27
-      },
-      {
-        "name": "TNC Business",
-        "shared_series": 0,
-        "shared_tags": 26
-      },
-      {
-        "name": "TNC Data",
-        "shared_series": 0,
-        "shared_tags": 21
       },
       {
         "name": "TNC Editorial",
