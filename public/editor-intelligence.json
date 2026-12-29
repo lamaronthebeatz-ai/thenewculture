@@ -1,485 +1,358 @@
 {
-  "TNC Business": {
+  "TNC Data": {
     "metrics": {
-      "article_count": 48,
-      "series_count": 2,
-      "category_count": 77,
+      "article_count": 27,
+      "series_count": 3,
+      "category_count": 76,
       "first_article": {
-        "slug": "mua-concert-cuoi-nam-2026-ban-sach-ve-co-dong-nghia-co-lai",
-        "title": "Mùa concert cuối năm 2026: Bán sạch vé có đồng nghĩa với có lãi?",
-        "date": "30 Tháng 11, 2026",
-        "series": "cat-cong-nghiep-am-nhac"
+        "slug": "5ber1-goc-khac-trong-the-gioi-cua-lang-ld",
+        "title": "5BER1: Góc khác trong thế giới của Lăng LD",
+        "date": "10 Tháng 7, 2026",
+        "series": "cat-phan-tich"
       },
       "latest_article": {
-        "slug": "komca-koscap-dang-ky-tac-quyen-nhac-ai-4-1-2027",
-        "title": "Hàn Quốc nhận đăng ký tác quyền nhạc có dùng AI từ 4/1/2027, chỉ trả tiền cho phần người viết",
+        "slug": "hat-boi-cai-luong-tuong-co-mua-le-ky-yen-dinh-mieu",
+        "title": "Mùa lễ Kỳ Yên nuôi hát bội, cải lương tuồng cổ: bảy suất trong ba ngày, tiền công vẫn là bài toán",
         "date": "29 Tháng 12, 2026",
-        "series": "cat-cong-nghiep-am-nhac"
+        "series": "cat-phan-tich"
       },
       "active_years": 1,
       "published_since": 2026
     },
     "featured_articles": [
       {
-        "slug": "du-thao-tp-hcm-khong-gian-sang-tao-van-hoa-phong-nhac-song",
-        "title": "TP.HCM tính hỗ trợ không gian sáng tạo từ 2.000 m²: phòng nhạc sống nhỏ đứng ngoài cửa",
-        "date": "25 Tháng 12, 2026",
-        "series": "cat-cong-nghiep-am-nhac"
+        "slug": "hat-boi-cai-luong-tuong-co-mua-le-ky-yen-dinh-mieu",
+        "title": "Mùa lễ Kỳ Yên nuôi hát bội, cải lương tuồng cổ: bảy suất trong ba ngày, tiền công vẫn là bài toán",
+        "date": "29 Tháng 12, 2026",
+        "series": "cat-phan-tich"
       },
       {
-        "slug": "ban-quyen-am-nhac-the-chap-vay-von-viet-nam",
-        "title": "Thế chấp bản quyền âm nhạc để vay vốn: luật đã cho phép, ngân hàng còn vướng ba khâu",
-        "date": "29 Tháng 12, 2026",
-        "series": "cat-cong-nghiep-am-nhac"
+        "slug": "hau-hoang-nhac-che-youtube-viet-nam",
+        "title": "Hậu Hoàng và nhạc chế trên YouTube Việt Nam: di sản của một người viết lại lời",
+        "date": "26 Tháng 12, 2026",
+        "series": "cat-phan-tich"
       },
       {
-        "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-29",
-        "title": "Bản tin công nghiệp âm nhạc 29/12/2026: Quốc Thiên vượt nhạc AI, thẩm vấn Chủ tịch HYBE, tác quyền AI ở Hàn",
-        "date": "29 Tháng 12, 2026",
-        "series": "cat-cong-nghiep-am-nhac"
+        "slug": "bolero-giong-ai-so-1-youtube-viet-nam-ai-co-tien",
+        "title": "Bolero giọng AI đứng số 1 video nhạc YouTube Việt Nam: ai làm, ai xem, ai có tiền",
+        "date": "24 Tháng 12, 2026",
+        "series": "cat-phan-tich"
       }
     ],
     "recent_articles": [
       {
-        "slug": "ban-quyen-am-nhac-the-chap-vay-von-viet-nam",
-        "title": "Thế chấp bản quyền âm nhạc để vay vốn: luật đã cho phép, ngân hàng còn vướng ba khâu",
+        "slug": "hat-boi-cai-luong-tuong-co-mua-le-ky-yen-dinh-mieu",
+        "title": "Mùa lễ Kỳ Yên nuôi hát bội, cải lương tuồng cổ: bảy suất trong ba ngày, tiền công vẫn là bài toán",
         "date": "29 Tháng 12, 2026",
-        "series": "cat-cong-nghiep-am-nhac"
+        "series": "cat-phan-tich"
       },
       {
-        "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-29",
-        "title": "Bản tin công nghiệp âm nhạc 29/12/2026: Quốc Thiên vượt nhạc AI, thẩm vấn Chủ tịch HYBE, tác quyền AI ở Hàn",
-        "date": "29 Tháng 12, 2026",
-        "series": "cat-cong-nghiep-am-nhac"
+        "slug": "hau-hoang-nhac-che-youtube-viet-nam",
+        "title": "Hậu Hoàng và nhạc chế trên YouTube Việt Nam: di sản của một người viết lại lời",
+        "date": "26 Tháng 12, 2026",
+        "series": "cat-phan-tich"
       },
       {
-        "slug": "komca-koscap-dang-ky-tac-quyen-nhac-ai-4-1-2027",
-        "title": "Hàn Quốc nhận đăng ký tác quyền nhạc có dùng AI từ 4/1/2027, chỉ trả tiền cho phần người viết",
-        "date": "29 Tháng 12, 2026",
-        "series": "cat-cong-nghiep-am-nhac"
+        "slug": "bolero-giong-ai-so-1-youtube-viet-nam-ai-co-tien",
+        "title": "Bolero giọng AI đứng số 1 video nhạc YouTube Việt Nam: ai làm, ai xem, ai có tiền",
+        "date": "24 Tháng 12, 2026",
+        "series": "cat-phan-tich"
       },
       {
-        "slug": "an-toan-dam-dong-dem-nhac-mien-phi-trach-nhiem-ban-to-chuc",
-        "title": "An toàn đám đông ở đêm nhạc miễn phí: luật giao gì cho ban tổ chức trước đêm countdown 31/12",
-        "date": "28 Tháng 12, 2026",
-        "series": "cat-cong-nghiep-am-nhac"
+        "slug": "an-mv-phim-ca-nhac-giang-ho-youtube-catalog-nhac-viet",
+        "title": "Jack, Hồ Quang Hiếu, Lâm Chấn Khang ẩn MV, phim giang hồ trên YouTube: rủi ro với catalog nhạc Việt",
+        "date": "23 Tháng 12, 2026",
+        "series": "cat-phan-tich"
       },
       {
-        "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-28",
-        "title": "Bản tin công nghiệp âm nhạc 28/12/2026: Hò Dô 170.000 lượt khách, thảm kịch ở Cameroon, Bing Crosby số 1",
-        "date": "28 Tháng 12, 2026",
-        "series": "cat-cong-nghiep-am-nhac"
+        "slug": "di-san-nhac-si-thanh-tung-legacy-of-love-gia-dinh-tu-san-xuat",
+        "title": "Di sản Thanh Tùng: gia đình tự làm nhà sản xuất, từ hai đêm Hồ Gươm đến đĩa than \"Legacy of Love\"",
+        "date": "22 Tháng 12, 2026",
+        "series": "cat-phan-tich"
       }
     ],
     "series": [],
     "categories": [
+      "#5BER1",
+      "#Album",
+      "#Binz",
       "#HipHop",
-      "#Indie",
-      "#Rock",
+      "#Kosmik",
+      "#NhacViet",
+      "#Spacespeakers",
+      "#TNC",
+      "#TNCBreakdown",
       "#Underground",
       "#VietNam",
+      "AEG",
       "AI",
-      "AI âm nhạc",
       "Anh trai vượt ngàn chông gai",
+      "Apple Music",
+      "BIGBANG",
       "BTS",
-      "Billboard 200",
+      "Bad Bunny",
+      "Bolero",
       "Bản quyền",
-      "Bản tin",
-      "Chính sách",
+      "Catalog",
       "Concert",
       "Công nghiệp âm nhạc",
-      "Cống hiến",
-      "District105",
-      "Doechii",
-      "Giải thưởng",
-      "Gotye",
-      "Grammy",
-      "Grand Ole Opry",
+      "Cải lương",
+      "Dangrangto",
+      "Di sản âm nhạc",
+      "Dữ liệu",
+      "Dữ liệu & Xu hướng",
+      "GREY D",
       "HIEUTHUHAI",
-      "HYBE",
-      "Hanoi Rock City",
+      "Hngle",
+      "Hoàng Thùy Linh",
+      "Huỳnh Long",
       "Hà Nội",
-      "Hàn Quốc",
-      "Hãng độc lập",
-      "Hò Dô",
-      "Hò Dô 2026",
-      "IVE",
-      "Indie / Alternative",
-      "Inkigayo",
+      "Hát bội",
+      "Hậu Hoàng",
+      "Hồ Ngọc Hà",
+      "Hứa Kim Tuyền",
       "Jack - J97",
-      "K-pop",
-      "Kinh doanh âm nhạc",
+      "Johnny Gill",
+      "Jung Kook",
+      "Kim Tử Long",
       "Live Nation",
-      "Làn Sóng Xanh",
-      "Mai Vàng",
-      "Mỹ Tâm",
-      "NewJeans",
-      "Nghệ sĩ độc lập",
-      "OpenAI",
-      "Pháp luật",
-      "Phân phối số",
+      "Lưu diễn",
+      "M&A",
+      "Nhạc AI",
+      "Nhạc chế",
+      "Nhạc truyền thống",
       "Pollstar",
-      "Quản lý nghệ sĩ",
-      "Quốc Thiên",
       "Quốc tế",
+      "Rap / Hip-hop",
+      "Rap Việt",
       "Reservoir Media",
-      "Rock",
-      "SM Entertainment",
-      "STAYC",
-      "Say Hi 2027",
+      "SOOBIN",
+      "Savage Hanoi",
       "Sony Music",
-      "Sphere",
       "Spotify",
+      "Spotify Wrapped",
       "Streaming",
       "Suno",
-      "Sân khấu nhỏ",
-      "The Chicks",
-      "The Flob",
-      "Thuế",
-      "Tiakola",
-      "TikTok",
+      "Sơn Tùng M-TP",
+      "Temasek",
+      "Thanh Tùng",
+      "Tidal",
+      "Tiểu Mỹ",
+      "Trúc Nhân",
       "Tùng Dương",
-      "Tổ chức sự kiện",
-      "U2",
-      "UNDER PRESSURE",
-      "UPRIZE",
+      "Tổng kết 2026",
       "Universal Music Group",
-      "V Concert",
+      "V-pop",
       "VCPMC",
-      "Vevo",
-      "Vé concert",
-      "YG Entertainment",
-      "YouTube"
+      "Warner Music Group",
+      "Xania Monet",
+      "YouTube",
+      "YouTube Music",
+      "Điện tử / EDM"
     ],
     "timeline": [
       {
         "year": 2026,
-        "count": 48,
+        "count": 27,
         "articles": [
           {
-            "slug": "mua-concert-cuoi-nam-2026-ban-sach-ve-co-dong-nghia-co-lai",
-            "title": "Mùa concert cuối năm 2026: Bán sạch vé có đồng nghĩa với có lãi?",
-            "date": "30 Tháng 11, 2026",
-            "series": "cat-cong-nghiep-am-nhac"
+            "slug": "5ber1-goc-khac-trong-the-gioi-cua-lang-ld",
+            "title": "5BER1: Góc khác trong thế giới của Lăng LD",
+            "date": "10 Tháng 7, 2026",
+            "series": "cat-phan-tich"
           },
           {
-            "slug": "paul-mcguinness-quan-ly-u2-qua-doi-o-tuoi-75",
-            "title": "Paul McGuinness, người đứng sau đế chế U2, qua đời ở tuổi 75",
+            "slug": "apple-music-replay-youtube-music-recap-2026-viet-nam-soobin",
+            "title": "Apple Music và YouTube tổng kết năm 2026: SOOBIN phủ sóng top 20, Spotify Wrapped vẫn vắng mặt",
             "date": "2 Tháng 12, 2026",
-            "series": "cat-cong-nghiep-am-nhac"
+            "series": "cat-du-lieu-xu-huong"
           },
           {
-            "slug": "vu-kien-suno-mo-rong-20-nguyen-don-the-chicks-quyen-nhan-than",
-            "title": "Vụ kiện Suno mở rộng lên 20 nghệ sĩ: The Chicks nhập cuộc, câu hỏi về \"danh tính\" của nghệ sĩ trong kỷ nguyên AI",
-            "date": "2 Tháng 12, 2026",
-            "series": "cat-cong-nghiep-am-nhac"
-          },
-          {
-            "slug": "bai-hat-ai-meomuru-thang-inkigayo-vuot-txt-illit",
-            "title": "Lần đầu tiên một bài hát giọng AI thắng Inkigayo: MEOMURU vượt TXT và ILLIT, K-pop đứng trước câu hỏi khó",
+            "slug": "spotify-wrapped-2026-bad-bunny-djo-end-of-beginning-katseye",
+            "title": "Spotify Wrapped 2026: Bad Bunny lập kỷ lục lần thứ năm, bài hát của năm đến từ indie",
             "date": "3 Tháng 12, 2026",
-            "series": "cat-cong-nghiep-am-nhac"
+            "series": "cat-du-lieu-xu-huong"
           },
           {
-            "slug": "sm-entertainment-mua-high-up-cong-ty-quan-ly-stayc",
-            "title": "SM Entertainment mua công ty quản lý STAYC: Thương vụ thứ hai của chiến lược \"đa nhãn\"",
-            "date": "3 Tháng 12, 2026",
-            "series": "cat-cong-nghiep-am-nhac"
+            "slug": "spotify-wrapped-2026-viet-nam-dangrangto-hngle-khong-buong",
+            "title": "Spotify Wrapped 2026 Việt Nam: Dangrangto soán ngôi HIEUTHUHAI, \"Không Buông\" của Hngle là bài hát của năm",
+            "date": "4 Tháng 12, 2026",
+            "series": "cat-du-lieu-xu-huong"
           },
           {
-            "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-06",
-            "title": "Bản tin công nghiệp âm nhạc 06/12/2026: YouTube, Tidal siết nhạc AI; concert Hưng Yên; Golden Disc về Hà Nội",
+            "slug": "youtube-tidal-nhac-ai-quy-thue-bao-go-kho",
+            "title": "YouTube cắt tiền, Tidal gỡ bài: hai cách các nền tảng siết nhạc AI",
             "date": "6 Tháng 12, 2026",
-            "series": "cat-cong-nghiep-am-nhac"
+            "series": "cat-phan-tich"
           },
           {
-            "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-07",
-            "title": "Bản tin công nghiệp âm nhạc 07/12/2026: Anh trai khép chặng Hưng Yên, album Giáng sinh, CORTIS thắng AAA",
-            "date": "7 Tháng 12, 2026",
-            "series": "cat-cong-nghiep-am-nhac"
-          },
-          {
-            "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-08",
-            "title": "Bản tin công nghiệp âm nhạc 08/12/2026: Suno ủng hộ YouTube, Mariah Carey số 1, HIEUTHUHAI ở Golden Disc",
+            "slug": "bang-spotify-viet-nam-76-trong-200-bai-tru-hang-hon-hai-nam",
+            "title": "Bảng Spotify Việt Nam: 76 trong 200 bài đã trụ hạng hơn hai năm",
             "date": "8 Tháng 12, 2026",
-            "series": "cat-cong-nghiep-am-nhac"
+            "series": "cat-du-lieu-xu-huong"
           },
           {
-            "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-09",
-            "title": "Bản tin công nghiệp âm nhạc 09/12/2026: Vevo đóng cửa, Anh miễn trừ nghe nhạc, NewJeans thành bộ đôi",
-            "date": "9 Tháng 12, 2026",
-            "series": "cat-cong-nghiep-am-nhac"
+            "slug": "suno-ung-ho-youtube-cat-tien-nhac-ai-dinh-nghia-nhac-con-nguoi",
+            "title": "Suno ủng hộ YouTube cắt tiền nhạc AI: đổi phe hay giành quyền định nghĩa \"nhạc của con người\"?",
+            "date": "8 Tháng 12, 2026",
+            "series": "cat-phan-tich"
           },
           {
-            "slug": "newjeans-tro-lai-2027-bo-doi-haerin-hyein-hanni-solo",
-            "title": "NewJeans trở lại năm 2027 dưới dạng bộ đôi Haerin – Hyein, Hanni đi solo, Minji đóng phim",
-            "date": "9 Tháng 12, 2026",
-            "series": "cat-cong-nghiep-am-nhac"
-          },
-          {
-            "slug": "unicorn-bh-media-truy-to-195-tac-pham-youtube-ban-quyen",
-            "title": "Unicorn bị truy tố vì đưa 195 tác phẩm lên YouTube: giấy phép biểu diễn không bao gồm quyền khai thác số",
-            "date": "9 Tháng 12, 2026",
-            "series": "cat-cong-nghiep-am-nhac"
-          },
-          {
-            "slug": "vevo-dong-cua-sau-17-nam-sony-music-umg-youtube",
-            "title": "Vevo đóng cửa sau 17 năm: hồi kết của lớp trung gian giữa hãng đĩa và YouTube",
-            "date": "9 Tháng 12, 2026",
-            "series": "cat-cong-nghiep-am-nhac"
-          },
-          {
-            "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-10",
-            "title": "Bản tin công nghiệp âm nhạc 10/12/2026: Spotify cắt 400 việc làm, Ivors loại nhạc AI, vé Golden Disc mở bán",
-            "date": "10 Tháng 12, 2026",
-            "series": "cat-cong-nghiep-am-nhac"
-          },
-          {
-            "slug": "spotify-cat-400-viec-lam-tai-cau-truc-2026",
-            "title": "Spotify cắt khoảng 400 việc làm dù vẫn tăng trưởng: nền tảng nghe nhạc bước vào giai đoạn tinh gọn",
-            "date": "10 Tháng 12, 2026",
-            "series": "cat-cong-nghiep-am-nhac"
-          },
-          {
-            "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-11",
-            "title": "Bản tin công nghiệp âm nhạc 11/12/2026: BTS lập kỷ lục Boxscore, Getty thua Stability, VTV tặng 30.000 vé",
+            "slug": "aeg-coachella-tinh-ipo-20-ty-usd-kinh-te-luu-dien",
+            "title": "AEG, chủ Coachella, tính IPO với định giá 20 tỷ USD: phố Wall đặt cược vào nhạc sống",
             "date": "11 Tháng 12, 2026",
-            "series": "cat-cong-nghiep-am-nhac"
+            "series": "cat-phan-tich"
           },
           {
-            "slug": "tien-streaming-chay-ve-dau-tu-luot-nghe-toi-tai-khoan-nghe-si",
-            "title": "Tiền streaming chảy về đâu: từ lượt nghe tới tài khoản nghệ sĩ",
-            "date": "11 Tháng 12, 2026",
-            "series": "cat-kinh-doanh-am-nhac"
-          },
-          {
-            "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-12",
-            "title": "Bản tin công nghiệp âm nhạc 12/12/2026: UMG–Temasek, lưu diễn 10,4 tỷ USD, BigBang trên Google",
+            "slug": "spacespeakers-15-nam-tu-to-doi-ha-noi-toi-hang-dia-kosmik",
+            "title": "SpaceSpeakers 15 năm: từ tổ đội underground Hà Nội tới hãng đĩa và đêm KOSMIK về nhà",
             "date": "12 Tháng 12, 2026",
-            "series": "cat-cong-nghiep-am-nhac"
+            "series": "cat-lich-su-am-nhac"
           },
           {
-            "slug": "gotye-kien-doechii-10-trieu-usd-sample-anxiety",
-            "title": "Gotye kiện Doechii đòi 10 triệu USD: sample \"Anxiety\" chưa từng được cấp phép",
+            "slug": "umg-temasek-strait-music-800-trieu-usd-catalog-nhac-hoa",
+            "title": "UMG và Temasek lập Strait Music 800 triệu USD: hãng đĩa vận hành, quỹ góp vốn mua catalog nhạc Hoa ngữ",
             "date": "12 Tháng 12, 2026",
-            "series": "cat-cong-nghiep-am-nhac"
+            "series": "cat-phan-tich"
           },
           {
-            "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-13",
-            "title": "Bản tin công nghiệp âm nhạc 13/12/2026: ba concert Hà Nội hết vé, UMG đấu Johnny Gill, BBC cắt giảm",
+            "slug": "johnny-gill-umg-work-for-hire-quyen-doi-lai-master-35-nam",
+            "title": "UMG viện điều khoản \"làm theo thuê\" năm 1986 để giữ album của Johnny Gill, chặn quyền đòi lại bản thu",
             "date": "13 Tháng 12, 2026",
-            "series": "cat-cong-nghiep-am-nhac"
+            "series": "cat-phan-tich"
           },
           {
-            "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-14",
-            "title": "Bản tin công nghiệp âm nhạc 14/12/2026: Say Hi 2027, BTS ở Kuala Lumpur, phí GEMA",
+            "slug": "ca-si-ai-2026-xania-monet-tieu-my-rayn-tien-hop-dong-nen-tang",
+            "title": "Ca sĩ AI năm 2026: Xania Monet, Tiểu Mỹ, Rayn và dòng tiền nền tảng đang khóa lại",
             "date": "14 Tháng 12, 2026",
-            "series": "cat-cong-nghiep-am-nhac"
+            "series": "cat-phan-tich"
           },
           {
-            "slug": "hai-loai-quyen-cua-mot-bai-hat-quyen-tac-gia-quyen-lien-quan",
-            "title": "Hai lớp quyền của một bài hát: quyền tác giả, quyền liên quan và ai thu tiền ở Việt Nam",
-            "date": "14 Tháng 12, 2026",
-            "series": "cat-kinh-doanh-am-nhac"
-          },
-          {
-            "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-15",
-            "title": "Bản tin công nghiệp âm nhạc 15/12/2026: Cục Bản quyền Mỹ, điều tra major, giá trần vé",
+            "slug": "album-viet-2026-hon-20-album-tu-wren-evans-toi-hoang-thuy-linh",
+            "title": "Album Việt năm 2026: 22 album từ Wren Evans, HIEUTHUHAI tới Hồ Ngọc Hà, Hoàng Thùy Linh và Võ Hạ Trâm",
             "date": "15 Tháng 12, 2026",
-            "series": "cat-cong-nghiep-am-nhac"
+            "series": "cat-du-lieu-xu-huong"
           },
           {
-            "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-16",
-            "title": "Bản tin công nghiệp âm nhạc 16/12/2026: arena Live Nation ở Goyang, Lyria 4, nhạc mạng xã hội",
+            "slug": "nhac-viet-2026-sau-chuyen-dong-bay-du-doan-2027",
+            "title": "Nhạc Việt 2026: sáu chuyển động lớn và bảy dự đoán cho năm 2027",
+            "date": "15 Tháng 12, 2026",
+            "series": "cat-du-lieu-xu-huong"
+          },
+          {
+            "slug": "tho-nhi-ky-dieu-tra-universal-sony-warner-hop-dong-streaming",
+            "title": "Thổ Nhĩ Kỳ điều tra Universal, Sony, Warner: bốn điều khoản hợp đồng streaming ít ai được đọc",
+            "date": "15 Tháng 12, 2026",
+            "series": "cat-phan-tich"
+          },
+          {
+            "slug": "kinh-te-concert-viet-2026-san-van-dong-gia-ve-nha-to-chuc",
+            "title": "Kinh tế concert Việt 2026: ai trả tiền cho một đêm sân vận động",
             "date": "16 Tháng 12, 2026",
-            "series": "cat-cong-nghiep-am-nhac"
+            "series": "cat-phan-tich"
           },
           {
-            "slug": "giai-thuong-am-nhac-viet-lan-song-xanh-mai-vang-cong-hien",
-            "title": "Làn Sóng Xanh, Mai Vàng, Cống hiến: các giải thưởng âm nhạc Việt chọn người thắng thế nào",
-            "date": "16 Tháng 12, 2026",
-            "series": "cat-kinh-doanh-am-nhac"
-          },
-          {
-            "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-17",
-            "title": "Bản tin công nghiệp âm nhạc 17/12/2026: Sphere tới Orlando, Reservoir rút khỏi sàn, vụ sample Doechii",
+            "slug": "reservoir-media-rut-khoi-nasdaq-11-75-usd-catalog-roi-san",
+            "title": "Reservoir Media rút khỏi Nasdaq với giá 11,75 USD/cổ phiếu: vì sao công ty catalog chọn vốn tư nhân",
             "date": "17 Tháng 12, 2026",
-            "series": "cat-cong-nghiep-am-nhac"
+            "series": "cat-phan-tich"
           },
           {
-            "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-18",
-            "title": "Bản tin công nghiệp âm nhạc 18/12/2026: Volume I 1 tỷ USD, hãng đĩa kháng cáo vụ OpenAI ở Ấn Độ",
+            "slug": "luu-dien-toan-cau-2026-pollstar-10-4-ty-usd-bts-dan-dau",
+            "title": "Lưu diễn toàn cầu 2026 vượt 10 tỷ USD: BTS dẫn đầu Pollstar, tiền dồn về 10 siêu sao",
             "date": "18 Tháng 12, 2026",
-            "series": "cat-cong-nghiep-am-nhac"
+            "series": "cat-phan-tich"
           },
           {
-            "slug": "phan-phoi-so-distributor-lam-gi-chia-doanh-thu",
-            "title": "Phân phối số: DistroKid, CD Baby, VIEENT đưa nhạc lên nền tảng thế nào và lấy phần nào của nghệ sĩ",
-            "date": "18 Tháng 12, 2026",
-            "series": "cat-kinh-doanh-am-nhac"
-          },
-          {
-            "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-19",
-            "title": "Bản tin công nghiệp âm nhạc 19/12/2026: EU phạt TikTok 1,91 tỷ euro, Universal kiện Ryze, EMPIRE kiện Create",
+            "slug": "spotify-viet-nam-ky-luc-moi-thoi-seven-hieuthuhai-son-tung",
+            "title": "Gần 9 năm BXH Spotify Việt Nam: \"Seven\" giữ 805 ngày số 1, nhạc Việt chiếm 89/100 bài nghe nhiều nhất",
             "date": "19 Tháng 12, 2026",
-            "series": "cat-cong-nghiep-am-nhac"
+            "series": "cat-du-lieu-xu-huong"
           },
           {
-            "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-20",
-            "title": "Bản tin công nghiệp âm nhạc 20/12/2026: Tùng Dương hết vé Mỹ Đình, Ryman giữ Opry, Big Freedia kiện Lizzo",
-            "date": "20 Tháng 12, 2026",
-            "series": "cat-cong-nghiep-am-nhac"
-          },
-          {
-            "slug": "hardcore-metal-sai-gon-2026-kinh-under-pressure-empathize-district105",
-            "title": "Hardcore Sài Gòn 2026: KINH, UNDER PRESSURE, EMPATHIZE tự phát hành, Airtime Asia nối scene với châu Á",
-            "date": "20 Tháng 12, 2026",
-            "series": "cat-cong-nghiep-am-nhac"
-          },
-          {
-            "slug": "kinh-te-san-khau-nho-ve-50-250-nghin-nuoi-duoc-ai",
-            "title": "Kinh tế sân khấu nhỏ: vé 50–250 nghìn hiếm khi tự nuôi được quán và nghệ sĩ, sau khi Hanoi Rock City đóng cửa",
-            "date": "20 Tháng 12, 2026",
-            "series": "cat-cong-nghiep-am-nhac"
-          },
-          {
-            "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-21",
-            "title": "Bản tin công nghiệp âm nhạc 21/12/2026: V Concert phát 30.552 vé miễn phí, Tencent chuyển cổ phần YG",
+            "slug": "mv-viet-nhieu-luot-xem-nhat-2026-youtube-bang-tnc",
+            "title": "MV Việt nhiều lượt xem nhất 2026 trên YouTube: \"Tìm em\" của Hngle vượt 105 triệu, HIEUTHUHAI thứ hai",
             "date": "21 Tháng 12, 2026",
-            "series": "cat-cong-nghiep-am-nhac"
+            "series": "cat-phan-tich"
           },
           {
-            "slug": "nghe-si-doc-lap-phat-hanh-nhac-hang-diy-chia-doanh-thu",
-            "title": "Nghệ sĩ độc lập phát hành nhạc thế nào: tự làm, ký hãng DIY như Tup Tac hay nhà phân phối, và tiền chia ra sao",
-            "date": "21 Tháng 12, 2026",
-            "series": "cat-kinh-doanh-am-nhac"
-          },
-          {
-            "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-22",
-            "title": "Bản tin công nghiệp âm nhạc 22/12/2026: Hò Dô bắt tay Say Hi, Wise Music kiện Suno, Deezer lọc nhạc AI",
+            "slug": "di-san-nhac-si-thanh-tung-legacy-of-love-gia-dinh-tu-san-xuat",
+            "title": "Di sản Thanh Tùng: gia đình tự làm nhà sản xuất, từ hai đêm Hồ Gươm đến đĩa than \"Legacy of Love\"",
             "date": "22 Tháng 12, 2026",
-            "series": "cat-cong-nghiep-am-nhac"
+            "series": "cat-phan-tich"
           },
           {
-            "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-23",
-            "title": "Bản tin công nghiệp âm nhạc 23/12/2026: Ý đòi thuế Spotify, vé concert kích cầu, Mỹ bàn stream giả",
+            "slug": "dien-tu-underground-ha-noi-2026-sau-savage-unmute-kinh-te-dem",
+            "title": "Điện tử underground Hà Nội sau Savage: festival hủy, nhạc dạt vào quán cà phê, Unmute vẫn sáng đèn",
+            "date": "22 Tháng 12, 2026",
+            "series": "cat-phan-tich"
+          },
+          {
+            "slug": "tien-ban-quyen-nhac-quan-ca-phe-nghi-dinh-134-2026",
+            "title": "Tiền bản quyền nhạc ở quán cà phê: quán 40 m² trả 3,4 triệu đồng/năm, và vì sao có hai khoản",
+            "date": "22 Tháng 12, 2026",
+            "series": "cat-phan-tich"
+          },
+          {
+            "slug": "an-mv-phim-ca-nhac-giang-ho-youtube-catalog-nhac-viet",
+            "title": "Jack, Hồ Quang Hiếu, Lâm Chấn Khang ẩn MV, phim giang hồ trên YouTube: rủi ro với catalog nhạc Việt",
             "date": "23 Tháng 12, 2026",
-            "series": "cat-cong-nghiep-am-nhac"
+            "series": "cat-phan-tich"
           },
           {
-            "slug": "dang-ky-ban-quyen-bai-hat-viet-nam-ho-so-phi-thoi-gian",
-            "title": "Đăng ký bản quyền bài hát ở Việt Nam: hồ sơ, phí 100.000 đồng, thời gian và khi nào thật sự cần",
-            "date": "23 Tháng 12, 2026",
-            "series": "cat-kinh-doanh-am-nhac"
-          },
-          {
-            "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-24",
-            "title": "Bản tin công nghiệp âm nhạc 24/12/2026: Nhạc AI số 1 YouTube Việt, soi Live Nation, fan BTS đòi hoàn tiền",
+            "slug": "bolero-giong-ai-so-1-youtube-viet-nam-ai-co-tien",
+            "title": "Bolero giọng AI đứng số 1 video nhạc YouTube Việt Nam: ai làm, ai xem, ai có tiền",
             "date": "24 Tháng 12, 2026",
-            "series": "cat-cong-nghiep-am-nhac"
+            "series": "cat-phan-tich"
           },
           {
-            "slug": "du-thao-tp-hcm-khong-gian-sang-tao-van-hoa-phong-nhac-song",
-            "title": "TP.HCM tính hỗ trợ không gian sáng tạo từ 2.000 m²: phòng nhạc sống nhỏ đứng ngoài cửa",
-            "date": "25 Tháng 12, 2026",
-            "series": "cat-cong-nghiep-am-nhac"
-          },
-          {
-            "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-25",
-            "title": "Bản tin công nghiệp âm nhạc 25/12/2026: TP.HCM hỗ trợ không gian sáng tạo, IVE vào sân 67.000 chỗ, Suno Spin",
-            "date": "25 Tháng 12, 2026",
-            "series": "cat-cong-nghiep-am-nhac"
-          },
-          {
-            "slug": "to-chuc-dem-nhac-can-giay-to-gi-nghi-dinh-144",
-            "title": "Tổ chức đêm nhạc cần giấy tờ gì: khi nào thông báo, khi nào xin chấp thuận, và dự thảo sắp đổi gì",
-            "date": "25 Tháng 12, 2026",
-            "series": "cat-kinh-doanh-am-nhac"
-          },
-          {
-            "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-26",
-            "title": "Bản tin công nghiệp âm nhạc 26/12/2026: Làn Sóng Xanh chưa xét nhạc AI, Hò Dô khai mạc, Wham! lập kỷ lục",
+            "slug": "hau-hoang-nhac-che-youtube-viet-nam",
+            "title": "Hậu Hoàng và nhạc chế trên YouTube Việt Nam: di sản của một người viết lại lời",
             "date": "26 Tháng 12, 2026",
-            "series": "cat-cong-nghiep-am-nhac"
+            "series": "cat-phan-tich"
           },
           {
-            "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-27",
-            "title": "Bản tin công nghiệp âm nhạc 27/12/2026: Hò Dô bế mạc, K-pop dựa vào BTS, \"Hamilton\" mất tour Trung Quốc",
-            "date": "27 Tháng 12, 2026",
-            "series": "cat-cong-nghiep-am-nhac"
-          },
-          {
-            "slug": "an-toan-dam-dong-dem-nhac-mien-phi-trach-nhiem-ban-to-chuc",
-            "title": "An toàn đám đông ở đêm nhạc miễn phí: luật giao gì cho ban tổ chức trước đêm countdown 31/12",
-            "date": "28 Tháng 12, 2026",
-            "series": "cat-cong-nghiep-am-nhac"
-          },
-          {
-            "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-28",
-            "title": "Bản tin công nghiệp âm nhạc 28/12/2026: Hò Dô 170.000 lượt khách, thảm kịch ở Cameroon, Bing Crosby số 1",
-            "date": "28 Tháng 12, 2026",
-            "series": "cat-cong-nghiep-am-nhac"
-          },
-          {
-            "slug": "nghe-si-nhac-cong-tu-do-thue-thu-nhap-ca-nhan-khau-tru-quyet-toan",
-            "title": "Nghệ sĩ, nhạc công tự do nộp thuế thế nào: cát-xê, khấu trừ 10%, cam kết và quyết toán năm 2026",
-            "date": "28 Tháng 12, 2026",
-            "series": "cat-kinh-doanh-am-nhac"
-          },
-          {
-            "slug": "ban-quyen-am-nhac-the-chap-vay-von-viet-nam",
-            "title": "Thế chấp bản quyền âm nhạc để vay vốn: luật đã cho phép, ngân hàng còn vướng ba khâu",
+            "slug": "hat-boi-cai-luong-tuong-co-mua-le-ky-yen-dinh-mieu",
+            "title": "Mùa lễ Kỳ Yên nuôi hát bội, cải lương tuồng cổ: bảy suất trong ba ngày, tiền công vẫn là bài toán",
             "date": "29 Tháng 12, 2026",
-            "series": "cat-cong-nghiep-am-nhac"
-          },
-          {
-            "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-29",
-            "title": "Bản tin công nghiệp âm nhạc 29/12/2026: Quốc Thiên vượt nhạc AI, thẩm vấn Chủ tịch HYBE, tác quyền AI ở Hàn",
-            "date": "29 Tháng 12, 2026",
-            "series": "cat-cong-nghiep-am-nhac"
-          },
-          {
-            "slug": "komca-koscap-dang-ky-tac-quyen-nhac-ai-4-1-2027",
-            "title": "Hàn Quốc nhận đăng ký tác quyền nhạc có dùng AI từ 4/1/2027, chỉ trả tiền cho phần người viết",
-            "date": "29 Tháng 12, 2026",
-            "series": "cat-cong-nghiep-am-nhac"
+            "series": "cat-phan-tich"
           }
         ]
       }
     ],
     "related_editors": [
       {
-        "name": "TNC Newsdesk",
-        "shared_series": 0,
-        "shared_tags": 27
+        "name": "Lamar",
+        "shared_series": 2,
+        "shared_tags": 7
       },
       {
-        "name": "TNC Data",
+        "name": "TNC Newsdesk",
+        "shared_series": 1,
+        "shared_tags": 25
+      },
+      {
+        "name": "TNC Editorial",
+        "shared_series": 1,
+        "shared_tags": 6
+      },
+      {
+        "name": "TNC Business",
         "shared_series": 0,
         "shared_tags": 24
       },
       {
         "name": "TNC Charts",
         "shared_series": 0,
-        "shared_tags": 14
+        "shared_tags": 19
       },
       {
         "name": "TNC Phê bình",
         "shared_series": 0,
-        "shared_tags": 7
-      },
-      {
-        "name": "TNC Editorial",
-        "shared_series": 0,
-        "shared_tags": 3
+        "shared_tags": 12
       },
       {
         "name": "Classic Culture",
-        "shared_series": 0,
-        "shared_tags": 1
-      },
-      {
-        "name": "Lamar",
         "shared_series": 0,
         "shared_tags": 1
       }
@@ -1207,365 +1080,6 @@
       }
     ]
   },
-  "TNC Data": {
-    "metrics": {
-      "article_count": 27,
-      "series_count": 3,
-      "category_count": 76,
-      "first_article": {
-        "slug": "5ber1-goc-khac-trong-the-gioi-cua-lang-ld",
-        "title": "5BER1: Góc khác trong thế giới của Lăng LD",
-        "date": "10 Tháng 7, 2026",
-        "series": "cat-phan-tich"
-      },
-      "latest_article": {
-        "slug": "hat-boi-cai-luong-tuong-co-mua-le-ky-yen-dinh-mieu",
-        "title": "Mùa lễ Kỳ Yên nuôi hát bội, cải lương tuồng cổ: bảy suất trong ba ngày, tiền công vẫn là bài toán",
-        "date": "29 Tháng 12, 2026",
-        "series": "cat-phan-tich"
-      },
-      "active_years": 1,
-      "published_since": 2026
-    },
-    "featured_articles": [
-      {
-        "slug": "hat-boi-cai-luong-tuong-co-mua-le-ky-yen-dinh-mieu",
-        "title": "Mùa lễ Kỳ Yên nuôi hát bội, cải lương tuồng cổ: bảy suất trong ba ngày, tiền công vẫn là bài toán",
-        "date": "29 Tháng 12, 2026",
-        "series": "cat-phan-tich"
-      },
-      {
-        "slug": "hau-hoang-nhac-che-youtube-viet-nam",
-        "title": "Hậu Hoàng và nhạc chế trên YouTube Việt Nam: di sản của một người viết lại lời",
-        "date": "26 Tháng 12, 2026",
-        "series": "cat-phan-tich"
-      },
-      {
-        "slug": "bolero-giong-ai-so-1-youtube-viet-nam-ai-co-tien",
-        "title": "Bolero giọng AI đứng số 1 video nhạc YouTube Việt Nam: ai làm, ai xem, ai có tiền",
-        "date": "24 Tháng 12, 2026",
-        "series": "cat-phan-tich"
-      }
-    ],
-    "recent_articles": [
-      {
-        "slug": "hat-boi-cai-luong-tuong-co-mua-le-ky-yen-dinh-mieu",
-        "title": "Mùa lễ Kỳ Yên nuôi hát bội, cải lương tuồng cổ: bảy suất trong ba ngày, tiền công vẫn là bài toán",
-        "date": "29 Tháng 12, 2026",
-        "series": "cat-phan-tich"
-      },
-      {
-        "slug": "hau-hoang-nhac-che-youtube-viet-nam",
-        "title": "Hậu Hoàng và nhạc chế trên YouTube Việt Nam: di sản của một người viết lại lời",
-        "date": "26 Tháng 12, 2026",
-        "series": "cat-phan-tich"
-      },
-      {
-        "slug": "bolero-giong-ai-so-1-youtube-viet-nam-ai-co-tien",
-        "title": "Bolero giọng AI đứng số 1 video nhạc YouTube Việt Nam: ai làm, ai xem, ai có tiền",
-        "date": "24 Tháng 12, 2026",
-        "series": "cat-phan-tich"
-      },
-      {
-        "slug": "an-mv-phim-ca-nhac-giang-ho-youtube-catalog-nhac-viet",
-        "title": "Jack, Hồ Quang Hiếu, Lâm Chấn Khang ẩn MV, phim giang hồ trên YouTube: rủi ro với catalog nhạc Việt",
-        "date": "23 Tháng 12, 2026",
-        "series": "cat-phan-tich"
-      },
-      {
-        "slug": "di-san-nhac-si-thanh-tung-legacy-of-love-gia-dinh-tu-san-xuat",
-        "title": "Di sản Thanh Tùng: gia đình tự làm nhà sản xuất, từ hai đêm Hồ Gươm đến đĩa than \"Legacy of Love\"",
-        "date": "22 Tháng 12, 2026",
-        "series": "cat-phan-tich"
-      }
-    ],
-    "series": [],
-    "categories": [
-      "#5BER1",
-      "#Album",
-      "#Binz",
-      "#HipHop",
-      "#Kosmik",
-      "#NhacViet",
-      "#Spacespeakers",
-      "#TNC",
-      "#TNCBreakdown",
-      "#Underground",
-      "#VietNam",
-      "AEG",
-      "AI",
-      "Anh trai vượt ngàn chông gai",
-      "Apple Music",
-      "BIGBANG",
-      "BTS",
-      "Bad Bunny",
-      "Bolero",
-      "Bản quyền",
-      "Catalog",
-      "Concert",
-      "Công nghiệp âm nhạc",
-      "Cải lương",
-      "Dangrangto",
-      "Di sản âm nhạc",
-      "Dữ liệu",
-      "Dữ liệu & Xu hướng",
-      "GREY D",
-      "HIEUTHUHAI",
-      "Hngle",
-      "Hoàng Thùy Linh",
-      "Huỳnh Long",
-      "Hà Nội",
-      "Hát bội",
-      "Hậu Hoàng",
-      "Hồ Ngọc Hà",
-      "Hứa Kim Tuyền",
-      "Jack - J97",
-      "Johnny Gill",
-      "Jung Kook",
-      "Kim Tử Long",
-      "Live Nation",
-      "Lưu diễn",
-      "M&A",
-      "Nhạc AI",
-      "Nhạc chế",
-      "Nhạc truyền thống",
-      "Pollstar",
-      "Quốc tế",
-      "Rap / Hip-hop",
-      "Rap Việt",
-      "Reservoir Media",
-      "SOOBIN",
-      "Savage Hanoi",
-      "Sony Music",
-      "Spotify",
-      "Spotify Wrapped",
-      "Streaming",
-      "Suno",
-      "Sơn Tùng M-TP",
-      "Temasek",
-      "Thanh Tùng",
-      "Tidal",
-      "Tiểu Mỹ",
-      "Trúc Nhân",
-      "Tùng Dương",
-      "Tổng kết 2026",
-      "Universal Music Group",
-      "V-pop",
-      "VCPMC",
-      "Warner Music Group",
-      "Xania Monet",
-      "YouTube",
-      "YouTube Music",
-      "Điện tử / EDM"
-    ],
-    "timeline": [
-      {
-        "year": 2026,
-        "count": 27,
-        "articles": [
-          {
-            "slug": "5ber1-goc-khac-trong-the-gioi-cua-lang-ld",
-            "title": "5BER1: Góc khác trong thế giới của Lăng LD",
-            "date": "10 Tháng 7, 2026",
-            "series": "cat-phan-tich"
-          },
-          {
-            "slug": "apple-music-replay-youtube-music-recap-2026-viet-nam-soobin",
-            "title": "Apple Music và YouTube tổng kết năm 2026: SOOBIN phủ sóng top 20, Spotify Wrapped vẫn vắng mặt",
-            "date": "2 Tháng 12, 2026",
-            "series": "cat-du-lieu-xu-huong"
-          },
-          {
-            "slug": "spotify-wrapped-2026-bad-bunny-djo-end-of-beginning-katseye",
-            "title": "Spotify Wrapped 2026: Bad Bunny lập kỷ lục lần thứ năm, bài hát của năm đến từ indie",
-            "date": "3 Tháng 12, 2026",
-            "series": "cat-du-lieu-xu-huong"
-          },
-          {
-            "slug": "spotify-wrapped-2026-viet-nam-dangrangto-hngle-khong-buong",
-            "title": "Spotify Wrapped 2026 Việt Nam: Dangrangto soán ngôi HIEUTHUHAI, \"Không Buông\" của Hngle là bài hát của năm",
-            "date": "4 Tháng 12, 2026",
-            "series": "cat-du-lieu-xu-huong"
-          },
-          {
-            "slug": "youtube-tidal-nhac-ai-quy-thue-bao-go-kho",
-            "title": "YouTube cắt tiền, Tidal gỡ bài: hai cách các nền tảng siết nhạc AI",
-            "date": "6 Tháng 12, 2026",
-            "series": "cat-phan-tich"
-          },
-          {
-            "slug": "bang-spotify-viet-nam-76-trong-200-bai-tru-hang-hon-hai-nam",
-            "title": "Bảng Spotify Việt Nam: 76 trong 200 bài đã trụ hạng hơn hai năm",
-            "date": "8 Tháng 12, 2026",
-            "series": "cat-du-lieu-xu-huong"
-          },
-          {
-            "slug": "suno-ung-ho-youtube-cat-tien-nhac-ai-dinh-nghia-nhac-con-nguoi",
-            "title": "Suno ủng hộ YouTube cắt tiền nhạc AI: đổi phe hay giành quyền định nghĩa \"nhạc của con người\"?",
-            "date": "8 Tháng 12, 2026",
-            "series": "cat-phan-tich"
-          },
-          {
-            "slug": "aeg-coachella-tinh-ipo-20-ty-usd-kinh-te-luu-dien",
-            "title": "AEG, chủ Coachella, tính IPO với định giá 20 tỷ USD: phố Wall đặt cược vào nhạc sống",
-            "date": "11 Tháng 12, 2026",
-            "series": "cat-phan-tich"
-          },
-          {
-            "slug": "spacespeakers-15-nam-tu-to-doi-ha-noi-toi-hang-dia-kosmik",
-            "title": "SpaceSpeakers 15 năm: từ tổ đội underground Hà Nội tới hãng đĩa và đêm KOSMIK về nhà",
-            "date": "12 Tháng 12, 2026",
-            "series": "cat-lich-su-am-nhac"
-          },
-          {
-            "slug": "umg-temasek-strait-music-800-trieu-usd-catalog-nhac-hoa",
-            "title": "UMG và Temasek lập Strait Music 800 triệu USD: hãng đĩa vận hành, quỹ góp vốn mua catalog nhạc Hoa ngữ",
-            "date": "12 Tháng 12, 2026",
-            "series": "cat-phan-tich"
-          },
-          {
-            "slug": "johnny-gill-umg-work-for-hire-quyen-doi-lai-master-35-nam",
-            "title": "UMG viện điều khoản \"làm theo thuê\" năm 1986 để giữ album của Johnny Gill, chặn quyền đòi lại bản thu",
-            "date": "13 Tháng 12, 2026",
-            "series": "cat-phan-tich"
-          },
-          {
-            "slug": "ca-si-ai-2026-xania-monet-tieu-my-rayn-tien-hop-dong-nen-tang",
-            "title": "Ca sĩ AI năm 2026: Xania Monet, Tiểu Mỹ, Rayn và dòng tiền nền tảng đang khóa lại",
-            "date": "14 Tháng 12, 2026",
-            "series": "cat-phan-tich"
-          },
-          {
-            "slug": "album-viet-2026-hon-20-album-tu-wren-evans-toi-hoang-thuy-linh",
-            "title": "Album Việt năm 2026: 22 album từ Wren Evans, HIEUTHUHAI tới Hồ Ngọc Hà, Hoàng Thùy Linh và Võ Hạ Trâm",
-            "date": "15 Tháng 12, 2026",
-            "series": "cat-du-lieu-xu-huong"
-          },
-          {
-            "slug": "nhac-viet-2026-sau-chuyen-dong-bay-du-doan-2027",
-            "title": "Nhạc Việt 2026: sáu chuyển động lớn và bảy dự đoán cho năm 2027",
-            "date": "15 Tháng 12, 2026",
-            "series": "cat-du-lieu-xu-huong"
-          },
-          {
-            "slug": "tho-nhi-ky-dieu-tra-universal-sony-warner-hop-dong-streaming",
-            "title": "Thổ Nhĩ Kỳ điều tra Universal, Sony, Warner: bốn điều khoản hợp đồng streaming ít ai được đọc",
-            "date": "15 Tháng 12, 2026",
-            "series": "cat-phan-tich"
-          },
-          {
-            "slug": "kinh-te-concert-viet-2026-san-van-dong-gia-ve-nha-to-chuc",
-            "title": "Kinh tế concert Việt 2026: ai trả tiền cho một đêm sân vận động",
-            "date": "16 Tháng 12, 2026",
-            "series": "cat-phan-tich"
-          },
-          {
-            "slug": "reservoir-media-rut-khoi-nasdaq-11-75-usd-catalog-roi-san",
-            "title": "Reservoir Media rút khỏi Nasdaq với giá 11,75 USD/cổ phiếu: vì sao công ty catalog chọn vốn tư nhân",
-            "date": "17 Tháng 12, 2026",
-            "series": "cat-phan-tich"
-          },
-          {
-            "slug": "luu-dien-toan-cau-2026-pollstar-10-4-ty-usd-bts-dan-dau",
-            "title": "Lưu diễn toàn cầu 2026 vượt 10 tỷ USD: BTS dẫn đầu Pollstar, tiền dồn về 10 siêu sao",
-            "date": "18 Tháng 12, 2026",
-            "series": "cat-phan-tich"
-          },
-          {
-            "slug": "spotify-viet-nam-ky-luc-moi-thoi-seven-hieuthuhai-son-tung",
-            "title": "Gần 9 năm BXH Spotify Việt Nam: \"Seven\" giữ 805 ngày số 1, nhạc Việt chiếm 89/100 bài nghe nhiều nhất",
-            "date": "19 Tháng 12, 2026",
-            "series": "cat-du-lieu-xu-huong"
-          },
-          {
-            "slug": "mv-viet-nhieu-luot-xem-nhat-2026-youtube-bang-tnc",
-            "title": "MV Việt nhiều lượt xem nhất 2026 trên YouTube: \"Tìm em\" của Hngle vượt 105 triệu, HIEUTHUHAI thứ hai",
-            "date": "21 Tháng 12, 2026",
-            "series": "cat-phan-tich"
-          },
-          {
-            "slug": "di-san-nhac-si-thanh-tung-legacy-of-love-gia-dinh-tu-san-xuat",
-            "title": "Di sản Thanh Tùng: gia đình tự làm nhà sản xuất, từ hai đêm Hồ Gươm đến đĩa than \"Legacy of Love\"",
-            "date": "22 Tháng 12, 2026",
-            "series": "cat-phan-tich"
-          },
-          {
-            "slug": "dien-tu-underground-ha-noi-2026-sau-savage-unmute-kinh-te-dem",
-            "title": "Điện tử underground Hà Nội sau Savage: festival hủy, nhạc dạt vào quán cà phê, Unmute vẫn sáng đèn",
-            "date": "22 Tháng 12, 2026",
-            "series": "cat-phan-tich"
-          },
-          {
-            "slug": "tien-ban-quyen-nhac-quan-ca-phe-nghi-dinh-134-2026",
-            "title": "Tiền bản quyền nhạc ở quán cà phê: quán 40 m² trả 3,4 triệu đồng/năm, và vì sao có hai khoản",
-            "date": "22 Tháng 12, 2026",
-            "series": "cat-phan-tich"
-          },
-          {
-            "slug": "an-mv-phim-ca-nhac-giang-ho-youtube-catalog-nhac-viet",
-            "title": "Jack, Hồ Quang Hiếu, Lâm Chấn Khang ẩn MV, phim giang hồ trên YouTube: rủi ro với catalog nhạc Việt",
-            "date": "23 Tháng 12, 2026",
-            "series": "cat-phan-tich"
-          },
-          {
-            "slug": "bolero-giong-ai-so-1-youtube-viet-nam-ai-co-tien",
-            "title": "Bolero giọng AI đứng số 1 video nhạc YouTube Việt Nam: ai làm, ai xem, ai có tiền",
-            "date": "24 Tháng 12, 2026",
-            "series": "cat-phan-tich"
-          },
-          {
-            "slug": "hau-hoang-nhac-che-youtube-viet-nam",
-            "title": "Hậu Hoàng và nhạc chế trên YouTube Việt Nam: di sản của một người viết lại lời",
-            "date": "26 Tháng 12, 2026",
-            "series": "cat-phan-tich"
-          },
-          {
-            "slug": "hat-boi-cai-luong-tuong-co-mua-le-ky-yen-dinh-mieu",
-            "title": "Mùa lễ Kỳ Yên nuôi hát bội, cải lương tuồng cổ: bảy suất trong ba ngày, tiền công vẫn là bài toán",
-            "date": "29 Tháng 12, 2026",
-            "series": "cat-phan-tich"
-          }
-        ]
-      }
-    ],
-    "related_editors": [
-      {
-        "name": "Lamar",
-        "shared_series": 2,
-        "shared_tags": 7
-      },
-      {
-        "name": "TNC Newsdesk",
-        "shared_series": 1,
-        "shared_tags": 25
-      },
-      {
-        "name": "TNC Editorial",
-        "shared_series": 1,
-        "shared_tags": 6
-      },
-      {
-        "name": "TNC Business",
-        "shared_series": 0,
-        "shared_tags": 24
-      },
-      {
-        "name": "TNC Charts",
-        "shared_series": 0,
-        "shared_tags": 19
-      },
-      {
-        "name": "TNC Phê bình",
-        "shared_series": 0,
-        "shared_tags": 12
-      },
-      {
-        "name": "Classic Culture",
-        "shared_series": 0,
-        "shared_tags": 1
-      }
-    ]
-  },
   "TNC Editorial": {
     "metrics": {
       "article_count": 2,
@@ -1707,16 +1221,16 @@
     },
     "featured_articles": [
       {
+        "slug": "hoon-g5r-the-new-gene-rap-mien-tay-khmer",
+        "title": "Hoon G5R: đồng tác giả \"Khuê Mộc Lang\" 118 triệu lượt xem mang chất Khmer vào vòng 3 The New Gene",
+        "date": "29 Tháng 12, 2026",
+        "series": "cat-chan-dung"
+      },
+      {
         "slug": "van-xuan-vtv-dai-nhac-hoi-giao-thua-dinh-mui-2027",
         "title": "Giao thừa Đinh Mùi không có Táo quân: VTV phát đại nhạc hội \"Vạn Xuân\" 270 phút trên sáu kênh",
         "date": "29 Tháng 12, 2026",
         "series": "cat-nhac-phim-giai-tri"
-      },
-      {
-        "slug": "buc-tuong-tix3-live-tour-tphcm-rach-mieu-thuy-chi-phuong-thanh",
-        "title": "Bức Tường khép TIX3 Live Tour ở TP.HCM: Thùy Chi hát \"Bông hồng thủy tinh\", Phương Thanh góp giọng bất ngờ",
-        "date": "28 Tháng 12, 2026",
-        "series": "cat-su-kien-luu-dien"
       },
       {
         "slug": "y-fest-ha-noi-son-tung-m-tp-hieuthuhai-dien-gi",
@@ -2485,6 +1999,492 @@
         "name": "TNC Editorial",
         "shared_series": 0,
         "shared_tags": 4
+      }
+    ]
+  },
+  "TNC Business": {
+    "metrics": {
+      "article_count": 48,
+      "series_count": 2,
+      "category_count": 77,
+      "first_article": {
+        "slug": "mua-concert-cuoi-nam-2026-ban-sach-ve-co-dong-nghia-co-lai",
+        "title": "Mùa concert cuối năm 2026: Bán sạch vé có đồng nghĩa với có lãi?",
+        "date": "30 Tháng 11, 2026",
+        "series": "cat-cong-nghiep-am-nhac"
+      },
+      "latest_article": {
+        "slug": "komca-koscap-dang-ky-tac-quyen-nhac-ai-4-1-2027",
+        "title": "Hàn Quốc nhận đăng ký tác quyền nhạc có dùng AI từ 4/1/2027, chỉ trả tiền cho phần người viết",
+        "date": "29 Tháng 12, 2026",
+        "series": "cat-cong-nghiep-am-nhac"
+      },
+      "active_years": 1,
+      "published_since": 2026
+    },
+    "featured_articles": [
+      {
+        "slug": "ban-quyen-am-nhac-the-chap-vay-von-viet-nam",
+        "title": "Thế chấp bản quyền âm nhạc để vay vốn: luật đã cho phép, ngân hàng còn vướng ba khâu",
+        "date": "29 Tháng 12, 2026",
+        "series": "cat-cong-nghiep-am-nhac"
+      },
+      {
+        "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-29",
+        "title": "Bản tin công nghiệp âm nhạc 29/12/2026: Quốc Thiên vượt nhạc AI, thẩm vấn Chủ tịch HYBE, tác quyền AI ở Hàn",
+        "date": "29 Tháng 12, 2026",
+        "series": "cat-cong-nghiep-am-nhac"
+      },
+      {
+        "slug": "komca-koscap-dang-ky-tac-quyen-nhac-ai-4-1-2027",
+        "title": "Hàn Quốc nhận đăng ký tác quyền nhạc có dùng AI từ 4/1/2027, chỉ trả tiền cho phần người viết",
+        "date": "29 Tháng 12, 2026",
+        "series": "cat-cong-nghiep-am-nhac"
+      }
+    ],
+    "recent_articles": [
+      {
+        "slug": "ban-quyen-am-nhac-the-chap-vay-von-viet-nam",
+        "title": "Thế chấp bản quyền âm nhạc để vay vốn: luật đã cho phép, ngân hàng còn vướng ba khâu",
+        "date": "29 Tháng 12, 2026",
+        "series": "cat-cong-nghiep-am-nhac"
+      },
+      {
+        "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-29",
+        "title": "Bản tin công nghiệp âm nhạc 29/12/2026: Quốc Thiên vượt nhạc AI, thẩm vấn Chủ tịch HYBE, tác quyền AI ở Hàn",
+        "date": "29 Tháng 12, 2026",
+        "series": "cat-cong-nghiep-am-nhac"
+      },
+      {
+        "slug": "komca-koscap-dang-ky-tac-quyen-nhac-ai-4-1-2027",
+        "title": "Hàn Quốc nhận đăng ký tác quyền nhạc có dùng AI từ 4/1/2027, chỉ trả tiền cho phần người viết",
+        "date": "29 Tháng 12, 2026",
+        "series": "cat-cong-nghiep-am-nhac"
+      },
+      {
+        "slug": "an-toan-dam-dong-dem-nhac-mien-phi-trach-nhiem-ban-to-chuc",
+        "title": "An toàn đám đông ở đêm nhạc miễn phí: luật giao gì cho ban tổ chức trước đêm countdown 31/12",
+        "date": "28 Tháng 12, 2026",
+        "series": "cat-cong-nghiep-am-nhac"
+      },
+      {
+        "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-28",
+        "title": "Bản tin công nghiệp âm nhạc 28/12/2026: Hò Dô 170.000 lượt khách, thảm kịch ở Cameroon, Bing Crosby số 1",
+        "date": "28 Tháng 12, 2026",
+        "series": "cat-cong-nghiep-am-nhac"
+      }
+    ],
+    "series": [],
+    "categories": [
+      "#HipHop",
+      "#Indie",
+      "#Rock",
+      "#Underground",
+      "#VietNam",
+      "AI",
+      "AI âm nhạc",
+      "Anh trai vượt ngàn chông gai",
+      "BTS",
+      "Billboard 200",
+      "Bản quyền",
+      "Bản tin",
+      "Chính sách",
+      "Concert",
+      "Công nghiệp âm nhạc",
+      "Cống hiến",
+      "District105",
+      "Doechii",
+      "Giải thưởng",
+      "Gotye",
+      "Grammy",
+      "Grand Ole Opry",
+      "HIEUTHUHAI",
+      "HYBE",
+      "Hanoi Rock City",
+      "Hà Nội",
+      "Hàn Quốc",
+      "Hãng độc lập",
+      "Hò Dô",
+      "Hò Dô 2026",
+      "IVE",
+      "Indie / Alternative",
+      "Inkigayo",
+      "Jack - J97",
+      "K-pop",
+      "Kinh doanh âm nhạc",
+      "Live Nation",
+      "Làn Sóng Xanh",
+      "Mai Vàng",
+      "Mỹ Tâm",
+      "NewJeans",
+      "Nghệ sĩ độc lập",
+      "OpenAI",
+      "Pháp luật",
+      "Phân phối số",
+      "Pollstar",
+      "Quản lý nghệ sĩ",
+      "Quốc Thiên",
+      "Quốc tế",
+      "Reservoir Media",
+      "Rock",
+      "SM Entertainment",
+      "STAYC",
+      "Say Hi 2027",
+      "Sony Music",
+      "Sphere",
+      "Spotify",
+      "Streaming",
+      "Suno",
+      "Sân khấu nhỏ",
+      "The Chicks",
+      "The Flob",
+      "Thuế",
+      "Tiakola",
+      "TikTok",
+      "Tùng Dương",
+      "Tổ chức sự kiện",
+      "U2",
+      "UNDER PRESSURE",
+      "UPRIZE",
+      "Universal Music Group",
+      "V Concert",
+      "VCPMC",
+      "Vevo",
+      "Vé concert",
+      "YG Entertainment",
+      "YouTube"
+    ],
+    "timeline": [
+      {
+        "year": 2026,
+        "count": 48,
+        "articles": [
+          {
+            "slug": "mua-concert-cuoi-nam-2026-ban-sach-ve-co-dong-nghia-co-lai",
+            "title": "Mùa concert cuối năm 2026: Bán sạch vé có đồng nghĩa với có lãi?",
+            "date": "30 Tháng 11, 2026",
+            "series": "cat-cong-nghiep-am-nhac"
+          },
+          {
+            "slug": "paul-mcguinness-quan-ly-u2-qua-doi-o-tuoi-75",
+            "title": "Paul McGuinness, người đứng sau đế chế U2, qua đời ở tuổi 75",
+            "date": "2 Tháng 12, 2026",
+            "series": "cat-cong-nghiep-am-nhac"
+          },
+          {
+            "slug": "vu-kien-suno-mo-rong-20-nguyen-don-the-chicks-quyen-nhan-than",
+            "title": "Vụ kiện Suno mở rộng lên 20 nghệ sĩ: The Chicks nhập cuộc, câu hỏi về \"danh tính\" của nghệ sĩ trong kỷ nguyên AI",
+            "date": "2 Tháng 12, 2026",
+            "series": "cat-cong-nghiep-am-nhac"
+          },
+          {
+            "slug": "bai-hat-ai-meomuru-thang-inkigayo-vuot-txt-illit",
+            "title": "Lần đầu tiên một bài hát giọng AI thắng Inkigayo: MEOMURU vượt TXT và ILLIT, K-pop đứng trước câu hỏi khó",
+            "date": "3 Tháng 12, 2026",
+            "series": "cat-cong-nghiep-am-nhac"
+          },
+          {
+            "slug": "sm-entertainment-mua-high-up-cong-ty-quan-ly-stayc",
+            "title": "SM Entertainment mua công ty quản lý STAYC: Thương vụ thứ hai của chiến lược \"đa nhãn\"",
+            "date": "3 Tháng 12, 2026",
+            "series": "cat-cong-nghiep-am-nhac"
+          },
+          {
+            "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-06",
+            "title": "Bản tin công nghiệp âm nhạc 06/12/2026: YouTube, Tidal siết nhạc AI; concert Hưng Yên; Golden Disc về Hà Nội",
+            "date": "6 Tháng 12, 2026",
+            "series": "cat-cong-nghiep-am-nhac"
+          },
+          {
+            "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-07",
+            "title": "Bản tin công nghiệp âm nhạc 07/12/2026: Anh trai khép chặng Hưng Yên, album Giáng sinh, CORTIS thắng AAA",
+            "date": "7 Tháng 12, 2026",
+            "series": "cat-cong-nghiep-am-nhac"
+          },
+          {
+            "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-08",
+            "title": "Bản tin công nghiệp âm nhạc 08/12/2026: Suno ủng hộ YouTube, Mariah Carey số 1, HIEUTHUHAI ở Golden Disc",
+            "date": "8 Tháng 12, 2026",
+            "series": "cat-cong-nghiep-am-nhac"
+          },
+          {
+            "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-09",
+            "title": "Bản tin công nghiệp âm nhạc 09/12/2026: Vevo đóng cửa, Anh miễn trừ nghe nhạc, NewJeans thành bộ đôi",
+            "date": "9 Tháng 12, 2026",
+            "series": "cat-cong-nghiep-am-nhac"
+          },
+          {
+            "slug": "newjeans-tro-lai-2027-bo-doi-haerin-hyein-hanni-solo",
+            "title": "NewJeans trở lại năm 2027 dưới dạng bộ đôi Haerin – Hyein, Hanni đi solo, Minji đóng phim",
+            "date": "9 Tháng 12, 2026",
+            "series": "cat-cong-nghiep-am-nhac"
+          },
+          {
+            "slug": "unicorn-bh-media-truy-to-195-tac-pham-youtube-ban-quyen",
+            "title": "Unicorn bị truy tố vì đưa 195 tác phẩm lên YouTube: giấy phép biểu diễn không bao gồm quyền khai thác số",
+            "date": "9 Tháng 12, 2026",
+            "series": "cat-cong-nghiep-am-nhac"
+          },
+          {
+            "slug": "vevo-dong-cua-sau-17-nam-sony-music-umg-youtube",
+            "title": "Vevo đóng cửa sau 17 năm: hồi kết của lớp trung gian giữa hãng đĩa và YouTube",
+            "date": "9 Tháng 12, 2026",
+            "series": "cat-cong-nghiep-am-nhac"
+          },
+          {
+            "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-10",
+            "title": "Bản tin công nghiệp âm nhạc 10/12/2026: Spotify cắt 400 việc làm, Ivors loại nhạc AI, vé Golden Disc mở bán",
+            "date": "10 Tháng 12, 2026",
+            "series": "cat-cong-nghiep-am-nhac"
+          },
+          {
+            "slug": "spotify-cat-400-viec-lam-tai-cau-truc-2026",
+            "title": "Spotify cắt khoảng 400 việc làm dù vẫn tăng trưởng: nền tảng nghe nhạc bước vào giai đoạn tinh gọn",
+            "date": "10 Tháng 12, 2026",
+            "series": "cat-cong-nghiep-am-nhac"
+          },
+          {
+            "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-11",
+            "title": "Bản tin công nghiệp âm nhạc 11/12/2026: BTS lập kỷ lục Boxscore, Getty thua Stability, VTV tặng 30.000 vé",
+            "date": "11 Tháng 12, 2026",
+            "series": "cat-cong-nghiep-am-nhac"
+          },
+          {
+            "slug": "tien-streaming-chay-ve-dau-tu-luot-nghe-toi-tai-khoan-nghe-si",
+            "title": "Tiền streaming chảy về đâu: từ lượt nghe tới tài khoản nghệ sĩ",
+            "date": "11 Tháng 12, 2026",
+            "series": "cat-kinh-doanh-am-nhac"
+          },
+          {
+            "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-12",
+            "title": "Bản tin công nghiệp âm nhạc 12/12/2026: UMG–Temasek, lưu diễn 10,4 tỷ USD, BigBang trên Google",
+            "date": "12 Tháng 12, 2026",
+            "series": "cat-cong-nghiep-am-nhac"
+          },
+          {
+            "slug": "gotye-kien-doechii-10-trieu-usd-sample-anxiety",
+            "title": "Gotye kiện Doechii đòi 10 triệu USD: sample \"Anxiety\" chưa từng được cấp phép",
+            "date": "12 Tháng 12, 2026",
+            "series": "cat-cong-nghiep-am-nhac"
+          },
+          {
+            "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-13",
+            "title": "Bản tin công nghiệp âm nhạc 13/12/2026: ba concert Hà Nội hết vé, UMG đấu Johnny Gill, BBC cắt giảm",
+            "date": "13 Tháng 12, 2026",
+            "series": "cat-cong-nghiep-am-nhac"
+          },
+          {
+            "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-14",
+            "title": "Bản tin công nghiệp âm nhạc 14/12/2026: Say Hi 2027, BTS ở Kuala Lumpur, phí GEMA",
+            "date": "14 Tháng 12, 2026",
+            "series": "cat-cong-nghiep-am-nhac"
+          },
+          {
+            "slug": "hai-loai-quyen-cua-mot-bai-hat-quyen-tac-gia-quyen-lien-quan",
+            "title": "Hai lớp quyền của một bài hát: quyền tác giả, quyền liên quan và ai thu tiền ở Việt Nam",
+            "date": "14 Tháng 12, 2026",
+            "series": "cat-kinh-doanh-am-nhac"
+          },
+          {
+            "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-15",
+            "title": "Bản tin công nghiệp âm nhạc 15/12/2026: Cục Bản quyền Mỹ, điều tra major, giá trần vé",
+            "date": "15 Tháng 12, 2026",
+            "series": "cat-cong-nghiep-am-nhac"
+          },
+          {
+            "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-16",
+            "title": "Bản tin công nghiệp âm nhạc 16/12/2026: arena Live Nation ở Goyang, Lyria 4, nhạc mạng xã hội",
+            "date": "16 Tháng 12, 2026",
+            "series": "cat-cong-nghiep-am-nhac"
+          },
+          {
+            "slug": "giai-thuong-am-nhac-viet-lan-song-xanh-mai-vang-cong-hien",
+            "title": "Làn Sóng Xanh, Mai Vàng, Cống hiến: các giải thưởng âm nhạc Việt chọn người thắng thế nào",
+            "date": "16 Tháng 12, 2026",
+            "series": "cat-kinh-doanh-am-nhac"
+          },
+          {
+            "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-17",
+            "title": "Bản tin công nghiệp âm nhạc 17/12/2026: Sphere tới Orlando, Reservoir rút khỏi sàn, vụ sample Doechii",
+            "date": "17 Tháng 12, 2026",
+            "series": "cat-cong-nghiep-am-nhac"
+          },
+          {
+            "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-18",
+            "title": "Bản tin công nghiệp âm nhạc 18/12/2026: Volume I 1 tỷ USD, hãng đĩa kháng cáo vụ OpenAI ở Ấn Độ",
+            "date": "18 Tháng 12, 2026",
+            "series": "cat-cong-nghiep-am-nhac"
+          },
+          {
+            "slug": "phan-phoi-so-distributor-lam-gi-chia-doanh-thu",
+            "title": "Phân phối số: DistroKid, CD Baby, VIEENT đưa nhạc lên nền tảng thế nào và lấy phần nào của nghệ sĩ",
+            "date": "18 Tháng 12, 2026",
+            "series": "cat-kinh-doanh-am-nhac"
+          },
+          {
+            "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-19",
+            "title": "Bản tin công nghiệp âm nhạc 19/12/2026: EU phạt TikTok 1,91 tỷ euro, Universal kiện Ryze, EMPIRE kiện Create",
+            "date": "19 Tháng 12, 2026",
+            "series": "cat-cong-nghiep-am-nhac"
+          },
+          {
+            "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-20",
+            "title": "Bản tin công nghiệp âm nhạc 20/12/2026: Tùng Dương hết vé Mỹ Đình, Ryman giữ Opry, Big Freedia kiện Lizzo",
+            "date": "20 Tháng 12, 2026",
+            "series": "cat-cong-nghiep-am-nhac"
+          },
+          {
+            "slug": "hardcore-metal-sai-gon-2026-kinh-under-pressure-empathize-district105",
+            "title": "Hardcore Sài Gòn 2026: KINH, UNDER PRESSURE, EMPATHIZE tự phát hành, Airtime Asia nối scene với châu Á",
+            "date": "20 Tháng 12, 2026",
+            "series": "cat-cong-nghiep-am-nhac"
+          },
+          {
+            "slug": "kinh-te-san-khau-nho-ve-50-250-nghin-nuoi-duoc-ai",
+            "title": "Kinh tế sân khấu nhỏ: vé 50–250 nghìn hiếm khi tự nuôi được quán và nghệ sĩ, sau khi Hanoi Rock City đóng cửa",
+            "date": "20 Tháng 12, 2026",
+            "series": "cat-cong-nghiep-am-nhac"
+          },
+          {
+            "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-21",
+            "title": "Bản tin công nghiệp âm nhạc 21/12/2026: V Concert phát 30.552 vé miễn phí, Tencent chuyển cổ phần YG",
+            "date": "21 Tháng 12, 2026",
+            "series": "cat-cong-nghiep-am-nhac"
+          },
+          {
+            "slug": "nghe-si-doc-lap-phat-hanh-nhac-hang-diy-chia-doanh-thu",
+            "title": "Nghệ sĩ độc lập phát hành nhạc thế nào: tự làm, ký hãng DIY như Tup Tac hay nhà phân phối, và tiền chia ra sao",
+            "date": "21 Tháng 12, 2026",
+            "series": "cat-kinh-doanh-am-nhac"
+          },
+          {
+            "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-22",
+            "title": "Bản tin công nghiệp âm nhạc 22/12/2026: Hò Dô bắt tay Say Hi, Wise Music kiện Suno, Deezer lọc nhạc AI",
+            "date": "22 Tháng 12, 2026",
+            "series": "cat-cong-nghiep-am-nhac"
+          },
+          {
+            "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-23",
+            "title": "Bản tin công nghiệp âm nhạc 23/12/2026: Ý đòi thuế Spotify, vé concert kích cầu, Mỹ bàn stream giả",
+            "date": "23 Tháng 12, 2026",
+            "series": "cat-cong-nghiep-am-nhac"
+          },
+          {
+            "slug": "dang-ky-ban-quyen-bai-hat-viet-nam-ho-so-phi-thoi-gian",
+            "title": "Đăng ký bản quyền bài hát ở Việt Nam: hồ sơ, phí 100.000 đồng, thời gian và khi nào thật sự cần",
+            "date": "23 Tháng 12, 2026",
+            "series": "cat-kinh-doanh-am-nhac"
+          },
+          {
+            "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-24",
+            "title": "Bản tin công nghiệp âm nhạc 24/12/2026: Nhạc AI số 1 YouTube Việt, soi Live Nation, fan BTS đòi hoàn tiền",
+            "date": "24 Tháng 12, 2026",
+            "series": "cat-cong-nghiep-am-nhac"
+          },
+          {
+            "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-25",
+            "title": "Bản tin công nghiệp âm nhạc 25/12/2026: TP.HCM hỗ trợ không gian sáng tạo, IVE vào sân 67.000 chỗ, Suno Spin",
+            "date": "25 Tháng 12, 2026",
+            "series": "cat-cong-nghiep-am-nhac"
+          },
+          {
+            "slug": "du-thao-tp-hcm-khong-gian-sang-tao-van-hoa-phong-nhac-song",
+            "title": "TP.HCM tính hỗ trợ không gian sáng tạo từ 2.000 m²: phòng nhạc sống nhỏ đứng ngoài cửa",
+            "date": "25 Tháng 12, 2026",
+            "series": "cat-cong-nghiep-am-nhac"
+          },
+          {
+            "slug": "to-chuc-dem-nhac-can-giay-to-gi-nghi-dinh-144",
+            "title": "Tổ chức đêm nhạc cần giấy tờ gì: khi nào thông báo, khi nào xin chấp thuận, và dự thảo sắp đổi gì",
+            "date": "25 Tháng 12, 2026",
+            "series": "cat-kinh-doanh-am-nhac"
+          },
+          {
+            "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-26",
+            "title": "Bản tin công nghiệp âm nhạc 26/12/2026: Làn Sóng Xanh chưa xét nhạc AI, Hò Dô khai mạc, Wham! lập kỷ lục",
+            "date": "26 Tháng 12, 2026",
+            "series": "cat-cong-nghiep-am-nhac"
+          },
+          {
+            "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-27",
+            "title": "Bản tin công nghiệp âm nhạc 27/12/2026: Hò Dô bế mạc, K-pop dựa vào BTS, \"Hamilton\" mất tour Trung Quốc",
+            "date": "27 Tháng 12, 2026",
+            "series": "cat-cong-nghiep-am-nhac"
+          },
+          {
+            "slug": "an-toan-dam-dong-dem-nhac-mien-phi-trach-nhiem-ban-to-chuc",
+            "title": "An toàn đám đông ở đêm nhạc miễn phí: luật giao gì cho ban tổ chức trước đêm countdown 31/12",
+            "date": "28 Tháng 12, 2026",
+            "series": "cat-cong-nghiep-am-nhac"
+          },
+          {
+            "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-28",
+            "title": "Bản tin công nghiệp âm nhạc 28/12/2026: Hò Dô 170.000 lượt khách, thảm kịch ở Cameroon, Bing Crosby số 1",
+            "date": "28 Tháng 12, 2026",
+            "series": "cat-cong-nghiep-am-nhac"
+          },
+          {
+            "slug": "nghe-si-nhac-cong-tu-do-thue-thu-nhap-ca-nhan-khau-tru-quyet-toan",
+            "title": "Nghệ sĩ, nhạc công tự do nộp thuế thế nào: cát-xê, khấu trừ 10%, cam kết và quyết toán năm 2026",
+            "date": "28 Tháng 12, 2026",
+            "series": "cat-kinh-doanh-am-nhac"
+          },
+          {
+            "slug": "ban-quyen-am-nhac-the-chap-vay-von-viet-nam",
+            "title": "Thế chấp bản quyền âm nhạc để vay vốn: luật đã cho phép, ngân hàng còn vướng ba khâu",
+            "date": "29 Tháng 12, 2026",
+            "series": "cat-cong-nghiep-am-nhac"
+          },
+          {
+            "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-29",
+            "title": "Bản tin công nghiệp âm nhạc 29/12/2026: Quốc Thiên vượt nhạc AI, thẩm vấn Chủ tịch HYBE, tác quyền AI ở Hàn",
+            "date": "29 Tháng 12, 2026",
+            "series": "cat-cong-nghiep-am-nhac"
+          },
+          {
+            "slug": "komca-koscap-dang-ky-tac-quyen-nhac-ai-4-1-2027",
+            "title": "Hàn Quốc nhận đăng ký tác quyền nhạc có dùng AI từ 4/1/2027, chỉ trả tiền cho phần người viết",
+            "date": "29 Tháng 12, 2026",
+            "series": "cat-cong-nghiep-am-nhac"
+          }
+        ]
+      }
+    ],
+    "related_editors": [
+      {
+        "name": "TNC Newsdesk",
+        "shared_series": 0,
+        "shared_tags": 27
+      },
+      {
+        "name": "TNC Data",
+        "shared_series": 0,
+        "shared_tags": 24
+      },
+      {
+        "name": "TNC Charts",
+        "shared_series": 0,
+        "shared_tags": 14
+      },
+      {
+        "name": "TNC Phê bình",
+        "shared_series": 0,
+        "shared_tags": 7
+      },
+      {
+        "name": "TNC Editorial",
+        "shared_series": 0,
+        "shared_tags": 3
+      },
+      {
+        "name": "Classic Culture",
+        "shared_series": 0,
+        "shared_tags": 1
+      },
+      {
+        "name": "Lamar",
+        "shared_series": 0,
+        "shared_tags": 1
       }
     ]
   },
