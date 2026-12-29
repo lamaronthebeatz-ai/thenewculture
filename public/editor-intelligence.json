@@ -1155,8 +1155,8 @@
     "related_editors": [
       {
         "name": "TNC Newsdesk",
-        "shared_series": 1,
-        "shared_tags": 26
+        "shared_series": 2,
+        "shared_tags": 27
       },
       {
         "name": "TNC Data",
@@ -1504,7 +1504,7 @@
       {
         "name": "TNC Newsdesk",
         "shared_series": 1,
-        "shared_tags": 22
+        "shared_tags": 23
       },
       {
         "name": "TNC Editorial",
@@ -1644,9 +1644,9 @@
   },
   "TNC Newsdesk": {
     "metrics": {
-      "article_count": 80,
-      "series_count": 13,
-      "category_count": 180,
+      "article_count": 81,
+      "series_count": 14,
+      "category_count": 181,
       "first_article": {
         "slug": "grammy-2027-hang-muc-pop-chau-a-dau-tien-bini-sb19-ive-kiiikiii-lisa-babymetal",
         "title": "Grammy 2027: Hạng mục pop châu Á đầu tiên gọi tên BINI, SB19, IVE, KiiiKiii, LiSA và BABYMETAL",
@@ -1690,6 +1690,12 @@
         "series": "cat-du-lieu-xu-huong"
       },
       {
+        "slug": "bigbang-giiirip-5-ngay-spotify-viet-nam-90-000-khan-gia-my-dinh",
+        "title": "BIGBANG hút 90.000 khán giả ở Mỹ Đình, nhưng \"GiiiRIP\" chỉ trụ 5 ngày trên Spotify Việt Nam",
+        "date": "29 Tháng 12, 2026",
+        "series": "cat-bang-xep-hang"
+      },
+      {
         "slug": "van-xuan-vtv-dai-nhac-hoi-giao-thua-dinh-mui-2027",
         "title": "Giao thừa Đinh Mùi không có Táo quân: VTV phát đại nhạc hội \"Vạn Xuân\" 270 phút trên sáu kênh",
         "date": "29 Tháng 12, 2026",
@@ -1706,12 +1712,6 @@
         "title": "SM công bố XTNS, nhóm nam chín thành viên ra mắt ngày 11/1/2027, trùng ngày với oftheblue của JYP",
         "date": "28 Tháng 12, 2026",
         "series": "cat-phat-hanh-moi"
-      },
-      {
-        "slug": "y-fest-ha-noi-son-tung-m-tp-hieuthuhai-dien-gi",
-        "title": "Y-Fest Hà Nội: Sơn Tùng M-TP diễn khoảng 48 phút, đàn hát cùng fan và khép đêm bằng \"SUPERCAR\"",
-        "date": "28 Tháng 12, 2026",
-        "series": "cat-su-kien-luu-dien"
       }
     ],
     "series": [],
@@ -1735,6 +1735,7 @@
       "Anh trai vượt ngàn chông gai",
       "Ariana Grande",
       "Arnel Pineda",
+      "BIGBANG",
       "BLACKPINK",
       "BLF FANG",
       "BTS",
@@ -1900,7 +1901,7 @@
     "timeline": [
       {
         "year": 2026,
-        "count": 80,
+        "count": 81,
         "articles": [
           {
             "slug": "grammy-2027-hang-muc-pop-chau-a-dau-tien-bini-sb19-ive-kiiikiii-lisa-babymetal",
@@ -2377,6 +2378,12 @@
             "series": "cat-du-lieu-xu-huong"
           },
           {
+            "slug": "bigbang-giiirip-5-ngay-spotify-viet-nam-90-000-khan-gia-my-dinh",
+            "title": "BIGBANG hút 90.000 khán giả ở Mỹ Đình, nhưng \"GiiiRIP\" chỉ trụ 5 ngày trên Spotify Việt Nam",
+            "date": "29 Tháng 12, 2026",
+            "series": "cat-bang-xep-hang"
+          },
+          {
             "slug": "van-xuan-vtv-dai-nhac-hoi-giao-thua-dinh-mui-2027",
             "title": "Giao thừa Đinh Mùi không có Táo quân: VTV phát đại nhạc hội \"Vạn Xuân\" 270 phút trên sáu kênh",
             "date": "29 Tháng 12, 2026",
@@ -2387,19 +2394,19 @@
     ],
     "related_editors": [
       {
+        "name": "TNC Charts",
+        "shared_series": 2,
+        "shared_tags": 27
+      },
+      {
         "name": "Lamar",
         "shared_series": 2,
         "shared_tags": 4
       },
       {
-        "name": "TNC Charts",
-        "shared_series": 1,
-        "shared_tags": 26
-      },
-      {
         "name": "TNC Data",
         "shared_series": 1,
-        "shared_tags": 22
+        "shared_tags": 23
       },
       {
         "name": "TNC Business",
