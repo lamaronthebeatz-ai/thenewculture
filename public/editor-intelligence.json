@@ -1,7 +1,7 @@
 {
   "TNC Business": {
     "metrics": {
-      "article_count": 47,
+      "article_count": 48,
       "series_count": 2,
       "category_count": 77,
       "first_article": {
@@ -11,8 +11,8 @@
         "series": "cat-cong-nghiep-am-nhac"
       },
       "latest_article": {
-        "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-29",
-        "title": "Bản tin công nghiệp âm nhạc 29/12/2026: Quốc Thiên vượt nhạc AI, thẩm vấn Chủ tịch HYBE, tác quyền AI ở Hàn",
+        "slug": "komca-koscap-dang-ky-tac-quyen-nhac-ai-4-1-2027",
+        "title": "Hàn Quốc nhận đăng ký tác quyền nhạc có dùng AI từ 4/1/2027, chỉ trả tiền cho phần người viết",
         "date": "29 Tháng 12, 2026",
         "series": "cat-cong-nghiep-am-nhac"
       },
@@ -53,6 +53,12 @@
         "series": "cat-cong-nghiep-am-nhac"
       },
       {
+        "slug": "komca-koscap-dang-ky-tac-quyen-nhac-ai-4-1-2027",
+        "title": "Hàn Quốc nhận đăng ký tác quyền nhạc có dùng AI từ 4/1/2027, chỉ trả tiền cho phần người viết",
+        "date": "29 Tháng 12, 2026",
+        "series": "cat-cong-nghiep-am-nhac"
+      },
+      {
         "slug": "an-toan-dam-dong-dem-nhac-mien-phi-trach-nhiem-ban-to-chuc",
         "title": "An toàn đám đông ở đêm nhạc miễn phí: luật giao gì cho ban tổ chức trước đêm countdown 31/12",
         "date": "28 Tháng 12, 2026",
@@ -63,12 +69,6 @@
         "title": "Bản tin công nghiệp âm nhạc 28/12/2026: Hò Dô 170.000 lượt khách, thảm kịch ở Cameroon, Bing Crosby số 1",
         "date": "28 Tháng 12, 2026",
         "series": "cat-cong-nghiep-am-nhac"
-      },
-      {
-        "slug": "nghe-si-nhac-cong-tu-do-thue-thu-nhap-ca-nhan-khau-tru-quyet-toan",
-        "title": "Nghệ sĩ, nhạc công tự do nộp thuế thế nào: cát-xê, khấu trừ 10%, cam kết và quyết toán năm 2026",
-        "date": "28 Tháng 12, 2026",
-        "series": "cat-kinh-doanh-am-nhac"
       }
     ],
     "series": [],
@@ -154,7 +154,7 @@
     "timeline": [
       {
         "year": 2026,
-        "count": 47,
+        "count": 48,
         "articles": [
           {
             "slug": "mua-concert-cuoi-nam-2026-ban-sach-ve-co-dong-nghia-co-lai",
@@ -435,6 +435,12 @@
           {
             "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-29",
             "title": "Bản tin công nghiệp âm nhạc 29/12/2026: Quốc Thiên vượt nhạc AI, thẩm vấn Chủ tịch HYBE, tác quyền AI ở Hàn",
+            "date": "29 Tháng 12, 2026",
+            "series": "cat-cong-nghiep-am-nhac"
+          },
+          {
+            "slug": "komca-koscap-dang-ky-tac-quyen-nhac-ai-4-1-2027",
+            "title": "Hàn Quốc nhận đăng ký tác quyền nhạc có dùng AI từ 4/1/2027, chỉ trả tiền cho phần người viết",
             "date": "29 Tháng 12, 2026",
             "series": "cat-cong-nghiep-am-nhac"
           }
