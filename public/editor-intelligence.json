@@ -2004,9 +2004,9 @@
   },
   "TNC Business": {
     "metrics": {
-      "article_count": 48,
+      "article_count": 49,
       "series_count": 2,
-      "category_count": 77,
+      "category_count": 78,
       "first_article": {
         "slug": "mua-concert-cuoi-nam-2026-ban-sach-ve-co-dong-nghia-co-lai",
         "title": "Mùa concert cuối năm 2026: Bán sạch vé có đồng nghĩa với có lãi?",
@@ -2014,15 +2014,21 @@
         "series": "cat-cong-nghiep-am-nhac"
       },
       "latest_article": {
-        "slug": "komca-koscap-dang-ky-tac-quyen-nhac-ai-4-1-2027",
-        "title": "Hàn Quốc nhận đăng ký tác quyền nhạc có dùng AI từ 4/1/2027, chỉ trả tiền cho phần người viết",
-        "date": "29 Tháng 12, 2026",
+        "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-30",
+        "title": "Bản tin công nghiệp âm nhạc 30/12/2026: Thí điểm vay bằng tài sản trí tuệ, Ye bồi thường, trần giá vé Đức",
+        "date": "30 Tháng 12, 2026",
         "series": "cat-cong-nghiep-am-nhac"
       },
       "active_years": 1,
       "published_since": 2026
     },
     "featured_articles": [
+      {
+        "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-30",
+        "title": "Bản tin công nghiệp âm nhạc 30/12/2026: Thí điểm vay bằng tài sản trí tuệ, Ye bồi thường, trần giá vé Đức",
+        "date": "30 Tháng 12, 2026",
+        "series": "cat-cong-nghiep-am-nhac"
+      },
       {
         "slug": "ban-quyen-am-nhac-the-chap-vay-von-viet-nam",
         "title": "Thế chấp bản quyền âm nhạc để vay vốn: luật đã cho phép, ngân hàng còn vướng ba khâu",
@@ -2034,15 +2040,15 @@
         "title": "Bản tin công nghiệp âm nhạc 29/12/2026: Quốc Thiên vượt nhạc AI, thẩm vấn Chủ tịch HYBE, tác quyền AI ở Hàn",
         "date": "29 Tháng 12, 2026",
         "series": "cat-cong-nghiep-am-nhac"
-      },
-      {
-        "slug": "komca-koscap-dang-ky-tac-quyen-nhac-ai-4-1-2027",
-        "title": "Hàn Quốc nhận đăng ký tác quyền nhạc có dùng AI từ 4/1/2027, chỉ trả tiền cho phần người viết",
-        "date": "29 Tháng 12, 2026",
-        "series": "cat-cong-nghiep-am-nhac"
       }
     ],
     "recent_articles": [
+      {
+        "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-30",
+        "title": "Bản tin công nghiệp âm nhạc 30/12/2026: Thí điểm vay bằng tài sản trí tuệ, Ye bồi thường, trần giá vé Đức",
+        "date": "30 Tháng 12, 2026",
+        "series": "cat-cong-nghiep-am-nhac"
+      },
       {
         "slug": "ban-quyen-am-nhac-the-chap-vay-von-viet-nam",
         "title": "Thế chấp bản quyền âm nhạc để vay vốn: luật đã cho phép, ngân hàng còn vướng ba khâu",
@@ -2064,12 +2070,6 @@
       {
         "slug": "an-toan-dam-dong-dem-nhac-mien-phi-trach-nhiem-ban-to-chuc",
         "title": "An toàn đám đông ở đêm nhạc miễn phí: luật giao gì cho ban tổ chức trước đêm countdown 31/12",
-        "date": "28 Tháng 12, 2026",
-        "series": "cat-cong-nghiep-am-nhac"
-      },
-      {
-        "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-28",
-        "title": "Bản tin công nghiệp âm nhạc 28/12/2026: Hò Dô 170.000 lượt khách, thảm kịch ở Cameroon, Bing Crosby số 1",
         "date": "28 Tháng 12, 2026",
         "series": "cat-cong-nghiep-am-nhac"
       }
@@ -2111,6 +2111,7 @@
       "Inkigayo",
       "Jack - J97",
       "K-pop",
+      "Kanye West",
       "Kinh doanh âm nhạc",
       "Live Nation",
       "Làn Sóng Xanh",
@@ -2157,7 +2158,7 @@
     "timeline": [
       {
         "year": 2026,
-        "count": 48,
+        "count": 49,
         "articles": [
           {
             "slug": "mua-concert-cuoi-nam-2026-ban-sach-ve-co-dong-nghia-co-lai",
@@ -2445,6 +2446,12 @@
             "slug": "komca-koscap-dang-ky-tac-quyen-nhac-ai-4-1-2027",
             "title": "Hàn Quốc nhận đăng ký tác quyền nhạc có dùng AI từ 4/1/2027, chỉ trả tiền cho phần người viết",
             "date": "29 Tháng 12, 2026",
+            "series": "cat-cong-nghiep-am-nhac"
+          },
+          {
+            "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-30",
+            "title": "Bản tin công nghiệp âm nhạc 30/12/2026: Thí điểm vay bằng tài sản trí tuệ, Ye bồi thường, trần giá vé Đức",
+            "date": "30 Tháng 12, 2026",
             "series": "cat-cong-nghiep-am-nhac"
           }
         ]
