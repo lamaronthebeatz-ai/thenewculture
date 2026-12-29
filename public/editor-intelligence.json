@@ -462,6 +462,11 @@
         "shared_tags": 3
       },
       {
+        "name": "Classic Culture",
+        "shared_series": 0,
+        "shared_tags": 1
+      },
+      {
         "name": "Lamar",
         "shared_series": 0,
         "shared_tags": 1
@@ -1182,6 +1187,11 @@
         "name": "Lamar",
         "shared_series": 0,
         "shared_tags": 2
+      },
+      {
+        "name": "Classic Culture",
+        "shared_series": 0,
+        "shared_tags": 1
       }
     ]
   },
@@ -1525,6 +1535,11 @@
         "name": "TNC Phê bình",
         "shared_series": 0,
         "shared_tags": 12
+      },
+      {
+        "name": "Classic Culture",
+        "shared_series": 0,
+        "shared_tags": 1
       }
     ]
   },
@@ -1639,6 +1654,11 @@
         "name": "TNC Charts",
         "shared_series": 0,
         "shared_tags": 3
+      },
+      {
+        "name": "Classic Culture",
+        "shared_series": 0,
+        "shared_tags": 1
       }
     ]
   },
@@ -2409,6 +2429,11 @@
         "shared_tags": 23
       },
       {
+        "name": "Classic Culture",
+        "shared_series": 1,
+        "shared_tags": 1
+      },
+      {
         "name": "TNC Business",
         "shared_series": 0,
         "shared_tags": 27
@@ -2422,6 +2447,97 @@
         "name": "TNC Editorial",
         "shared_series": 0,
         "shared_tags": 4
+      }
+    ]
+  },
+  "Classic Culture": {
+    "metrics": {
+      "article_count": 1,
+      "series_count": 1,
+      "category_count": 5,
+      "first_article": {
+        "slug": "beethoven-200-nam-rainer-honeck-vnso-nha-hat-ho-guom-17-1-2027",
+        "title": "Rainer Honeck vừa độc tấu vừa chỉ huy Beethoven cùng VNSO tại Nhà hát Hồ Gươm tối 17/1",
+        "date": "29 Tháng 12, 2026",
+        "series": "cat-cc-tin-hoa-nhac"
+      },
+      "latest_article": {
+        "slug": "beethoven-200-nam-rainer-honeck-vnso-nha-hat-ho-guom-17-1-2027",
+        "title": "Rainer Honeck vừa độc tấu vừa chỉ huy Beethoven cùng VNSO tại Nhà hát Hồ Gươm tối 17/1",
+        "date": "29 Tháng 12, 2026",
+        "series": "cat-cc-tin-hoa-nhac"
+      },
+      "active_years": 1,
+      "published_since": 2026
+    },
+    "featured_articles": [
+      {
+        "slug": "beethoven-200-nam-rainer-honeck-vnso-nha-hat-ho-guom-17-1-2027",
+        "title": "Rainer Honeck vừa độc tấu vừa chỉ huy Beethoven cùng VNSO tại Nhà hát Hồ Gươm tối 17/1",
+        "date": "29 Tháng 12, 2026",
+        "series": "cat-cc-tin-hoa-nhac"
+      }
+    ],
+    "recent_articles": [
+      {
+        "slug": "beethoven-200-nam-rainer-honeck-vnso-nha-hat-ho-guom-17-1-2027",
+        "title": "Rainer Honeck vừa độc tấu vừa chỉ huy Beethoven cùng VNSO tại Nhà hát Hồ Gươm tối 17/1",
+        "date": "29 Tháng 12, 2026",
+        "series": "cat-cc-tin-hoa-nhac"
+      }
+    ],
+    "series": [],
+    "categories": [
+      "#VietNam",
+      "Beethoven",
+      "Cổ điển",
+      "Dàn nhạc Giao hưởng Việt Nam",
+      "Rainer Honeck"
+    ],
+    "timeline": [
+      {
+        "year": 2026,
+        "count": 1,
+        "articles": [
+          {
+            "slug": "beethoven-200-nam-rainer-honeck-vnso-nha-hat-ho-guom-17-1-2027",
+            "title": "Rainer Honeck vừa độc tấu vừa chỉ huy Beethoven cùng VNSO tại Nhà hát Hồ Gươm tối 17/1",
+            "date": "29 Tháng 12, 2026",
+            "series": "cat-cc-tin-hoa-nhac"
+          }
+        ]
+      }
+    ],
+    "related_editors": [
+      {
+        "name": "TNC Newsdesk",
+        "shared_series": 1,
+        "shared_tags": 1
+      },
+      {
+        "name": "TNC Business",
+        "shared_series": 0,
+        "shared_tags": 1
+      },
+      {
+        "name": "TNC Charts",
+        "shared_series": 0,
+        "shared_tags": 1
+      },
+      {
+        "name": "TNC Data",
+        "shared_series": 0,
+        "shared_tags": 1
+      },
+      {
+        "name": "TNC Editorial",
+        "shared_series": 0,
+        "shared_tags": 1
+      },
+      {
+        "name": "TNC Phê bình",
+        "shared_series": 0,
+        "shared_tags": 1
       }
     ]
   },
@@ -2665,6 +2781,11 @@
         "name": "TNC Editorial",
         "shared_series": 0,
         "shared_tags": 4
+      },
+      {
+        "name": "Classic Culture",
+        "shared_series": 0,
+        "shared_tags": 1
       }
     ]
   }
