@@ -1203,9 +1203,9 @@
   },
   "TNC Data": {
     "metrics": {
-      "article_count": 26,
+      "article_count": 27,
       "series_count": 3,
-      "category_count": 71,
+      "category_count": 76,
       "first_article": {
         "slug": "5ber1-goc-khac-trong-the-gioi-cua-lang-ld",
         "title": "5BER1: Góc khác trong thế giới của Lăng LD",
@@ -1213,15 +1213,21 @@
         "series": "cat-phan-tich"
       },
       "latest_article": {
-        "slug": "hau-hoang-nhac-che-youtube-viet-nam",
-        "title": "Hậu Hoàng và nhạc chế trên YouTube Việt Nam: di sản của một người viết lại lời",
-        "date": "26 Tháng 12, 2026",
+        "slug": "hat-boi-cai-luong-tuong-co-mua-le-ky-yen-dinh-mieu",
+        "title": "Mùa lễ Kỳ Yên nuôi hát bội, cải lương tuồng cổ: bảy suất trong ba ngày, tiền công vẫn là bài toán",
+        "date": "29 Tháng 12, 2026",
         "series": "cat-phan-tich"
       },
       "active_years": 1,
       "published_since": 2026
     },
     "featured_articles": [
+      {
+        "slug": "hat-boi-cai-luong-tuong-co-mua-le-ky-yen-dinh-mieu",
+        "title": "Mùa lễ Kỳ Yên nuôi hát bội, cải lương tuồng cổ: bảy suất trong ba ngày, tiền công vẫn là bài toán",
+        "date": "29 Tháng 12, 2026",
+        "series": "cat-phan-tich"
+      },
       {
         "slug": "hau-hoang-nhac-che-youtube-viet-nam",
         "title": "Hậu Hoàng và nhạc chế trên YouTube Việt Nam: di sản của một người viết lại lời",
@@ -1233,15 +1239,15 @@
         "title": "Bolero giọng AI đứng số 1 video nhạc YouTube Việt Nam: ai làm, ai xem, ai có tiền",
         "date": "24 Tháng 12, 2026",
         "series": "cat-phan-tich"
-      },
-      {
-        "slug": "an-mv-phim-ca-nhac-giang-ho-youtube-catalog-nhac-viet",
-        "title": "Jack, Hồ Quang Hiếu, Lâm Chấn Khang ẩn MV, phim giang hồ trên YouTube: rủi ro với catalog nhạc Việt",
-        "date": "23 Tháng 12, 2026",
-        "series": "cat-phan-tich"
       }
     ],
     "recent_articles": [
+      {
+        "slug": "hat-boi-cai-luong-tuong-co-mua-le-ky-yen-dinh-mieu",
+        "title": "Mùa lễ Kỳ Yên nuôi hát bội, cải lương tuồng cổ: bảy suất trong ba ngày, tiền công vẫn là bài toán",
+        "date": "29 Tháng 12, 2026",
+        "series": "cat-phan-tich"
+      },
       {
         "slug": "hau-hoang-nhac-che-youtube-viet-nam",
         "title": "Hậu Hoàng và nhạc chế trên YouTube Việt Nam: di sản của một người viết lại lời",
@@ -1263,12 +1269,6 @@
       {
         "slug": "di-san-nhac-si-thanh-tung-legacy-of-love-gia-dinh-tu-san-xuat",
         "title": "Di sản Thanh Tùng: gia đình tự làm nhà sản xuất, từ hai đêm Hồ Gươm đến đĩa than \"Legacy of Love\"",
-        "date": "22 Tháng 12, 2026",
-        "series": "cat-phan-tich"
-      },
-      {
-        "slug": "dien-tu-underground-ha-noi-2026-sau-savage-unmute-kinh-te-dem",
-        "title": "Điện tử underground Hà Nội sau Savage: festival hủy, nhạc dạt vào quán cà phê, Unmute vẫn sáng đèn",
         "date": "22 Tháng 12, 2026",
         "series": "cat-phan-tich"
       }
@@ -1298,6 +1298,7 @@
       "Catalog",
       "Concert",
       "Công nghiệp âm nhạc",
+      "Cải lương",
       "Dangrangto",
       "Di sản âm nhạc",
       "Dữ liệu",
@@ -1306,18 +1307,22 @@
       "HIEUTHUHAI",
       "Hngle",
       "Hoàng Thùy Linh",
+      "Huỳnh Long",
       "Hà Nội",
+      "Hát bội",
       "Hậu Hoàng",
       "Hồ Ngọc Hà",
       "Hứa Kim Tuyền",
       "Jack - J97",
       "Johnny Gill",
       "Jung Kook",
+      "Kim Tử Long",
       "Live Nation",
       "Lưu diễn",
       "M&A",
       "Nhạc AI",
       "Nhạc chế",
+      "Nhạc truyền thống",
       "Pollstar",
       "Quốc tế",
       "Rap / Hip-hop",
@@ -1350,7 +1355,7 @@
     "timeline": [
       {
         "year": 2026,
-        "count": 26,
+        "count": 27,
         "articles": [
           {
             "slug": "5ber1-goc-khac-trong-the-gioi-cua-lang-ld",
@@ -1507,6 +1512,12 @@
             "title": "Hậu Hoàng và nhạc chế trên YouTube Việt Nam: di sản của một người viết lại lời",
             "date": "26 Tháng 12, 2026",
             "series": "cat-phan-tich"
+          },
+          {
+            "slug": "hat-boi-cai-luong-tuong-co-mua-le-ky-yen-dinh-mieu",
+            "title": "Mùa lễ Kỳ Yên nuôi hát bội, cải lương tuồng cổ: bảy suất trong ba ngày, tiền công vẫn là bài toán",
+            "date": "29 Tháng 12, 2026",
+            "series": "cat-phan-tich"
           }
         ]
       }
@@ -1520,7 +1531,7 @@
       {
         "name": "TNC Newsdesk",
         "shared_series": 1,
-        "shared_tags": 23
+        "shared_tags": 25
       },
       {
         "name": "TNC Editorial",
@@ -2432,7 +2443,7 @@
       {
         "name": "TNC Data",
         "shared_series": 1,
-        "shared_tags": 23
+        "shared_tags": 25
       },
       {
         "name": "Classic Culture",
