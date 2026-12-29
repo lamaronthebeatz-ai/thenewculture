@@ -776,14 +776,14 @@
     ],
     "related_editors": [
       {
+        "name": "TNC Newsdesk",
+        "shared_series": 3,
+        "shared_tags": 4
+      },
+      {
         "name": "TNC Data",
         "shared_series": 2,
         "shared_tags": 7
-      },
-      {
-        "name": "TNC Newsdesk",
-        "shared_series": 2,
-        "shared_tags": 4
       },
       {
         "name": "TNC Phê bình",
@@ -1681,9 +1681,9 @@
   },
   "TNC Newsdesk": {
     "metrics": {
-      "article_count": 81,
-      "series_count": 14,
-      "category_count": 181,
+      "article_count": 83,
+      "series_count": 15,
+      "category_count": 184,
       "first_article": {
         "slug": "grammy-2027-hang-muc-pop-chau-a-dau-tien-bini-sb19-ive-kiiikiii-lisa-babymetal",
         "title": "Grammy 2027: Hạng mục pop châu Á đầu tiên gọi tên BINI, SB19, IVE, KiiiKiii, LiSA và BABYMETAL",
@@ -1733,22 +1733,22 @@
         "series": "cat-bang-xep-hang"
       },
       {
-        "slug": "van-xuan-vtv-dai-nhac-hoi-giao-thua-dinh-mui-2027",
-        "title": "Giao thừa Đinh Mùi không có Táo quân: VTV phát đại nhạc hội \"Vạn Xuân\" 270 phút trên sáu kênh",
+        "slug": "hoon-g5r-the-new-gene-rap-mien-tay-khmer",
+        "title": "Hoon G5R: đồng tác giả \"Khuê Mộc Lang\" 118 triệu lượt xem mang chất Khmer vào vòng 3 The New Gene",
+        "date": "29 Tháng 12, 2026",
+        "series": "cat-chan-dung"
+      },
+      {
+        "slug": "pham-anh-duy-sau-ca-si-mat-na-tu-mua-hai-bai-moi",
+        "title": "Phạm Anh Duy tự mua hai bài mới để thi Ca sĩ mặt nạ, dừng ở top 4 và sẽ làm MV trước Tết",
         "date": "29 Tháng 12, 2026",
         "series": "cat-nhac-phim-giai-tri"
       },
       {
-        "slug": "buc-tuong-tix3-live-tour-tphcm-rach-mieu-thuy-chi-phuong-thanh",
-        "title": "Bức Tường khép TIX3 Live Tour ở TP.HCM: Thùy Chi hát \"Bông hồng thủy tinh\", Phương Thanh góp giọng bất ngờ",
-        "date": "28 Tháng 12, 2026",
-        "series": "cat-su-kien-luu-dien"
-      },
-      {
-        "slug": "sm-xtns-nhom-nam-moi-ra-mat-11-1-2027",
-        "title": "SM công bố XTNS, nhóm nam chín thành viên ra mắt ngày 11/1/2027, trùng ngày với oftheblue của JYP",
-        "date": "28 Tháng 12, 2026",
-        "series": "cat-phat-hanh-moi"
+        "slug": "van-xuan-vtv-dai-nhac-hoi-giao-thua-dinh-mui-2027",
+        "title": "Giao thừa Đinh Mùi không có Táo quân: VTV phát đại nhạc hội \"Vạn Xuân\" 270 phút trên sáu kênh",
+        "date": "29 Tháng 12, 2026",
+        "series": "cat-nhac-phim-giai-tri"
       }
     ],
     "series": [],
@@ -1814,6 +1814,7 @@
       "Hanbin",
       "Hip-hop Latin",
       "Hngle",
+      "Hoon G5R",
       "Hoàng Dũng",
       "Hoàng Thùy Linh",
       "Huy Du",
@@ -1873,6 +1874,7 @@
       "Phoebe Bridgers",
       "Phùng Khánh Linh",
       "Phương Mỹ Chi",
+      "Phạm Anh Duy",
       "Phạm Tuyên",
       "PiaLinh",
       "Pop",
@@ -1902,6 +1904,7 @@
       "Thanh Duy",
       "Thanh âm Việt Nam",
       "The Four Seasons",
+      "The New Gene",
       "The Weeknd",
       "Thành Lộc",
       "Thùy Chi",
@@ -1938,7 +1941,7 @@
     "timeline": [
       {
         "year": 2026,
-        "count": 81,
+        "count": 83,
         "articles": [
           {
             "slug": "grammy-2027-hang-muc-pop-chau-a-dau-tien-bini-sb19-ive-kiiikiii-lisa-babymetal",
@@ -2421,6 +2424,18 @@
             "series": "cat-bang-xep-hang"
           },
           {
+            "slug": "hoon-g5r-the-new-gene-rap-mien-tay-khmer",
+            "title": "Hoon G5R: đồng tác giả \"Khuê Mộc Lang\" 118 triệu lượt xem mang chất Khmer vào vòng 3 The New Gene",
+            "date": "29 Tháng 12, 2026",
+            "series": "cat-chan-dung"
+          },
+          {
+            "slug": "pham-anh-duy-sau-ca-si-mat-na-tu-mua-hai-bai-moi",
+            "title": "Phạm Anh Duy tự mua hai bài mới để thi Ca sĩ mặt nạ, dừng ở top 4 và sẽ làm MV trước Tết",
+            "date": "29 Tháng 12, 2026",
+            "series": "cat-nhac-phim-giai-tri"
+          },
+          {
             "slug": "van-xuan-vtv-dai-nhac-hoi-giao-thua-dinh-mui-2027",
             "title": "Giao thừa Đinh Mùi không có Táo quân: VTV phát đại nhạc hội \"Vạn Xuân\" 270 phút trên sáu kênh",
             "date": "29 Tháng 12, 2026",
@@ -2431,14 +2446,14 @@
     ],
     "related_editors": [
       {
+        "name": "Lamar",
+        "shared_series": 3,
+        "shared_tags": 4
+      },
+      {
         "name": "TNC Charts",
         "shared_series": 2,
         "shared_tags": 27
-      },
-      {
-        "name": "Lamar",
-        "shared_series": 2,
-        "shared_tags": 4
       },
       {
         "name": "TNC Data",
