@@ -2645,7 +2645,7 @@
   },
   "TNC Phê bình": {
     "metrics": {
-      "article_count": 15,
+      "article_count": 16,
       "series_count": 7,
       "category_count": 46,
       "first_article": {
@@ -2655,15 +2655,21 @@
         "series": "cat-danh-gia-album"
       },
       "latest_article": {
-        "slug": "danh-gia-dac-quyen-tho-da-lab-ha-an-huy",
-        "title": "Đánh giá \"Đặc Quyền\": THỎ (Da LAB) viết đẹp về may mắn được yêu vợ, nhưng điệp khúc bỏ quên ý tưởng",
-        "date": "29 Tháng 12, 2026",
-        "series": "cat-danh-gia-single-mv"
+        "slug": "danh-gia-ep-vi-tinh-yeu-cho-di-canvas-of-the-sound",
+        "title": "Đánh giá EP \"Vì Tình Yêu, cho đi…?\": Trại sáng tác 48 giờ có câu hỏi hay, nhưng bàn phối vẫn toàn người quen",
+        "date": "30 Tháng 12, 2026",
+        "series": "cat-danh-gia-ep"
       },
       "active_years": 1,
       "published_since": 2026
     },
     "featured_articles": [
+      {
+        "slug": "danh-gia-ep-vi-tinh-yeu-cho-di-canvas-of-the-sound",
+        "title": "Đánh giá EP \"Vì Tình Yêu, cho đi…?\": Trại sáng tác 48 giờ có câu hỏi hay, nhưng bàn phối vẫn toàn người quen",
+        "date": "30 Tháng 12, 2026",
+        "series": "cat-danh-gia-ep"
+      },
       {
         "slug": "danh-gia-dac-quyen-tho-da-lab-ha-an-huy",
         "title": "Đánh giá \"Đặc Quyền\": THỎ (Da LAB) viết đẹp về may mắn được yêu vợ, nhưng điệp khúc bỏ quên ý tưởng",
@@ -2675,15 +2681,15 @@
         "title": "Đánh giá EP \"LÔVE\": Phạm Đình Thái Ngân hay nhất khi làm người đến sau, hụt khi ngước nhìn trăng sao",
         "date": "28 Tháng 12, 2026",
         "series": "cat-danh-gia-ep"
-      },
-      {
-        "slug": "retrospective-album-ngot-2016-muoi-nam",
-        "title": "Ngọt, \"Ngọt\" (2016): mười năm sau, album đầu tay vẫn đứng vững nhờ ca từ về tuổi hai mươi",
-        "date": "27 Tháng 12, 2026",
-        "series": "cat-danh-gia-retrospective"
       }
     ],
     "recent_articles": [
+      {
+        "slug": "danh-gia-ep-vi-tinh-yeu-cho-di-canvas-of-the-sound",
+        "title": "Đánh giá EP \"Vì Tình Yêu, cho đi…?\": Trại sáng tác 48 giờ có câu hỏi hay, nhưng bàn phối vẫn toàn người quen",
+        "date": "30 Tháng 12, 2026",
+        "series": "cat-danh-gia-ep"
+      },
       {
         "slug": "danh-gia-dac-quyen-tho-da-lab-ha-an-huy",
         "title": "Đánh giá \"Đặc Quyền\": THỎ (Da LAB) viết đẹp về may mắn được yêu vợ, nhưng điệp khúc bỏ quên ý tưởng",
@@ -2707,12 +2713,6 @@
         "title": "Track-by-track \"DÂN CHƠI DÂN CA\": Phương Mỹ Chi hay nhất khi mượn luật chơi, không chỉ mượn làn điệu",
         "date": "26 Tháng 12, 2026",
         "series": "cat-danh-gia-track-by-track"
-      },
-      {
-        "slug": "danh-gia-live-tung-duong-bay-ve-phia-mat-troi-my-dinh",
-        "title": "Đánh giá concert \"Bay về phía mặt trời\": Tùng Dương thắng Mỹ Đình bằng nhạc khó, hụt nhịp vì khách mời",
-        "date": "25 Tháng 12, 2026",
-        "series": "cat-danh-gia-live"
       }
     ],
     "series": [],
@@ -2767,7 +2767,7 @@
     "timeline": [
       {
         "year": 2026,
-        "count": 15,
+        "count": 16,
         "articles": [
           {
             "slug": "danh-gia-album-canh-chim-tu-do-vo-ha-tram",
@@ -2858,6 +2858,12 @@
             "title": "Đánh giá \"Đặc Quyền\": THỎ (Da LAB) viết đẹp về may mắn được yêu vợ, nhưng điệp khúc bỏ quên ý tưởng",
             "date": "29 Tháng 12, 2026",
             "series": "cat-danh-gia-single-mv"
+          },
+          {
+            "slug": "danh-gia-ep-vi-tinh-yeu-cho-di-canvas-of-the-sound",
+            "title": "Đánh giá EP \"Vì Tình Yêu, cho đi…?\": Trại sáng tác 48 giờ có câu hỏi hay, nhưng bàn phối vẫn toàn người quen",
+            "date": "30 Tháng 12, 2026",
+            "series": "cat-danh-gia-ep"
           }
         ]
       }
