@@ -329,7 +329,7 @@
       {
         "name": "TNC Newsdesk",
         "shared_series": 1,
-        "shared_tags": 25
+        "shared_tags": 26
       },
       {
         "name": "TNC Editorial",
@@ -1201,9 +1201,9 @@
   },
   "TNC Newsdesk": {
     "metrics": {
-      "article_count": 86,
+      "article_count": 88,
       "series_count": 15,
-      "category_count": 194,
+      "category_count": 197,
       "first_article": {
         "slug": "grammy-2027-hang-muc-pop-chau-a-dau-tien-bini-sb19-ive-kiiikiii-lisa-babymetal",
         "title": "Grammy 2027: Hạng mục pop châu Á đầu tiên gọi tên BINI, SB19, IVE, KiiiKiii, LiSA và BABYMETAL",
@@ -1241,6 +1241,12 @@
     ],
     "recent_articles": [
       {
+        "slug": "bui-cong-nam-thuyen-xuan-nhac-tet-2027",
+        "title": "Bùi Công Nam mở mùa nhạc Tết 2027 bằng \"Thuyền Xuân\": hơn 241.000 lượt xem sau chưa đầy 19 giờ",
+        "date": "30 Tháng 12, 2026",
+        "series": "cat-phat-hanh-moi"
+      },
+      {
         "slug": "hoi-am-nhac-tphcm-ba-nhan-hieu-bao-tang-so-am-nhac",
         "title": "Hội Âm nhạc TP.HCM có 596 hội viên, giữ độc quyền tên ba chương trình, góp ý bảo tàng âm nhạc số",
         "date": "30 Tháng 12, 2026",
@@ -1253,22 +1259,16 @@
         "series": "cat-phat-hanh-moi"
       },
       {
+        "slug": "viet-tiep-uoc-mo-nhung-o-cua-so-nha-tho-cua-bac",
+        "title": "\"Viết tiếp ước mơ\" mùa năm: Đào Tố Loan hát ở Nhà thờ Cửa Bắc gây quỹ viện phí cho bệnh nhi",
+        "date": "30 Tháng 12, 2026",
+        "series": "cat-su-kien-luu-dien"
+      },
+      {
         "slug": "yg-ra-mat-nhom-nam-nhom-nu-moi-2027",
         "title": "YG ra mắt cả nhóm nam và nhóm nữ mới trong năm 2027, sau khi lỡ hẹn tháng 9 với nhóm nam",
         "date": "30 Tháng 12, 2026",
         "series": "cat-phat-hanh-moi"
-      },
-      {
-        "slug": "bang-khuang-justatee-top-10-spotify-viet-nam-sau-kosmik",
-        "title": "\"Bâng Khuâng\" của JustaTee lần đầu vào top 10 Spotify Việt Nam, 11 ngày sau đêm KOSMIK",
-        "date": "29 Tháng 12, 2026",
-        "series": "cat-du-lieu-xu-huong"
-      },
-      {
-        "slug": "bigbang-giiirip-5-ngay-spotify-viet-nam-90-000-khan-gia-my-dinh",
-        "title": "BIGBANG hút 90.000 khán giả ở Mỹ Đình, nhưng \"GiiiRIP\" chỉ trụ 5 ngày trên Spotify Việt Nam",
-        "date": "29 Tháng 12, 2026",
-        "series": "cat-bang-xep-hang"
       }
     ],
     "series": [],
@@ -1300,6 +1300,7 @@
       "Billboard",
       "Bích Phương",
       "Bùi Công Duy",
+      "Bùi Công Nam",
       "Bùi Trang",
       "Bản quyền",
       "Bức Tường",
@@ -1344,6 +1345,7 @@
       "Huỳnh Thoa",
       "Hà Anh Tuấn",
       "Hà Lê",
+      "Hà Nội",
       "Hát văn",
       "Hò Dô",
       "Hò Dô 2026",
@@ -1466,12 +1468,13 @@
       "Yung Ni99",
       "aespa",
       "Đen",
+      "Đào Tố Loan",
       "Đại nhạc hội"
     ],
     "timeline": [
       {
         "year": 2026,
-        "count": 86,
+        "count": 88,
         "articles": [
           {
             "slug": "grammy-2027-hang-muc-pop-chau-a-dau-tien-bini-sb19-ive-kiiikiii-lisa-babymetal",
@@ -1972,6 +1975,12 @@
             "series": "cat-nhac-phim-giai-tri"
           },
           {
+            "slug": "bui-cong-nam-thuyen-xuan-nhac-tet-2027",
+            "title": "Bùi Công Nam mở mùa nhạc Tết 2027 bằng \"Thuyền Xuân\": hơn 241.000 lượt xem sau chưa đầy 19 giờ",
+            "date": "30 Tháng 12, 2026",
+            "series": "cat-phat-hanh-moi"
+          },
+          {
             "slug": "hoi-am-nhac-tphcm-ba-nhan-hieu-bao-tang-so-am-nhac",
             "title": "Hội Âm nhạc TP.HCM có 596 hội viên, giữ độc quyền tên ba chương trình, góp ý bảo tàng âm nhạc số",
             "date": "30 Tháng 12, 2026",
@@ -1982,6 +1991,12 @@
             "title": "Nguyễn Thành Trung ra album \"Không thành câu\": 11 ca khúc, NSND Mai Hoa hát \"Hàng bia trắng\"",
             "date": "30 Tháng 12, 2026",
             "series": "cat-phat-hanh-moi"
+          },
+          {
+            "slug": "viet-tiep-uoc-mo-nhung-o-cua-so-nha-tho-cua-bac",
+            "title": "\"Viết tiếp ước mơ\" mùa năm: Đào Tố Loan hát ở Nhà thờ Cửa Bắc gây quỹ viện phí cho bệnh nhi",
+            "date": "30 Tháng 12, 2026",
+            "series": "cat-su-kien-luu-dien"
           },
           {
             "slug": "yg-ra-mat-nhom-nam-nhom-nu-moi-2027",
@@ -2006,7 +2021,7 @@
       {
         "name": "TNC Data",
         "shared_series": 1,
-        "shared_tags": 25
+        "shared_tags": 26
       },
       {
         "name": "Classic Culture",
@@ -2016,7 +2031,7 @@
       {
         "name": "TNC Business",
         "shared_series": 0,
-        "shared_tags": 29
+        "shared_tags": 30
       },
       {
         "name": "TNC Phê bình",
@@ -2503,7 +2518,7 @@
       {
         "name": "TNC Newsdesk",
         "shared_series": 0,
-        "shared_tags": 29
+        "shared_tags": 30
       },
       {
         "name": "TNC Data",
