@@ -339,7 +339,7 @@
       {
         "name": "TNC Business",
         "shared_series": 0,
-        "shared_tags": 24
+        "shared_tags": 25
       },
       {
         "name": "TNC Charts",
@@ -1173,6 +1173,11 @@
         "shared_tags": 0
       },
       {
+        "name": "TNC Business",
+        "shared_series": 0,
+        "shared_tags": 4
+      },
+      {
         "name": "TNC Newsdesk",
         "shared_series": 0,
         "shared_tags": 4
@@ -1181,11 +1186,6 @@
         "name": "TNC Phê bình",
         "shared_series": 0,
         "shared_tags": 4
-      },
-      {
-        "name": "TNC Business",
-        "shared_series": 0,
-        "shared_tags": 3
       },
       {
         "name": "TNC Charts",
@@ -2016,7 +2016,7 @@
       {
         "name": "TNC Business",
         "shared_series": 0,
-        "shared_tags": 28
+        "shared_tags": 29
       },
       {
         "name": "TNC Phê bình",
@@ -2032,9 +2032,9 @@
   },
   "TNC Business": {
     "metrics": {
-      "article_count": 50,
+      "article_count": 51,
       "series_count": 2,
-      "category_count": 79,
+      "category_count": 80,
       "first_article": {
         "slug": "mua-concert-cuoi-nam-2026-ban-sach-ve-co-dong-nghia-co-lai",
         "title": "Mùa concert cuối năm 2026: Bán sạch vé có đồng nghĩa với có lãi?",
@@ -2042,10 +2042,10 @@
         "series": "cat-cong-nghiep-am-nhac"
       },
       "latest_article": {
-        "slug": "dang-ky-nhan-hieu-nghe-danh-ten-nhom-ten-chuong-trinh-am-nhac",
-        "title": "Đăng ký nhãn hiệu cho nghệ danh, tên nhóm nhạc: ai nên đứng tên, phí 1,36 triệu đồng và mất bao lâu",
+        "slug": "ye-donda-sample-buoi-nghe-thu-album-438558-usd",
+        "title": "Ye trả 438.558 USD vì sample ở buổi nghe thử \"Donda\": nhạc chưa phát hành vẫn phải xin phép",
         "date": "30 Tháng 12, 2026",
-        "series": "cat-kinh-doanh-am-nhac"
+        "series": "cat-cong-nghiep-am-nhac"
       },
       "active_years": 1,
       "published_since": 2026
@@ -2064,9 +2064,9 @@
         "series": "cat-kinh-doanh-am-nhac"
       },
       {
-        "slug": "ban-quyen-am-nhac-the-chap-vay-von-viet-nam",
-        "title": "Thế chấp bản quyền âm nhạc để vay vốn: luật đã cho phép, ngân hàng còn vướng ba khâu",
-        "date": "29 Tháng 12, 2026",
+        "slug": "ye-donda-sample-buoi-nghe-thu-album-438558-usd",
+        "title": "Ye trả 438.558 USD vì sample ở buổi nghe thử \"Donda\": nhạc chưa phát hành vẫn phải xin phép",
+        "date": "30 Tháng 12, 2026",
         "series": "cat-cong-nghiep-am-nhac"
       }
     ],
@@ -2084,6 +2084,12 @@
         "series": "cat-kinh-doanh-am-nhac"
       },
       {
+        "slug": "ye-donda-sample-buoi-nghe-thu-album-438558-usd",
+        "title": "Ye trả 438.558 USD vì sample ở buổi nghe thử \"Donda\": nhạc chưa phát hành vẫn phải xin phép",
+        "date": "30 Tháng 12, 2026",
+        "series": "cat-cong-nghiep-am-nhac"
+      },
+      {
         "slug": "ban-quyen-am-nhac-the-chap-vay-von-viet-nam",
         "title": "Thế chấp bản quyền âm nhạc để vay vốn: luật đã cho phép, ngân hàng còn vướng ba khâu",
         "date": "29 Tháng 12, 2026",
@@ -2092,12 +2098,6 @@
       {
         "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-29",
         "title": "Bản tin công nghiệp âm nhạc 29/12/2026: Quốc Thiên vượt nhạc AI, thẩm vấn Chủ tịch HYBE, tác quyền AI ở Hàn",
-        "date": "29 Tháng 12, 2026",
-        "series": "cat-cong-nghiep-am-nhac"
-      },
-      {
-        "slug": "komca-koscap-dang-ky-tac-quyen-nhac-ai-4-1-2027",
-        "title": "Hàn Quốc nhận đăng ký tác quyền nhạc có dùng AI từ 4/1/2027, chỉ trả tiền cho phần người viết",
         "date": "29 Tháng 12, 2026",
         "series": "cat-cong-nghiep-am-nhac"
       }
@@ -2155,6 +2155,7 @@
       "Quản lý nghệ sĩ",
       "Quốc Thiên",
       "Quốc tế",
+      "Rap / Hip-hop",
       "Reservoir Media",
       "Rock",
       "SM Entertainment",
@@ -2187,7 +2188,7 @@
     "timeline": [
       {
         "year": 2026,
-        "count": 50,
+        "count": 51,
         "articles": [
           {
             "slug": "mua-concert-cuoi-nam-2026-ban-sach-ve-co-dong-nghia-co-lai",
@@ -2488,6 +2489,12 @@
             "title": "Đăng ký nhãn hiệu cho nghệ danh, tên nhóm nhạc: ai nên đứng tên, phí 1,36 triệu đồng và mất bao lâu",
             "date": "30 Tháng 12, 2026",
             "series": "cat-kinh-doanh-am-nhac"
+          },
+          {
+            "slug": "ye-donda-sample-buoi-nghe-thu-album-438558-usd",
+            "title": "Ye trả 438.558 USD vì sample ở buổi nghe thử \"Donda\": nhạc chưa phát hành vẫn phải xin phép",
+            "date": "30 Tháng 12, 2026",
+            "series": "cat-cong-nghiep-am-nhac"
           }
         ]
       }
@@ -2496,12 +2503,12 @@
       {
         "name": "TNC Newsdesk",
         "shared_series": 0,
-        "shared_tags": 28
+        "shared_tags": 29
       },
       {
         "name": "TNC Data",
         "shared_series": 0,
-        "shared_tags": 24
+        "shared_tags": 25
       },
       {
         "name": "TNC Charts",
@@ -2511,12 +2518,12 @@
       {
         "name": "TNC Phê bình",
         "shared_series": 0,
-        "shared_tags": 7
+        "shared_tags": 8
       },
       {
         "name": "TNC Editorial",
         "shared_series": 0,
-        "shared_tags": 3
+        "shared_tags": 4
       },
       {
         "name": "Classic Culture",
@@ -2864,7 +2871,7 @@
       {
         "name": "TNC Business",
         "shared_series": 0,
-        "shared_tags": 7
+        "shared_tags": 8
       },
       {
         "name": "TNC Editorial",
