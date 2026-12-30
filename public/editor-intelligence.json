@@ -2064,9 +2064,9 @@
   },
   "TNC Business": {
     "metrics": {
-      "article_count": 51,
+      "article_count": 52,
       "series_count": 2,
-      "category_count": 80,
+      "category_count": 81,
       "first_article": {
         "slug": "mua-concert-cuoi-nam-2026-ban-sach-ve-co-dong-nghia-co-lai",
         "title": "Mùa concert cuối năm 2026: Bán sạch vé có đồng nghĩa với có lãi?",
@@ -2074,15 +2074,21 @@
         "series": "cat-cong-nghiep-am-nhac"
       },
       "latest_article": {
-        "slug": "ye-donda-sample-buoi-nghe-thu-album-438558-usd",
-        "title": "Ye và ba công ty phải trả 438.558 USD vì sample chưa xin phép ở buổi nghe thử \"Donda\"",
-        "date": "30 Tháng 12, 2026",
+        "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-31",
+        "title": "Bản tin công nghiệp âm nhạc 31/12/2026: Vay vốn bằng sáng chế, mốc thuế 10 tỷ, cổ phiếu K-pop bật tăng",
+        "date": "31 Tháng 12, 2026",
         "series": "cat-cong-nghiep-am-nhac"
       },
       "active_years": 1,
       "published_since": 2026
     },
     "featured_articles": [
+      {
+        "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-31",
+        "title": "Bản tin công nghiệp âm nhạc 31/12/2026: Vay vốn bằng sáng chế, mốc thuế 10 tỷ, cổ phiếu K-pop bật tăng",
+        "date": "31 Tháng 12, 2026",
+        "series": "cat-cong-nghiep-am-nhac"
+      },
       {
         "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-30",
         "title": "Bản tin công nghiệp âm nhạc 30/12/2026: Thí điểm vay bằng tài sản trí tuệ, Ye bồi thường, trần giá vé Đức",
@@ -2094,15 +2100,15 @@
         "title": "Đăng ký nhãn hiệu cho nghệ danh, tên nhóm nhạc: ai nên đứng tên, phí 1,36 triệu đồng và mất bao lâu",
         "date": "30 Tháng 12, 2026",
         "series": "cat-kinh-doanh-am-nhac"
-      },
-      {
-        "slug": "ye-donda-sample-buoi-nghe-thu-album-438558-usd",
-        "title": "Ye và ba công ty phải trả 438.558 USD vì sample chưa xin phép ở buổi nghe thử \"Donda\"",
-        "date": "30 Tháng 12, 2026",
-        "series": "cat-cong-nghiep-am-nhac"
       }
     ],
     "recent_articles": [
+      {
+        "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-31",
+        "title": "Bản tin công nghiệp âm nhạc 31/12/2026: Vay vốn bằng sáng chế, mốc thuế 10 tỷ, cổ phiếu K-pop bật tăng",
+        "date": "31 Tháng 12, 2026",
+        "series": "cat-cong-nghiep-am-nhac"
+      },
       {
         "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-30",
         "title": "Bản tin công nghiệp âm nhạc 30/12/2026: Thí điểm vay bằng tài sản trí tuệ, Ye bồi thường, trần giá vé Đức",
@@ -2124,12 +2130,6 @@
       {
         "slug": "ban-quyen-am-nhac-the-chap-vay-von-viet-nam",
         "title": "Thế chấp bản quyền âm nhạc để vay vốn: luật đã cho phép, ngân hàng còn vướng ba khâu",
-        "date": "29 Tháng 12, 2026",
-        "series": "cat-cong-nghiep-am-nhac"
-      },
-      {
-        "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-29",
-        "title": "Bản tin công nghiệp âm nhạc 29/12/2026: Quốc Thiên vượt nhạc AI, thẩm vấn Chủ tịch HYBE, tác quyền AI ở Hàn",
         "date": "29 Tháng 12, 2026",
         "series": "cat-cong-nghiep-am-nhac"
       }
@@ -2199,6 +2199,7 @@
       "Streaming",
       "Suno",
       "Sân khấu nhỏ",
+      "Sở hữu trí tuệ",
       "The Chicks",
       "The Flob",
       "Thuế",
@@ -2220,7 +2221,7 @@
     "timeline": [
       {
         "year": 2026,
-        "count": 51,
+        "count": 52,
         "articles": [
           {
             "slug": "mua-concert-cuoi-nam-2026-ban-sach-ve-co-dong-nghia-co-lai",
@@ -2526,6 +2527,12 @@
             "slug": "ye-donda-sample-buoi-nghe-thu-album-438558-usd",
             "title": "Ye và ba công ty phải trả 438.558 USD vì sample chưa xin phép ở buổi nghe thử \"Donda\"",
             "date": "30 Tháng 12, 2026",
+            "series": "cat-cong-nghiep-am-nhac"
+          },
+          {
+            "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-31",
+            "title": "Bản tin công nghiệp âm nhạc 31/12/2026: Vay vốn bằng sáng chế, mốc thuế 10 tỷ, cổ phiếu K-pop bật tăng",
+            "date": "31 Tháng 12, 2026",
             "series": "cat-cong-nghiep-am-nhac"
           }
         ]
