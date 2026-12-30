@@ -2038,10 +2038,27 @@ def render_homepage_ad_block():
   </section>
 """
 
+# Logo Tết Đinh Mùi (Chủ nhiệm yêu cầu 30/12/2026): dùng tới hết mùng 7 Tết (12/2/2027, giờ VN),
+# từ 13/2/2027 build tự quay về logo cũ trong Site Settings. Bản chữ đen cho nền sáng, bản chữ kem cho nền tối
+# (footer, header trong suốt trên ảnh bìa).
+TET_LOGO_LIGHT = "img/tet/tet-light.png"
+TET_LOGO_DARK = "img/tet/tet-dark.png"
+TET_LOGO_UNTIL = "2027-02-12"
+
+def _tet_logo_on():
+    import datetime as _dt
+    today = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=7))).date().isoformat()
+    return today <= TET_LOGO_UNTIL and os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "public", TET_LOGO_LIGHT))
+
 def wordmark_html(variant="lead"):
     """Sinh logo: ảnh tùy chỉnh nếu có trong Settings, ngược lại chữ mặc định.
     variant='lead' dùng cho masthead chính (có dòng Lamar's phía trên);
     variant='plain' dùng cho menu overlay / footer."""
+    if _tet_logo_on():
+        cls = "wordmark wordmark--img wordmark--tet" + (" wordmark--lead" if variant == "lead" else "")
+        return (f'<a href="index.html" class="{cls}" aria-label="The New Culture — trang chủ">'
+                f'<img class="wm-tet wm-tet--light" src="{TET_LOGO_LIGHT}" alt="The New Culture">'
+                f'<img class="wm-tet wm-tet--dark" src="{TET_LOGO_DARK}" alt="" aria-hidden="true"></a>')
     if SITE_SETTINGS.get("logo_image"):
         alt = "The New Culture"
         cls = "wordmark wordmark--img" + (" wordmark--lead" if variant == "lead" else "")
@@ -6913,7 +6930,7 @@ def _cc_mark_labels(out_dir):
     mark = f'<img class="cc-mark" src="{CC_MARK}" alt="" aria-hidden="true" width="54" height="12">'
     link = _re.compile(r'(<a\b[^>]*href="category-cc-[^"]*"[^>]*>\s*(?:<span>)?)(?!' + ch + r')(?=[^<\s])')
     block = _re.compile(r'<(script|style|title)\b[^>]*>.*?</\1>|<[^>]+>', _re.S)
-    wm = _re.compile(r'<a href="index\.html" class="wordmark wordmark--img wordmark--lead"[^>]*>\s*<img[^>]*>\s*</a>')
+    wm = _re.compile(r'<a href="index\.html" class="wordmark wordmark--img(?: wordmark--tet)? wordmark--lead"[^>]*>(?:\s*<img[^>]*>)+\s*</a>')
     _fam = {CC_ROOT} | {k for k in (CATEGORIES_BY_SLUG.get(CC_ROOT) or {}).get("children", [])}
     cc_pages = {category_url(k) for k in _fam} | {article_url(a["slug"]) for a in ARTICLES if a.get("category") in _fam}
     n = 0
