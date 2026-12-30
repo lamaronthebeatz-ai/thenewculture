@@ -2949,6 +2949,17 @@ p.article-cover__credit{max-width:680px;margin:var(--s-6) auto 0;padding:0 var(-
 /* Header trang/bài Classic Culture: logo CC thay logo TNC (29/12/2026) */
 .wordmark--cc img{height:64px!important;max-width:300px!important;}
 @media (max-width:899px){.masthead__main .wordmark--cc img{height:40px!important;max-width:180px!important;}}
+/* Logo Tết Đinh Mùi (30/12/2026 → hết 12/2/2027): bản chữ đen trên nền sáng, bản chữ kem trên nền tối */
+.wordmark--tet .wm-tet--dark{display:none!important;}
+.footer .wordmark--tet .wm-tet--light,
+html.has-hero-overlay .masthead.is-over-hero .wordmark--tet .wm-tet--light{display:none!important;}
+.footer .wordmark--tet .wm-tet--dark,
+html.has-hero-overlay .masthead.is-over-hero .wordmark--tet .wm-tet--dark{display:block!important;filter:none!important;}
+html.has-hero-overlay.menu-open .masthead.is-over-hero .wordmark--tet .wm-tet--light,
+html.has-hero-overlay .masthead.is-over-hero.is-searching .wordmark--tet .wm-tet--light{display:block!important;}
+html.has-hero-overlay.menu-open .masthead.is-over-hero .wordmark--tet .wm-tet--dark,
+html.has-hero-overlay .masthead.is-over-hero.is-searching .wordmark--tet .wm-tet--dark{display:none!important;}
+.footer .wordmark--tet img{filter:none!important;}
 
 /* ----- ARTICLE BODY ----- */
 .article-body p{margin-bottom:1.4em;}
