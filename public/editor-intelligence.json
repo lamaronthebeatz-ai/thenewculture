@@ -2032,9 +2032,9 @@
   },
   "TNC Business": {
     "metrics": {
-      "article_count": 49,
+      "article_count": 50,
       "series_count": 2,
-      "category_count": 78,
+      "category_count": 79,
       "first_article": {
         "slug": "mua-concert-cuoi-nam-2026-ban-sach-ve-co-dong-nghia-co-lai",
         "title": "Mùa concert cuối năm 2026: Bán sạch vé có đồng nghĩa với có lãi?",
@@ -2042,10 +2042,10 @@
         "series": "cat-cong-nghiep-am-nhac"
       },
       "latest_article": {
-        "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-30",
-        "title": "Bản tin công nghiệp âm nhạc 30/12/2026: Thí điểm vay bằng tài sản trí tuệ, Ye bồi thường, trần giá vé Đức",
+        "slug": "dang-ky-nhan-hieu-nghe-danh-ten-nhom-ten-chuong-trinh-am-nhac",
+        "title": "Đăng ký nhãn hiệu cho nghệ danh, tên nhóm nhạc: ai nên đứng tên, phí 1,36 triệu đồng và mất bao lâu",
         "date": "30 Tháng 12, 2026",
-        "series": "cat-cong-nghiep-am-nhac"
+        "series": "cat-kinh-doanh-am-nhac"
       },
       "active_years": 1,
       "published_since": 2026
@@ -2058,14 +2058,14 @@
         "series": "cat-cong-nghiep-am-nhac"
       },
       {
-        "slug": "ban-quyen-am-nhac-the-chap-vay-von-viet-nam",
-        "title": "Thế chấp bản quyền âm nhạc để vay vốn: luật đã cho phép, ngân hàng còn vướng ba khâu",
-        "date": "29 Tháng 12, 2026",
-        "series": "cat-cong-nghiep-am-nhac"
+        "slug": "dang-ky-nhan-hieu-nghe-danh-ten-nhom-ten-chuong-trinh-am-nhac",
+        "title": "Đăng ký nhãn hiệu cho nghệ danh, tên nhóm nhạc: ai nên đứng tên, phí 1,36 triệu đồng và mất bao lâu",
+        "date": "30 Tháng 12, 2026",
+        "series": "cat-kinh-doanh-am-nhac"
       },
       {
-        "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-29",
-        "title": "Bản tin công nghiệp âm nhạc 29/12/2026: Quốc Thiên vượt nhạc AI, thẩm vấn Chủ tịch HYBE, tác quyền AI ở Hàn",
+        "slug": "ban-quyen-am-nhac-the-chap-vay-von-viet-nam",
+        "title": "Thế chấp bản quyền âm nhạc để vay vốn: luật đã cho phép, ngân hàng còn vướng ba khâu",
         "date": "29 Tháng 12, 2026",
         "series": "cat-cong-nghiep-am-nhac"
       }
@@ -2076,6 +2076,12 @@
         "title": "Bản tin công nghiệp âm nhạc 30/12/2026: Thí điểm vay bằng tài sản trí tuệ, Ye bồi thường, trần giá vé Đức",
         "date": "30 Tháng 12, 2026",
         "series": "cat-cong-nghiep-am-nhac"
+      },
+      {
+        "slug": "dang-ky-nhan-hieu-nghe-danh-ten-nhom-ten-chuong-trinh-am-nhac",
+        "title": "Đăng ký nhãn hiệu cho nghệ danh, tên nhóm nhạc: ai nên đứng tên, phí 1,36 triệu đồng và mất bao lâu",
+        "date": "30 Tháng 12, 2026",
+        "series": "cat-kinh-doanh-am-nhac"
       },
       {
         "slug": "ban-quyen-am-nhac-the-chap-vay-von-viet-nam",
@@ -2093,12 +2099,6 @@
         "slug": "komca-koscap-dang-ky-tac-quyen-nhac-ai-4-1-2027",
         "title": "Hàn Quốc nhận đăng ký tác quyền nhạc có dùng AI từ 4/1/2027, chỉ trả tiền cho phần người viết",
         "date": "29 Tháng 12, 2026",
-        "series": "cat-cong-nghiep-am-nhac"
-      },
-      {
-        "slug": "an-toan-dam-dong-dem-nhac-mien-phi-trach-nhiem-ban-to-chuc",
-        "title": "An toàn đám đông ở đêm nhạc miễn phí: luật giao gì cho ban tổ chức trước đêm countdown 31/12",
-        "date": "28 Tháng 12, 2026",
         "series": "cat-cong-nghiep-am-nhac"
       }
     ],
@@ -2147,6 +2147,7 @@
       "Mỹ Tâm",
       "NewJeans",
       "Nghệ sĩ độc lập",
+      "Nhãn hiệu",
       "OpenAI",
       "Pháp luật",
       "Phân phối số",
@@ -2186,7 +2187,7 @@
     "timeline": [
       {
         "year": 2026,
-        "count": 49,
+        "count": 50,
         "articles": [
           {
             "slug": "mua-concert-cuoi-nam-2026-ban-sach-ve-co-dong-nghia-co-lai",
@@ -2481,6 +2482,12 @@
             "title": "Bản tin công nghiệp âm nhạc 30/12/2026: Thí điểm vay bằng tài sản trí tuệ, Ye bồi thường, trần giá vé Đức",
             "date": "30 Tháng 12, 2026",
             "series": "cat-cong-nghiep-am-nhac"
+          },
+          {
+            "slug": "dang-ky-nhan-hieu-nghe-danh-ten-nhom-ten-chuong-trinh-am-nhac",
+            "title": "Đăng ký nhãn hiệu cho nghệ danh, tên nhóm nhạc: ai nên đứng tên, phí 1,36 triệu đồng và mất bao lâu",
+            "date": "30 Tháng 12, 2026",
+            "series": "cat-kinh-doanh-am-nhac"
           }
         ]
       }
