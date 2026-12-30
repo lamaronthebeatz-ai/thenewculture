@@ -1201,9 +1201,9 @@
   },
   "TNC Newsdesk": {
     "metrics": {
-      "article_count": 85,
+      "article_count": 86,
       "series_count": 15,
-      "category_count": 190,
+      "category_count": 194,
       "first_article": {
         "slug": "grammy-2027-hang-muc-pop-chau-a-dau-tien-bini-sb19-ive-kiiikiii-lisa-babymetal",
         "title": "Grammy 2027: Hạng mục pop châu Á đầu tiên gọi tên BINI, SB19, IVE, KiiiKiii, LiSA và BABYMETAL",
@@ -1211,8 +1211,8 @@
         "series": "cat-giai-thuong"
       },
       "latest_article": {
-        "slug": "nguyen-thanh-trung-album-khong-thanh-cau-11-ca-khuc",
-        "title": "Nguyễn Thành Trung ra album \"Không thành câu\": 11 ca khúc, NSND Mai Hoa hát \"Hàng bia trắng\"",
+        "slug": "yg-ra-mat-nhom-nam-nhom-nu-moi-2027",
+        "title": "YG ra mắt cả nhóm nam và nhóm nữ mới trong năm 2027, sau khi lỡ hẹn tháng 9 với nhóm nam",
         "date": "30 Tháng 12, 2026",
         "series": "cat-phat-hanh-moi"
       },
@@ -1253,6 +1253,12 @@
         "series": "cat-phat-hanh-moi"
       },
       {
+        "slug": "yg-ra-mat-nhom-nam-nhom-nu-moi-2027",
+        "title": "YG ra mắt cả nhóm nam và nhóm nữ mới trong năm 2027, sau khi lỡ hẹn tháng 9 với nhóm nam",
+        "date": "30 Tháng 12, 2026",
+        "series": "cat-phat-hanh-moi"
+      },
+      {
         "slug": "bang-khuang-justatee-top-10-spotify-viet-nam-sau-kosmik",
         "title": "\"Bâng Khuâng\" của JustaTee lần đầu vào top 10 Spotify Việt Nam, 11 ngày sau đêm KOSMIK",
         "date": "29 Tháng 12, 2026",
@@ -1263,12 +1269,6 @@
         "title": "BIGBANG hút 90.000 khán giả ở Mỹ Đình, nhưng \"GiiiRIP\" chỉ trụ 5 ngày trên Spotify Việt Nam",
         "date": "29 Tháng 12, 2026",
         "series": "cat-bang-xep-hang"
-      },
-      {
-        "slug": "hoon-g5r-the-new-gene-rap-mien-tay-khmer",
-        "title": "Hoon G5R: đồng tác giả \"Khuê Mộc Lang\" 118 triệu lượt xem mang chất Khmer vào vòng 3 The New Gene",
-        "date": "29 Tháng 12, 2026",
-        "series": "cat-chan-dung"
       }
     ],
     "series": [],
@@ -1292,6 +1292,7 @@
       "Anh trai vượt ngàn chông gai",
       "Ariana Grande",
       "Arnel Pineda",
+      "BABYMONSTER",
       "BIGBANG",
       "BLACKPINK",
       "BLF FANG",
@@ -1379,6 +1380,7 @@
       "Mai Vàng",
       "Mnet",
       "Mỹ Tâm",
+      "NEXT MONSTER",
       "Nghệ sĩ mới",
       "Nguyễn Quang Vinh",
       "Nguyễn Thành Trung",
@@ -1425,6 +1427,7 @@
       "Superstar K",
       "Sơn Tùng M-TP",
       "Sử thi Tây Nguyên",
+      "TREASURE",
       "TWICE",
       "TXT",
       "Thanh Duy",
@@ -1459,6 +1462,7 @@
       "XTNS",
       "Xi Myn",
       "Y-Fest 2026",
+      "YG Entertainment",
       "Yung Ni99",
       "aespa",
       "Đen",
@@ -1467,7 +1471,7 @@
     "timeline": [
       {
         "year": 2026,
-        "count": 85,
+        "count": 86,
         "articles": [
           {
             "slug": "grammy-2027-hang-muc-pop-chau-a-dau-tien-bini-sb19-ive-kiiikiii-lisa-babymetal",
@@ -1978,6 +1982,12 @@
             "title": "Nguyễn Thành Trung ra album \"Không thành câu\": 11 ca khúc, NSND Mai Hoa hát \"Hàng bia trắng\"",
             "date": "30 Tháng 12, 2026",
             "series": "cat-phat-hanh-moi"
+          },
+          {
+            "slug": "yg-ra-mat-nhom-nam-nhom-nu-moi-2027",
+            "title": "YG ra mắt cả nhóm nam và nhóm nữ mới trong năm 2027, sau khi lỡ hẹn tháng 9 với nhóm nam",
+            "date": "30 Tháng 12, 2026",
+            "series": "cat-phat-hanh-moi"
           }
         ]
       }
@@ -2006,7 +2016,7 @@
       {
         "name": "TNC Business",
         "shared_series": 0,
-        "shared_tags": 27
+        "shared_tags": 28
       },
       {
         "name": "TNC Phê bình",
@@ -2479,7 +2489,7 @@
       {
         "name": "TNC Newsdesk",
         "shared_series": 0,
-        "shared_tags": 27
+        "shared_tags": 28
       },
       {
         "name": "TNC Data",
