@@ -1221,6 +1221,12 @@
     },
     "featured_articles": [
       {
+        "slug": "bui-cong-nam-thuyen-xuan-nhac-tet-2027",
+        "title": "Bùi Công Nam mở mùa nhạc Tết 2027 bằng \"Thuyền Xuân\": hơn 241.000 lượt xem sau chưa đầy 19 giờ",
+        "date": "30 Tháng 12, 2026",
+        "series": "cat-phat-hanh-moi"
+      },
+      {
         "slug": "hoon-g5r-the-new-gene-rap-mien-tay-khmer",
         "title": "Hoon G5R: đồng tác giả \"Khuê Mộc Lang\" 118 triệu lượt xem mang chất Khmer vào vòng 3 The New Gene",
         "date": "29 Tháng 12, 2026",
@@ -1231,12 +1237,6 @@
         "title": "Giao thừa Đinh Mùi không có Táo quân: VTV phát đại nhạc hội \"Vạn Xuân\" 270 phút trên sáu kênh",
         "date": "29 Tháng 12, 2026",
         "series": "cat-nhac-phim-giai-tri"
-      },
-      {
-        "slug": "y-fest-ha-noi-son-tung-m-tp-hieuthuhai-dien-gi",
-        "title": "Y-Fest Hà Nội: Sơn Tùng M-TP diễn khoảng 48 phút, đàn hát cùng fan và khép đêm bằng \"SUPERCAR\"",
-        "date": "28 Tháng 12, 2026",
-        "series": "cat-su-kien-luu-dien"
       }
     ],
     "recent_articles": [
@@ -2075,7 +2075,7 @@
       },
       "latest_article": {
         "slug": "ye-donda-sample-buoi-nghe-thu-album-438558-usd",
-        "title": "Ye trả 438.558 USD vì sample ở buổi nghe thử \"Donda\": nhạc chưa phát hành vẫn phải xin phép",
+        "title": "Ye và ba công ty phải trả 438.558 USD vì sample chưa xin phép ở buổi nghe thử \"Donda\"",
         "date": "30 Tháng 12, 2026",
         "series": "cat-cong-nghiep-am-nhac"
       },
@@ -2097,7 +2097,7 @@
       },
       {
         "slug": "ye-donda-sample-buoi-nghe-thu-album-438558-usd",
-        "title": "Ye trả 438.558 USD vì sample ở buổi nghe thử \"Donda\": nhạc chưa phát hành vẫn phải xin phép",
+        "title": "Ye và ba công ty phải trả 438.558 USD vì sample chưa xin phép ở buổi nghe thử \"Donda\"",
         "date": "30 Tháng 12, 2026",
         "series": "cat-cong-nghiep-am-nhac"
       }
@@ -2117,7 +2117,7 @@
       },
       {
         "slug": "ye-donda-sample-buoi-nghe-thu-album-438558-usd",
-        "title": "Ye trả 438.558 USD vì sample ở buổi nghe thử \"Donda\": nhạc chưa phát hành vẫn phải xin phép",
+        "title": "Ye và ba công ty phải trả 438.558 USD vì sample chưa xin phép ở buổi nghe thử \"Donda\"",
         "date": "30 Tháng 12, 2026",
         "series": "cat-cong-nghiep-am-nhac"
       },
@@ -2524,7 +2524,7 @@
           },
           {
             "slug": "ye-donda-sample-buoi-nghe-thu-album-438558-usd",
-            "title": "Ye trả 438.558 USD vì sample ở buổi nghe thử \"Donda\": nhạc chưa phát hành vẫn phải xin phép",
+            "title": "Ye và ba công ty phải trả 438.558 USD vì sample chưa xin phép ở buổi nghe thử \"Donda\"",
             "date": "30 Tháng 12, 2026",
             "series": "cat-cong-nghiep-am-nhac"
           }
