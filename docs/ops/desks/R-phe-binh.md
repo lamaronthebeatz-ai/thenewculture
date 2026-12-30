@@ -91,7 +91,7 @@ Quy trình:
 
 ## 6. Kết thúc lượt
 
-Lint sạch ERROR · verify_live (`--expect "<slug>::<tít>"`, `--expect "category-danh-gia.html::<tít>"`) · đề cử FB prio 1–2 (không tự đăng FB/đổi Hero) ·
+Lint sạch ERROR · verify_live (`--expect "<slug>::<tít>"`, `--expect "category-danh-gia.html::<slug>"` — thẻ Reviews không in tít, kiểm bằng slug) · đề cử FB prio 1–2 (không tự đăng FB/đổi Hero) ·
 `runlog.py --job desk-r --published <slug> --tier <A/B/C> --minutes <n> --note "điểm x.x; rubric k/5 tiêu chí; stats …"` · báo cáo ≤ 8 dòng.
 
 ## 7. Chuẩn nghề nghiệp (bắt buộc — Chủ nhiệm dặn 19/12/2026)

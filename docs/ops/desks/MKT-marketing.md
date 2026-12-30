@@ -19,7 +19,7 @@ không có ảnh đẹp đúng chủ thể. Mỗi tuần 1 post "đọc lại" b
 Lượt 11:45 xếp **12:15** (chỉ khi có tin nóng); lượt 17:45 xếp **19:15, 20:15**
 (khung nào đã có post hẹn thì bỏ — `python3 scripts/social/fb_post.py --stats --days 1`, mục `scheduled`; mục `stuck` = post quá giờ chưa lên → xoá
 và xếp lại, ghi runlog issue).
-1. Hàng đợi: `select rows from chart_snapshots where source='fb_queue' and period_end >= current_date - 1`. Chỉ chọn mục **không** có `"tbt":"veto"`
+1. Hàng đợi: `select rows from chart_snapshots where source='fb_queue' and period_end >= current_date - 3` (3 ngày, để mục urgent chưa đăng không trôi mất). Chỉ chọn mục **không** có `"tbt":"veto"`
    và chưa `done`. Ưu tiên: mục Tổng biên tập đánh `"tbt":"ok"` → prio 1 → bài Việt Nam → bài đang Hero → bài cũ còn giá trị (evergreen, mục 3).
    Bản tin ngày không đăng. Mỗi ngày ≥ 2 post Việt Nam nếu có bài.
 2. Viết lại chữ post nếu cần (2–4 câu, mở bằng chi tiết cụ thể/con số có trong bài, 1 câu hỏi mở khi hợp; ≤ 2 hashtag; không cụm "theo báo…").
