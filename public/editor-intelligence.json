@@ -1201,7 +1201,7 @@
   },
   "TNC Newsdesk": {
     "metrics": {
-      "article_count": 94,
+      "article_count": 95,
       "series_count": 15,
       "category_count": 214,
       "first_article": {
@@ -1259,16 +1259,16 @@
         "series": "cat-bang-xep-hang"
       },
       {
+        "slug": "nhac-si-pham-tuyen-qua-doi-tuoi-96",
+        "title": "Nhạc sĩ Phạm Tuyên, tác giả \"Chiếc đèn ông sao\" và \"Như có Bác trong ngày đại thắng\", qua đời ở tuổi 96",
+        "date": "31 Tháng 12, 2026",
+        "series": "cat-tin-tuc"
+      },
+      {
         "slug": "trang-phap-dem-giao-thua-dai-ho-nam-quang-chau-2027",
         "title": "Trang Pháp diễn đêm giao thừa Đài Hồ Nam tối 31/12, chung tiết mục với quán quân \"Đạp gió 2026\"",
         "date": "31 Tháng 12, 2026",
         "series": "cat-su-kien-luu-dien"
-      },
-      {
-        "slug": "bui-cong-nam-thuyen-xuan-nhac-tet-2027",
-        "title": "Bùi Công Nam mở mùa nhạc Tết 2027 bằng \"Thuyền Xuân\": hơn 241.000 lượt xem sau chưa đầy 19 giờ",
-        "date": "30 Tháng 12, 2026",
-        "series": "cat-phat-hanh-moi"
       }
     ],
     "series": [],
@@ -1491,7 +1491,7 @@
     "timeline": [
       {
         "year": 2026,
-        "count": 94,
+        "count": 95,
         "articles": [
           {
             "slug": "grammy-2027-hang-muc-pop-chau-a-dau-tien-bini-sb19-ive-kiiikiii-lisa-babymetal",
@@ -1813,7 +1813,7 @@
           },
           {
             "slug": "pham-tuyen-dem-nhac-nhung-canh-en-lap-lanh-12-1-2027",
-            "title": "Nhạc sĩ Phạm Tuyên qua đời ở tuổi 96, 12 ngày trước đêm nhạc sinh nhật \"Những cánh én lấp lánh đầy nhạc và thơ\"",
+            "title": "Đêm nhạc Phạm Tuyên 12/1/2027: gia đình dự định vẫn tổ chức để tưởng niệm ông, phục dựng hai hợp xướng thiếu nhi",
             "date": "21 Tháng 12, 2026",
             "series": "cat-su-kien-luu-dien"
           },
@@ -2050,6 +2050,12 @@
             "title": "Bài hát giọng AI của MEOMURU số 1 Circle Chart tuần thứ năm, trong khi Úc đã loại giọng AI khỏi bảng",
             "date": "31 Tháng 12, 2026",
             "series": "cat-bang-xep-hang"
+          },
+          {
+            "slug": "nhac-si-pham-tuyen-qua-doi-tuoi-96",
+            "title": "Nhạc sĩ Phạm Tuyên, tác giả \"Chiếc đèn ông sao\" và \"Như có Bác trong ngày đại thắng\", qua đời ở tuổi 96",
+            "date": "31 Tháng 12, 2026",
+            "series": "cat-tin-tuc"
           },
           {
             "slug": "trang-phap-dem-giao-thua-dai-ho-nam-quang-chau-2027",
