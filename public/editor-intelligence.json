@@ -2128,7 +2128,7 @@
   },
   "TNC Business": {
     "metrics": {
-      "article_count": 52,
+      "article_count": 53,
       "series_count": 2,
       "category_count": 81,
       "first_article": {
@@ -2138,15 +2138,21 @@
         "series": "cat-cong-nghiep-am-nhac"
       },
       "latest_article": {
-        "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-31",
-        "title": "Bản tin công nghiệp âm nhạc 31/12/2026: Vay vốn bằng sáng chế, mốc thuế 10 tỷ, cổ phiếu K-pop bật tăng",
-        "date": "31 Tháng 12, 2026",
+        "slug": "ban-tin-cong-nghiep-am-nhac-2027-01-01",
+        "title": "Bản tin công nghiệp âm nhạc 01/01/2027: Mỹ siết vé bán lại, BTS 4,83 triệu khán giả, Beyond Music khó bán",
+        "date": "1 Tháng 1, 2027",
         "series": "cat-cong-nghiep-am-nhac"
       },
-      "active_years": 1,
+      "active_years": 2,
       "published_since": 2026
     },
     "featured_articles": [
+      {
+        "slug": "ban-tin-cong-nghiep-am-nhac-2027-01-01",
+        "title": "Bản tin công nghiệp âm nhạc 01/01/2027: Mỹ siết vé bán lại, BTS 4,83 triệu khán giả, Beyond Music khó bán",
+        "date": "1 Tháng 1, 2027",
+        "series": "cat-cong-nghiep-am-nhac"
+      },
       {
         "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-31",
         "title": "Bản tin công nghiệp âm nhạc 31/12/2026: Vay vốn bằng sáng chế, mốc thuế 10 tỷ, cổ phiếu K-pop bật tăng",
@@ -2158,15 +2164,15 @@
         "title": "Bản tin công nghiệp âm nhạc 30/12/2026: Thí điểm vay bằng tài sản trí tuệ, Ye bồi thường, trần giá vé Đức",
         "date": "30 Tháng 12, 2026",
         "series": "cat-cong-nghiep-am-nhac"
-      },
-      {
-        "slug": "dang-ky-nhan-hieu-nghe-danh-ten-nhom-ten-chuong-trinh-am-nhac",
-        "title": "Đăng ký nhãn hiệu cho nghệ danh, tên nhóm nhạc: ai nên đứng tên, phí 1,36 triệu đồng và mất bao lâu",
-        "date": "30 Tháng 12, 2026",
-        "series": "cat-kinh-doanh-am-nhac"
       }
     ],
     "recent_articles": [
+      {
+        "slug": "ban-tin-cong-nghiep-am-nhac-2027-01-01",
+        "title": "Bản tin công nghiệp âm nhạc 01/01/2027: Mỹ siết vé bán lại, BTS 4,83 triệu khán giả, Beyond Music khó bán",
+        "date": "1 Tháng 1, 2027",
+        "series": "cat-cong-nghiep-am-nhac"
+      },
       {
         "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-31",
         "title": "Bản tin công nghiệp âm nhạc 31/12/2026: Vay vốn bằng sáng chế, mốc thuế 10 tỷ, cổ phiếu K-pop bật tăng",
@@ -2189,12 +2195,6 @@
         "slug": "ye-donda-sample-buoi-nghe-thu-album-438558-usd",
         "title": "Ye và ba công ty phải trả 438.558 USD vì sample chưa xin phép ở buổi nghe thử \"Donda\"",
         "date": "30 Tháng 12, 2026",
-        "series": "cat-cong-nghiep-am-nhac"
-      },
-      {
-        "slug": "ban-quyen-am-nhac-the-chap-vay-von-viet-nam",
-        "title": "Thế chấp bản quyền âm nhạc để vay vốn: luật đã cho phép, ngân hàng còn vướng ba khâu",
-        "date": "29 Tháng 12, 2026",
         "series": "cat-cong-nghiep-am-nhac"
       }
     ],
@@ -2597,6 +2597,18 @@
             "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-31",
             "title": "Bản tin công nghiệp âm nhạc 31/12/2026: Vay vốn bằng sáng chế, mốc thuế 10 tỷ, cổ phiếu K-pop bật tăng",
             "date": "31 Tháng 12, 2026",
+            "series": "cat-cong-nghiep-am-nhac"
+          }
+        ]
+      },
+      {
+        "year": 2027,
+        "count": 1,
+        "articles": [
+          {
+            "slug": "ban-tin-cong-nghiep-am-nhac-2027-01-01",
+            "title": "Bản tin công nghiệp âm nhạc 01/01/2027: Mỹ siết vé bán lại, BTS 4,83 triệu khán giả, Beyond Music khó bán",
+            "date": "1 Tháng 1, 2027",
             "series": "cat-cong-nghiep-am-nhac"
           }
         ]
