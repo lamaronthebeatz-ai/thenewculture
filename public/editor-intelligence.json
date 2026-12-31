@@ -1209,7 +1209,7 @@
   },
   "TNC Newsdesk": {
     "metrics": {
-      "article_count": 95,
+      "article_count": 96,
       "series_count": 15,
       "category_count": 214,
       "first_article": {
@@ -1273,8 +1273,8 @@
         "series": "cat-tin-tuc"
       },
       {
-        "slug": "trang-phap-dem-giao-thua-dai-ho-nam-quang-chau-2027",
-        "title": "Trang Pháp diễn đêm giao thừa Đài Hồ Nam tối 31/12, chung tiết mục với quán quân \"Đạp gió 2026\"",
+        "slug": "sao-nhap-ngu-day-4-my-dinh-my-tam-lich-2-ngay",
+        "title": "Mỹ Tâm lần đầu hát ở Sao Nhập Ngũ Concert: Day 4 tối 2/1 tại Mỹ Đình, hai ngày lễ hội miễn phí",
         "date": "31 Tháng 12, 2026",
         "series": "cat-su-kien-luu-dien"
       }
@@ -1499,7 +1499,7 @@
     "timeline": [
       {
         "year": 2026,
-        "count": 95,
+        "count": 96,
         "articles": [
           {
             "slug": "grammy-2027-hang-muc-pop-chau-a-dau-tien-bini-sb19-ive-kiiikiii-lisa-babymetal",
@@ -2064,6 +2064,12 @@
             "title": "Nhạc sĩ Phạm Tuyên, tác giả \"Chiếc đèn ông sao\" và \"Như có Bác trong ngày đại thắng\", qua đời ở tuổi 96",
             "date": "31 Tháng 12, 2026",
             "series": "cat-tin-tuc"
+          },
+          {
+            "slug": "sao-nhap-ngu-day-4-my-dinh-my-tam-lich-2-ngay",
+            "title": "Mỹ Tâm lần đầu hát ở Sao Nhập Ngũ Concert: Day 4 tối 2/1 tại Mỹ Đình, hai ngày lễ hội miễn phí",
+            "date": "31 Tháng 12, 2026",
+            "series": "cat-su-kien-luu-dien"
           },
           {
             "slug": "trang-phap-dem-giao-thua-dai-ho-nam-quang-chau-2027",
