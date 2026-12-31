@@ -1,9 +1,9 @@
 {
   "TNC Data": {
     "metrics": {
-      "article_count": 27,
+      "article_count": 28,
       "series_count": 3,
-      "category_count": 76,
+      "category_count": 78,
       "first_article": {
         "slug": "5ber1-goc-khac-trong-the-gioi-cua-lang-ld",
         "title": "5BER1: Góc khác trong thế giới của Lăng LD",
@@ -11,10 +11,10 @@
         "series": "cat-phan-tich"
       },
       "latest_article": {
-        "slug": "hat-boi-cai-luong-tuong-co-mua-le-ky-yen-dinh-mieu",
-        "title": "Mùa lễ Kỳ Yên nuôi hát bội, cải lương tuồng cổ: bảy suất trong ba ngày, tiền công vẫn là bài toán",
-        "date": "29 Tháng 12, 2026",
-        "series": "cat-phan-tich"
+        "slug": "pham-tuyen-nhac-thieu-nhi-loi-viet-chiec-den-ong-sao",
+        "title": "Vì sao trẻ em vẫn hát Phạm Tuyên: từ \"Chiếc đèn ông sao\" đến hai bài hát Nga tưởng là nhạc Việt",
+        "date": "31 Tháng 12, 2026",
+        "series": "cat-lich-su-am-nhac"
       },
       "active_years": 1,
       "published_since": 2026
@@ -27,19 +27,25 @@
         "series": "cat-phan-tich"
       },
       {
+        "slug": "pham-tuyen-nhac-thieu-nhi-loi-viet-chiec-den-ong-sao",
+        "title": "Vì sao trẻ em vẫn hát Phạm Tuyên: từ \"Chiếc đèn ông sao\" đến hai bài hát Nga tưởng là nhạc Việt",
+        "date": "31 Tháng 12, 2026",
+        "series": "cat-lich-su-am-nhac"
+      },
+      {
         "slug": "hau-hoang-nhac-che-youtube-viet-nam",
         "title": "Hậu Hoàng và nhạc chế trên YouTube Việt Nam: di sản của một người viết lại lời",
         "date": "26 Tháng 12, 2026",
         "series": "cat-phan-tich"
-      },
-      {
-        "slug": "bolero-giong-ai-so-1-youtube-viet-nam-ai-co-tien",
-        "title": "Bolero giọng AI đứng số 1 video nhạc YouTube Việt Nam: ai làm, ai xem, ai có tiền",
-        "date": "24 Tháng 12, 2026",
-        "series": "cat-phan-tich"
       }
     ],
     "recent_articles": [
+      {
+        "slug": "pham-tuyen-nhac-thieu-nhi-loi-viet-chiec-den-ong-sao",
+        "title": "Vì sao trẻ em vẫn hát Phạm Tuyên: từ \"Chiếc đèn ông sao\" đến hai bài hát Nga tưởng là nhạc Việt",
+        "date": "31 Tháng 12, 2026",
+        "series": "cat-lich-su-am-nhac"
+      },
       {
         "slug": "hat-boi-cai-luong-tuong-co-mua-le-ky-yen-dinh-mieu",
         "title": "Mùa lễ Kỳ Yên nuôi hát bội, cải lương tuồng cổ: bảy suất trong ba ngày, tiền công vẫn là bài toán",
@@ -62,12 +68,6 @@
         "slug": "an-mv-phim-ca-nhac-giang-ho-youtube-catalog-nhac-viet",
         "title": "Jack, Hồ Quang Hiếu, Lâm Chấn Khang ẩn MV, phim giang hồ trên YouTube: rủi ro với catalog nhạc Việt",
         "date": "23 Tháng 12, 2026",
-        "series": "cat-phan-tich"
-      },
-      {
-        "slug": "di-san-nhac-si-thanh-tung-legacy-of-love-gia-dinh-tu-san-xuat",
-        "title": "Di sản Thanh Tùng: gia đình tự làm nhà sản xuất, từ hai đêm Hồ Gươm đến đĩa than \"Legacy of Love\"",
-        "date": "22 Tháng 12, 2026",
         "series": "cat-phan-tich"
       }
     ],
@@ -120,7 +120,9 @@
       "M&A",
       "Nhạc AI",
       "Nhạc chế",
+      "Nhạc thiếu nhi",
       "Nhạc truyền thống",
+      "Phạm Tuyên",
       "Pollstar",
       "Quốc tế",
       "Rap / Hip-hop",
@@ -153,7 +155,7 @@
     "timeline": [
       {
         "year": 2026,
-        "count": 27,
+        "count": 28,
         "articles": [
           {
             "slug": "5ber1-goc-khac-trong-the-gioi-cua-lang-ld",
@@ -316,6 +318,12 @@
             "title": "Mùa lễ Kỳ Yên nuôi hát bội, cải lương tuồng cổ: bảy suất trong ba ngày, tiền công vẫn là bài toán",
             "date": "29 Tháng 12, 2026",
             "series": "cat-phan-tich"
+          },
+          {
+            "slug": "pham-tuyen-nhac-thieu-nhi-loi-viet-chiec-den-ong-sao",
+            "title": "Vì sao trẻ em vẫn hát Phạm Tuyên: từ \"Chiếc đèn ông sao\" đến hai bài hát Nga tưởng là nhạc Việt",
+            "date": "31 Tháng 12, 2026",
+            "series": "cat-lich-su-am-nhac"
           }
         ]
       }
@@ -329,7 +337,7 @@
       {
         "name": "TNC Newsdesk",
         "shared_series": 1,
-        "shared_tags": 26
+        "shared_tags": 28
       },
       {
         "name": "TNC Editorial",
@@ -2080,7 +2088,7 @@
       {
         "name": "TNC Data",
         "shared_series": 1,
-        "shared_tags": 26
+        "shared_tags": 28
       },
       {
         "name": "Classic Culture",
