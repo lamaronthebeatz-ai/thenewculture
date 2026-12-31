@@ -2109,7 +2109,7 @@
       {
         "name": "TNC Phê bình",
         "shared_series": 0,
-        "shared_tags": 28
+        "shared_tags": 29
       },
       {
         "name": "TNC Editorial",
@@ -2747,9 +2747,9 @@
   },
   "TNC Phê bình": {
     "metrics": {
-      "article_count": 16,
+      "article_count": 17,
       "series_count": 7,
-      "category_count": 46,
+      "category_count": 47,
       "first_article": {
         "slug": "danh-gia-album-canh-chim-tu-do-vo-ha-tram",
         "title": "Đánh giá album \"Cánh chim tự do\": Võ Hạ Trâm trao 11 bài hát cho một dàn nhạc châu Âu",
@@ -2757,15 +2757,21 @@
         "series": "cat-danh-gia-album"
       },
       "latest_article": {
-        "slug": "danh-gia-ep-vi-tinh-yeu-cho-di-canvas-of-the-sound",
-        "title": "Đánh giá EP \"Vì Tình Yêu, cho đi…?\": Trại sáng tác 48 giờ có câu hỏi hay, nhưng bàn phối vẫn toàn người quen",
-        "date": "30 Tháng 12, 2026",
-        "series": "cat-danh-gia-ep"
+        "slug": "dau-van-tay-producer-review-khung-troi-co-em",
+        "title": "Dấu Vân Tay, ban nhạc một người: \"Khung Trời Có Em\" có chữ ký hòa âm rõ, thiếu người bảo dừng",
+        "date": "31 Tháng 12, 2026",
+        "series": "cat-danh-gia-producer"
       },
       "active_years": 1,
       "published_since": 2026
     },
     "featured_articles": [
+      {
+        "slug": "dau-van-tay-producer-review-khung-troi-co-em",
+        "title": "Dấu Vân Tay, ban nhạc một người: \"Khung Trời Có Em\" có chữ ký hòa âm rõ, thiếu người bảo dừng",
+        "date": "31 Tháng 12, 2026",
+        "series": "cat-danh-gia-producer"
+      },
       {
         "slug": "danh-gia-ep-vi-tinh-yeu-cho-di-canvas-of-the-sound",
         "title": "Đánh giá EP \"Vì Tình Yêu, cho đi…?\": Trại sáng tác 48 giờ có câu hỏi hay, nhưng bàn phối vẫn toàn người quen",
@@ -2777,15 +2783,15 @@
         "title": "Đánh giá \"Đặc Quyền\": THỎ (Da LAB) viết đẹp về may mắn được yêu vợ, nhưng điệp khúc bỏ quên ý tưởng",
         "date": "29 Tháng 12, 2026",
         "series": "cat-danh-gia-single-mv"
-      },
-      {
-        "slug": "danh-gia-ep-love-pham-dinh-thai-ngan",
-        "title": "Đánh giá EP \"LÔVE\": Phạm Đình Thái Ngân hay nhất khi làm người đến sau, hụt khi ngước nhìn trăng sao",
-        "date": "28 Tháng 12, 2026",
-        "series": "cat-danh-gia-ep"
       }
     ],
     "recent_articles": [
+      {
+        "slug": "dau-van-tay-producer-review-khung-troi-co-em",
+        "title": "Dấu Vân Tay, ban nhạc một người: \"Khung Trời Có Em\" có chữ ký hòa âm rõ, thiếu người bảo dừng",
+        "date": "31 Tháng 12, 2026",
+        "series": "cat-danh-gia-producer"
+      },
       {
         "slug": "danh-gia-ep-vi-tinh-yeu-cho-di-canvas-of-the-sound",
         "title": "Đánh giá EP \"Vì Tình Yêu, cho đi…?\": Trại sáng tác 48 giờ có câu hỏi hay, nhưng bàn phối vẫn toàn người quen",
@@ -2809,12 +2815,6 @@
         "title": "Ngọt, \"Ngọt\" (2016): mười năm sau, album đầu tay vẫn đứng vững nhờ ca từ về tuổi hai mươi",
         "date": "27 Tháng 12, 2026",
         "series": "cat-danh-gia-retrospective"
-      },
-      {
-        "slug": "track-by-track-dan-choi-dan-ca-phuong-my-chi-dtap",
-        "title": "Track-by-track \"DÂN CHƠI DÂN CA\": Phương Mỹ Chi hay nhất khi mượn luật chơi, không chỉ mượn làn điệu",
-        "date": "26 Tháng 12, 2026",
-        "series": "cat-danh-gia-track-by-track"
       }
     ],
     "series": [],
@@ -2836,6 +2836,7 @@
       "Dangrangto",
       "Duy Trần",
       "Dân gian đương đại",
+      "Dấu Vân Tay",
       "Gương mặt mới",
       "Hoàng Dũng",
       "Hoàng Thùy Linh",
@@ -2869,7 +2870,7 @@
     "timeline": [
       {
         "year": 2026,
-        "count": 16,
+        "count": 17,
         "articles": [
           {
             "slug": "danh-gia-album-canh-chim-tu-do-vo-ha-tram",
@@ -2966,6 +2967,12 @@
             "title": "Đánh giá EP \"Vì Tình Yêu, cho đi…?\": Trại sáng tác 48 giờ có câu hỏi hay, nhưng bàn phối vẫn toàn người quen",
             "date": "30 Tháng 12, 2026",
             "series": "cat-danh-gia-ep"
+          },
+          {
+            "slug": "dau-van-tay-producer-review-khung-troi-co-em",
+            "title": "Dấu Vân Tay, ban nhạc một người: \"Khung Trời Có Em\" có chữ ký hòa âm rõ, thiếu người bảo dừng",
+            "date": "31 Tháng 12, 2026",
+            "series": "cat-danh-gia-producer"
           }
         ]
       }
@@ -2979,7 +2986,7 @@
       {
         "name": "TNC Newsdesk",
         "shared_series": 0,
-        "shared_tags": 28
+        "shared_tags": 29
       },
       {
         "name": "TNC Charts",
