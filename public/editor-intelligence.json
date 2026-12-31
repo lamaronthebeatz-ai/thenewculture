@@ -1209,9 +1209,9 @@
   },
   "TNC Newsdesk": {
     "metrics": {
-      "article_count": 96,
+      "article_count": 97,
       "series_count": 15,
-      "category_count": 214,
+      "category_count": 216,
       "first_article": {
         "slug": "grammy-2027-hang-muc-pop-chau-a-dau-tien-bini-sb19-ive-kiiikiii-lisa-babymetal",
         "title": "Grammy 2027: Hạng mục pop châu Á đầu tiên gọi tên BINI, SB19, IVE, KiiiKiii, LiSA và BABYMETAL",
@@ -1261,6 +1261,12 @@
         "series": "cat-phat-hanh-moi"
       },
       {
+        "slug": "jaehyun-nct-tour-solo-chau-a-stereo-album-25-1-2027",
+        "title": "Jaehyun (NCT) mở tour concert solo đầu tiên: 11 đêm ở tám thành phố châu Á, album mới ra ngày 25/1",
+        "date": "31 Tháng 12, 2026",
+        "series": "cat-su-kien-luu-dien"
+      },
+      {
         "slug": "meomuru-so-1-circle-chart-tuan-thu-nam",
         "title": "Bài hát giọng AI của MEOMURU số 1 Circle Chart tuần thứ năm, trong khi Úc đã loại giọng AI khỏi bảng",
         "date": "31 Tháng 12, 2026",
@@ -1271,12 +1277,6 @@
         "title": "Nhạc sĩ Phạm Tuyên, tác giả \"Chiếc đèn ông sao\" và \"Như có Bác trong ngày đại thắng\", qua đời ở tuổi 96",
         "date": "31 Tháng 12, 2026",
         "series": "cat-tin-tuc"
-      },
-      {
-        "slug": "sao-nhap-ngu-day-4-my-dinh-my-tam-lich-2-ngay",
-        "title": "Mỹ Tâm lần đầu hát ở Sao Nhập Ngũ Concert: Day 4 tối 2/1 tại Mỹ Đình, hai ngày lễ hội miễn phí",
-        "date": "31 Tháng 12, 2026",
-        "series": "cat-su-kien-luu-dien"
       }
     ],
     "series": [],
@@ -1377,6 +1377,7 @@
       "IVE",
       "Indie / Alternative",
       "J-pop",
+      "Jaehyun",
       "Jaigon Orchestra",
       "Jennie",
       "Jihyo",
@@ -1403,6 +1404,7 @@
       "Mnet",
       "Mỹ Anh",
       "Mỹ Tâm",
+      "NCT",
       "NEXT MONSTER",
       "Nghệ sĩ mới",
       "Nguyễn Quang Vinh",
@@ -1499,7 +1501,7 @@
     "timeline": [
       {
         "year": 2026,
-        "count": 96,
+        "count": 97,
         "articles": [
           {
             "slug": "grammy-2027-hang-muc-pop-chau-a-dau-tien-bini-sb19-ive-kiiikiii-lisa-babymetal",
@@ -2052,6 +2054,12 @@
             "title": "Dấu Vân Tay ra album thứ ba \"Khung Trời Có Em\": 10 bài tự sản xuất, bốn MV cùng ngày",
             "date": "31 Tháng 12, 2026",
             "series": "cat-phat-hanh-moi"
+          },
+          {
+            "slug": "jaehyun-nct-tour-solo-chau-a-stereo-album-25-1-2027",
+            "title": "Jaehyun (NCT) mở tour concert solo đầu tiên: 11 đêm ở tám thành phố châu Á, album mới ra ngày 25/1",
+            "date": "31 Tháng 12, 2026",
+            "series": "cat-su-kien-luu-dien"
           },
           {
             "slug": "meomuru-so-1-circle-chart-tuan-thu-nam",
