@@ -354,7 +354,7 @@
       {
         "name": "Classic Culture",
         "shared_series": 0,
-        "shared_tags": 1
+        "shared_tags": 2
       }
     ]
   },
@@ -1069,14 +1069,14 @@
         "shared_tags": 3
       },
       {
-        "name": "Lamar",
+        "name": "Classic Culture",
         "shared_series": 0,
         "shared_tags": 2
       },
       {
-        "name": "Classic Culture",
+        "name": "Lamar",
         "shared_series": 0,
-        "shared_tags": 1
+        "shared_tags": 2
       }
     ]
   },
@@ -2079,7 +2079,7 @@
       {
         "name": "Classic Culture",
         "shared_series": 1,
-        "shared_tags": 1
+        "shared_tags": 2
       },
       {
         "name": "TNC Business",
@@ -2603,7 +2603,7 @@
       {
         "name": "Classic Culture",
         "shared_series": 0,
-        "shared_tags": 1
+        "shared_tags": 2
       },
       {
         "name": "Lamar",
@@ -2614,9 +2614,9 @@
   },
   "Classic Culture": {
     "metrics": {
-      "article_count": 1,
-      "series_count": 1,
-      "category_count": 5,
+      "article_count": 2,
+      "series_count": 2,
+      "category_count": 9,
       "first_article": {
         "slug": "beethoven-200-nam-rainer-honeck-vnso-nha-hat-ho-guom-17-1-2027",
         "title": "Rainer Honeck vừa độc tấu vừa chỉ huy Beethoven cùng VNSO tại Nhà hát Hồ Gươm tối 17/1",
@@ -2624,15 +2624,21 @@
         "series": "cat-cc-tin-hoa-nhac"
       },
       "latest_article": {
-        "slug": "beethoven-200-nam-rainer-honeck-vnso-nha-hat-ho-guom-17-1-2027",
-        "title": "Rainer Honeck vừa độc tấu vừa chỉ huy Beethoven cùng VNSO tại Nhà hát Hồ Gươm tối 17/1",
-        "date": "29 Tháng 12, 2026",
-        "series": "cat-cc-tin-hoa-nhac"
+        "slug": "hoa-nhac-nam-moi-vienna-2027-tugan-sokhiev-xem-tu-viet-nam",
+        "title": "Hòa nhạc năm mới Vienna 2027: 17h15 ngày 1/1 giờ Việt Nam, nghe gì và xem ở đâu",
+        "date": "31 Tháng 12, 2026",
+        "series": "cat-cc-nghe-co-dien"
       },
       "active_years": 1,
       "published_since": 2026
     },
     "featured_articles": [
+      {
+        "slug": "hoa-nhac-nam-moi-vienna-2027-tugan-sokhiev-xem-tu-viet-nam",
+        "title": "Hòa nhạc năm mới Vienna 2027: 17h15 ngày 1/1 giờ Việt Nam, nghe gì và xem ở đâu",
+        "date": "31 Tháng 12, 2026",
+        "series": "cat-cc-nghe-co-dien"
+      },
       {
         "slug": "beethoven-200-nam-rainer-honeck-vnso-nha-hat-ho-guom-17-1-2027",
         "title": "Rainer Honeck vừa độc tấu vừa chỉ huy Beethoven cùng VNSO tại Nhà hát Hồ Gươm tối 17/1",
@@ -2641,6 +2647,12 @@
       }
     ],
     "recent_articles": [
+      {
+        "slug": "hoa-nhac-nam-moi-vienna-2027-tugan-sokhiev-xem-tu-viet-nam",
+        "title": "Hòa nhạc năm mới Vienna 2027: 17h15 ngày 1/1 giờ Việt Nam, nghe gì và xem ở đâu",
+        "date": "31 Tháng 12, 2026",
+        "series": "cat-cc-nghe-co-dien"
+      },
       {
         "slug": "beethoven-200-nam-rainer-honeck-vnso-nha-hat-ho-guom-17-1-2027",
         "title": "Rainer Honeck vừa độc tấu vừa chỉ huy Beethoven cùng VNSO tại Nhà hát Hồ Gươm tối 17/1",
@@ -2654,18 +2666,28 @@
       "Beethoven",
       "Cổ điển",
       "Dàn nhạc Giao hưởng Việt Nam",
-      "Rainer Honeck"
+      "Josef Strauss",
+      "Quốc tế",
+      "Rainer Honeck",
+      "Tugan Sokhiev",
+      "Vienna Philharmonic"
     ],
     "timeline": [
       {
         "year": 2026,
-        "count": 1,
+        "count": 2,
         "articles": [
           {
             "slug": "beethoven-200-nam-rainer-honeck-vnso-nha-hat-ho-guom-17-1-2027",
             "title": "Rainer Honeck vừa độc tấu vừa chỉ huy Beethoven cùng VNSO tại Nhà hát Hồ Gươm tối 17/1",
             "date": "29 Tháng 12, 2026",
             "series": "cat-cc-tin-hoa-nhac"
+          },
+          {
+            "slug": "hoa-nhac-nam-moi-vienna-2027-tugan-sokhiev-xem-tu-viet-nam",
+            "title": "Hòa nhạc năm mới Vienna 2027: 17h15 ngày 1/1 giờ Việt Nam, nghe gì và xem ở đâu",
+            "date": "31 Tháng 12, 2026",
+            "series": "cat-cc-nghe-co-dien"
           }
         ]
       }
@@ -2674,22 +2696,22 @@
       {
         "name": "TNC Newsdesk",
         "shared_series": 1,
-        "shared_tags": 1
+        "shared_tags": 2
       },
       {
         "name": "TNC Business",
         "shared_series": 0,
-        "shared_tags": 1
+        "shared_tags": 2
       },
       {
         "name": "TNC Charts",
         "shared_series": 0,
-        "shared_tags": 1
+        "shared_tags": 2
       },
       {
         "name": "TNC Data",
         "shared_series": 0,
-        "shared_tags": 1
+        "shared_tags": 2
       },
       {
         "name": "TNC Editorial",
