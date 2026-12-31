@@ -1173,12 +1173,12 @@
         "shared_tags": 0
       },
       {
-        "name": "TNC Business",
+        "name": "TNC Newsdesk",
         "shared_series": 0,
-        "shared_tags": 4
+        "shared_tags": 5
       },
       {
-        "name": "TNC Newsdesk",
+        "name": "TNC Business",
         "shared_series": 0,
         "shared_tags": 4
       },
@@ -1201,9 +1201,9 @@
   },
   "TNC Newsdesk": {
     "metrics": {
-      "article_count": 90,
+      "article_count": 92,
       "series_count": 15,
-      "category_count": 202,
+      "category_count": 206,
       "first_article": {
         "slug": "grammy-2027-hang-muc-pop-chau-a-dau-tien-bini-sb19-ive-kiiikiii-lisa-babymetal",
         "title": "Grammy 2027: Hạng mục pop châu Á đầu tiên gọi tên BINI, SB19, IVE, KiiiKiii, LiSA và BABYMETAL",
@@ -1211,10 +1211,10 @@
         "series": "cat-giai-thuong"
       },
       "latest_article": {
-        "slug": "yg-ra-mat-nhom-nam-nhom-nu-moi-2027",
-        "title": "YG ra mắt cả nhóm nam và nhóm nữ mới trong năm 2027, sau khi lỡ hẹn tháng 9 với nhóm nam",
-        "date": "30 Tháng 12, 2026",
-        "series": "cat-phat-hanh-moi"
+        "slug": "trang-phap-dem-giao-thua-dai-ho-nam-quang-chau-2027",
+        "title": "Trang Pháp diễn đêm giao thừa Đài Hồ Nam tối 31/12, chung tiết mục với quán quân \"Đạp gió 2026\"",
+        "date": "31 Tháng 12, 2026",
+        "series": "cat-su-kien-luu-dien"
       },
       "active_years": 1,
       "published_since": 2026
@@ -1241,6 +1241,18 @@
     ],
     "recent_articles": [
       {
+        "slug": "dau-van-tay-album-khung-troi-co-em",
+        "title": "Dấu Vân Tay ra album thứ ba \"Khung Trời Có Em\": 10 bài tự sản xuất, bốn MV cùng ngày",
+        "date": "31 Tháng 12, 2026",
+        "series": "cat-phat-hanh-moi"
+      },
+      {
+        "slug": "trang-phap-dem-giao-thua-dai-ho-nam-quang-chau-2027",
+        "title": "Trang Pháp diễn đêm giao thừa Đài Hồ Nam tối 31/12, chung tiết mục với quán quân \"Đạp gió 2026\"",
+        "date": "31 Tháng 12, 2026",
+        "series": "cat-su-kien-luu-dien"
+      },
+      {
         "slug": "bui-cong-nam-thuyen-xuan-nhac-tet-2027",
         "title": "Bùi Công Nam mở mùa nhạc Tết 2027 bằng \"Thuyền Xuân\": hơn 241.000 lượt xem sau chưa đầy 19 giờ",
         "date": "30 Tháng 12, 2026",
@@ -1255,18 +1267,6 @@
       {
         "slug": "hoi-am-nhac-tphcm-ba-nhan-hieu-bao-tang-so-am-nhac",
         "title": "Hội Âm nhạc TP.HCM có 596 hội viên, giữ độc quyền tên ba chương trình, góp ý bảo tàng âm nhạc số",
-        "date": "30 Tháng 12, 2026",
-        "series": "cat-tin-tuc"
-      },
-      {
-        "slug": "nguyen-thanh-trung-album-khong-thanh-cau-11-ca-khuc",
-        "title": "Nguyễn Thành Trung ra album \"Không thành câu\": 11 ca khúc, NSND Mai Hoa hát \"Hàng bia trắng\"",
-        "date": "30 Tháng 12, 2026",
-        "series": "cat-phat-hanh-moi"
-      },
-      {
-        "slug": "suki-ewers-mazzy-star-qua-doi-66-tuoi",
-        "title": "Suki Ewers, thành viên sáng lập Mazzy Star, qua đời ở tuổi 66",
         "date": "30 Tháng 12, 2026",
         "series": "cat-tin-tuc"
       }
@@ -1322,6 +1322,7 @@
       "Ducky Glizzy",
       "Dân gian",
       "Dân gian đương đại",
+      "Dấu Vân Tay",
       "EXO",
       "Folk",
       "Folk-pop",
@@ -1361,6 +1362,7 @@
       "Hứa Kim Tuyền",
       "ITZY",
       "IVE",
+      "Indie / Alternative",
       "J-pop",
       "Jaigon Orchestra",
       "Jennie",
@@ -1445,6 +1447,7 @@
       "Thành Lộc",
       "Thùy Chi",
       "Touliver",
+      "Trang Pháp",
       "Trí Khang",
       "Trúc Nhân",
       "Trần Lập",
@@ -1474,12 +1477,13 @@
       "aespa",
       "Đen",
       "Đào Tố Loan",
-      "Đại nhạc hội"
+      "Đại nhạc hội",
+      "Đạp gió 2026"
     ],
     "timeline": [
       {
         "year": 2026,
-        "count": 90,
+        "count": 92,
         "articles": [
           {
             "slug": "grammy-2027-hang-muc-pop-chau-a-dau-tien-bini-sb19-ive-kiiikiii-lisa-babymetal",
@@ -2020,6 +2024,18 @@
             "title": "YG ra mắt cả nhóm nam và nhóm nữ mới trong năm 2027, sau khi lỡ hẹn tháng 9 với nhóm nam",
             "date": "30 Tháng 12, 2026",
             "series": "cat-phat-hanh-moi"
+          },
+          {
+            "slug": "dau-van-tay-album-khung-troi-co-em",
+            "title": "Dấu Vân Tay ra album thứ ba \"Khung Trời Có Em\": 10 bài tự sản xuất, bốn MV cùng ngày",
+            "date": "31 Tháng 12, 2026",
+            "series": "cat-phat-hanh-moi"
+          },
+          {
+            "slug": "trang-phap-dem-giao-thua-dai-ho-nam-quang-chau-2027",
+            "title": "Trang Pháp diễn đêm giao thừa Đài Hồ Nam tối 31/12, chung tiết mục với quán quân \"Đạp gió 2026\"",
+            "date": "31 Tháng 12, 2026",
+            "series": "cat-su-kien-luu-dien"
           }
         ]
       }
@@ -2048,17 +2064,17 @@
       {
         "name": "TNC Business",
         "shared_series": 0,
-        "shared_tags": 30
+        "shared_tags": 31
       },
       {
         "name": "TNC Phê bình",
         "shared_series": 0,
-        "shared_tags": 27
+        "shared_tags": 28
       },
       {
         "name": "TNC Editorial",
         "shared_series": 0,
-        "shared_tags": 4
+        "shared_tags": 5
       }
     ]
   },
@@ -2542,7 +2558,7 @@
       {
         "name": "TNC Newsdesk",
         "shared_series": 0,
-        "shared_tags": 30
+        "shared_tags": 31
       },
       {
         "name": "TNC Data",
@@ -2901,7 +2917,7 @@
       {
         "name": "TNC Newsdesk",
         "shared_series": 0,
-        "shared_tags": 27
+        "shared_tags": 28
       },
       {
         "name": "TNC Charts",
