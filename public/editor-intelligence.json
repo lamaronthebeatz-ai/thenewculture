@@ -1221,16 +1221,16 @@
     },
     "featured_articles": [
       {
+        "slug": "trang-phap-dem-giao-thua-dai-ho-nam-quang-chau-2027",
+        "title": "Trang Pháp diễn đêm giao thừa Đài Hồ Nam tối 31/12, chung tiết mục với quán quân \"Đạp gió 2026\"",
+        "date": "31 Tháng 12, 2026",
+        "series": "cat-su-kien-luu-dien"
+      },
+      {
         "slug": "bui-cong-nam-thuyen-xuan-nhac-tet-2027",
         "title": "Bùi Công Nam mở mùa nhạc Tết 2027 bằng \"Thuyền Xuân\": hơn 241.000 lượt xem sau chưa đầy 19 giờ",
         "date": "30 Tháng 12, 2026",
         "series": "cat-phat-hanh-moi"
-      },
-      {
-        "slug": "hoon-g5r-the-new-gene-rap-mien-tay-khmer",
-        "title": "Hoon G5R: đồng tác giả \"Khuê Mộc Lang\" 118 triệu lượt xem mang chất Khmer vào vòng 3 The New Gene",
-        "date": "29 Tháng 12, 2026",
-        "series": "cat-chan-dung"
       },
       {
         "slug": "van-xuan-vtv-dai-nhac-hoi-giao-thua-dinh-mui-2027",
@@ -1813,7 +1813,7 @@
           },
           {
             "slug": "pham-tuyen-dem-nhac-nhung-canh-en-lap-lanh-12-1-2027",
-            "title": "Đêm nhạc mừng Phạm Tuyên 12/1/2027 phục dựng hai bản hợp xướng thiếu nhi Hoa phượng đỏ, Hát dưới trời Hà Nội",
+            "title": "Nhạc sĩ Phạm Tuyên qua đời ở tuổi 96, 12 ngày trước đêm nhạc sinh nhật \"Những cánh én lấp lánh đầy nhạc và thơ\"",
             "date": "21 Tháng 12, 2026",
             "series": "cat-su-kien-luu-dien"
           },
