@@ -1229,22 +1229,22 @@
     },
     "featured_articles": [
       {
-        "slug": "trang-phap-dem-giao-thua-dai-ho-nam-quang-chau-2027",
-        "title": "Trang Pháp diễn đêm giao thừa Đài Hồ Nam tối 31/12, chung tiết mục với quán quân \"Đạp gió 2026\"",
+        "slug": "nhac-si-pham-tuyen-qua-doi-tuoi-96",
+        "title": "Nhạc sĩ Phạm Tuyên, tác giả \"Chiếc đèn ông sao\" và \"Như có Bác trong ngày đại thắng\", qua đời ở tuổi 96",
+        "date": "31 Tháng 12, 2026",
+        "series": "cat-tin-tuc"
+      },
+      {
+        "slug": "sao-nhap-ngu-day-4-my-dinh-my-tam-lich-2-ngay",
+        "title": "Mỹ Tâm lần đầu hát ở Sao Nhập Ngũ Concert: Day 4 tối 2/1 tại Mỹ Đình, hai ngày lễ hội miễn phí",
         "date": "31 Tháng 12, 2026",
         "series": "cat-su-kien-luu-dien"
       },
       {
-        "slug": "bui-cong-nam-thuyen-xuan-nhac-tet-2027",
-        "title": "Bùi Công Nam mở mùa nhạc Tết 2027 bằng \"Thuyền Xuân\": hơn 241.000 lượt xem sau chưa đầy 19 giờ",
-        "date": "30 Tháng 12, 2026",
-        "series": "cat-phat-hanh-moi"
-      },
-      {
-        "slug": "van-xuan-vtv-dai-nhac-hoi-giao-thua-dinh-mui-2027",
-        "title": "Giao thừa Đinh Mùi không có Táo quân: VTV phát đại nhạc hội \"Vạn Xuân\" 270 phút trên sáu kênh",
-        "date": "29 Tháng 12, 2026",
-        "series": "cat-nhac-phim-giai-tri"
+        "slug": "chivan-my-anh-bangkok-music-city-2027",
+        "title": "Mỹ Anh và Chivan (Vũ Thanh Vân) diễn tại Bangkok Music City 30–31/1/2027, vào cửa miễn phí",
+        "date": "31 Tháng 12, 2026",
+        "series": "cat-su-kien-luu-dien"
       }
     ],
     "recent_articles": [
