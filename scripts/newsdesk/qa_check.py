@@ -99,7 +99,10 @@ def main():
     end = dt.datetime.combine(day + dt.timedelta(days=1), dt.time(0, 0), VN).astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S")
     arts = common.rest("articles", "select=slug,body,cover_image_url,cover_credit,categories(slug)&deleted_at=is.null"
                        f"&status=eq.published&published_at=gte.{start}&published_at=lt.{end}")
-    recent = common.rest("articles", "select=slug,cover_image_url&deleted_at=is.null&order=published_at.desc&limit=80")
+    # Q5 so với mọi bài 14 ngày trước ngày kiểm (limit=80 cũ chỉ phủ ~8 ngày — phiếu 0101-R-0991)
+    since14 = (dt.datetime.combine(day, dt.time(0, 0), VN) - dt.timedelta(days=14)).astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S")
+    recent = common.rest("articles", "select=slug,cover_image_url&deleted_at=is.null"
+                         f"&published_at=gte.{since14}&published_at=lt.{end}&order=published_at.desc&limit=300")
     for x in arts:
         s = x["slug"]
         if not (x.get("cover_credit") or "").strip():
