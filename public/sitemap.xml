@@ -57,7 +57,7 @@
   <url><loc>https://thenewculture.net/category-su-kien-tnc</loc></url>
   <url><loc>https://thenewculture.net/category-phong-su-anh</loc></url>
   <url><loc>https://thenewculture.net/category-video</loc></url>
-  <url><loc>https://thenewculture.net/article-hat-boi-cai-luong-tuong-co-mua-le-ky-yen-dinh-mieu</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://thenewculture.net/article-bai-hat-viet-het-thoi-han-bao-ho-thuoc-ve-cong-chung</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://thenewculture.net/article-24k-right-tu-def-jam-en-con-uong-tro-thanh-nguoi-inh-hinh-the-he-nghe-si-tiep-theo</loc><lastmod>2026-07-13</lastmod></url>
   <url><loc>https://thenewculture.net/article-Luxuria</loc><lastmod>2026-10-19</lastmod></url>
   <url><loc>https://thenewculture.net/article-Sliding-off-the-beat</loc><lastmod>2026-08-03</lastmod></url>
@@ -100,7 +100,6 @@
   <url><loc>https://thenewculture.net/article-apple-music-replay-youtube-music-recap-2026-viet-nam-soobin</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://thenewculture.net/article-ariana-grande-the-eternal-sunshine-tour-live-album-phim-concert-peacock</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://thenewculture.net/article-bai-hat-ai-meomuru-thang-inkigayo-vuot-txt-illit</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://thenewculture.net/article-bai-hat-viet-het-thoi-han-bao-ho-thuoc-ve-cong-chung</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://thenewculture.net/article-ban-quyen-am-nhac-the-chap-vay-von-viet-nam</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://thenewculture.net/article-ban-tin-cong-nghiep-am-nhac-2026-12-06</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://thenewculture.net/article-ban-tin-cong-nghiep-am-nhac-2026-12-07</loc><lastmod>2026-12-06</lastmod></url>
@@ -199,6 +198,7 @@
   <url><loc>https://thenewculture.net/article-ha-noi-12-12-kosmik-spacespeakers-15-nam-uprize-concert-hien-dien</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://thenewculture.net/article-hai-loai-quyen-cua-mot-bai-hat-quyen-tac-gia-quyen-lien-quan</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://thenewculture.net/article-hardcore-metal-sai-gon-2026-kinh-under-pressure-empathize-district105</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://thenewculture.net/article-hat-boi-cai-luong-tuong-co-mua-le-ky-yen-dinh-mieu</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://thenewculture.net/article-hat-doi-song-bac-luan-mong-cai-dong-hung-2026</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://thenewculture.net/article-hat-van-co-doi-thuong-ngan-tu-giong-hat-tre-toi-rock-giao-huong</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://thenewculture.net/article-hau-hoang-nhac-che-youtube-viet-nam</loc><lastmod>2026-12-26</lastmod></url>
@@ -333,12 +333,11 @@
   <url><loc>https://thenewculture.net/article-ye-donda-sample-buoi-nghe-thu-album-438558-usd</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://thenewculture.net/article-yg-ra-mat-nhom-nam-nhom-nu-moi-2027</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://thenewculture.net/article-youtube-tidal-nhac-ai-quy-thue-bao-go-kho</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://thenewculture.net/tag-kim-tu-long</loc></url>
-  <url><loc>https://thenewculture.net/tag-nhac-truyen-thong</loc></url>
-  <url><loc>https://thenewculture.net/tag-vietnam</loc></url>
-  <url><loc>https://thenewculture.net/tag-hat-boi</loc></url>
-  <url><loc>https://thenewculture.net/tag-huynh-long</loc></url>
-  <url><loc>https://thenewculture.net/tag-cai-luong</loc></url>
+  <url><loc>https://thenewculture.net/tag-ban-quyen</loc></url>
+  <url><loc>https://thenewculture.net/tag-kinh-doanh-am-nhac</loc></url>
+  <url><loc>https://thenewculture.net/tag-cao-van-lau</loc></url>
+  <url><loc>https://thenewculture.net/tag-da-co-hoai-lang</loc></url>
+  <url><loc>https://thenewculture.net/tag-quyen-tac-gia</loc></url>
   <url><loc>https://thenewculture.net/tag-tnc</loc></url>
   <url><loc>https://thenewculture.net/tag-tncradar</loc></url>
   <url><loc>https://thenewculture.net/tag-defjam</loc></url>
@@ -405,6 +404,7 @@
   <url><loc>https://thenewculture.net/tag-aeg</loc></url>
   <url><loc>https://thenewculture.net/tag-hoang-thuy-linh</loc></url>
   <url><loc>https://thenewculture.net/tag-hieuthuhai</loc></url>
+  <url><loc>https://thenewculture.net/tag-vietnam</loc></url>
   <url><loc>https://thenewculture.net/tag-ho-ngoc-ha</loc></url>
   <url><loc>https://thenewculture.net/tag-tong-ket-2026</loc></url>
   <url><loc>https://thenewculture.net/tag-truc-nhan</loc></url>
@@ -430,11 +430,6 @@
   <url><loc>https://thenewculture.net/tag-inkigayo</loc></url>
   <url><loc>https://thenewculture.net/tag-ai-am-nhac</loc></url>
   <url><loc>https://thenewculture.net/tag-suno</loc></url>
-  <url><loc>https://thenewculture.net/tag-ban-quyen</loc></url>
-  <url><loc>https://thenewculture.net/tag-kinh-doanh-am-nhac</loc></url>
-  <url><loc>https://thenewculture.net/tag-cao-van-lau</loc></url>
-  <url><loc>https://thenewculture.net/tag-da-co-hoai-lang</loc></url>
-  <url><loc>https://thenewculture.net/tag-quyen-tac-gia</loc></url>
   <url><loc>https://thenewculture.net/tag-ban-tin</loc></url>
   <url><loc>https://thenewculture.net/tag-ai</loc></url>
   <url><loc>https://thenewculture.net/tag-billboard-200</loc></url>
@@ -510,6 +505,7 @@
   <url><loc>https://thenewculture.net/tag-nha-hat-tran-huu-trang</loc></url>
   <url><loc>https://thenewculture.net/tag-le-thuy</loc></url>
   <url><loc>https://thenewculture.net/tag-dan-gian-uong-ai</loc></url>
+  <url><loc>https://thenewculture.net/tag-cai-luong</loc></url>
   <url><loc>https://thenewculture.net/tag-exo</loc></url>
   <url><loc>https://thenewculture.net/tag-baekhyun</loc></url>
   <url><loc>https://thenewculture.net/tag-sm-entertainment</loc></url>
@@ -601,6 +597,10 @@
   <url><loc>https://thenewculture.net/tag-vcpmc</loc></url>
   <url><loc>https://thenewculture.net/tag-under-pressure</loc></url>
   <url><loc>https://thenewculture.net/tag-district105</loc></url>
+  <url><loc>https://thenewculture.net/tag-kim-tu-long</loc></url>
+  <url><loc>https://thenewculture.net/tag-nhac-truyen-thong</loc></url>
+  <url><loc>https://thenewculture.net/tag-hat-boi</loc></url>
+  <url><loc>https://thenewculture.net/tag-huynh-long</loc></url>
   <url><loc>https://thenewculture.net/tag-quang-ninh</loc></url>
   <url><loc>https://thenewculture.net/tag-ngu-cung</loc></url>
   <url><loc>https://thenewculture.net/tag-kieu-anh</loc></url>
