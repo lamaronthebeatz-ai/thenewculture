@@ -337,7 +337,7 @@
       {
         "name": "TNC Newsdesk",
         "shared_series": 1,
-        "shared_tags": 28
+        "shared_tags": 29
       },
       {
         "name": "TNC Editorial",
@@ -1209,9 +1209,9 @@
   },
   "TNC Newsdesk": {
     "metrics": {
-      "article_count": 97,
+      "article_count": 99,
       "series_count": 15,
-      "category_count": 216,
+      "category_count": 219,
       "first_article": {
         "slug": "grammy-2027-hang-muc-pop-chau-a-dau-tien-bini-sb19-ive-kiiikiii-lisa-babymetal",
         "title": "Grammy 2027: Hạng mục pop châu Á đầu tiên gọi tên BINI, SB19, IVE, KiiiKiii, LiSA và BABYMETAL",
@@ -1219,12 +1219,12 @@
         "series": "cat-giai-thuong"
       },
       "latest_article": {
-        "slug": "trang-phap-dem-giao-thua-dai-ho-nam-quang-chau-2027",
-        "title": "Trang Pháp diễn đêm giao thừa Đài Hồ Nam tối 31/12, chung tiết mục với quán quân \"Đạp gió 2026\"",
-        "date": "31 Tháng 12, 2026",
-        "series": "cat-su-kien-luu-dien"
+        "slug": "gurbane-thanh-do-sivan-de-danh-khi-thuc-giac-spotify-viet-nam",
+        "title": "\"Thành Đô\" và \"Để Dành Khi Thức Giấc\": hai tình ca cũ lập đỉnh mới trên Spotify Việt Nam cuối năm 2026",
+        "date": "1 Tháng 1, 2027",
+        "series": "cat-bang-xep-hang"
       },
-      "active_years": 1,
+      "active_years": 2,
       "published_since": 2026
     },
     "featured_articles": [
@@ -1241,13 +1241,25 @@
         "series": "cat-su-kien-luu-dien"
       },
       {
-        "slug": "chivan-my-anh-bangkok-music-city-2027",
-        "title": "Mỹ Anh và Chivan (Vũ Thanh Vân) diễn tại Bangkok Music City 30–31/1/2027, vào cửa miễn phí",
-        "date": "31 Tháng 12, 2026",
+        "slug": "countdown-2027-son-tung-m-tp-supercar-my-dinh-nguyen-hue",
+        "title": "Đêm Countdown 2027: Sơn Tùng M-TP đi xích lô hát \"SUPERCAR\" ở Mỹ Đình, SOOBIN khép đêm Nguyễn Huệ",
+        "date": "1 Tháng 1, 2027",
         "series": "cat-su-kien-luu-dien"
       }
     ],
     "recent_articles": [
+      {
+        "slug": "countdown-2027-son-tung-m-tp-supercar-my-dinh-nguyen-hue",
+        "title": "Đêm Countdown 2027: Sơn Tùng M-TP đi xích lô hát \"SUPERCAR\" ở Mỹ Đình, SOOBIN khép đêm Nguyễn Huệ",
+        "date": "1 Tháng 1, 2027",
+        "series": "cat-su-kien-luu-dien"
+      },
+      {
+        "slug": "gurbane-thanh-do-sivan-de-danh-khi-thuc-giac-spotify-viet-nam",
+        "title": "\"Thành Đô\" và \"Để Dành Khi Thức Giấc\": hai tình ca cũ lập đỉnh mới trên Spotify Việt Nam cuối năm 2026",
+        "date": "1 Tháng 1, 2027",
+        "series": "cat-bang-xep-hang"
+      },
       {
         "slug": "chivan-my-anh-bangkok-music-city-2027",
         "title": "Mỹ Anh và Chivan (Vũ Thanh Vân) diễn tại Bangkok Music City 30–31/1/2027, vào cửa miễn phí",
@@ -1265,18 +1277,6 @@
         "title": "Jaehyun (NCT) mở tour concert solo đầu tiên: 11 đêm ở tám thành phố châu Á, album mới ra ngày 25/1",
         "date": "31 Tháng 12, 2026",
         "series": "cat-su-kien-luu-dien"
-      },
-      {
-        "slug": "meomuru-so-1-circle-chart-tuan-thu-nam",
-        "title": "Bài hát giọng AI của MEOMURU số 1 Circle Chart tuần thứ năm, trong khi Úc đã loại giọng AI khỏi bảng",
-        "date": "31 Tháng 12, 2026",
-        "series": "cat-bang-xep-hang"
-      },
-      {
-        "slug": "nhac-si-pham-tuyen-qua-doi-tuoi-96",
-        "title": "Nhạc sĩ Phạm Tuyên, tác giả \"Chiếc đèn ông sao\" và \"Như có Bác trong ngày đại thắng\", qua đời ở tuổi 96",
-        "date": "31 Tháng 12, 2026",
-        "series": "cat-tin-tuc"
       }
     ],
     "series": [],
@@ -1341,6 +1341,7 @@
       "Fortnite",
       "Frankie Valli",
       "G-DRAGON",
+      "GUrbane",
       "Gala Nhạc Việt",
       "Giao hưởng",
       "Giải thưởng",
@@ -1441,7 +1442,9 @@
       "Rap / Hip-hop",
       "Rap Việt",
       "Rock",
+      "SIVAN",
       "SM Entertainment",
+      "SOOBIN",
       "Saabirose",
       "Sao nhập ngũ",
       "Say Hi 2027",
@@ -2086,6 +2089,24 @@
             "series": "cat-su-kien-luu-dien"
           }
         ]
+      },
+      {
+        "year": 2027,
+        "count": 2,
+        "articles": [
+          {
+            "slug": "countdown-2027-son-tung-m-tp-supercar-my-dinh-nguyen-hue",
+            "title": "Đêm Countdown 2027: Sơn Tùng M-TP đi xích lô hát \"SUPERCAR\" ở Mỹ Đình, SOOBIN khép đêm Nguyễn Huệ",
+            "date": "1 Tháng 1, 2027",
+            "series": "cat-su-kien-luu-dien"
+          },
+          {
+            "slug": "gurbane-thanh-do-sivan-de-danh-khi-thuc-giac-spotify-viet-nam",
+            "title": "\"Thành Đô\" và \"Để Dành Khi Thức Giấc\": hai tình ca cũ lập đỉnh mới trên Spotify Việt Nam cuối năm 2026",
+            "date": "1 Tháng 1, 2027",
+            "series": "cat-bang-xep-hang"
+          }
+        ]
       }
     ],
     "related_editors": [
@@ -2102,7 +2123,7 @@
       {
         "name": "TNC Data",
         "shared_series": 1,
-        "shared_tags": 28
+        "shared_tags": 29
       },
       {
         "name": "Classic Culture",
