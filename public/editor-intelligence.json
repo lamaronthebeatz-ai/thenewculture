@@ -340,14 +340,14 @@
         "shared_tags": 29
       },
       {
+        "name": "TNC Business",
+        "shared_series": 1,
+        "shared_tags": 27
+      },
+      {
         "name": "TNC Editorial",
         "shared_series": 1,
         "shared_tags": 6
-      },
-      {
-        "name": "TNC Business",
-        "shared_series": 0,
-        "shared_tags": 25
       },
       {
         "name": "TNC Charts",
@@ -678,6 +678,11 @@
         "shared_tags": 3
       },
       {
+        "name": "TNC Business",
+        "shared_series": 1,
+        "shared_tags": 1
+      },
+      {
         "name": "TNC Editorial",
         "shared_series": 1,
         "shared_tags": 0
@@ -686,11 +691,6 @@
         "name": "TNC Charts",
         "shared_series": 0,
         "shared_tags": 2
-      },
-      {
-        "name": "TNC Business",
-        "shared_series": 0,
-        "shared_tags": 1
       }
     ]
   },
@@ -1200,6 +1200,11 @@
         "shared_tags": 6
       },
       {
+        "name": "TNC Business",
+        "shared_series": 1,
+        "shared_tags": 4
+      },
+      {
         "name": "Lamar",
         "shared_series": 1,
         "shared_tags": 0
@@ -1208,11 +1213,6 @@
         "name": "TNC Newsdesk",
         "shared_series": 0,
         "shared_tags": 5
-      },
-      {
-        "name": "TNC Business",
-        "shared_series": 0,
-        "shared_tags": 4
       },
       {
         "name": "TNC Phê bình",
@@ -2173,7 +2173,7 @@
       {
         "name": "TNC Business",
         "shared_series": 0,
-        "shared_tags": 31
+        "shared_tags": 32
       },
       {
         "name": "TNC Phê bình",
@@ -2189,9 +2189,9 @@
   },
   "TNC Business": {
     "metrics": {
-      "article_count": 54,
-      "series_count": 2,
-      "category_count": 84,
+      "article_count": 55,
+      "series_count": 3,
+      "category_count": 87,
       "first_article": {
         "slug": "mua-concert-cuoi-nam-2026-ban-sach-ve-co-dong-nghia-co-lai",
         "title": "Mùa concert cuối năm 2026: Bán sạch vé có đồng nghĩa với có lãi?",
@@ -2199,10 +2199,10 @@
         "series": "cat-cong-nghiep-am-nhac"
       },
       "latest_article": {
-        "slug": "ban-tin-cong-nghiep-am-nhac-2027-01-01",
-        "title": "Bản tin công nghiệp âm nhạc 01/01/2027: Mỹ siết vé bán lại, BTS 4,83 triệu khán giả, Beyond Music khó bán",
+        "slug": "thvl4-ngung-phat-song-thvli-ca-nhac-mien-tay-thvl5-youtube",
+        "title": "THVL4 và THVLi đóng cửa: cuộc thi bolero vẫn ở THVL1, kho nhạc miền Tây dựa vào YouTube",
         "date": "1 Tháng 1, 2027",
-        "series": "cat-cong-nghiep-am-nhac"
+        "series": "cat-phan-tich"
       },
       "active_years": 2,
       "published_since": 2026
@@ -2221,10 +2221,10 @@
         "series": "cat-cong-nghiep-am-nhac"
       },
       {
-        "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-31",
-        "title": "Bản tin công nghiệp âm nhạc 31/12/2026: Vay vốn bằng sáng chế, mốc thuế 10 tỷ, cổ phiếu K-pop bật tăng",
-        "date": "31 Tháng 12, 2026",
-        "series": "cat-cong-nghiep-am-nhac"
+        "slug": "thvl4-ngung-phat-song-thvli-ca-nhac-mien-tay-thvl5-youtube",
+        "title": "THVL4 và THVLi đóng cửa: cuộc thi bolero vẫn ở THVL1, kho nhạc miền Tây dựa vào YouTube",
+        "date": "1 Tháng 1, 2027",
+        "series": "cat-phan-tich"
       }
     ],
     "recent_articles": [
@@ -2241,6 +2241,12 @@
         "series": "cat-cong-nghiep-am-nhac"
       },
       {
+        "slug": "thvl4-ngung-phat-song-thvli-ca-nhac-mien-tay-thvl5-youtube",
+        "title": "THVL4 và THVLi đóng cửa: cuộc thi bolero vẫn ở THVL1, kho nhạc miền Tây dựa vào YouTube",
+        "date": "1 Tháng 1, 2027",
+        "series": "cat-phan-tich"
+      },
+      {
         "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-31",
         "title": "Bản tin công nghiệp âm nhạc 31/12/2026: Vay vốn bằng sáng chế, mốc thuế 10 tỷ, cổ phiếu K-pop bật tăng",
         "date": "31 Tháng 12, 2026",
@@ -2251,12 +2257,6 @@
         "title": "Bản tin công nghiệp âm nhạc 30/12/2026: Thí điểm vay bằng tài sản trí tuệ, Ye bồi thường, trần giá vé Đức",
         "date": "30 Tháng 12, 2026",
         "series": "cat-cong-nghiep-am-nhac"
-      },
-      {
-        "slug": "dang-ky-nhan-hieu-nghe-danh-ten-nhom-ten-chuong-trinh-am-nhac",
-        "title": "Đăng ký nhãn hiệu cho nghệ danh, tên nhóm nhạc: ai nên đứng tên, phí 1,36 triệu đồng và mất bao lâu",
-        "date": "30 Tháng 12, 2026",
-        "series": "cat-kinh-doanh-am-nhac"
       }
     ],
     "series": [],
@@ -2271,12 +2271,14 @@
       "Anh trai vượt ngàn chông gai",
       "BTS",
       "Billboard 200",
+      "Bolero",
       "Bản quyền",
       "Bản tin",
       "Cao Văn Lầu",
       "Chính sách",
       "Concert",
       "Công nghiệp âm nhạc",
+      "Cải lương",
       "Cống hiến",
       "District105",
       "Doechii",
@@ -2328,6 +2330,7 @@
       "Suno",
       "Sân khấu nhỏ",
       "Sở hữu trí tuệ",
+      "THVL",
       "The Chicks",
       "The Flob",
       "Thuế",
@@ -2667,7 +2670,7 @@
       },
       {
         "year": 2027,
-        "count": 2,
+        "count": 3,
         "articles": [
           {
             "slug": "bai-hat-viet-het-thoi-han-bao-ho-thuoc-ve-cong-chung",
@@ -2680,20 +2683,36 @@
             "title": "Bản tin công nghiệp âm nhạc 01/01/2027: Mỹ siết vé bán lại, BTS 4,83 triệu khán giả, Beyond Music khó bán",
             "date": "1 Tháng 1, 2027",
             "series": "cat-cong-nghiep-am-nhac"
+          },
+          {
+            "slug": "thvl4-ngung-phat-song-thvli-ca-nhac-mien-tay-thvl5-youtube",
+            "title": "THVL4 và THVLi đóng cửa: cuộc thi bolero vẫn ở THVL1, kho nhạc miền Tây dựa vào YouTube",
+            "date": "1 Tháng 1, 2027",
+            "series": "cat-phan-tich"
           }
         ]
       }
     ],
     "related_editors": [
       {
-        "name": "TNC Newsdesk",
-        "shared_series": 0,
-        "shared_tags": 31
+        "name": "TNC Data",
+        "shared_series": 1,
+        "shared_tags": 27
       },
       {
-        "name": "TNC Data",
+        "name": "TNC Editorial",
+        "shared_series": 1,
+        "shared_tags": 4
+      },
+      {
+        "name": "Lamar",
+        "shared_series": 1,
+        "shared_tags": 1
+      },
+      {
+        "name": "TNC Newsdesk",
         "shared_series": 0,
-        "shared_tags": 25
+        "shared_tags": 32
       },
       {
         "name": "TNC Charts",
@@ -2706,19 +2725,9 @@
         "shared_tags": 8
       },
       {
-        "name": "TNC Editorial",
-        "shared_series": 0,
-        "shared_tags": 4
-      },
-      {
         "name": "Classic Culture",
         "shared_series": 0,
         "shared_tags": 2
-      },
-      {
-        "name": "Lamar",
-        "shared_series": 0,
-        "shared_tags": 1
       }
     ]
   },
