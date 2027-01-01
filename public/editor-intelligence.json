@@ -1233,9 +1233,9 @@
   },
   "TNC Newsdesk": {
     "metrics": {
-      "article_count": 101,
+      "article_count": 103,
       "series_count": 15,
-      "category_count": 223,
+      "category_count": 227,
       "first_article": {
         "slug": "grammy-2027-hang-muc-pop-chau-a-dau-tien-bini-sb19-ive-kiiikiii-lisa-babymetal",
         "title": "Grammy 2027: Hạng mục pop châu Á đầu tiên gọi tên BINI, SB19, IVE, KiiiKiii, LiSA và BABYMETAL",
@@ -1265,10 +1265,10 @@
         "series": "cat-tin-tuc"
       },
       {
-        "slug": "gurbane-thanh-do-sivan-de-danh-khi-thuc-giac-spotify-viet-nam",
-        "title": "\"Thành Đô\" và \"Để Dành Khi Thức Giấc\": hai tình ca cũ lập đỉnh mới trên Spotify Việt Nam cuối năm 2026",
+        "slug": "festival-hue-2027-mono-le-ban-soc-hue-wonderverse",
+        "title": "Festival Huế 2027 mở màn với MONO trong Lễ Ban sóc, Hue Wonderverse trở lại 28/8–1/9",
         "date": "1 Tháng 1, 2027",
-        "series": "cat-bang-xep-hang"
+        "series": "cat-su-kien-luu-dien"
       }
     ],
     "recent_articles": [
@@ -1279,27 +1279,27 @@
         "series": "cat-su-kien-luu-dien"
       },
       {
+        "slug": "festival-hue-2027-mono-le-ban-soc-hue-wonderverse",
+        "title": "Festival Huế 2027 mở màn với MONO trong Lễ Ban sóc, Hue Wonderverse trở lại 28/8–1/9",
+        "date": "1 Tháng 1, 2027",
+        "series": "cat-su-kien-luu-dien"
+      },
+      {
         "slug": "gurbane-thanh-do-sivan-de-danh-khi-thuc-giac-spotify-viet-nam",
         "title": "\"Thành Đô\" và \"Để Dành Khi Thức Giấc\": hai tình ca cũ lập đỉnh mới trên Spotify Việt Nam cuối năm 2026",
         "date": "1 Tháng 1, 2027",
         "series": "cat-bang-xep-hang"
       },
       {
-        "slug": "kohaku-2026-doi-trang-thang-illit-ado-yoasobi",
-        "title": "Kohaku 2026: đội Trắng thắng năm thứ ba liên tiếp, ILLIT hát \"It's Me\", Ado trở lại sau ba năm",
-        "date": "1 Tháng 1, 2027",
-        "series": "cat-su-kien-luu-dien"
-      },
-      {
-        "slug": "lana-del-rey-stove-youve-got-a-friend-16-4-2027",
-        "title": "Lana Del Rey ra hai album cùng ngày 16/4/2027: \"Stove\" và \"You've Got a Friend\", bài mới đến trước vào 14/1",
+        "slug": "huy-tuan-hoa-minzy-viet-nam-xin-chao",
+        "title": "Huy Tuấn viết \"Việt Nam Xin Chào\" cho Hòa Minzy: bài mới sau hơn 5 năm, phần hình là tranh Thành Chương",
         "date": "1 Tháng 1, 2027",
         "series": "cat-phat-hanh-moi"
       },
       {
-        "slug": "chivan-my-anh-bangkok-music-city-2027",
-        "title": "Mỹ Anh và Chivan (Vũ Thanh Vân) diễn tại Bangkok Music City 30–31/1/2027, vào cửa miễn phí",
-        "date": "31 Tháng 12, 2026",
+        "slug": "kohaku-2026-doi-trang-thang-illit-ado-yoasobi",
+        "title": "Kohaku 2026: đội Trắng thắng năm thứ ba liên tiếp, ILLIT hát \"It's Me\", Ado trở lại sau ba năm",
+        "date": "1 Tháng 1, 2027",
         "series": "cat-su-kien-luu-dien"
       }
     ],
@@ -1361,6 +1361,7 @@
       "Dân gian đương đại",
       "Dấu Vân Tay",
       "EXO",
+      "Festival",
       "Folk",
       "Folk-pop",
       "Fortnite",
@@ -1384,6 +1385,8 @@
       "Hoàng Thùy Linh",
       "Hoàng Tùng",
       "Huy Du",
+      "Huy Tuấn",
+      "Huế",
       "Huỳnh Thoa",
       "Hà Anh Tuấn",
       "Hà Lê",
@@ -1423,6 +1426,7 @@
       "MAMA Awards",
       "MBC Gayo Daejejeon",
       "MEOMURU",
+      "MONO",
       "MV",
       "Machiot",
       "Mai Hoa",
@@ -2120,7 +2124,7 @@
       },
       {
         "year": 2027,
-        "count": 4,
+        "count": 6,
         "articles": [
           {
             "slug": "countdown-2027-son-tung-m-tp-supercar-my-dinh-nguyen-hue",
@@ -2129,10 +2133,22 @@
             "series": "cat-su-kien-luu-dien"
           },
           {
+            "slug": "festival-hue-2027-mono-le-ban-soc-hue-wonderverse",
+            "title": "Festival Huế 2027 mở màn với MONO trong Lễ Ban sóc, Hue Wonderverse trở lại 28/8–1/9",
+            "date": "1 Tháng 1, 2027",
+            "series": "cat-su-kien-luu-dien"
+          },
+          {
             "slug": "gurbane-thanh-do-sivan-de-danh-khi-thuc-giac-spotify-viet-nam",
             "title": "\"Thành Đô\" và \"Để Dành Khi Thức Giấc\": hai tình ca cũ lập đỉnh mới trên Spotify Việt Nam cuối năm 2026",
             "date": "1 Tháng 1, 2027",
             "series": "cat-bang-xep-hang"
+          },
+          {
+            "slug": "huy-tuan-hoa-minzy-viet-nam-xin-chao",
+            "title": "Huy Tuấn viết \"Việt Nam Xin Chào\" cho Hòa Minzy: bài mới sau hơn 5 năm, phần hình là tranh Thành Chương",
+            "date": "1 Tháng 1, 2027",
+            "series": "cat-phat-hanh-moi"
           },
           {
             "slug": "kohaku-2026-doi-trang-thang-illit-ado-yoasobi",
