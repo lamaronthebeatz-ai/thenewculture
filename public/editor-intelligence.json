@@ -1,9 +1,9 @@
 {
   "TNC Business": {
     "metrics": {
-      "article_count": 55,
+      "article_count": 56,
       "series_count": 3,
-      "category_count": 87,
+      "category_count": 88,
       "first_article": {
         "slug": "mua-concert-cuoi-nam-2026-ban-sach-ve-co-dong-nghia-co-lai",
         "title": "Mùa concert cuối năm 2026: Bán sạch vé có đồng nghĩa với có lãi?",
@@ -11,10 +11,10 @@
         "series": "cat-cong-nghiep-am-nhac"
       },
       "latest_article": {
-        "slug": "thvl4-ngung-phat-song-thvli-ca-nhac-mien-tay-thvl5-youtube",
-        "title": "THVL4 và THVLi đóng cửa: cuộc thi bolero vẫn ở THVL1, kho nhạc miền Tây dựa vào YouTube",
-        "date": "1 Tháng 1, 2027",
-        "series": "cat-phan-tich"
+        "slug": "ban-tin-cong-nghiep-am-nhac-2027-01-02",
+        "title": "Bản tin công nghiệp âm nhạc 02/01/2027: Trung Quốc mua album K-pop, Rain giải thích, fandom Việt chi tiền",
+        "date": "2 Tháng 1, 2027",
+        "series": "cat-cong-nghiep-am-nhac"
       },
       "active_years": 2,
       "published_since": 2026
@@ -27,19 +27,25 @@
         "series": "cat-kinh-doanh-am-nhac"
       },
       {
+        "slug": "ban-tin-cong-nghiep-am-nhac-2027-01-02",
+        "title": "Bản tin công nghiệp âm nhạc 02/01/2027: Trung Quốc mua album K-pop, Rain giải thích, fandom Việt chi tiền",
+        "date": "2 Tháng 1, 2027",
+        "series": "cat-cong-nghiep-am-nhac"
+      },
+      {
         "slug": "ban-tin-cong-nghiep-am-nhac-2027-01-01",
         "title": "Bản tin công nghiệp âm nhạc 01/01/2027: Mỹ siết vé bán lại, BTS 4,83 triệu khán giả, Beyond Music khó bán",
         "date": "1 Tháng 1, 2027",
         "series": "cat-cong-nghiep-am-nhac"
-      },
-      {
-        "slug": "thvl4-ngung-phat-song-thvli-ca-nhac-mien-tay-thvl5-youtube",
-        "title": "THVL4 và THVLi đóng cửa: cuộc thi bolero vẫn ở THVL1, kho nhạc miền Tây dựa vào YouTube",
-        "date": "1 Tháng 1, 2027",
-        "series": "cat-phan-tich"
       }
     ],
     "recent_articles": [
+      {
+        "slug": "ban-tin-cong-nghiep-am-nhac-2027-01-02",
+        "title": "Bản tin công nghiệp âm nhạc 02/01/2027: Trung Quốc mua album K-pop, Rain giải thích, fandom Việt chi tiền",
+        "date": "2 Tháng 1, 2027",
+        "series": "cat-cong-nghiep-am-nhac"
+      },
       {
         "slug": "bai-hat-viet-het-thoi-han-bao-ho-thuoc-ve-cong-chung",
         "title": "Khi nào một bài hát Việt hết hạn bản quyền: cách tính 50 năm, và trường hợp \"Dạ cổ hoài lang\" từ 1/1/2027",
@@ -62,12 +68,6 @@
         "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-31",
         "title": "Bản tin công nghiệp âm nhạc 31/12/2026: Vay vốn bằng sáng chế, mốc thuế 10 tỷ, cổ phiếu K-pop bật tăng",
         "date": "31 Tháng 12, 2026",
-        "series": "cat-cong-nghiep-am-nhac"
-      },
-      {
-        "slug": "ban-tin-cong-nghiep-am-nhac-2026-12-30",
-        "title": "Bản tin công nghiệp âm nhạc 30/12/2026: Thí điểm vay bằng tài sản trí tuệ, Ye bồi thường, trần giá vé Đức",
-        "date": "30 Tháng 12, 2026",
         "series": "cat-cong-nghiep-am-nhac"
       }
     ],
@@ -129,6 +129,7 @@
       "Quản lý nghệ sĩ",
       "Quốc Thiên",
       "Quốc tế",
+      "Rain",
       "Rap / Hip-hop",
       "Reservoir Media",
       "Rock",
@@ -482,7 +483,7 @@
       },
       {
         "year": 2027,
-        "count": 3,
+        "count": 4,
         "articles": [
           {
             "slug": "bai-hat-viet-het-thoi-han-bao-ho-thuoc-ve-cong-chung",
@@ -501,6 +502,12 @@
             "title": "THVL4 và THVLi đóng cửa: cuộc thi bolero vẫn ở THVL1, kho nhạc miền Tây dựa vào YouTube",
             "date": "1 Tháng 1, 2027",
             "series": "cat-phan-tich"
+          },
+          {
+            "slug": "ban-tin-cong-nghiep-am-nhac-2027-01-02",
+            "title": "Bản tin công nghiệp âm nhạc 02/01/2027: Trung Quốc mua album K-pop, Rain giải thích, fandom Việt chi tiền",
+            "date": "2 Tháng 1, 2027",
+            "series": "cat-cong-nghiep-am-nhac"
           }
         ]
       }
