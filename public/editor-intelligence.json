@@ -1229,22 +1229,22 @@
     },
     "featured_articles": [
       {
+        "slug": "countdown-2027-son-tung-m-tp-supercar-my-dinh-nguyen-hue",
+        "title": "Đêm Countdown 2027: Sơn Tùng M-TP đi xích lô hát \"SUPERCAR\" ở Mỹ Đình, SOOBIN khép đêm Nguyễn Huệ",
+        "date": "1 Tháng 1, 2027",
+        "series": "cat-su-kien-luu-dien"
+      },
+      {
         "slug": "nhac-si-pham-tuyen-qua-doi-tuoi-96",
         "title": "Nhạc sĩ Phạm Tuyên, tác giả \"Chiếc đèn ông sao\" và \"Như có Bác trong ngày đại thắng\", qua đời ở tuổi 96",
         "date": "31 Tháng 12, 2026",
         "series": "cat-tin-tuc"
       },
       {
-        "slug": "sao-nhap-ngu-day-4-my-dinh-my-tam-lich-2-ngay",
-        "title": "Mỹ Tâm lần đầu hát ở Sao Nhập Ngũ Concert: Day 4 tối 2/1 tại Mỹ Đình, hai ngày lễ hội miễn phí",
-        "date": "31 Tháng 12, 2026",
-        "series": "cat-su-kien-luu-dien"
-      },
-      {
-        "slug": "countdown-2027-son-tung-m-tp-supercar-my-dinh-nguyen-hue",
-        "title": "Đêm Countdown 2027: Sơn Tùng M-TP đi xích lô hát \"SUPERCAR\" ở Mỹ Đình, SOOBIN khép đêm Nguyễn Huệ",
+        "slug": "gurbane-thanh-do-sivan-de-danh-khi-thuc-giac-spotify-viet-nam",
+        "title": "\"Thành Đô\" và \"Để Dành Khi Thức Giấc\": hai tình ca cũ lập đỉnh mới trên Spotify Việt Nam cuối năm 2026",
         "date": "1 Tháng 1, 2027",
-        "series": "cat-su-kien-luu-dien"
+        "series": "cat-bang-xep-hang"
       }
     ],
     "recent_articles": [
