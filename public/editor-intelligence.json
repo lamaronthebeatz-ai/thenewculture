@@ -1233,9 +1233,9 @@
   },
   "TNC Newsdesk": {
     "metrics": {
-      "article_count": 103,
+      "article_count": 104,
       "series_count": 15,
-      "category_count": 227,
+      "category_count": 230,
       "first_article": {
         "slug": "grammy-2027-hang-muc-pop-chau-a-dau-tien-bini-sb19-ive-kiiikiii-lisa-babymetal",
         "title": "Grammy 2027: Hạng mục pop châu Á đầu tiên gọi tên BINI, SB19, IVE, KiiiKiii, LiSA và BABYMETAL",
@@ -1243,10 +1243,10 @@
         "series": "cat-giai-thuong"
       },
       "latest_article": {
-        "slug": "lana-del-rey-stove-youve-got-a-friend-16-4-2027",
-        "title": "Lana Del Rey ra hai album cùng ngày 16/4/2027: \"Stove\" và \"You've Got a Friend\", bài mới đến trước vào 14/1",
+        "slug": "louie-perez-los-lobos-qua-doi-tuoi-73",
+        "title": "Louie Pérez, người viết lời và đồng sáng lập Los Lobos, qua đời ở tuổi 73",
         "date": "1 Tháng 1, 2027",
-        "series": "cat-phat-hanh-moi"
+        "series": "cat-tin-tuc"
       },
       "active_years": 2,
       "published_since": 2026
@@ -1418,7 +1418,10 @@
       "Kiều Anh",
       "Lana Del Rey",
       "Lang Lang",
+      "Latin",
       "Lee Know",
+      "Los Lobos",
+      "Louie Pérez",
       "Low G",
       "Làn Sóng Xanh",
       "Lưu diễn",
@@ -2124,7 +2127,7 @@
       },
       {
         "year": 2027,
-        "count": 6,
+        "count": 7,
         "articles": [
           {
             "slug": "countdown-2027-son-tung-m-tp-supercar-my-dinh-nguyen-hue",
@@ -2161,6 +2164,12 @@
             "title": "Lana Del Rey ra hai album cùng ngày 16/4/2027: \"Stove\" và \"You've Got a Friend\", bài mới đến trước vào 14/1",
             "date": "1 Tháng 1, 2027",
             "series": "cat-phat-hanh-moi"
+          },
+          {
+            "slug": "louie-perez-los-lobos-qua-doi-tuoi-73",
+            "title": "Louie Pérez, người viết lời và đồng sáng lập Los Lobos, qua đời ở tuổi 73",
+            "date": "1 Tháng 1, 2027",
+            "series": "cat-tin-tuc"
           }
         ]
       }
