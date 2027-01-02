@@ -516,7 +516,7 @@
       {
         "name": "TNC Data",
         "shared_series": 1,
-        "shared_tags": 27
+        "shared_tags": 29
       },
       {
         "name": "TNC Editorial",
@@ -1285,7 +1285,7 @@
       {
         "name": "TNC Data",
         "shared_series": 0,
-        "shared_tags": 19
+        "shared_tags": 20
       },
       {
         "name": "TNC Business",
@@ -1316,9 +1316,9 @@
   },
   "TNC Data": {
     "metrics": {
-      "article_count": 28,
+      "article_count": 29,
       "series_count": 3,
-      "category_count": 78,
+      "category_count": 82,
       "first_article": {
         "slug": "5ber1-goc-khac-trong-the-gioi-cua-lang-ld",
         "title": "5BER1: Góc khác trong thế giới của Lăng LD",
@@ -1326,15 +1326,21 @@
         "series": "cat-phan-tich"
       },
       "latest_article": {
-        "slug": "pham-tuyen-nhac-thieu-nhi-loi-viet-chiec-den-ong-sao",
-        "title": "Vì sao trẻ em vẫn hát Phạm Tuyên: từ \"Chiếc đèn ông sao\" đến hai bài hát Nga tưởng là nhạc Việt",
-        "date": "31 Tháng 12, 2026",
-        "series": "cat-lich-su-am-nhac"
+        "slug": "bai-indie-viet-tim-nguoi-nghe-sau-nhieu-nam-spotify-viet-nam",
+        "title": "Tám bài indie Việt chờ trung vị 3,5 năm mới vào bảng Spotify Việt Nam, năm bài gần như không rời",
+        "date": "2 Tháng 1, 2027",
+        "series": "cat-du-lieu-xu-huong"
       },
-      "active_years": 1,
+      "active_years": 2,
       "published_since": 2026
     },
     "featured_articles": [
+      {
+        "slug": "bai-indie-viet-tim-nguoi-nghe-sau-nhieu-nam-spotify-viet-nam",
+        "title": "Tám bài indie Việt chờ trung vị 3,5 năm mới vào bảng Spotify Việt Nam, năm bài gần như không rời",
+        "date": "2 Tháng 1, 2027",
+        "series": "cat-du-lieu-xu-huong"
+      },
       {
         "slug": "pham-tuyen-nhac-thieu-nhi-loi-viet-chiec-den-ong-sao",
         "title": "Vì sao trẻ em vẫn hát Phạm Tuyên: từ \"Chiếc đèn ông sao\" đến hai bài hát Nga tưởng là nhạc Việt",
@@ -1346,15 +1352,15 @@
         "title": "Mùa lễ Kỳ Yên nuôi hát bội, cải lương tuồng cổ: bảy suất trong ba ngày, tiền công vẫn là bài toán",
         "date": "29 Tháng 12, 2026",
         "series": "cat-phan-tich"
-      },
-      {
-        "slug": "hau-hoang-nhac-che-youtube-viet-nam",
-        "title": "Hậu Hoàng và nhạc chế trên YouTube Việt Nam: di sản của một người viết lại lời",
-        "date": "26 Tháng 12, 2026",
-        "series": "cat-phan-tich"
       }
     ],
     "recent_articles": [
+      {
+        "slug": "bai-indie-viet-tim-nguoi-nghe-sau-nhieu-nam-spotify-viet-nam",
+        "title": "Tám bài indie Việt chờ trung vị 3,5 năm mới vào bảng Spotify Việt Nam, năm bài gần như không rời",
+        "date": "2 Tháng 1, 2027",
+        "series": "cat-du-lieu-xu-huong"
+      },
       {
         "slug": "pham-tuyen-nhac-thieu-nhi-loi-viet-chiec-den-ong-sao",
         "title": "Vì sao trẻ em vẫn hát Phạm Tuyên: từ \"Chiếc đèn ông sao\" đến hai bài hát Nga tưởng là nhạc Việt",
@@ -1378,12 +1384,6 @@
         "title": "Bolero giọng AI đứng số 1 video nhạc YouTube Việt Nam: ai làm, ai xem, ai có tiền",
         "date": "24 Tháng 12, 2026",
         "series": "cat-phan-tich"
-      },
-      {
-        "slug": "an-mv-phim-ca-nhac-giang-ho-youtube-catalog-nhac-viet",
-        "title": "Jack, Hồ Quang Hiếu, Lâm Chấn Khang ẩn MV, phim giang hồ trên YouTube: rủi ro với catalog nhạc Việt",
-        "date": "23 Tháng 12, 2026",
-        "series": "cat-phan-tich"
       }
     ],
     "series": [],
@@ -1392,6 +1392,7 @@
       "#Album",
       "#Binz",
       "#HipHop",
+      "#Indie",
       "#Kosmik",
       "#NhacViet",
       "#Spacespeakers",
@@ -1426,10 +1427,12 @@
       "Hậu Hoàng",
       "Hồ Ngọc Hà",
       "Hứa Kim Tuyền",
+      "Indie / Alternative",
       "Jack - J97",
       "Johnny Gill",
       "Jung Kook",
       "Kim Tử Long",
+      "Lil Z Poet",
       "Live Nation",
       "Lưu diễn",
       "M&A",
@@ -1465,6 +1468,7 @@
       "Xania Monet",
       "YouTube",
       "YouTube Music",
+      "fishy",
       "Điện tử / EDM"
     ],
     "timeline": [
@@ -1641,6 +1645,18 @@
             "series": "cat-lich-su-am-nhac"
           }
         ]
+      },
+      {
+        "year": 2027,
+        "count": 1,
+        "articles": [
+          {
+            "slug": "bai-indie-viet-tim-nguoi-nghe-sau-nhieu-nam-spotify-viet-nam",
+            "title": "Tám bài indie Việt chờ trung vị 3,5 năm mới vào bảng Spotify Việt Nam, năm bài gần như không rời",
+            "date": "2 Tháng 1, 2027",
+            "series": "cat-du-lieu-xu-huong"
+          }
+        ]
       }
     ],
     "related_editors": [
@@ -1652,27 +1668,27 @@
       {
         "name": "TNC Newsdesk",
         "shared_series": 1,
-        "shared_tags": 29
+        "shared_tags": 31
       },
       {
         "name": "TNC Business",
         "shared_series": 1,
-        "shared_tags": 27
+        "shared_tags": 29
       },
       {
         "name": "TNC Editorial",
         "shared_series": 1,
-        "shared_tags": 6
+        "shared_tags": 7
       },
       {
         "name": "TNC Charts",
         "shared_series": 0,
-        "shared_tags": 19
+        "shared_tags": 20
       },
       {
         "name": "TNC Phê bình",
         "shared_series": 0,
-        "shared_tags": 12
+        "shared_tags": 14
       },
       {
         "name": "Classic Culture",
@@ -1766,7 +1782,7 @@
       {
         "name": "TNC Data",
         "shared_series": 1,
-        "shared_tags": 6
+        "shared_tags": 7
       },
       {
         "name": "TNC Business",
@@ -2763,7 +2779,7 @@
       {
         "name": "TNC Data",
         "shared_series": 1,
-        "shared_tags": 29
+        "shared_tags": 31
       },
       {
         "name": "Classic Culture",
@@ -3188,14 +3204,14 @@
         "shared_tags": 32
       },
       {
+        "name": "TNC Data",
+        "shared_series": 0,
+        "shared_tags": 14
+      },
+      {
         "name": "TNC Charts",
         "shared_series": 0,
         "shared_tags": 13
-      },
-      {
-        "name": "TNC Data",
-        "shared_series": 0,
-        "shared_tags": 12
       },
       {
         "name": "TNC Business",
