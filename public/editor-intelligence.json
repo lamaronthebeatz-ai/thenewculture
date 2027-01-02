@@ -880,7 +880,7 @@
   },
   "TNC Charts": {
     "metrics": {
-      "article_count": 39,
+      "article_count": 42,
       "series_count": 2,
       "category_count": 57,
       "first_article": {
@@ -890,9 +890,9 @@
         "series": "cat-phat-hanh-moi"
       },
       "latest_article": {
-        "slug": "tnc-selects-viet-thang-12-2026",
-        "title": "TNC SELECTS NHẠC VIỆT THÁNG 12/2026",
-        "date": "1 Tháng 1, 2027",
+        "slug": "tnc-selects-viet-tuan-2027-01-02",
+        "title": "TNC SELECTS NHẠC VIỆT TUẦN 25/12–31/12/2026",
+        "date": "2 Tháng 1, 2027",
         "series": "cat-bang-xep-hang"
       },
       "active_years": 2,
@@ -900,26 +900,44 @@
     },
     "featured_articles": [
       {
-        "slug": "tnc-selects-indie-thang-12-2026",
-        "title": "TNC SELECTS INDIE THÁNG 12/2026",
-        "date": "1 Tháng 1, 2027",
+        "slug": "tnc-selects-indie-tuan-2027-01-02",
+        "title": "TNC SELECTS INDIE TUẦN 25/12–31/12/2026",
+        "date": "2 Tháng 1, 2027",
         "series": "cat-bang-xep-hang"
       },
       {
-        "slug": "tnc-selects-underground-thang-12-2026",
-        "title": "TNC SELECTS HIP-HOP UNDERGROUND THÁNG 12/2026",
-        "date": "1 Tháng 1, 2027",
+        "slug": "tnc-selects-underground-tuan-2027-01-02",
+        "title": "TNC SELECTS HIP-HOP UNDERGROUND TUẦN 25/12–31/12/2026",
+        "date": "2 Tháng 1, 2027",
         "series": "cat-bang-xep-hang"
       },
       {
-        "slug": "tnc-selects-viet-thang-12-2026",
-        "title": "TNC SELECTS NHẠC VIỆT THÁNG 12/2026",
-        "date": "1 Tháng 1, 2027",
+        "slug": "tnc-selects-viet-tuan-2027-01-02",
+        "title": "TNC SELECTS NHẠC VIỆT TUẦN 25/12–31/12/2026",
+        "date": "2 Tháng 1, 2027",
         "series": "cat-bang-xep-hang"
       }
     ],
     "recent_articles": [
       {
+        "slug": "tnc-selects-indie-tuan-2027-01-02",
+        "title": "TNC SELECTS INDIE TUẦN 25/12–31/12/2026",
+        "date": "2 Tháng 1, 2027",
+        "series": "cat-bang-xep-hang"
+      },
+      {
+        "slug": "tnc-selects-underground-tuan-2027-01-02",
+        "title": "TNC SELECTS HIP-HOP UNDERGROUND TUẦN 25/12–31/12/2026",
+        "date": "2 Tháng 1, 2027",
+        "series": "cat-bang-xep-hang"
+      },
+      {
+        "slug": "tnc-selects-viet-tuan-2027-01-02",
+        "title": "TNC SELECTS NHẠC VIỆT TUẦN 25/12–31/12/2026",
+        "date": "2 Tháng 1, 2027",
+        "series": "cat-bang-xep-hang"
+      },
+      {
         "slug": "tnc-selects-indie-thang-12-2026",
         "title": "TNC SELECTS INDIE THÁNG 12/2026",
         "date": "1 Tháng 1, 2027",
@@ -929,24 +947,6 @@
         "slug": "tnc-selects-underground-thang-12-2026",
         "title": "TNC SELECTS HIP-HOP UNDERGROUND THÁNG 12/2026",
         "date": "1 Tháng 1, 2027",
-        "series": "cat-bang-xep-hang"
-      },
-      {
-        "slug": "tnc-selects-viet-thang-12-2026",
-        "title": "TNC SELECTS NHẠC VIỆT THÁNG 12/2026",
-        "date": "1 Tháng 1, 2027",
-        "series": "cat-bang-xep-hang"
-      },
-      {
-        "slug": "nhac-le-ngay-giang-sinh-2026-spotify-viet-nam-3-bai",
-        "title": "Đúng ngày Giáng sinh, Spotify Việt Nam có 3 bài nhạc lễ trong top 200; Thái Lan ít nhất 10, Singapore 79",
-        "date": "27 Tháng 12, 2026",
-        "series": "cat-bang-xep-hang"
-      },
-      {
-        "slug": "tnc-selects-indie-tuan-2026-12-26",
-        "title": "TNC SELECTS INDIE TUẦN 18/12–24/12/2026",
-        "date": "26 Tháng 12, 2026",
         "series": "cat-bang-xep-hang"
       }
     ],
@@ -1235,7 +1235,7 @@
       },
       {
         "year": 2027,
-        "count": 3,
+        "count": 6,
         "articles": [
           {
             "slug": "tnc-selects-indie-thang-12-2026",
@@ -1253,6 +1253,24 @@
             "slug": "tnc-selects-viet-thang-12-2026",
             "title": "TNC SELECTS NHẠC VIỆT THÁNG 12/2026",
             "date": "1 Tháng 1, 2027",
+            "series": "cat-bang-xep-hang"
+          },
+          {
+            "slug": "tnc-selects-indie-tuan-2027-01-02",
+            "title": "TNC SELECTS INDIE TUẦN 25/12–31/12/2026",
+            "date": "2 Tháng 1, 2027",
+            "series": "cat-bang-xep-hang"
+          },
+          {
+            "slug": "tnc-selects-underground-tuan-2027-01-02",
+            "title": "TNC SELECTS HIP-HOP UNDERGROUND TUẦN 25/12–31/12/2026",
+            "date": "2 Tháng 1, 2027",
+            "series": "cat-bang-xep-hang"
+          },
+          {
+            "slug": "tnc-selects-viet-tuan-2027-01-02",
+            "title": "TNC SELECTS NHẠC VIỆT TUẦN 25/12–31/12/2026",
+            "date": "2 Tháng 1, 2027",
             "series": "cat-bang-xep-hang"
           }
         ]
