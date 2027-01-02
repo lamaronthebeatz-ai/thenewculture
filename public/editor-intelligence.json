@@ -1818,9 +1818,9 @@
   },
   "TNC Newsdesk": {
     "metrics": {
-      "article_count": 105,
+      "article_count": 106,
       "series_count": 15,
-      "category_count": 230,
+      "category_count": 231,
       "first_article": {
         "slug": "grammy-2027-hang-muc-pop-chau-a-dau-tien-bini-sb19-ive-kiiikiii-lisa-babymetal",
         "title": "Grammy 2027: Hạng mục pop châu Á đầu tiên gọi tên BINI, SB19, IVE, KiiiKiii, LiSA và BABYMETAL",
@@ -1858,6 +1858,12 @@
     ],
     "recent_articles": [
       {
+        "slug": "chan-dung-dao-tu-a1j-young-girl-big-city",
+        "title": "Chân dung Đào Tử A1J: rapper viết nhạc ba thứ tiếng, sống giữa TP.HCM và Đài Bắc",
+        "date": "2 Tháng 1, 2027",
+        "series": "cat-chan-dung"
+      },
+      {
         "slug": "illit-bestie-music-bank-love-options-dinh-moi-spotify-viet-nam",
         "title": "ILLIT thắng Music Bank tuần đầu năm 2027, \"Love Options\" của BESTie lập đỉnh mới trên Spotify Việt Nam",
         "date": "2 Tháng 1, 2027",
@@ -1880,12 +1886,6 @@
         "title": "\"Thành Đô\" và \"Để Dành Khi Thức Giấc\": hai tình ca cũ lập đỉnh mới trên Spotify Việt Nam cuối năm 2026",
         "date": "1 Tháng 1, 2027",
         "series": "cat-bang-xep-hang"
-      },
-      {
-        "slug": "huy-tuan-hoa-minzy-viet-nam-xin-chao",
-        "title": "Huy Tuấn viết \"Việt Nam Xin Chào\" cho Hòa Minzy: bài mới sau hơn 5 năm, phần hình là tranh Thành Chương",
-        "date": "1 Tháng 1, 2027",
-        "series": "cat-phat-hanh-moi"
       }
     ],
     "series": [],
@@ -2118,6 +2118,7 @@
       "aespa",
       "Đen",
       "Đào Tố Loan",
+      "Đào Tử A1J",
       "Đại nhạc hội",
       "Đạp gió 2026"
     ],
@@ -2712,7 +2713,7 @@
       },
       {
         "year": 2027,
-        "count": 8,
+        "count": 9,
         "articles": [
           {
             "slug": "countdown-2027-son-tung-m-tp-supercar-my-dinh-nguyen-hue",
@@ -2755,6 +2756,12 @@
             "title": "Louie Pérez, người viết lời và đồng sáng lập Los Lobos, qua đời ở tuổi 73",
             "date": "1 Tháng 1, 2027",
             "series": "cat-tin-tuc"
+          },
+          {
+            "slug": "chan-dung-dao-tu-a1j-young-girl-big-city",
+            "title": "Chân dung Đào Tử A1J: rapper viết nhạc ba thứ tiếng, sống giữa TP.HCM và Đài Bắc",
+            "date": "2 Tháng 1, 2027",
+            "series": "cat-chan-dung"
           },
           {
             "slug": "illit-bestie-music-bank-love-options-dinh-moi-spotify-viet-nam",
