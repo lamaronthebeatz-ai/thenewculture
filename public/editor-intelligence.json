@@ -2794,12 +2794,12 @@
         "shared_tags": 2
       },
       {
-        "name": "TNC Business",
+        "name": "TNC Phê bình",
         "shared_series": 0,
-        "shared_tags": 32
+        "shared_tags": 33
       },
       {
-        "name": "TNC Phê bình",
+        "name": "TNC Business",
         "shared_series": 0,
         "shared_tags": 32
       },
@@ -2951,9 +2951,9 @@
   },
   "TNC Phê bình": {
     "metrics": {
-      "article_count": 18,
+      "article_count": 19,
       "series_count": 7,
-      "category_count": 53,
+      "category_count": 56,
       "first_article": {
         "slug": "danh-gia-album-canh-chim-tu-do-vo-ha-tram",
         "title": "Đánh giá album \"Cánh chim tự do\": Võ Hạ Trâm trao 11 bài hát cho một dàn nhạc châu Âu",
@@ -2961,15 +2961,21 @@
         "series": "cat-danh-gia-album"
       },
       "latest_article": {
-        "slug": "danh-gia-live-ho-do-2026-hozo-le-loi",
-        "title": "Đánh giá Hò Dô 2026: Màn mở đầu đậm bản sắc, nhưng \"âm nhạc thế giới\" mới rộng tới Hàn Quốc",
-        "date": "1 Tháng 1, 2027",
-        "series": "cat-danh-gia-live"
+        "slug": "track-by-track-khong-thanh-cau-nguyen-thanh-trung",
+        "title": "Track-by-track \"Không Thành Câu\": Nguyễn Thành Trung viết hay nhất khi nhân vật giấu điều muốn nói",
+        "date": "2 Tháng 1, 2027",
+        "series": "cat-danh-gia-track-by-track"
       },
       "active_years": 2,
       "published_since": 2026
     },
     "featured_articles": [
+      {
+        "slug": "track-by-track-khong-thanh-cau-nguyen-thanh-trung",
+        "title": "Track-by-track \"Không Thành Câu\": Nguyễn Thành Trung viết hay nhất khi nhân vật giấu điều muốn nói",
+        "date": "2 Tháng 1, 2027",
+        "series": "cat-danh-gia-track-by-track"
+      },
       {
         "slug": "danh-gia-live-ho-do-2026-hozo-le-loi",
         "title": "Đánh giá Hò Dô 2026: Màn mở đầu đậm bản sắc, nhưng \"âm nhạc thế giới\" mới rộng tới Hàn Quốc",
@@ -2981,15 +2987,15 @@
         "title": "Dấu Vân Tay, ban nhạc một người: \"Khung Trời Có Em\" có chữ ký hòa âm rõ, thiếu người bảo dừng",
         "date": "31 Tháng 12, 2026",
         "series": "cat-danh-gia-producer"
-      },
-      {
-        "slug": "danh-gia-ep-vi-tinh-yeu-cho-di-canvas-of-the-sound",
-        "title": "Đánh giá EP \"Vì Tình Yêu, cho đi…?\": Trại sáng tác 48 giờ có câu hỏi hay, nhưng bàn phối vẫn toàn người quen",
-        "date": "30 Tháng 12, 2026",
-        "series": "cat-danh-gia-ep"
       }
     ],
     "recent_articles": [
+      {
+        "slug": "track-by-track-khong-thanh-cau-nguyen-thanh-trung",
+        "title": "Track-by-track \"Không Thành Câu\": Nguyễn Thành Trung viết hay nhất khi nhân vật giấu điều muốn nói",
+        "date": "2 Tháng 1, 2027",
+        "series": "cat-danh-gia-track-by-track"
+      },
       {
         "slug": "danh-gia-live-ho-do-2026-hozo-le-loi",
         "title": "Đánh giá Hò Dô 2026: Màn mở đầu đậm bản sắc, nhưng \"âm nhạc thế giới\" mới rộng tới Hàn Quốc",
@@ -3013,12 +3019,6 @@
         "title": "Đánh giá \"Đặc Quyền\": THỎ (Da LAB) viết đẹp về may mắn được yêu vợ, nhưng điệp khúc bỏ quên ý tưởng",
         "date": "29 Tháng 12, 2026",
         "series": "cat-danh-gia-single-mv"
-      },
-      {
-        "slug": "danh-gia-ep-love-pham-dinh-thai-ngan",
-        "title": "Đánh giá EP \"LÔVE\": Phạm Đình Thái Ngân hay nhất khi làm người đến sau, hụt khi ngước nhìn trăng sao",
-        "date": "28 Tháng 12, 2026",
-        "series": "cat-danh-gia-ep"
       }
     ],
     "series": [],
@@ -3056,7 +3056,9 @@
       "MV",
       "Machiot",
       "Mỹ Tâm",
+      "Nguyễn Thành Trung",
       "Ngọt",
+      "Nhạc trữ tình",
       "OgeNus",
       "Orange",
       "PatGM",
@@ -3067,6 +3069,7 @@
       "Rap / Hip-hop",
       "Sơn Tùng M-TP",
       "THỎ",
+      "Track-by-track",
       "Trúc Nhân",
       "Tùng Dương",
       "Undersouthern",
@@ -3188,13 +3191,19 @@
       },
       {
         "year": 2027,
-        "count": 1,
+        "count": 2,
         "articles": [
           {
             "slug": "danh-gia-live-ho-do-2026-hozo-le-loi",
             "title": "Đánh giá Hò Dô 2026: Màn mở đầu đậm bản sắc, nhưng \"âm nhạc thế giới\" mới rộng tới Hàn Quốc",
             "date": "1 Tháng 1, 2027",
             "series": "cat-danh-gia-live"
+          },
+          {
+            "slug": "track-by-track-khong-thanh-cau-nguyen-thanh-trung",
+            "title": "Track-by-track \"Không Thành Câu\": Nguyễn Thành Trung viết hay nhất khi nhân vật giấu điều muốn nói",
+            "date": "2 Tháng 1, 2027",
+            "series": "cat-danh-gia-track-by-track"
           }
         ]
       }
@@ -3208,7 +3217,7 @@
       {
         "name": "TNC Newsdesk",
         "shared_series": 0,
-        "shared_tags": 32
+        "shared_tags": 33
       },
       {
         "name": "TNC Data",
