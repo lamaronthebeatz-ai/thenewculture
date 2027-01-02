@@ -1784,7 +1784,7 @@
   },
   "TNC Newsdesk": {
     "metrics": {
-      "article_count": 104,
+      "article_count": 105,
       "series_count": 15,
       "category_count": 230,
       "first_article": {
@@ -1794,10 +1794,10 @@
         "series": "cat-giai-thuong"
       },
       "latest_article": {
-        "slug": "louie-perez-los-lobos-qua-doi-tuoi-73",
-        "title": "Louie Pérez, người viết lời và đồng sáng lập Los Lobos, qua đời ở tuổi 73",
-        "date": "1 Tháng 1, 2027",
-        "series": "cat-tin-tuc"
+        "slug": "illit-bestie-music-bank-love-options-dinh-moi-spotify-viet-nam",
+        "title": "ILLIT thắng Music Bank tuần đầu năm 2027, \"Love Options\" của BESTie lập đỉnh mới trên Spotify Việt Nam",
+        "date": "2 Tháng 1, 2027",
+        "series": "cat-bang-xep-hang"
       },
       "active_years": 2,
       "published_since": 2026
@@ -1824,6 +1824,12 @@
     ],
     "recent_articles": [
       {
+        "slug": "illit-bestie-music-bank-love-options-dinh-moi-spotify-viet-nam",
+        "title": "ILLIT thắng Music Bank tuần đầu năm 2027, \"Love Options\" của BESTie lập đỉnh mới trên Spotify Việt Nam",
+        "date": "2 Tháng 1, 2027",
+        "series": "cat-bang-xep-hang"
+      },
+      {
         "slug": "countdown-2027-son-tung-m-tp-supercar-my-dinh-nguyen-hue",
         "title": "Đêm Countdown 2027: Sơn Tùng M-TP đi xích lô hát \"SUPERCAR\" ở Mỹ Đình, SOOBIN khép đêm Nguyễn Huệ",
         "date": "1 Tháng 1, 2027",
@@ -1846,12 +1852,6 @@
         "title": "Huy Tuấn viết \"Việt Nam Xin Chào\" cho Hòa Minzy: bài mới sau hơn 5 năm, phần hình là tranh Thành Chương",
         "date": "1 Tháng 1, 2027",
         "series": "cat-phat-hanh-moi"
-      },
-      {
-        "slug": "kohaku-2026-doi-trang-thang-illit-ado-yoasobi",
-        "title": "Kohaku 2026: đội Trắng thắng năm thứ ba liên tiếp, ILLIT hát \"It's Me\", Ado trở lại sau ba năm",
-        "date": "1 Tháng 1, 2027",
-        "series": "cat-su-kien-luu-dien"
       }
     ],
     "series": [],
@@ -2678,7 +2678,7 @@
       },
       {
         "year": 2027,
-        "count": 7,
+        "count": 8,
         "articles": [
           {
             "slug": "countdown-2027-son-tung-m-tp-supercar-my-dinh-nguyen-hue",
@@ -2721,6 +2721,12 @@
             "title": "Louie Pérez, người viết lời và đồng sáng lập Los Lobos, qua đời ở tuổi 73",
             "date": "1 Tháng 1, 2027",
             "series": "cat-tin-tuc"
+          },
+          {
+            "slug": "illit-bestie-music-bank-love-options-dinh-moi-spotify-viet-nam",
+            "title": "ILLIT thắng Music Bank tuần đầu năm 2027, \"Love Options\" của BESTie lập đỉnh mới trên Spotify Việt Nam",
+            "date": "2 Tháng 1, 2027",
+            "series": "cat-bang-xep-hang"
           }
         ]
       }
