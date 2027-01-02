@@ -2789,9 +2789,9 @@
   },
   "Classic Culture": {
     "metrics": {
-      "article_count": 2,
+      "article_count": 3,
       "series_count": 2,
-      "category_count": 9,
+      "category_count": 11,
       "first_article": {
         "slug": "beethoven-200-nam-rainer-honeck-vnso-nha-hat-ho-guom-17-1-2027",
         "title": "Rainer Honeck vừa độc tấu vừa chỉ huy Beethoven cùng VNSO tại Nhà hát Hồ Gươm tối 17/1",
@@ -2799,15 +2799,21 @@
         "series": "cat-cc-tin-hoa-nhac"
       },
       "latest_article": {
-        "slug": "hoa-nhac-nam-moi-vienna-2027-tugan-sokhiev-xem-tu-viet-nam",
-        "title": "Hòa nhạc năm mới Vienna 2027: 17h15 ngày 1/1 giờ Việt Nam, nghe gì và xem ở đâu",
-        "date": "31 Tháng 12, 2026",
-        "series": "cat-cc-nghe-co-dien"
+        "slug": "thang-1-2027-nghe-gi-o-nha-hat",
+        "title": "Tháng 1/2027 nghe gì ở nhà hát: \"Carmen\" bản ballet, Beethoven 200 năm và ba chương trình đáng chọn",
+        "date": "2 Tháng 1, 2027",
+        "series": "cat-cc-tin-hoa-nhac"
       },
-      "active_years": 1,
+      "active_years": 2,
       "published_since": 2026
     },
     "featured_articles": [
+      {
+        "slug": "thang-1-2027-nghe-gi-o-nha-hat",
+        "title": "Tháng 1/2027 nghe gì ở nhà hát: \"Carmen\" bản ballet, Beethoven 200 năm và ba chương trình đáng chọn",
+        "date": "2 Tháng 1, 2027",
+        "series": "cat-cc-tin-hoa-nhac"
+      },
       {
         "slug": "hoa-nhac-nam-moi-vienna-2027-tugan-sokhiev-xem-tu-viet-nam",
         "title": "Hòa nhạc năm mới Vienna 2027: 17h15 ngày 1/1 giờ Việt Nam, nghe gì và xem ở đâu",
@@ -2822,6 +2828,12 @@
       }
     ],
     "recent_articles": [
+      {
+        "slug": "thang-1-2027-nghe-gi-o-nha-hat",
+        "title": "Tháng 1/2027 nghe gì ở nhà hát: \"Carmen\" bản ballet, Beethoven 200 năm và ba chương trình đáng chọn",
+        "date": "2 Tháng 1, 2027",
+        "series": "cat-cc-tin-hoa-nhac"
+      },
       {
         "slug": "hoa-nhac-nam-moi-vienna-2027-tugan-sokhiev-xem-tu-viet-nam",
         "title": "Hòa nhạc năm mới Vienna 2027: 17h15 ngày 1/1 giờ Việt Nam, nghe gì và xem ở đâu",
@@ -2841,7 +2853,9 @@
       "Beethoven",
       "Cổ điển",
       "Dàn nhạc Giao hưởng Việt Nam",
+      "HBSO",
       "Josef Strauss",
+      "Nhà hát Hồ Gươm",
       "Quốc tế",
       "Rainer Honeck",
       "Tugan Sokhiev",
@@ -2863,6 +2877,18 @@
             "title": "Hòa nhạc năm mới Vienna 2027: 17h15 ngày 1/1 giờ Việt Nam, nghe gì và xem ở đâu",
             "date": "31 Tháng 12, 2026",
             "series": "cat-cc-nghe-co-dien"
+          }
+        ]
+      },
+      {
+        "year": 2027,
+        "count": 1,
+        "articles": [
+          {
+            "slug": "thang-1-2027-nghe-gi-o-nha-hat",
+            "title": "Tháng 1/2027 nghe gì ở nhà hát: \"Carmen\" bản ballet, Beethoven 200 năm và ba chương trình đáng chọn",
+            "date": "2 Tháng 1, 2027",
+            "series": "cat-cc-tin-hoa-nhac"
           }
         ]
       }
